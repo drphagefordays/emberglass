@@ -19,7 +19,7 @@ import { recordDismiss, recordRating } from "./signals"
 
 const TODAY = "2026-12-12"
 const read = <T,>(f: string): T =>
-  JSON.parse(fs.readFileSync(path.join(__dirname, "../../data", f), "utf-8")) as T
+  JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/fixtures/snapshot", f), "utf-8")) as T
 const books = read<BooksData>("books.json").books
 const authors = read<AuthorsData>("authors.json").authors
 const taste = read<TasteData>("taste.json")
@@ -52,15 +52,15 @@ describe("scoreBooks (model)", () => {
   })
 
   it("B1: matched_tags are in defining order (own tags first), not alphabetical", () => {
-    const b = byId(rows, "adrian-tchaikovsky-the-grave-of-perfection")
-    expect(b.matched_tags.slice(0, 2)).toEqual(["political-imperial-sf", "speculative-history"])
+    const b = byId(rows, "t-kingfisher-hemlock-and-silver")
+    expect(b.matched_tags.slice(0, 2)).toEqual(["whimsical-folklore", "arcane-mystery"])
     const legacy = legacyScoreBook(byId(books, b.id), authors, taste, TODAY)
     expect(legacy.matched_tags).toEqual([...legacy.matched_tags].sort())
-    expect(legacy.matched_tags[0]).not.toBe("political-imperial-sf")
+    expect(legacy.matched_tags[0]).not.toBe("whimsical-folklore")
   })
 
   it("B9: a dismissed book loses no flat 30 points", () => {
-    const id = "derek-kunsken-the-quantum-dawn"
+    const id = "freya-marske-untitled-arcane-folio" // the strongest watchlist match
     const s = recordDismiss(
       { booksData: { schema_version: 1, updated_at: "", books }, authorsData: { schema_version: 1, updated_at: "", authors }, tasteData: taste },
       { bookId: id },
@@ -69,9 +69,10 @@ describe("scoreBooks (model)", () => {
     const after = scoreBooks(s.booksData.books, authors, s.tasteData, TODAY)
     const before = byId(rows, id).match_score
     const now = byId(after, id)
-    // Only the likelihood moves it (a few points), never −30.
+    // Only the likelihood moves it, never a flat −30 on top. One dismissal is one
+    // observation on this very book, so it typically moves 6–19 points.
     expect(now.match_score).toBeLessThan(before)
-    expect(before - now.match_score).toBeLessThan(15)
+    expect(before - now.match_score).toBeLessThan(30)
     expect(now.breakdown.feedbackBonus).toBe(0)
     expect(now.triggers_email).toBe(false)
     // The legacy score did subtract 30 on top.
@@ -85,26 +86,28 @@ describe("scoreBooks (model)", () => {
   it("a 5★ rating raises a sibling's match_score", () => {
     const s = recordRating(
       { booksData: { schema_version: 1, updated_at: "", books }, authorsData: { schema_version: 1, updated_at: "", authors }, tasteData: taste },
-      { bookId: "alastair-reynolds-merlins-way", rating: 5 },
+      { bookId: "naomi-novik-the-summer-war", rating: 5 },
       TODAY
     ).state
     const after = scoreBooks(s.booksData.books, authors, s.tasteData, TODAY)
-    const sib = "stephen-baxter-galaxy-engines"
+    const sib = "marie-brennan-the-night-parade-of-100-demons" // also dragons-mythic-beasts first
     expect(byId(after, sib).prediction.pLike).toBeGreaterThan(byId(rows, sib).prediction.pLike)
   })
 
   it("triggers_email: core, threshold, or an honor detected within 7 days", () => {
     for (const r of rows.filter((x) => x.tier === "core")) expect(r.triggers_email).toBe(true)
-    // EJ Swift: discovered, below threshold, Clarke win detected 2026-12-08.
-    const swift = byId(rows, "ej-swift-when-there-are-wolves-again")
-    expect(swift.tier).toBe("discovered")
-    expect(swift.match_score).toBeLessThan(taste.email_threshold)
-    expect(swift.triggers_email).toBe(true)
+    // Anthony Horowitz: watchlist, below threshold, CWA Dagger nomination detected 2026-12-12.
+    const fresh = byId(rows, "anthony-horowitz-marble-hall-murders")
+    expect(fresh.tier).toBe("watchlist")
+    expect(fresh.match_score).toBeLessThan(taste.email_threshold)
+    expect(fresh.triggers_email).toBe(true)
     const stale = scoreBooks(books, authors, taste, "2026-12-30")
-    expect(byId(stale, swift.id).triggers_email).toBe(false)
+    expect(byId(stale, fresh.id).triggers_email).toBe(false)
+    // No other non-core book emails: none is fresh-honored or over the threshold.
+    expect(rows.filter((r) => r.tier !== "core" && r.triggers_email).map((r) => r.id)).toEqual([fresh.id])
     // Muted authors never email.
-    const muted = authors.map((a) => (a.id === "alastair-reynolds" ? { ...a, tier: "muted" as const } : a))
-    expect(byId(scoreBooks(books, muted, taste, TODAY), "alastair-reynolds-merlins-way").triggers_email).toBe(false)
+    const muted = authors.map((a) => (a.id === "naomi-novik" ? { ...a, tier: "muted" as const } : a))
+    expect(byId(scoreBooks(books, muted, taste, TODAY), "naomi-novik-the-summer-war").triggers_email).toBe(false)
   })
 
   it("hasFreshHonor uses detected, falling back to announced, within 0–7 days", () => {
@@ -123,10 +126,15 @@ describe("scoreBooks (model)", () => {
     const nonCore = rows.filter((r) => r.tier !== "core").map((r) => r.match_score)
     expect(Math.max(...nonCore)).toBeLessThan(85)
     const fire = rows.filter((r) => r.tier !== "core" && r.match_score >= DEFAULT_EMAIL_THRESHOLD).map((r) => r.id)
-    // J14: correlated tag prior widens sd for multi-tag books, so Gremlin
-    // (4 positively correlated tags) moved from 73 to 72.
-    expect(fire.sort()).toEqual(["derek-kunsken-the-quantum-dawn", "peter-watts-fold-catastrophes"])
-    for (const r of rows) expect(r.match_score).toBeGreaterThanOrEqual(53)
+    // On this catalogue 73 fires for no non-core book (strongest watchlist: 68).
+    expect(fire).toEqual([])
+    const range = (tier: string) => {
+      const v = rows.filter((r) => r.tier === tier).map((r) => r.match_score)
+      return [Math.min(...v), Math.max(...v)]
+    }
+    expect(range("core")).toEqual([69, 86])
+    expect(range("watchlist")).toEqual([59, 68])
+    expect(range("discovered")).toEqual([48, 58])
   })
 })
 
@@ -142,28 +150,29 @@ describe("breakdownFromContributions", () => {
 
 describe("computeDiscoveryFocus", () => {
   it("without a model follows the slider prior", () => {
-    expect(computeDiscoveryFocus(taste)).toEqual(["hard-sf", "space-opera", "first-contact"])
+    // arcane-mystery 1.40, then dark-romantasy and dragons-mythic-beasts tied at 1.35
+    expect(computeDiscoveryFocus(taste)).toEqual(["arcane-mystery", "dark-romantasy", "dragons-mythic-beasts"])
   })
   it("with a model follows posterior tag means", () => {
-    // Pan two cozy books and love a hard-sf one: cozy can't be in the focus, hard-sf leads.
+    // Pan two cozy whodunits and love an arcane mystery: cozy-whodunit can't be in the focus, arcane-mystery leads.
     const bs = books.map((b) =>
-      b.id === "becky-chambers-as-you-wake-break-the-shell" || b.id === "john-scalzi-monsters-of-ohio"
+      b.id === "richard-osman-we-solve-murders" || b.id === "louise-penny-the-black-wolf"
         ? { ...b, rating: 1 }
-        : b.id === "alastair-reynolds-merlins-way"
+        : b.id === "robert-jackson-bennett-a-drop-of-corruption"
           ? { ...b, rating: 5 }
           : b
     )
     const m = buildModel({ books: bs, authors, taste, awardBoostOf: (k) => awardInfo(k).boost, today: TODAY })
     const focus = computeDiscoveryFocus(taste, m)
-    expect(focus[0]).toBe("hard-sf")
-    expect(focus).not.toContain("cozy-humanist-sf")
+    expect(focus[0]).toBe("arcane-mystery")
+    expect(focus).not.toContain("cozy-whodunit")
     expect(focus).toHaveLength(3)
   })
 })
 
 describe("formatPrediction (G1: stars ± sd instead of the 0–100 score)", () => {
   const fixture = read<{ cases: { prediction: { rating: number; sd: number } | null; text: string }[] }>(
-    "fixtures/format_prediction.json"
+    "../format_prediction.json"
   )
   it.each(fixture.cases)("$prediction → $text (shared with feeds.format_prediction)", ({ prediction, text }) => {
     expect(formatPrediction(prediction)).toBe(text)

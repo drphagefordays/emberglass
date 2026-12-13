@@ -26,14 +26,14 @@ LO, HI = bl.window(TODAY)
 QUIET = lambda *_: None
 
 AUTHORS = [
-    {"id": "ann-leckie", "name": "Ann Leckie", "tier": "core", "affinity": 5, "tags": ["space-opera", "post-human-ai"]},
+    {"id": "ann-leckie", "name": "Ann Leckie", "tier": "core", "affinity": 5, "tags": ["dragons-mythic-beasts", "elemental-spellcraft"]},
     {"id": "adrian-tchaikovsky", "name": "Adrian Tchaikovsky", "tier": "watchlist", "affinity": 4,
-     "tags": ["alien-biology-uplift"]},
+     "tags": ["whimsical-folklore"]},
     {"id": "muted-writer", "name": "Muted Writer", "tier": "muted", "affinity": 1, "tags": []},
 ]
 CATALOGUE = [
     {"id": "adrian-tchaikovsky-the-grave-of-perfection", "author": "Adrian Tchaikovsky", "author_id": "adrian-tchaikovsky",
-     "title": "The Grave of Perfection", "release_date": "2026-11-10", "tags": ["alien-biology-uplift"]},
+     "title": "The Grave of Perfection", "release_date": "2026-11-10", "tags": ["whimsical-folklore"]},
 ]
 
 
@@ -61,7 +61,7 @@ class FakeNet:
 
 
 def taste() -> dict:
-    t = json.loads((REPO / "data" / "taste.json").read_text(encoding="utf-8"))
+    t = json.loads((REPO / "data" / "fixtures" / "snapshot" / "taste.json").read_text(encoding="utf-8"))
     t["feedback_history"] = []
     t.pop("model", None)
     return t
@@ -90,12 +90,12 @@ def test_wikidata_date_precision():
 
 
 def test_subject_tags_map_count_and_cap():
-    assert bl.subject_tags(["Science fiction", "Space opera", "Interstellar travel", "Artificial intelligence"]) == \
-        ["space-opera", "post-human-ai"]
-    assert bl.subject_tags(["Science fiction", "Fiction"]) == []
-    many = ["Climate change", "Ecology", "Robots", "Time travel", "First contact", "Cosmology"]
+    assert bl.subject_tags(["Fantasy fiction", "Dragons", "Mythical animals", "Magic"]) == \
+        ["dragons-mythic-beasts", "elemental-spellcraft"]
+    assert bl.subject_tags(["Fantasy fiction", "Mystery fiction", "Murder", "Fiction"]) == []
+    many = ["Village life", "Amateur sleuths", "Dragons", "Magic", "Fairies", "Ghosts"]
     tags = bl.subject_tags(many)
-    assert tags[0] == "climate-sf" and len(tags) == bl.MAX_TAGS
+    assert tags[0] == "cozy-whodunit" and len(tags) == bl.MAX_TAGS
     assert all(t in M.BASE_TAGS for _, t in bl.SUBJECT_TAGS)
 
 
@@ -110,7 +110,7 @@ def test_author_rows_keep_last_year_only():
     assert [r["title"] for r in rows] == ["Radiant Station"]
     r = rows[0]
     assert r["release_date"] == "2026-03-03" and r["ol_work"] == "OL5000001W"
-    assert r["tags"] == ["space-opera", "post-human-ai"]
+    assert r["tags"] == ["dragons-mythic-beasts", "elemental-spellcraft"]
     assert r["cover_url"] == "https://covers.openlibrary.org/b/id/14000001-L.jpg" and r["pages"] == 412
 
 
@@ -122,13 +122,13 @@ def test_subject_rows_filter_noise():
     assert titles == {"Radiant Station: A Novel", "Tidewater Protocol", "Quiet Signals"}
     assert dropped == 2  # Kindle Quest IV (1 edition), Robot Pals (juvenile)
     tw = next(r for r in rows if r["title"] == "Tidewater Protocol")
-    assert tw["author_id"] == "mira-okonjo" and tw["tags"][0] == "climate-sf"
+    assert tw["author_id"] == "mira-okonjo" and tw["tags"][0] == "cozy-whodunit"
     leckie = next(r for r in rows if r["title"].startswith("Radiant"))
     assert leckie["author"] == "Ann Leckie" and leckie["author_id"] == "ann-leckie"
 
 
 def test_subject_thresholds():
-    base = {"subject": ["Science fiction"], "edition_count": 2, "readinglog_count": 10}
+    base = {"subject": ["Fantasy fiction"], "edition_count": 2, "readinglog_count": 10}
     assert bl._subject_ok(base)
     assert not bl._subject_ok({**base, "edition_count": 1})
     assert not bl._subject_ok({**base, "readinglog_count": 9})
@@ -136,18 +136,19 @@ def test_subject_thresholds():
     assert not bl._subject_ok({**base, "subject": ["Comic books, strips, etc."]})
 
 
-def test_ballot_rows_sf_novels_in_window():
+def test_ballot_rows_novels_in_window():
     rows = bl.ballot_rows(FIX["sparql"]["results"]["bindings"], bl.author_index(AUTHORS), LO, HI)
     by = {r["title"]: r for r in rows}
-    # short story, fantasy category, Booker, and a 2025 book are dropped
+    # short story, young-adult category, Booker, and a 2025 book are dropped
     assert set(by) == {"The Lantern Fleet", "Stars of Ash"}
     lf = by["The Lantern Fleet"]
     assert lf["wikidata"] == "Q99000001" and lf["_isbns"] == ["9781099000041"]
     assert lf["release_date"] == "2026-01-20"
     honors = {(h["award"], h["result"]) for h in lf["honors"]}
-    assert honors == {("nebula", "won"), ("clarke", "nominated")}  # the win replaced the nebula nomination
-    clarke = next(h for h in lf["honors"] if h["award"] == "clarke")
-    assert clarke["stage"] == "shortlist" and clarke["year"] == 2026 and clarke["source"].endswith("Q99000001")
+    assert honors == {("nebula", "won"), ("world-fantasy", "nominated")}  # the win replaced the nebula nomination
+    wf = next(h for h in lf["honors"] if h["award"] == "world-fantasy")
+    assert wf["stage"] == "finalist" and wf["category"] == "Novel" and wf["year"] == 2026
+    assert wf["source"].endswith("Q99000001")
     sa = by["Stars of Ash"]
     assert sa["author_id"] == "ann-leckie" and sa["release_date"] == "2026-04"
 
@@ -158,12 +159,13 @@ def test_sparql_query_shape():
     assert q["format"] == ["json"]
     text = q["query"][0]
     assert "YEAR(?when) >= 2025" in text and '"2025-12-13T00:00:00Z"^^xsd:dateTime' in text
-    assert "hugo award" in text and "booker" not in text and "world fantasy" not in text
+    assert "world fantasy award" in text and "edgar award" in text and "agatha award" in text
+    assert "booker" not in text and "pulitzer" not in text
 
 
 def test_subject_url_shape():
     q = urllib.parse.parse_qs(urllib.parse.urlparse(bl.subject_url(TODAY, 2)).query)
-    assert q["q"] == ["subject_key:science_fiction first_publish_year:[2025 TO 2026] language:eng"]
+    assert q["q"] == ["subject_key:(fantasy OR mystery_and_detective_stories) first_publish_year:[2025 TO 2026] language:eng"]
     assert q["sort"] == ["new"] and q["page"] == ["2"] and q["fields"] == [fc.FIELDS]
 
 
@@ -185,7 +187,7 @@ def test_merge_rows_dedupes_across_sources_and_against_catalogue():
     assert matched == 1  # The Grave of Perfection is tracked
     rs = next(g for g in fresh if g["title"] == "Radiant Station")
     assert rs["_sources"] == ["author", "subject"] and rs["source"] == "author"
-    assert rs["tags"] == ["space-opera", "post-human-ai", "political-imperial-sf"]  # subject row adds one
+    assert rs["tags"] == ["dragons-mythic-beasts", "elemental-spellcraft", "gaslamp-manners"]  # subject row adds one
     # a catalogue book with the Wikidata id or the ISBN also matches
     cat = CATALOGUE + [{"id": "x", "author": "Z", "title": "Other", "release_date": "2026", "wikidata": "Q99000001"},
                        {"id": "y", "author": "Z", "title": "Other 2", "release_date": "2026", "isbn": "9781099000031"}]
@@ -243,9 +245,9 @@ def test_card_shrink_is_the_answer_averaged_update():
 def test_rank_spreads_and_respects_trust():
     t = taste()
     model = M.build_model(CATALOGUE, AUTHORS, t, today=TODAY)
-    twin = {"id": "a", "author": "X", "author_id": "x", "title": "A", "release_date": "2026", "tags": ["hard-sf"]}
+    twin = {"id": "a", "author": "X", "author_id": "x", "title": "A", "release_date": "2026", "tags": ["arcane-mystery"]}
     recs = [twin, {**twin, "id": "b", "title": "B"},
-            {**twin, "id": "c", "title": "C", "tags": ["cozy-humanist-sf"]}]
+            {**twin, "id": "c", "title": "C", "tags": ["atmospheric-noir"]}]
     picks = bl.rank(recs, [1.0, 1.0, 1.0], model, 0.25, 3)
     order = [recs[i]["id"] for i, _ in picks]
     assert order[0] == "a"  # tie on bits: id order
@@ -312,7 +314,7 @@ def test_sweep_sources_selectable():
 @pytest.fixture()
 def data_dir(tmp_path):
     d = tmp_path / "data"
-    shutil.copytree(REPO / "data", d, ignore=shutil.ignore_patterns("fixtures"))
+    shutil.copytree(REPO / "data" / "fixtures" / "snapshot", d, ignore=shutil.ignore_patterns("fixtures"))
     return d
 
 
@@ -323,7 +325,9 @@ def test_enrich_backlist_only_writes_books(data_dir):
     assert set(after) == set(before)
     assert [k for k in after if after[k] != before[k]] == ["books.json"]
     books = json.loads(after["books.json"])["books"]
-    new = [b for b in books if schema.is_backlist(b)]
+    old_ids = {b["id"] for b in json.loads(before["books.json"])["books"]}
+    new = [b for b in books if b["id"] not in old_ids]
+    assert all(schema.is_backlist(b) for b in new)
     assert len(new) == s["backlist"]["added"] > 0
     assert books[: len(books) - len(new)] == json.loads(before["books.json"])["books"]  # existing books untouched
     _data, problems = schema.check_dir(data_dir)
@@ -351,7 +355,7 @@ def test_enrich_full_run_can_skip_backlist(data_dir):
     s = enrich.run(["--today", TODAY, "--no-claude"], data_dir=data_dir, fetch=FakeNet(), sleep=lambda s: None,
                    embedder=emb.HashedTfidfEmbedder(), log=QUIET)
     assert s["backlist"]["added"] > 0
-    books = json.loads((data_dir / "books.json").read_text())["books"]
+    books = json.loads((data_dir / "books.json").read_text(encoding="utf-8"))["books"]
     # step 0 runs before the Claude/embedding steps, so this run already saw the new books
     assert any(schema.is_backlist(b) for b in books)
     assert s["embeddings"]
@@ -362,17 +366,17 @@ def test_enrich_full_run_can_skip_backlist(data_dir):
 
 @pytest.fixture()
 def repo(tmp_path, monkeypatch):
-    shutil.copytree(REPO / "data", tmp_path / "data", ignore=shutil.ignore_patterns("fixtures"))
+    shutil.copytree(REPO / "data" / "fixtures" / "snapshot", tmp_path / "data", ignore=shutil.ignore_patterns("fixtures"))
     monkeypatch.setattr(BF, "ROOT", tmp_path)
     monkeypatch.setattr(BF, "DATA_DIR", tmp_path / "data")
     monkeypatch.setattr(BF, "API_DIR", tmp_path / "api")
     p = tmp_path / "data" / "books.json"
-    data = json.loads(p.read_text())
-    authors = json.loads((tmp_path / "data" / "authors.json").read_text())["authors"]
+    data = json.loads(p.read_text(encoding="utf-8"))
+    authors = json.loads((tmp_path / "data" / "authors.json").read_text(encoding="utf-8"))["authors"]
     core = next(a for a in authors if a["tier"] == "core")
     data["books"].append({
         "id": "backlist-core-book", "author": core["name"], "author_id": core["id"], "title": "Backlist Core Book",
-        "release_date": "2026-11-20", "status": "Backlist", "origin": "backlist", "tags": ["hard-sf"],
+        "release_date": "2026-11-20", "status": "Backlist", "origin": "backlist", "tags": ["arcane-mystery"],
         "honors": [{"award": "hugo", "category": "Best Novel", "year": 2026, "result": "won", "detected": "2026-12-11"}],
         "url": "https://openlibrary.org/works/OL1W", "last_reported": "2026-12-10",
     })
@@ -382,29 +386,32 @@ def repo(tmp_path, monkeypatch):
 
 def test_build_feeds_keeps_backlist_out_of_release_outputs(repo):
     BF.main(["--today", "2026-12-12"])
-    read = lambda p: json.loads((repo / p).read_text())
+    read = lambda p: json.loads((repo / p).read_text(encoding="utf-8"))
+    # The snapshot already holds unanswered backlist books; ours is one more.
+    shipped = [b for b in read("data/books.json")["books"] if schema.is_backlist(b)]
+    pending = sum(1 for b in shipped if not (b.get("user_signal") or b.get("shelf") or b.get("rating")))
     up = read("api/upcoming.json")
-    assert "backlist-core-book" not in {b["id"] for b in up["books"]} and up["backlist_count"] == 1
+    assert "backlist-core-book" not in {b["id"] for b in up["books"]} and up["backlist_count"] == len(shipped)
     digest = read("api/digest-latest.json")
     assert "backlist-core-book" not in {b["id"] for b in digest["top_upcoming"]}
     assert all(a["book_id"] != "backlist-core-book" for a in digest["honor_alerts"])
     assert all(a["book_id"] != "backlist-core-book" for a in read("data/honor_alerts.json")["alerts"])
     assert "backlist-core-book" not in read("data/release_dates.json")["dates"]
-    assert "Backlist Core Book" not in (repo / "releases.ics").read_text()
-    assert "Backlist Core Book" not in (repo / "feed.xml").read_text()
-    seen = (repo / "seen_books.md").read_text()
+    assert "Backlist Core Book" not in (repo / "releases.ics").read_text(encoding="utf-8")
+    assert "Backlist Core Book" not in (repo / "feed.xml").read_text(encoding="utf-8")
+    seen = (repo / "seen_books.md").read_text(encoding="utf-8")
     upcoming_table, rest = seen.split("## Backlist for Calibration")
     assert "Backlist Core Book" not in upcoming_table and "Backlist Core Book" in rest.split("## Weekly Run Log")[0]
     brief = read("api/scan-brief.json")
-    assert brief["backlist"] == {"count": 1, "pending": 1}
+    assert brief["backlist"] == {"count": len(shipped), "pending": pending}
     assert all(g["id"] != "backlist-core-book" for g in brief["data_gaps"]["books"])
     assert all(g["id"] != "backlist-core-book" for g in brief["stale"])
-    assert "origin: \"backlist\"" in (repo / "data" / "scan-brief.md").read_text()
+    assert "origin: \"backlist\"" in (repo / "data" / "scan-brief.md").read_text(encoding="utf-8")
 
 
 def test_score_books_never_triggers_email_for_backlist():
     books = [{"id": "b", "author": "Ann Leckie", "author_id": "ann-leckie", "title": "B", "release_date": "2026-05-01",
-              "origin": "backlist", "tags": ["space-opera"]}]
+              "origin": "backlist", "tags": ["dragons-mythic-beasts"]}]
     out = F.score_books(books, AUTHORS, taste(), TODAY)
     assert out[0]["tier"] == "core" and out[0]["triggers_email"] is False
     out = F.score_books([{**books[0], "origin": None}], AUTHORS, taste(), TODAY)

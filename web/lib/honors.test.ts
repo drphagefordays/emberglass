@@ -18,24 +18,26 @@ import {
 import { buildFeatureSpace, featureVector, wordMatch } from "./model/features"
 import type { BookHonor, BookRecord, TasteData } from "./types"
 
-const DATA = path.join(__dirname, "../../data")
+const DATA = path.join(__dirname, "../../data/fixtures/snapshot")
 const readJson = (f: string) => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf-8"))
 
 /* Same map in scripts/tests/test_award_catalog.py: guards both languages
  * against a boost rename that would silently orphan taste.award_boosts. */
 const EXPECTED_BOOSTS: Record<string, string> = {
+  "world-fantasy": "World Fantasy",
+  agatha: "Agatha",
+  edgar: "Edgar",
+  "cwa-dagger": "CWA Dagger",
+  mythopoeic: "Mythopoeic",
+  anthony: "Anthony",
+  macavity: "Macavity",
+  barry: "Barry",
+  lefty: "Lefty",
+  "british-fantasy": "British Fantasy",
   hugo: "Hugo",
   nebula: "Nebula",
-  clarke: "Arthur C. Clarke",
-  bsfa: "BSFA",
   locus: "Locus",
-  pkd: "Philip K. Dick",
-  campbell: "Campbell Memorial",
-  "world-fantasy": "World Fantasy",
-  "british-fantasy": "British Fantasy",
-  kitschies: "Kitschies",
   "le-guin": "Le Guin",
-  otherwise: "Otherwise",
   "international-booker": "Booker",
   booker: "Booker",
   "womens-prize": "Women's Prize",
@@ -43,15 +45,17 @@ const EXPECTED_BOOSTS: Record<string, string> = {
   pulitzer: "Pulitzer",
 }
 
-/* Same expectations in scripts/tests/test_award_catalog.py (award_season). */
+/* Same expectations in scripts/tests/test_award_catalog.py (award_season), read
+ * off the calendars in data/award_catalog.json: months in the window, then catalogue order. */
 const SEASON_GOLDEN: [string, number, [string, [string, string][]][]][] = [
   [
     "2026-12-12",
     8,
     [
-      ["bsfa", [["longlist", "2027-01"]]],
-      ["pkd", [["shortlist", "2027-01"]]],
-      ["kitschies", [["shortlist", "2027-01"], ["winner", "2027-02"]]],
+      ["agatha", [["shortlist", "2027-01"], ["shortlist", "2027-02"]]],
+      ["edgar", [["shortlist", "2027-01"]]],
+      ["lefty", [["shortlist", "2027-01"]]],
+      ["barry", [["shortlist", "2027-02"]]],
       ["international-booker", [["longlist", "2027-02"]]],
     ],
   ],
@@ -59,13 +63,15 @@ const SEASON_GOLDEN: [string, number, [string, [string, string][]][]][] = [
     "2027-03-20",
     4,
     [
+      ["lefty", [["winner", "2027-03"]]],
       ["nebula", [["shortlist", "2027-03"]]],
-      ["bsfa", [["shortlist", "2027-03"], ["winner", "2027-04"]]],
       ["international-booker", [["longlist", "2027-03"], ["shortlist", "2027-04"]]],
       ["womens-prize", [["longlist", "2027-03"], ["shortlist", "2027-04"]]],
+      ["agatha", [["winner", "2027-04"]]],
+      ["edgar", [["winner", "2027-04"]]],
+      ["cwa-dagger", [["longlist", "2027-04"]]],
       ["hugo", [["shortlist", "2027-04"]]],
       ["locus", [["shortlist", "2027-04"]]],
-      ["pkd", [["winner", "2027-04"]]],
     ],
   ],
 ]
@@ -113,7 +119,7 @@ describe("awardSeason", () => {
     const keys = awardSeason("2027-11-30", 0).map((e) => e.key)
     expect(keys).toEqual(["booker", "national-book"])
     const wrap = awardSeason("2027-12-31", 1)
-    expect(wrap.map((e) => e.key)).toEqual(["bsfa", "pkd", "kitschies"])
+    expect(wrap.map((e) => e.key)).toEqual(["agatha", "edgar", "lefty"])
     expect(wrap[0].events[0].month).toBe("2028-01")
   })
 
@@ -145,10 +151,10 @@ describe("legacy honorScore and alerts keep their behaviour", () => {
       book("a", [{ award: "hugo", result: "nominated", detected: "2027-04-01" }]),
       book("b", [
         { award: "nebula", result: "won", detected: "2027-04-01" },
-        { award: "clarke", result: "nominated", announced: "2027-05-02" },
+        { award: "edgar", result: "nominated", announced: "2027-05-02" },
       ]),
     ])
-    expect(alerts.map((a) => a.key)).toEqual(["b|clarke|||nominated", "b|nebula|||won", "a|hugo|||nominated"])
+    expect(alerts.map((a) => a.key)).toEqual(["b|edgar|||nominated", "b|nebula|||won", "a|hugo|||nominated"])
   })
 })
 

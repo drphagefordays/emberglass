@@ -18,7 +18,7 @@ import { DEFAULT_EMAIL_THRESHOLD } from "./scoring"
 import { USER_BOOK_FIELDS } from "./merge"
 import { parseJsonFile, loadInitialRadarData } from "./data"
 
-const raw = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, "../../data", f), "utf-8"))
+const raw = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/fixtures/snapshot", f), "utf-8"))
 
 describe("validate", () => {
   it("accepts every real data file", () => {

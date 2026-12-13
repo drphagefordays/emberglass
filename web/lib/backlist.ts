@@ -1,5 +1,5 @@
 /*
- * Backlist books (plan B7): SF books first published in the year before they
+ * Backlist books (plan B7): Fantasy and mystery books first published in the year before they
  * were added, written into data/books.json by `scripts/enrich.py --backlist`
  * with `origin: "backlist"`. They exist to give the preference model evidence
  * it can get now: a reader can triage them, or, having read one, rate it

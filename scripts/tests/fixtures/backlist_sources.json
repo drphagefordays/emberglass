@@ -6,10 +6,10 @@
       "docs": [
         {"key": "/works/OL5000001W", "title": "Radiant Station", "author_name": ["Ann Leckie"], "first_publish_year": 2026,
          "publish_date": ["March 3, 2026", "2026-03-05"], "isbn": ["9781099000011", "9781099000012"],
-         "subject": ["Science fiction", "Space opera", "Artificial intelligence", "Interstellar travel"],
+         "subject": ["Fantasy fiction", "Dragons", "Magic", "Mythical animals"],
          "cover_i": 14000001, "number_of_pages_median": 412, "edition_count": 3, "ratings_count": 4, "readinglog_count": 40},
         {"key": "/works/OL5000002W", "title": "Ancillary Justice", "author_name": ["Ann Leckie"], "first_publish_year": 2013,
-         "publish_date": ["2013", "May 2026"], "isbn": ["9780316246620"], "subject": ["Science fiction"], "edition_count": 40},
+         "publish_date": ["2013", "May 2026"], "isbn": ["9780316246620"], "subject": ["Fantasy fiction"], "edition_count": 40},
         {"key": "/works/OL5000003W", "title": "The Far Tide", "author_name": ["Ann Leckie"], "first_publish_year": 2027,
          "publish_date": ["2027-04-01"], "edition_count": 1},
         {"key": "/works/OL5000004W", "title": "Leckie Companion", "author_name": ["Anne Leckie"], "first_publish_year": 2026,
@@ -20,9 +20,9 @@
       "numFound": 2,
       "docs": [
         {"key": "/works/OL5000010W", "title": "The Grave of Perfection", "author_name": ["Adrian Tchaikovsky"], "first_publish_year": 2026,
-         "publish_date": ["2026-11-10"], "isbn": ["9781099000099"], "subject": ["Science fiction"], "edition_count": 2},
+         "publish_date": ["2026-11-10"], "isbn": ["9781099000099"], "subject": ["Fantasy fiction"], "edition_count": 2},
         {"key": "/works/OL5000011W", "title": "Spiderlight Redux", "author_name": ["Adrian Tchaikovsky"], "first_publish_year": 2026,
-         "publish_date": ["2026-08"], "isbn": ["9781099000021"], "subject": ["Genetic engineering", "Evolution", "Spiders, fiction"],
+         "publish_date": ["2026-08"], "isbn": ["9781099000021"], "subject": ["Fairies", "Folklore", "Spiders, fiction"],
          "edition_count": 2}
       ]
     },
@@ -39,20 +39,20 @@
       "numFound": 6,
       "docs": [
         {"key": "/works/OL5000001W", "title": "Radiant Station: A Novel", "author_name": ["Ann Leckie"], "first_publish_year": 2026,
-         "publish_date": ["2026-03-03"], "isbn": ["9781099000011"], "subject": ["Space opera", "Galactic empire"],
+         "publish_date": ["2026-03-03"], "isbn": ["9781099000011"], "subject": ["Dragons", "Courts and courtiers"],
          "edition_count": 3, "ratings_count": 4, "readinglog_count": 40},
         {"key": "/works/OL5000030W", "title": "Tidewater Protocol", "author_name": ["Mira Okonjo"], "first_publish_year": 2026,
          "publish_date": ["2026-02-17", "Feb 17, 2026"], "isbn": ["9781099000031"],
-         "subject": ["Science fiction", "Climate change", "Ecology", "Near future"],
+         "subject": ["Mystery fiction", "Village life", "Amateur sleuths", "Murder"],
          "cover_i": 14000030, "edition_count": 4, "ratings_count": 7, "readinglog_count": 55},
         {"key": "/works/OL5000031W", "title": "Kindle Quest IV", "author_name": ["Self Pub"], "first_publish_year": 2026,
-         "publish_date": ["2026-06-01"], "subject": ["Science fiction"], "edition_count": 1, "ratings_count": 0, "readinglog_count": 2},
+         "publish_date": ["2026-06-01"], "subject": ["Fantasy fiction"], "edition_count": 1, "ratings_count": 0, "readinglog_count": 2},
         {"key": "/works/OL5000032W", "title": "Robot Pals", "author_name": ["Kid Author"], "first_publish_year": 2026,
-         "publish_date": ["2026-04-01"], "subject": ["Juvenile fiction", "Robots"], "edition_count": 5, "readinglog_count": 90},
+         "publish_date": ["2026-04-01"], "subject": ["Juvenile fiction", "Dragons"], "edition_count": 5, "readinglog_count": 90},
         {"key": "/works/OL5000033W", "title": "Old Reissue", "author_name": ["Classic Writer"], "first_publish_year": 1971,
-         "publish_date": ["1971", "2026-01-01"], "subject": ["Science fiction"], "edition_count": 30, "readinglog_count": 500},
+         "publish_date": ["1971", "2026-01-01"], "subject": ["Mystery fiction"], "edition_count": 30, "readinglog_count": 500},
         {"key": "/works/OL5000034W", "title": "Quiet Signals", "author_name": ["Tomas Reyes"], "first_publish_year": 2026,
-         "publish_date": ["2026-09-08"], "subject": ["First contact", "Extraterrestrial beings"],
+         "publish_date": ["2026-09-08"], "subject": ["Locked-room mysteries", "Impossible crimes"],
          "edition_count": 2, "ratings_count": 3, "readinglog_count": 4}
       ]
     }
@@ -71,7 +71,7 @@
          "kind": {"type": "literal", "value": "won"}, "when": {"type": "literal", "value": "2026-01-01T00:00:00Z"},
          "pub": {"type": "literal", "value": "2026-01-20T00:00:00Z"}, "prec": {"type": "literal", "value": "11"}},
         {"work": {"type": "uri", "value": "http://www.wikidata.org/entity/Q99000001"}, "title": {"type": "literal", "value": "The Lantern Fleet"},
-         "authorLabel": {"type": "literal", "value": "Priya Raman"}, "awardLabel": {"type": "literal", "value": "Arthur C. Clarke Award"},
+         "authorLabel": {"type": "literal", "value": "Priya Raman"}, "awardLabel": {"type": "literal", "value": "World Fantasy Award—Novel"},
          "kind": {"type": "literal", "value": "nominated"}, "when": {"type": "literal", "value": "2026-01-01T00:00:00Z"},
          "pub": {"type": "literal", "value": "2026-01-20T00:00:00Z"}, "prec": {"type": "literal", "value": "11"}},
         {"work": {"type": "uri", "value": "http://www.wikidata.org/entity/Q99000002"}, "title": {"type": "literal", "value": "A Short Thing"},
@@ -79,7 +79,7 @@
          "kind": {"type": "literal", "value": "nominated"}, "when": {"type": "literal", "value": "2026-01-01T00:00:00Z"},
          "pub": {"type": "literal", "value": "2026-02-01T00:00:00Z"}, "prec": {"type": "literal", "value": "11"}},
         {"work": {"type": "uri", "value": "http://www.wikidata.org/entity/Q99000003"}, "title": {"type": "literal", "value": "Dragon Crown"},
-         "authorLabel": {"type": "literal", "value": "Fay Tale"}, "awardLabel": {"type": "literal", "value": "Locus Award for Best Fantasy Novel"},
+         "authorLabel": {"type": "literal", "value": "Fay Tale"}, "awardLabel": {"type": "literal", "value": "Mythopoeic Fantasy Award for Young Adult Literature"},
          "kind": {"type": "literal", "value": "nominated"}, "when": {"type": "literal", "value": "2026-01-01T00:00:00Z"},
          "pub": {"type": "literal", "value": "2026-03-01T00:00:00Z"}, "prec": {"type": "literal", "value": "11"}},
         {"work": {"type": "uri", "value": "http://www.wikidata.org/entity/Q99000004"}, "title": {"type": "literal", "value": "Last Year's Winner"},
@@ -91,7 +91,7 @@
          "kind": {"type": "literal", "value": "nominated"}, "when": {"type": "literal", "value": "2026-01-01T00:00:00Z"},
          "pub": {"type": "literal", "value": "2026-05-01T00:00:00Z"}, "prec": {"type": "literal", "value": "11"}},
         {"work": {"type": "uri", "value": "http://www.wikidata.org/entity/Q99000006"}, "title": {"type": "literal", "value": "Stars of Ash"},
-         "authorLabel": {"type": "literal", "value": "Ann Leckie"}, "awardLabel": {"type": "literal", "value": "BSFA Award for Best Novel"},
+         "authorLabel": {"type": "literal", "value": "Ann Leckie"}, "awardLabel": {"type": "literal", "value": "Edgar Award for Best Novel"},
          "kind": {"type": "literal", "value": "nominated"}, "when": {"type": "literal", "value": "2026-01-01T00:00:00Z"},
          "pub": {"type": "literal", "value": "2026-04-01T00:00:00Z"}, "prec": {"type": "literal", "value": "10"}}
       ]

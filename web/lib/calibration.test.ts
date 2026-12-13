@@ -39,7 +39,7 @@ import {
   shouldStop,
 } from "./calibration"
 
-const data = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, "../../data", f), "utf-8"))
+const data = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/fixtures/snapshot", f), "utf-8"))
 const authors = (data("authors.json") as AuthorsData).authors
 const taste = data("taste.json") as TasteData
 const books = (data("books.json") as BooksData).books
@@ -132,7 +132,7 @@ describe("triage rounds", () => {
           : i === 2 ? { ...b, rating: 4, reading_status: "read" as const }
             : i === 3 ? { ...b, is_cataloged: true } : b
     )
-    const ids = pickTriageRound(model(bs), bs, 30).map((p) => p.item.id)
+    const ids = pickTriageRound(model(bs), bs, bs.length).map((p) => p.item.id)
     expect(ids).not.toContain(bs[0].id)
     expect(ids).not.toContain(bs[1].id)
     expect(ids).not.toContain(bs[2].id)
@@ -323,7 +323,15 @@ describe("matchups (B4)", () => {
     }))
     const bs = [...shelf, ...books.slice(6)]
     const m = model(bs)
-    const duels = pickMatchups(m, bs, ARCHETYPES, new Set(), 1000).filter((p) => p.item.kind === "duel")
+    // A round uses each side once, so collect every duel dealt over successive rounds.
+    const answered = new Set<string>()
+    const duels: ReturnType<typeof pickMatchups> = []
+    for (let round = 0; round < 50; round++) {
+      const got = pickMatchups(m, bs, ARCHETYPES, answered, 1000).filter((p) => p.item.kind === "duel")
+      if (!got.length) break
+      for (const p of got) answered.add(pairKey(p.item.a, p.item.b))
+      duels.push(...got)
+    }
     expect(duels.length).toBeGreaterThan(0)
     const rating = (id?: string) => bs.find((b) => b.id === id)!.rating ?? 0
     for (const p of duels) {

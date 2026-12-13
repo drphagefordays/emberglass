@@ -29,11 +29,11 @@ import { NOISE, TRIAGE_CUTS } from "./model"
 import { scoreBooks } from "./scoring"
 import { collectFollowAlerts } from "./follows"
 
-const data = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, "../../data", f), "utf-8"))
+const data = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/fixtures/snapshot", f), "utf-8"))
 const authors = (data("authors.json") as AuthorsData).authors
 const taste = { ...(data("taste.json") as TasteData), feedback_history: [] }
 const books = (data("books.json") as BooksData).books
-const cases = data("fixtures/backlist_cases.json")
+const cases = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/fixtures/backlist_cases.json"), "utf-8"))
 const TODAY = "2026-12-13"
 const boostOf = (k: string) => awardInfo(k).boost
 
@@ -86,16 +86,17 @@ describe("labels and filters", () => {
 })
 
 describe("read chance (Beta–Bernoulli)", () => {
-  const bs = [backlist("a"), backlist("b"), { ...books[0] }]
+  const upcoming = books.find((b) => b.release_date > TODAY)!
+  const bs = [backlist("a"), backlist("b"), { ...upcoming }]
   const e = (action: string, book_id: string): FeedbackEntry => ({ date: TODAY, action, target: book_id, book_id })
   it("starts at the prior mean and follows the deck's answers on books that could have been read", () => {
     expect(alreadyReadChance(bs, [], TODAY)).toBe(READ_PRIOR.read / (READ_PRIOR.read + READ_PRIOR.unread))
     expect(alreadyReadChance(bs, [e("mark-read", "a"), e("mark-read", "b")], TODAY)).toBeCloseTo(3 / 6)
     // answers about upcoming books say nothing about what was read
-    expect(alreadyReadChance(bs, [e("calibrate-pass", books[0].id)], TODAY)).toBe(0.25)
+    expect(alreadyReadChance(bs, [e("calibrate-pass", upcoming.id)], TODAY)).toBe(0.25)
     const rho = readChanceOf(bs, [], TODAY)
     expect(rho(bs[0])).toBe(0.25)
-    expect(rho(books[0])).toBe(0) // upcoming
+    expect(rho(upcoming)).toBe(0) // upcoming
   })
   it("a card that may come back as a rating is worth the mixture of both answers", () => {
     const v = 0.3

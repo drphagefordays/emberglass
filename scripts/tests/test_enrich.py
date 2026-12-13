@@ -22,7 +22,7 @@ from perihelion.enrich import candidates as cand
 from perihelion.enrich import claude as cl
 from perihelion.enrich import embeddings as emb
 
-TASTE = json.loads((ROOT / "data" / "taste.json").read_text(encoding="utf-8"))
+TASTE = json.loads((ROOT / "data" / "fixtures" / "snapshot" / "taste.json").read_text(encoding="utf-8"))
 TAGS = cl.tag_vocabulary(TASTE)
 KEYS = [t["key"] for t in TAGS]
 
@@ -34,7 +34,7 @@ DESC = ("A crew of engineers races to stabilise a failing orbital habitat while 
 
 def answer(**over):
     data = {
-        "tag_probs": {k: (0.9 if k == "hard-sf" else 0.1) for k in KEYS},
+        "tag_probs": {k: (0.9 if k == "arcane-mystery" else 0.1) for k in KEYS},
         "description": DESC,
         "series": {"name": None, "number": None, "confidence": 0.2},
         "confidence": 0.7,
@@ -144,7 +144,7 @@ def test_request_params_follow_the_api_contract():
 
 def test_request_sends_book_level_data_only():
     b = book(1, "Title", "A synopsis about ships.", rating=5, user_note="secret note", read_date="2026-01-01",
-             tags=["hard-sf"], user_signal="liked", tier="core")
+             tags=["arcane-mystery"], user_signal="liked", tier="core")
     _, p = cl.profile_request(b, TAGS)
     user = p["messages"][0]["content"]
     for leak in ("secret note", "2026-01-01", "liked", "rating", "core"):
@@ -152,18 +152,18 @@ def test_request_sends_book_level_data_only():
 
 
 def test_validate_clamps_and_normalises():
-    a = answer(tag_probs={**{k: 0.5 for k in KEYS}, "hard-sf": 1.7, "cosmology": -0.2},
+    a = answer(tag_probs={**{k: 0.5 for k in KEYS}, "arcane-mystery": 1.7, "dragons-mythic-beasts": -0.2},
                series={"name": "  Merlin ", "number": 2.0, "confidence": 0.95})
     v = cl.validate_profile(a, TAGS)
-    assert v["tag_probs"]["hard-sf"] == 1.0 and v["tag_probs"]["cosmology"] == 0.0
+    assert v["tag_probs"]["arcane-mystery"] == 1.0 and v["tag_probs"]["dragons-mythic-beasts"] == 0.0
     assert v["series"] == {"name": "Merlin", "number": 2, "confidence": 0.95}
 
 
 @pytest.mark.parametrize("bad", [
     answer(tag_probs={k: 0.5 for k in KEYS[:-1]}),
     answer(tag_probs={**{k: 0.5 for k in KEYS}, "extra": 0.5}),
-    answer(tag_probs={**{k: 0.5 for k in KEYS}, "hard-sf": "high"}),
-    answer(tag_probs={**{k: 0.5 for k in KEYS}, "hard-sf": float("nan")}),
+    answer(tag_probs={**{k: 0.5 for k in KEYS}, "arcane-mystery": "high"}),
+    answer(tag_probs={**{k: 0.5 for k in KEYS}, "arcane-mystery": float("nan")}),
     answer(description="Too short."),
     answer(confidence=None),
     answer(series="Merlin"),
@@ -579,7 +579,8 @@ def test_ppr_ranks_award_neighbours_and_filters_non_candidates():
 
 
 def test_legacy_award_strings_map_to_catalogue_keys():
-    assert cand.award_key_for_label("Arthur C. Clarke", AWARDS) == "clarke"
+    assert cand.award_key_for_label("CWA Dagger", AWARDS) == "cwa-dagger"
+    assert cand.award_key_for_label("Arthur C. Clarke", AWARDS) is None  # not in this catalogue
     assert cand.award_key_for_label("Hugo", AWARDS) == "hugo"
     assert cand.award_key_for_label("Nonexistent Prize", AWARDS) is None
 
@@ -590,7 +591,7 @@ def test_legacy_award_strings_map_to_catalogue_keys():
 @pytest.fixture
 def data_dir(tmp_path):
     for name in ("books.json", "authors.json", "taste.json", "award_catalog.json"):
-        shutil.copy(ROOT / "data" / name, tmp_path / name)
+        shutil.copy(ROOT / "data" / "fixtures" / "snapshot" / name, tmp_path / name)
     return tmp_path
 
 
@@ -599,32 +600,32 @@ def test_cli_end_to_end_with_fake_client(data_dir):
     quiet = lambda *_: None
     s = enrich.run(["--today", "2026-12-12"], data_dir=data_dir, client=client,
                    embedder=emb.HashedTfidfEmbedder(), fetch=no_ol, sleep=lambda s: None, log=quiet)
-    n = len(json.loads((ROOT / "data" / "books.json").read_text())["books"])
+    n = len(json.loads((ROOT / "data" / "fixtures" / "snapshot" / "books.json").read_text(encoding="utf-8"))["books"])
     assert s["claude"]["ok"] == n and len(client.calls) == n + 1  # + taste query
-    books = json.loads((data_dir / "books.json").read_text())["books"]
+    books = json.loads((data_dir / "books.json").read_text(encoding="utf-8"))["books"]
     assert all(set(b["tag_probs"]) == set(KEYS) for b in books)
     assert all(b["llm_profile"]["description"] == " ".join(DESC.split()) for b in books)
     assert all(len(b["embedding"]) == 16 for b in books)
-    tq = json.loads((data_dir / "taste_query.json").read_text())
-    basis = json.loads((data_dir / "embedding_basis.json").read_text())
+    tq = json.loads((data_dir / "taste_query.json").read_text(encoding="utf-8"))
+    basis = json.loads((data_dir / "embedding_basis.json").read_text(encoding="utf-8"))
     assert tq["basis_id"] == basis["id"] and len(tq["embedding"]) == 16
-    assert json.loads((data_dir / "candidates.json").read_text())["method"] == "personalized-pagerank"
+    assert json.loads((data_dir / "candidates.json").read_text(encoding="utf-8"))["method"] == "personalized-pagerank"
     # second run: everything cached, nothing requested, books unchanged
-    before = (data_dir / "books.json").read_text()
+    before = (data_dir / "books.json").read_text(encoding="utf-8")
     c2 = FakeClient()
     s2 = enrich.run(["--today", "2026-12-19", "--only-new"], data_dir=data_dir, client=c2,
                     embedder=emb.HashedTfidfEmbedder(), fetch=no_ol, sleep=lambda s: None, log=quiet)
     assert c2.calls == [] and s2["embeddings"]["refit"] == 0
-    assert (data_dir / "books.json").read_text() == before
+    assert (data_dir / "books.json").read_text(encoding="utf-8") == before
 
 
 def test_cli_dry_run_writes_nothing_and_calls_nothing(data_dir):
     client = FakeClient()
-    before = {p.name: p.read_text() for p in data_dir.iterdir()}
+    before = {p.name: p.read_text(encoding="utf-8") for p in data_dir.iterdir()}
     s = enrich.run(["--today", "2026-12-12", "--dry-run"], data_dir=data_dir, client=client,
                    embedder=emb.HashedTfidfEmbedder(), log=lambda *_: None)
     assert client.calls == [] and s["claude"]["pending"] > 0
-    assert {p.name: p.read_text() for p in data_dir.iterdir()} == before
+    assert {p.name: p.read_text(encoding="utf-8") for p in data_dir.iterdir()} == before
 
 
 def test_cli_no_claude_still_embeds_and_ranks(data_dir):

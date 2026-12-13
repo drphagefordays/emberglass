@@ -363,11 +363,34 @@ def test_http_get_json_classifies_errors(monkeypatch):
 @pytest.fixture
 def data_dir(tmp_path):
     for name in ("books.json", "authors.json", "taste.json", "award_catalog.json"):
-        shutil.copy(ROOT / "data" / name, tmp_path / name)
+        shutil.copy(ROOT / "data" / "fixtures" / "snapshot" / name, tmp_path / name)
     return tmp_path
 
 
+def _add_fixture_authors(data_dir):
+    """The Open Library fixture holds real answers for these SF authors; add them
+    and the three books they must match to this catalogue (fantasy/mystery)."""
+    ap, bp = data_dir / "authors.json", data_dir / "books.json"
+    authors, books = json.loads(ap.read_text(encoding="utf-8")), json.loads(bp.read_text(encoding="utf-8"))
+    for aid, name in (("james-s-a-corey", "James S. A. Corey"), ("adrian-tchaikovsky", "Adrian Tchaikovsky"),
+                      ("peter-watts", "Peter Watts")):
+        authors["authors"].append({"id": aid, "name": name, "tier": "core", "affinity": 5, "tags": []})
+    books["books"] += [
+        {"id": "james-s-a-corey-silence", "author": "James S. A. Corey", "author_id": "james-s-a-corey",
+         "title": "Silence", "isbn": "9780316575331", "release_date": "2027-05-18", "status": "New Announcement",
+         "tags": []},
+        {"id": "adrian-tchaikovsky-the-grave-of-perfection", "author": "Adrian Tchaikovsky",
+         "author_id": "adrian-tchaikovsky", "title": "The Grave of Perfection", "isbn": "9781035915040",
+         "release_date": "2027-02-09", "status": "Date Updated", "tags": []},
+        {"id": "ken-liu-what-birds-have-vanished", "author": "Ken Liu", "title": "What Birds Have Vanished",
+         "release_date": "2027-05-04", "status": "New Announcement", "tags": []},
+    ]
+    ap.write_text(json.dumps(authors), encoding="utf-8")
+    bp.write_text(json.dumps(books), encoding="utf-8")
+
+
 def test_cli_forthcoming_only_writes_only_forthcoming(data_dir):
+    _add_fixture_authors(data_dir)
     (data_dir / "candidates.json").write_text(json.dumps({"authors": [
         {"id": "ken-liu", "name": "Ken Liu", "tracked": False, "rank": 1}]}))
     before = {p.name: p.read_bytes() for p in data_dir.iterdir()}
@@ -394,9 +417,9 @@ def test_cli_full_run_includes_forthcoming_step(data_dir):
     s = enrich.run(["--today", TODAY, "--no-claude"], data_dir=data_dir, fetch=fetch, sleep=lambda s: None,
                    embedder=emb.HashedTfidfEmbedder(), log=QUIET)
     assert s["forthcoming"]["written"] and (data_dir / "forthcoming.json").exists()
-    cands = json.loads((data_dir / "candidates.json").read_text())
+    cands = json.loads((data_dir / "candidates.json").read_text(encoding="utf-8"))
     untracked = [a for a in cands["authors"] if not a["tracked"]]
-    tracked = sum(1 for a in json.loads((data_dir / "authors.json").read_text())["authors"]
+    tracked = sum(1 for a in json.loads((data_dir / "authors.json").read_text(encoding="utf-8"))["authors"]
                   if a["tier"] in ("core", "watchlist"))
     # The backlist step (plan B7) runs first and asks the same author URLs; the
     # run shares one response per URL, so each author is fetched once.
@@ -426,4 +449,4 @@ def test_cli_all_authors_failing_keeps_previous_file(data_dir):
     s = enrich.run(["--today", TODAY, "--forthcoming-only"], data_dir=data_dir, fetch=fetch,
                    sleep=lambda s: None, log=QUIET)
     assert s["forthcoming"]["written"] is False and s["forthcoming"]["authors_checked"] == 0
-    assert (data_dir / "forthcoming.json").read_text() == '{"previous": true}\n'
+    assert (data_dir / "forthcoming.json").read_text(encoding="utf-8") == '{"previous": true}\n'

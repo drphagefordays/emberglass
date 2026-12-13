@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-13T07:40:00+01:00",
+  "authors": [
+    {
+      "id": "robert-jackson-bennett",
+      "name": "Robert Jackson Bennett",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["arcane-mystery", "elemental-spellcraft", "dragons-mythic-beasts"],
+      "notable_works": ["The Tainted Cup", "A Drop of Corruption", "Foundryside"],
+      "similar_to": ["katherine-addison", "v-e-schwab", "stuart-turton"]
+    },
+    {
+      "id": "t-kingfisher",
+      "name": "T. Kingfisher",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["whimsical-folklore", "cozy-tavern-hearth", "atmospheric-noir"],
+      "notable_works": ["Nettle & Bone", "A Sorceress Comes to Call", "Hemlock & Silver"],
+      "similar_to": ["heather-fawcett", "naomi-novik", "susanna-clarke"]
+    },
+    {
+      "id": "naomi-novik",
+      "name": "Naomi Novik",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["dragons-mythic-beasts", "elemental-spellcraft", "whimsical-folklore"],
+      "notable_works": ["His Majesty's Dragon", "A Deadly Education", "Spinning Silver"],
+      "similar_to": ["marie-brennan", "t-kingfisher", "v-e-schwab"]
+    },
+    {
+      "id": "marie-brennan",
+      "name": "Marie Brennan",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["dragons-mythic-beasts", "gaslamp-manners", "historical-mystery"],
+      "notable_works": ["A Natural History of Dragons", "The Tropic of Serpents", "Driftwood"],
+      "similar_to": ["naomi-novik", "heather-fawcett", "deanna-raybourn"]
+    },
+    {
+      "id": "katherine-addison",
+      "name": "Katherine Addison",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["arcane-mystery", "gaslamp-manners", "cozy-tavern-hearth"],
+      "notable_works": ["The Goblin Emperor", "The Witness for the Dead", "The Tomb of Dragons"],
+      "similar_to": ["robert-jackson-bennett", "c-l-polk", "freya-marske"]
+    },
+    {
+      "id": "heather-fawcett",
+      "name": "Heather Fawcett",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["whimsical-folklore", "historical-mystery", "cozy-tavern-hearth"],
+      "notable_works": ["Emily Wilde's Encyclopaedia of Faeries", "Emily Wilde's Map of the Otherlands"],
+      "similar_to": ["marie-brennan", "t-kingfisher", "susanna-clarke"]
+    },
+    {
+      "id": "travis-baldree",
+      "name": "Travis Baldree",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["cozy-tavern-hearth", "dragons-mythic-beasts", "elemental-spellcraft"],
+      "notable_works": ["Legends & Lattes", "Bookshops & Bonedust", "Brigands & Breadknives"],
+      "similar_to": ["sarah-beth-durst", "t-kingfisher", "katherine-addison"]
+    },
+    {
+      "id": "richard-osman",
+      "name": "Richard Osman",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["cozy-whodunit", "locked-room-puzzle"],
+      "notable_works": ["The Thursday Murder Club", "We Solve Murders"],
+      "similar_to": ["benjamin-stevenson", "anthony-horowitz", "janice-hallett"]
+    },
+    {
+      "id": "benjamin-stevenson",
+      "name": "Benjamin Stevenson",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["locked-room-puzzle", "cozy-whodunit", "bibliomystery"],
+      "notable_works": ["Everyone in My Family Has Killed Someone", "Everyone on This Train Is a Suspect"],
+      "similar_to": ["anthony-horowitz", "richard-osman", "stuart-turton"]
+    },
+    {
+      "id": "janice-hallett",
+      "name": "Janice Hallett",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["bibliomystery", "locked-room-puzzle", "cozy-whodunit"],
+      "notable_works": ["The Appeal", "The Twyford Code", "The Examiner"],
+      "similar_to": ["anthony-horowitz", "benjamin-stevenson", "stuart-turton"]
+    },
+    {
+      "id": "stuart-turton",
+      "name": "Stuart Turton",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["locked-room-puzzle", "atmospheric-noir", "arcane-mystery"],
+      "notable_works": ["The 7 1/2 Deaths of Evelyn Hardcastle", "The Devil and the Dark Water", "The Last Murder at the End of the World"],
+      "similar_to": ["robert-jackson-bennett", "benjamin-stevenson", "susanna-clarke"]
+    },
+    {
+      "id": "v-e-schwab",
+      "name": "V. E. Schwab",
+      "tier": "watchlist",
+      "affinity": 4,
+      "tags": ["elemental-spellcraft", "gaslamp-manners", "atmospheric-noir"],
+      "notable_works": ["A Darker Shade of Magic", "The Fragile Threads of Power", "Bury Our Bones in the Midnight Soil"],
+      "similar_to": ["naomi-novik", "robert-jackson-bennett", "freya-marske"]
+    },
+    {
+      "id": "sarah-beth-durst",
+      "name": "Sarah Beth Durst",
+      "tier": "watchlist",
+      "affinity": 4,
+      "tags": ["cozy-tavern-hearth", "elemental-spellcraft", "whimsical-folklore"],
+      "notable_works": ["The Spellshop", "The Enchanted Greenhouse"],
+      "similar_to": ["travis-baldree", "t-kingfisher", "heather-fawcett"]
+    },
+    {
+      "id": "anthony-horowitz",
+      "name": "Anthony Horowitz",
+      "tier": "watchlist",
+      "affinity": 4,
+      "tags": ["bibliomystery", "locked-room-puzzle", "historical-mystery"],
+      "notable_works": ["Magpie Murders", "Moonflower Murders", "Marble Hall Murders"],
+      "similar_to": ["benjamin-stevenson", "janice-hallett", "richard-osman"]
+    },
+    {
+      "id": "freya-marske",
+      "name": "Freya Marske",
+      "tier": "watchlist",
+      "affinity": 4,
+      "tags": ["gaslamp-manners", "arcane-mystery", "elemental-spellcraft"],
+      "notable_works": ["A Marvellous Light", "A Restless Truth", "Swordcrossed"],
+      "similar_to": ["c-l-polk", "katherine-addison", "v-e-schwab"]
+    },
+    {
+      "id": "deanna-raybourn",
+      "name": "Deanna Raybourn",
+      "tier": "watchlist",
+      "affinity": 4,
+      "tags": ["historical-mystery", "gaslamp-manners", "cozy-whodunit"],
+      "notable_works": ["A Curious Beginning", "A Grave Robbery", "Killers of a Certain Age"],
+      "similar_to": ["marie-brennan", "heather-fawcett", "louise-penny"]
+    },
+    {
+      "id": "louise-penny",
+      "name": "Louise Penny",
+      "tier": "watchlist",
+      "affinity": 4,
+      "tags": ["cozy-whodunit", "atmospheric-noir"],
+      "notable_works": ["Still Life", "The Grey Wolf", "The Black Wolf"],
+      "similar_to": ["richard-osman", "deanna-raybourn", "anthony-horowitz"]
+    },
+    {
+      "id": "susanna-clarke",
+      "name": "Susanna Clarke",
+      "tier": "watchlist",
+      "affinity": 5,
+      "tags": ["gaslamp-manners", "whimsical-folklore", "bibliomystery"],
+      "notable_works": ["Jonathan Strange & Mr Norrell", "Piranesi", "The Wood at Midwinter"],
+      "similar_to": ["heather-fawcett", "t-kingfisher", "stuart-turton"]
+    },
+    {
+      "id": "mary-e-pearson",
+      "name": "Mary E. Pearson",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["dark-romantasy", "gaslamp-manners", "atmospheric-noir"],
+      "notable_works": ["Dance of Thieves", "Vow of Thieves", "The Kiss of Deception"],
+      "similar_to": ["rachel-gillig", "rebecca-ross", "leigh-bardugo"]
+    },
+    {
+      "id": "rachel-gillig",
+      "name": "Rachel Gillig",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["dark-romantasy", "elemental-spellcraft", "atmospheric-noir"],
+      "notable_works": ["One Dark Window", "Two Twisted Crowns", "The Knight and the Moth"],
+      "similar_to": ["mary-e-pearson", "leigh-bardugo", "v-e-schwab"]
+    },
+    {
+      "id": "rebecca-ross",
+      "name": "Rebecca Ross",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["dark-romantasy", "bibliomystery", "elemental-spellcraft"],
+      "notable_works": ["Divine Rivals", "Ruthless Vows", "A River Enchanted"],
+      "similar_to": ["rachel-gillig", "mary-e-pearson", "heather-fawcett"]
+    },
+    {
+      "id": "leigh-bardugo",
+      "name": "Leigh Bardugo",
+      "tier": "core",
+      "affinity": 5,
+      "tags": ["dark-romantasy", "historical-mystery", "elemental-spellcraft"],
+      "notable_works": ["The Familiar", "Ninth House", "Six of Crows"],
+      "similar_to": ["v-e-schwab", "rachel-gillig", "mary-e-pearson"]
+    }
+  ]
+}

@@ -38,7 +38,7 @@ def catalogue():
         {"id": "vague", "title": "Vague", "author": "Bo Watch", "author_id": "bo-watch", "release_date": "2027-04", "status": "New Announcement", "tags": [], "synopsis": "short", "last_reported": "2026-12-08"},
         {"id": "far", "title": "Far", "author": "Ann Core", "author_id": "ann-core", "release_date": "2028", "status": "New Announcement", **full},
         {"id": "m1", "title": "Muted Book", "author": "Mo Muted", "author_id": "mo-muted", "release_date": "2026-12-01", "status": "New Announcement", "tags": []},
-        {"id": "hugo-nom", "title": "Nominee", "author": "Ann Core", "author_id": "ann-core", "release_date": "2026-03-01", "status": "Released", "honors": [{"award": "bsfa", "result": "nominated", "stage": "longlist", "year": 2026}], **full},
+        {"id": "hugo-nom", "title": "Nominee", "author": "Ann Core", "author_id": "ann-core", "release_date": "2026-03-01", "status": "Released", "honors": [{"award": "agatha", "result": "nominated", "stage": "shortlist", "year": 2026}], **full},
     ]
     return books, authors, taste
 
@@ -106,36 +106,43 @@ def test_thompson_draw_is_deterministic_per_week():
     assert len(weeks) > 1  # a fresh draw each week
 
 
-def test_shipped_prior_favours_hard_sf_and_space_opera_over_cozy():
-    """B1: with data/*.json (no events) the draw follows the sliders most weeks.
-
-    Prior tag means are TAG_SCALE·(slider − mean slider), sd 0.25 each, so
-    P(w̃_hard > w̃_cozy) = Φ(0.5·(1.40 − 0.95)/(0.25·√2)) ≈ 0.74 and
-    P(w̃_space > w̃_cozy) = Φ(0.5·0.40/0.354) ≈ 0.71: over 52 weeks we expect
+def test_shipped_prior_favours_the_top_sliders_over_the_lowest():
+    """B1: with the shipped catalogue and no events the draw follows the sliders
+    most weeks. Prior tag means are TAG_SCALE·(slider − mean slider), sd 0.25
+    each, so P(w̃_arcane > w̃_noir) = Φ(0.5·(1.40 − 0.95)/(0.25·√2)) ≈ 0.74 and
+    P(w̃_dragons > w̃_noir) = Φ(0.5·0.40/0.354) ≈ 0.71: over 52 weeks we expect
     ~38 and ~37 (binomial sd ≈ 3.2). We assert at least 34 for each, which a
     coin flip (p = ½) reaches with probability < 2%, and that the count is
-    within 3 sd of the analytic rate. The rank is not frozen: cozy still
-    leads some weeks (exploration), so the assertion is a frequency.
+    within 3 sd of the analytic rate. The rank is not frozen: the lowest slider
+    still leads some weeks (exploration), so the assertion is a frequency.
+    Ratings and feedback are stripped so the reader's own answers can't move it.
     """
-    load = lambda n: json.loads((ROOT / "data" / n).read_text(encoding="utf-8"))
+    load = lambda n: json.loads((ROOT / "data" / "fixtures" / "snapshot" / n).read_text(encoding="utf-8"))
     books, authors, taste = load("books.json")["books"], load("authors.json")["authors"], load("taste.json")
+    for bk in books:
+        for k in ("rating", "user_signal", "reading_status", "shelf"):
+            bk.pop(k, None)
+    taste["feedback_history"] = []
+    taste.pop("model", None)
     from perihelion.feeds import scan_model
 
     m = scan_model(books, authors, taste, TODAY)
     assert m.post.events == 0
     w = {k: v["weight"] for k, v in taste["tag_weights"].items()}
-    hard = space = cozy_top = 0
+    low = "atmospheric-noir"
+    assert min(w[t] for t in M.BASE_TAGS) == w[low]
+    top = mid = low_top = 0
     for k in range(52):
         day = date(2027, 1, 4) + timedelta(weeks=k)
         order = [s["tag"] for s in SB.look_for(m, books, authors, taste, day)["subgenres"]]
-        hard += order.index("hard-sf") < order.index("cozy-humanist-sf")
-        space += order.index("space-opera") < order.index("cozy-humanist-sf")
-        cozy_top += order[0] == "cozy-humanist-sf"
-    for count, other in ((hard, "hard-sf"), (space, "space-opera")):
-        p = M.norm_cdf(M.TAG_SCALE * (w[other] - w["cozy-humanist-sf"]) / (M.PRIOR_SD["tag"] * math.sqrt(2)))
+        top += order.index("arcane-mystery") < order.index(low)
+        mid += order.index("dragons-mythic-beasts") < order.index(low)
+        low_top += order[0] == low
+    for count, other in ((top, "arcane-mystery"), (mid, "dragons-mythic-beasts")):
+        p = M.norm_cdf(M.TAG_SCALE * (w[other] - w[low]) / (M.PRIOR_SD["tag"] * math.sqrt(2)))
         assert count >= 34
         assert abs(count - 52 * p) <= 3 * math.sqrt(52 * p * (1 - p))
-    assert cozy_top < 52 / 4
+    assert low_top < 52 / 4
 
 
 def test_ratings_shrink_uncertainty_where_evidence_landed():
@@ -199,9 +206,9 @@ def test_load_extras_reads_optional_files(tmp_path):
 def test_award_season_window_and_nominees():
     seasons = brief(today="2026-12-12")["award_season"]
     keys = [s["key"] for s in seasons]
-    assert "bsfa" in keys
-    bsfa = next(s for s in seasons if s["key"] == "bsfa")
-    assert [n["id"] for n in bsfa["tracked_nominees"]] == ["hugo-nom"]
+    assert "agatha" in keys
+    agatha = next(s for s in seasons if s["key"] == "agatha")
+    assert [n["id"] for n in agatha["tracked_nominees"]] == ["hugo-nom"]
     for s in seasons:
         for e in s["events"]:
             assert "2026-12" <= e["month"] <= "2027-01"
@@ -257,8 +264,8 @@ def test_golden_inputs_and_written_files(tmp_path):
     out = SB.build_brief(GOLDEN["books"], GOLDEN["authors"], GOLDEN["taste"], GOLDEN["today"])
     assert out["model"]["events"] > 0
     SB.write_brief(out, tmp_path / "api", tmp_path / "data")
-    assert json.loads((tmp_path / "api" / "scan-brief.json").read_text())["today"] == GOLDEN["today"]
-    md = (tmp_path / "data" / "scan-brief.md").read_text()
+    assert json.loads((tmp_path / "api" / "scan-brief.json").read_text(encoding="utf-8"))["today"] == GOLDEN["today"]
+    md = (tmp_path / "data" / "scan-brief.md").read_text(encoding="utf-8")
     assert md.startswith(f"# Scan brief — {GOLDEN['today']}")
 
 
@@ -268,6 +275,6 @@ def test_cli_with_today(tmp_path):
     for name, payload in (("books.json", {"books": b}), ("authors.json", {"authors": a}), ("taste.json", t)):
         (tmp_path / "data" / name).write_text(json.dumps(payload))
     SB.main(["--today", TODAY, "--root", str(tmp_path)])
-    first = (tmp_path / "api" / "scan-brief.json").read_text()
+    first = (tmp_path / "api" / "scan-brief.json").read_text(encoding="utf-8")
     SB.main(["--today", TODAY, "--root", str(tmp_path)])
-    assert (tmp_path / "api" / "scan-brief.json").read_text() == first
+    assert (tmp_path / "api" / "scan-brief.json").read_text(encoding="utf-8") == first

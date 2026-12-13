@@ -10,18 +10,20 @@ ROOT = Path(__file__).resolve().parents[2]
 
 # Same map in web/lib/honors.test.ts (EXPECTED_BOOSTS).
 EXPECTED_BOOSTS = {
+    "world-fantasy": "World Fantasy",
+    "agatha": "Agatha",
+    "edgar": "Edgar",
+    "cwa-dagger": "CWA Dagger",
+    "mythopoeic": "Mythopoeic",
+    "anthony": "Anthony",
+    "macavity": "Macavity",
+    "barry": "Barry",
+    "lefty": "Lefty",
+    "british-fantasy": "British Fantasy",
     "hugo": "Hugo",
     "nebula": "Nebula",
-    "clarke": "Arthur C. Clarke",
-    "bsfa": "BSFA",
     "locus": "Locus",
-    "pkd": "Philip K. Dick",
-    "campbell": "Campbell Memorial",
-    "world-fantasy": "World Fantasy",
-    "british-fantasy": "British Fantasy",
-    "kitschies": "Kitschies",
     "le-guin": "Le Guin",
-    "otherwise": "Otherwise",
     "international-booker": "Booker",
     "booker": "Booker",
     "womens-prize": "Women's Prize",
@@ -29,15 +31,17 @@ EXPECTED_BOOSTS = {
     "pulitzer": "Pulitzer",
 }
 
-# Same expectations in web/lib/honors.test.ts (SEASON_GOLDEN).
+# Same expectations in web/lib/honors.test.ts (SEASON_GOLDEN), read off the
+# calendars in data/award_catalog.json: months in the window, then catalogue order.
 SEASON_GOLDEN = [
     (
         "2026-12-12",
         8,
         [
-            ["bsfa", [["longlist", "2027-01"]]],
-            ["pkd", [["shortlist", "2027-01"]]],
-            ["kitschies", [["shortlist", "2027-01"], ["winner", "2027-02"]]],
+            ["agatha", [["shortlist", "2027-01"], ["shortlist", "2027-02"]]],
+            ["edgar", [["shortlist", "2027-01"]]],
+            ["lefty", [["shortlist", "2027-01"]]],
+            ["barry", [["shortlist", "2027-02"]]],
             ["international-booker", [["longlist", "2027-02"]]],
         ],
     ),
@@ -45,13 +49,15 @@ SEASON_GOLDEN = [
         "2027-03-20",
         4,
         [
+            ["lefty", [["winner", "2027-03"]]],
             ["nebula", [["shortlist", "2027-03"]]],
-            ["bsfa", [["shortlist", "2027-03"], ["winner", "2027-04"]]],
             ["international-booker", [["longlist", "2027-03"], ["shortlist", "2027-04"]]],
             ["womens-prize", [["longlist", "2027-03"], ["shortlist", "2027-04"]]],
+            ["agatha", [["winner", "2027-04"]]],
+            ["edgar", [["winner", "2027-04"]]],
+            ["cwa-dagger", [["longlist", "2027-04"]]],
             ["hugo", [["shortlist", "2027-04"]]],
             ["locus", [["shortlist", "2027-04"]]],
-            ["pkd", [["winner", "2027-04"]]],
         ],
     ),
 ]
@@ -65,7 +71,7 @@ def test_catalog_is_the_shared_json_with_expected_keys_and_boosts():
 
 
 def test_every_boost_is_in_taste_award_boosts():
-    taste = json.loads((ROOT / "data" / "taste.json").read_text(encoding="utf-8"))
+    taste = json.loads((ROOT / "data" / "fixtures" / "snapshot" / "taste.json").read_text(encoding="utf-8"))
     for a in ac.AWARDS:
         assert a["boost"] in taste["award_boosts"], a["key"]
 
@@ -81,10 +87,12 @@ def test_default_stage_comes_from_catalog():
     [
         ("Hugo Award for Best Novel", ("hugo", "Best Novel")),
         ("World Fantasy Award—Novel", ("world-fantasy", "Novel")),
-        ("Arthur C. Clarke Award", ("clarke", None)),
+        ("Edgar Award for Best Novel", ("edgar", "Best Novel")),
+        ("CWA Gold Dagger", ("cwa-dagger", None)),
         ("International Booker Prize", ("international-booker", None)),
         ("Booker Prize", ("booker", None)),
-        ("Edgar Award for Best Novel", None),
+        # Not in this catalogue (science-fiction award).
+        ("Arthur C. Clarke Award", None),
     ],
 )
 def test_match_award(label, expected):
@@ -100,7 +108,7 @@ def test_award_season_golden(today, weeks, expected):
 def test_award_season_current_month_and_year_wrap():
     assert [e["key"] for e in ac.award_season("2027-11-30", 0)] == ["booker", "national-book"]
     wrap = ac.award_season("2027-12-31", 1)
-    assert [e["key"] for e in wrap] == ["bsfa", "pkd", "kitschies"]
+    assert [e["key"] for e in wrap] == ["agatha", "edgar", "lefty"]
     assert wrap[0]["events"][0]["month"] == "2028-01"
 
 

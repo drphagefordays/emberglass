@@ -59,8 +59,8 @@ def test_fixture_mode_merges_wins_and_nominations(tmp_path, capsys):
                     binding("Ancillary Justice", "Hugo Award for Best Novel", "nominated", "2014-01-01T00:00:00Z"),
                     binding("Ancillary Justice", "Hugo Award for Best Novel", "won", "2014-01-01T00:00:00Z",
                             "https://www.thehugoawards.org/"),
-                    binding("Ancillary Justice", "Arthur C. Clarke Award", "won", "2014-01-01T00:00:00Z"),
-                    binding("Ancillary Justice", "Edgar Award", "won", "2014-01-01T00:00:00Z"),  # not tracked
+                    binding("Ancillary Justice", "Edgar Award for Best Novel", "won", "2014-01-01T00:00:00Z"),
+                    binding("Ancillary Justice", "Arthur C. Clarke Award", "won", "2014-01-01T00:00:00Z"),  # not tracked
                     binding("Ancillary Sword", "Nebula Award for Best Novel", "nominated", "2015-01-01"),  # other book
                 ],
                 "b-cafe": [binding("Cafe and the Stars", "Locus Award for Best Science Fiction Novel", "nominated")],
@@ -73,7 +73,7 @@ def test_fixture_mode_merges_wins_and_nominations(tmp_path, capsys):
     got = load(books)
     anc = sorted(got["b-ancillary"]["honors"], key=lambda h: h["award"])
     assert anc == [
-        {"award": "clarke", "year": 2014, "result": "won", "detected": TODAY},
+        {"award": "edgar", "category": "Best Novel", "year": 2014, "result": "won", "detected": TODAY},
         {"award": "hugo", "category": "Best Novel", "year": 2014, "result": "won",
          "source": "https://www.thehugoawards.org/", "detected": TODAY},
     ]
@@ -108,7 +108,7 @@ def test_csv_import_adds_and_upgrades(tmp_path):
     first.write_text(
         CSV_HEADER
         + "b-ancillary,hugo,nominated,finalist,2027,Best Novel,https://www.thehugoawards.org/,2027-04-01\n"
-        + "b-cafe,Arthur C. Clarke Award,nominated,,2027,,,\n"  # label accepted, stage defaulted
+        + "b-cafe,CWA Dagger Award,nominated,,2027,,,\n"  # label accepted, stage defaulted
         + ",,,,,,,\n",  # blank row ignored
         encoding="utf-8",
     )
@@ -118,7 +118,7 @@ def test_csv_import_adds_and_upgrades(tmp_path):
         {"award": "hugo", "category": "Best Novel", "year": 2027, "result": "nominated", "stage": "finalist",
          "announced": "2027-04-01", "source": "https://www.thehugoawards.org/", "detected": TODAY}
     ]
-    assert got["b-cafe"]["honors"][0]["award"] == "clarke"
+    assert got["b-cafe"]["honors"][0]["award"] == "cwa-dagger"
     assert got["b-cafe"]["honors"][0]["stage"] == "shortlist"
 
     winners = tmp_path / "winners.csv"
@@ -137,7 +137,7 @@ def test_csv_import_is_all_or_nothing(tmp_path, capsys):
         CSV_HEADER
         + "b-ancillary,hugo,nominated,finalist,2027,Best Novel,,\n"  # valid
         + "nope,hugo,won,,2027,,,\n"
-        + "b-cafe,edgar,won,,2027,,,\n"
+        + "b-cafe,clarke,won,,2027,,,\n"
         + "b-cafe,hugo,maybe,,27,,ftp://x,04/01/2027\n"
         + "b-cafe,hugo,won,finalist,2027,,,\n",
         encoding="utf-8",
@@ -147,7 +147,7 @@ def test_csv_import_is_all_or_nothing(tmp_path, capsys):
     assert books.read_text(encoding="utf-8") == before
     err = capsys.readouterr().err
     assert "line 3: unknown book_id 'nope'" in err
-    assert "line 4: award 'edgar' is not in data/award_catalog.json" in err
+    assert "line 4: award 'clarke' is not in data/award_catalog.json" in err
     assert "line 5: result must be one of" in err
     assert "line 5: year must be a 4-digit year" in err
     assert "line 5: source must be an http(s) URL" in err
@@ -189,20 +189,20 @@ def test_honors_from_bindings_drops_yearless_nomination_of_a_win():
 def test_add_defaults_stage_and_validates(tmp_path, capsys):
     books = books_file(tmp_path, BOOKS)
     base = ["--books", str(books), "--today", TODAY, "--add", "b-ancillary"]
-    assert fa.main(base + ["--award", "Arthur C. Clarke Award", "--result", "nominated", "--year", "2027"]) == 0
+    assert fa.main(base + ["--award", "CWA Dagger Award", "--result", "nominated", "--year", "2027"]) == 0
     assert load(books)["b-ancillary"]["honors"] == [
-        {"award": "clarke", "year": 2027, "result": "nominated", "stage": "shortlist", "detected": TODAY}]
+        {"award": "cwa-dagger", "year": 2027, "result": "nominated", "stage": "shortlist", "detected": TODAY}]
 
     before = books.read_text(encoding="utf-8")
-    assert fa.main(base + ["--award", "clarke", "--result", "nominated", "--year", "2027"]) == 0
+    assert fa.main(base + ["--award", "cwa-dagger", "--result", "nominated", "--year", "2027"]) == 0
     out = capsys.readouterr().out
     assert "already recorded" in out and "0 honor change(s)." in out
     assert books.read_text(encoding="utf-8") == before  # "same" is not a change
 
-    assert fa.main(base + ["--award", "edgar", "--result", "won", "--stage", "finalist", "--year", "27",
+    assert fa.main(base + ["--award", "clarke", "--result", "won", "--stage", "finalist", "--year", "27",
                            "--announced", "04/01/2027", "--source", "ftp://x"]) == 2
     err = capsys.readouterr().err
-    for msg in ("award 'edgar' is not in", "a win has no stage", "year must be a 4-digit year",
+    for msg in ("award 'clarke' is not in", "a win has no stage", "year must be a 4-digit year",
                 "announced must be YYYY-MM-DD", "source must be an http(s) URL"):
         assert msg in err
     assert books.read_text(encoding="utf-8") == before
