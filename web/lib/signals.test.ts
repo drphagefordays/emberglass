@@ -27,7 +27,7 @@ import type { ThemesData } from "./types"
 // Fixed dates: nothing here depends on the clock.
 const TODAY = "2026-12-12"
 const read = <T,>(f: string): T =>
-  JSON.parse(fs.readFileSync(path.join(__dirname, "../../data", f), "utf-8")) as T
+  JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/fixtures/snapshot", f), "utf-8")) as T
 
 function fresh(): SignalState {
   return {
@@ -40,8 +40,8 @@ function fresh(): SignalState {
 const S0 = fresh()
 const books = S0.booksData.books
 // A target and a sibling by a different author sharing its most defining tag.
-const target = books.find((b) => b.id === "alastair-reynolds-merlins-way")!
-const sibling = books.find((b) => b.id === "stephen-baxter-galaxy-engines")!
+const target = books.find((b) => b.id === "naomi-novik-the-summer-war")!
+const sibling = books.find((b) => b.id === "marie-brennan-the-night-parade-of-100-demons")!
 
 function modelOf(s: SignalState) {
   return buildModel({
@@ -350,7 +350,7 @@ describe("author signals", () => {
 
   it("moving an author changes tier and affinity only, never tag weights", () => {
     const s = fresh()
-    const author = s.authorsData.authors.find((a) => a.id === "peter-watts")!
+    const author = s.authorsData.authors.find((a) => a.id === "louise-penny")!
     const r = recordMoveAuthor(s, { authorId: author.id, tier: "core" }, TODAY)
     expectCommon(s, r)
     expect(r.state.authorsData.authors.find((a) => a.id === author.id)).toMatchObject({ tier: "core", affinity: 5 })

@@ -1,5 +1,5 @@
 """
-Backlist sweep (plan B7): SF books first published in the last year, added to
+Backlist sweep (plan B7): Fantasy and mystery books first published in the last year, added to
 data/books.json as calibration material.
 
 Why. The catalogue is ~28 mostly-upcoming books and the reader has no
@@ -19,11 +19,11 @@ Sources, in order of trust (TRUST):
   award   award ballots of the current and last season from Wikidata: works
           with "award received" (P166) or "nominated for" (P1411) whose
           statement has a point in time (P585) in today.year − 1 or later, for
-          the SF awards in BALLOT_AWARDS (labels matched by
+          the fantasy and mystery awards in BALLOT_AWARDS (labels matched by
           award_catalog.match_award), novel-length categories only. One SPARQL
           request. Plan C4 (shortlist page parsers) does not exist yet; when it
           does, its ballots should be read here too.
-  subject Open Library's science-fiction subject search, newest first,
+  subject Open Library's fantasy and mystery subject search, newest first,
           filtered by edition and reader counts (SUBJECT_MIN_*) because the
           raw feed is mostly self-published and print-on-demand titles.
 
@@ -46,7 +46,7 @@ calibration deck's triageCardBits, with ρ the same Beta–Bernoulli read
 chance), with fantasised covariance updates between picks as the deck does
 (Krause & Guestrin 2005), so the 40 picks spread over what the model does
 not know instead of 40 books by one author. `trust` is the probability that
-the card is a genuine SF book the reader can answer about: a junk card
+the card is a genuine fantasy or mystery book the reader can answer about: a junk card
 teaches nothing, so expected bits scale with it. The trust values are
 judgment calls to revisit once David's answers show how often each source's
 books get "pass" or are skipped.
@@ -106,21 +106,20 @@ MAX_PENDING = 80
 (no signal, shelf or rating): two weeks of MAX_ADD. Without it an unanswered
 deck would grow by 40 books every week."""
 TRUST = {"author": 1.0, "award": 0.9, "subject": 0.6}
-"""P(the card is a genuine SF book the reader can answer about), per source.
-Tracked authors are the reader's own picks; ballots are SF by construction
+"""P(the card is a genuine fantasy or mystery book the reader can answer about), per
+source. Tracked authors are the reader's own picks; ballots are in-genre by construction
 but include authors the reader has never met; the subject feed, even
 filtered, still lets through mislabelled and fringe titles. Judgment calls."""
 SOURCE_ORDER = ("author", "award", "subject")
 SOURCE_NAMES = {
     "author": "Open Library (tracked author)",
     "award": "Wikidata award ballot",
-    "subject": "Open Library science-fiction subject",
+    "subject": "Open Library fantasy/mystery subject",
 }
 
 SUBJECT_LIMIT = 100
 SUBJECT_PAGES = 2
-"""Two pages of 100 newest science-fiction works: the year's English-language
-trade SF output is a few hundred titles, and sort=new puts them first."""
+"""Two pages of 100 newest fantasy and mystery works, newest first (sort=new)."""
 SUBJECT_MIN_EDITIONS = 2
 """A trade release has at least two editions within months (hardcover or
 paperback plus ebook, or a US and a UK edition); single-edition records are
@@ -131,11 +130,17 @@ SUBJECT_MIN_RATINGS = 3
 reading, read) or ≥ 3 ratings. OL's community is small, so these are low
 bars that still drop titles nobody has shelved; tune with B7 follow-up."""
 SUBJECT_EXCLUDE = ("juvenile", "comic", "graphic novel", "manga", "fan fiction", "children")
-"""Subjects that mark books outside an adult SF reader's shelf."""
+"""Subjects that mark books outside an adult reader's shelf."""
 
-BALLOT_AWARDS = ("hugo", "nebula", "clarke", "bsfa", "locus", "pkd", "campbell", "kitschies", "otherwise")
-"""Catalogue awards (data/award_catalog.json) that are SF awards; the fantasy,
-horror and general literary prizes are left out."""
+BALLOT_AWARDS = ("world-fantasy", "british-fantasy", "mythopoeic", "locus", "hugo", "nebula",
+                 "agatha", "edgar", "cwa-dagger", "anthony", "macavity", "barry", "lefty")
+"""Catalogue awards (data/award_catalog.json) for fantasy and mystery; the general
+literary prizes (Booker, Women's Prize, National Book Award, Pulitzer, Le Guin) are
+left out."""
+SKIP_CATEGORY_WORDS = ("short", "novelette", "series", "graphic", "comic", "young adult", "juvenile",
+                       "children", "non-fiction", "nonfiction", "critical", "related work", "anthology",
+                       "collection", "story", "artist", "editor", "magazine", "poem", "poetry", "drama")
+"""Ballot categories that are not adult novels (short fiction, YA, non-fiction, people)."""
 SPARQL_URL = "https://query.wikidata.org/sparql"
 SPARQL = """
 SELECT ?work ?title ?authorLabel ?awardLabel ?kind ?when ?pub ?prec ?isbn WHERE {
@@ -156,54 +161,53 @@ SELECT ?work ?title ?authorLabel ?awardLabel ?kind ?when ?pub ?prec ?isbn WHERE 
 """
 
 # OL subject strings (lower-cased substrings) → base subgenre keys (model.BASE_TAGS).
-# Checked in order; a subject may map to one tag. Generic "science fiction"
-# maps to nothing: it is true of every book here and says nothing about taste.
+# Checked in order; a subject may map to one tag. Generic "fantasy fiction",
+# "mystery" or "murder" map to nothing: they are true of most books here and say
+# nothing about taste. arcane-mystery (magic and a crime together) has no single
+# OL subject; the next enrichment run adds it through Claude's tag_probs.
 SUBJECT_TAGS: list[tuple[str, str]] = [
-    ("space opera", "space-opera"),
-    ("interstellar", "space-opera"),
-    ("galactic empire", "political-imperial-sf"),
-    ("hard science fiction", "hard-sf"),
-    ("military science fiction", "space-opera"),
-    ("space warfare", "space-opera"),
-    ("space colonies", "space-opera"),
-    ("space flight", "hard-sf"),
-    ("spaceships", "space-opera"),
-    ("first contact", "first-contact"),
-    ("human-alien encounters", "first-contact"),
-    ("extraterrestrial", "first-contact"),
-    ("aliens", "first-contact"),
-    ("artificial intelligence", "post-human-ai"),
-    ("robots", "post-human-ai"),
-    ("androids", "post-human-ai"),
-    ("cyborgs", "post-human-ai"),
-    ("posthuman", "post-human-ai"),
-    ("transhuman", "post-human-ai"),
-    ("virtual reality", "near-future-tech"),
-    ("cyberpunk", "near-future-tech"),
-    ("hackers", "near-future-tech"),
-    ("technothriller", "near-future-tech"),
-    ("near future", "near-future-tech"),
-    ("dystopia", "near-future-tech"),
-    ("climat", "climate-sf"),
-    ("ecolog", "climate-sf"),
-    ("solarpunk", "climate-sf"),
-    ("environment", "climate-sf"),
-    ("terraforming", "climate-sf"),
-    ("genetic engineering", "alien-biology-uplift"),
-    ("evolution", "alien-biology-uplift"),
-    ("biotechnology", "alien-biology-uplift"),
-    ("cosmology", "cosmology"),
-    ("far future", "cosmology"),
-    ("black holes", "cosmology"),
-    ("time travel", "speculative-history"),
-    ("alternative histor", "speculative-history"),
-    ("alternate histor", "speculative-history"),
-    ("empires", "political-imperial-sf"),
-    ("politic", "political-imperial-sf"),
-    ("diplomat", "political-imperial-sf"),
-    ("found family", "cozy-humanist-sf"),
-    ("cozy", "cozy-humanist-sf"),
-    ("hopepunk", "cozy-humanist-sf"),
+    ("dragons", "dragons-mythic-beasts"),
+    ("mythical animals", "dragons-mythic-beasts"),
+    ("griffins", "dragons-mythic-beasts"),
+    ("unicorns", "dragons-mythic-beasts"),
+    ("magic", "elemental-spellcraft"),
+    ("wizards", "elemental-spellcraft"),
+    ("witches", "elemental-spellcraft"),
+    ("sorcer", "elemental-spellcraft"),
+    ("alchemy", "elemental-spellcraft"),
+    ("fairies", "whimsical-folklore"),
+    ("faerie", "whimsical-folklore"),
+    ("fairy tales", "whimsical-folklore"),
+    ("folklore", "whimsical-folklore"),
+    ("mytholog", "whimsical-folklore"),
+    ("locked room", "locked-room-puzzle"),
+    ("locked-room", "locked-room-puzzle"),
+    ("impossible crime", "locked-room-puzzle"),
+    ("cozy mystery", "cozy-whodunit"),
+    ("cozy mysteries", "cozy-whodunit"),
+    ("amateur sleuth", "cozy-whodunit"),
+    ("village", "cozy-whodunit"),
+    ("bookstore", "bibliomystery"),
+    ("booksellers", "bibliomystery"),
+    ("libraries", "bibliomystery"),
+    ("librarians", "bibliomystery"),
+    ("rare books", "bibliomystery"),
+    ("manuscripts", "bibliomystery"),
+    ("taverns", "cozy-tavern-hearth"),
+    ("found family", "cozy-tavern-hearth"),
+    ("cozy", "cozy-tavern-hearth"),
+    ("romance", "dark-romantasy"),
+    ("love stories", "dark-romantasy"),
+    ("courts and courtiers", "gaslamp-manners"),
+    ("victorian", "gaslamp-manners"),
+    ("gaslamp", "gaslamp-manners"),
+    ("steampunk", "gaslamp-manners"),
+    ("historical", "historical-mystery"),
+    ("gothic", "atmospheric-noir"),
+    ("noir", "atmospheric-noir"),
+    ("haunted", "atmospheric-noir"),
+    ("ghost", "atmospheric-noir"),
+    ("psychological", "atmospheric-noir"),
 ]
 MAX_TAGS = 3
 
@@ -396,7 +400,7 @@ def _val(b: dict[str, Any], k: str) -> Any:
 
 
 def ballot_rows(bindings: list[Any], index: dict[str, dict[str, Any]], lo: dt.date, hi: dt.date) -> list[dict[str, Any]]:
-    """SPARQL bindings → one row per work in the window, with its honors (SF awards, novel-length categories)."""
+    """SPARQL bindings → one row per work in the window, with its honors (fantasy/mystery awards, adult novels)."""
     works: dict[str, dict[str, Any]] = {}
     for b in bindings:
         if not isinstance(b, dict):
@@ -409,8 +413,8 @@ def ballot_rows(bindings: list[Any], index: dict[str, dict[str, Any]], lo: dt.da
         if key not in BALLOT_AWARDS:
             continue
         cat = (category or "").lower()
-        if category and ("novel" not in cat or "fantasy" in cat or "horror" in cat or "graphic" in cat):
-            continue  # short fiction, series, fantasy/horror categories
+        if category and any(w in cat for w in SKIP_CATEGORY_WORDS):
+            continue  # short fiction, series, YA, non-fiction and people categories
         when = wikidata_date(_val(b, "pub"), _val(b, "prec"))
         if when is None or not mostly_in_window(when, lo, hi):
             continue
@@ -659,9 +663,9 @@ def rank(records: list[dict[str, Any]], trust: list[float], model: M.Model, rho:
 
 
 def subject_url(today: str, page: int) -> str:
-    """OL search for English science-fiction works first published last or this year, newest first."""
+    """OL search for English fantasy and mystery works first published last or this year, newest first."""
     lo, hi = window(today)
-    q = f"subject_key:science_fiction first_publish_year:[{lo.year} TO {hi.year}] language:eng"
+    q = f"subject_key:(fantasy OR mystery_and_detective_stories) first_publish_year:[{lo.year} TO {hi.year}] language:eng"
     return f"{fc.SEARCH_URL}?" + urllib.parse.urlencode(
         {"q": q, "sort": "new", "fields": fc.FIELDS, "limit": str(SUBJECT_LIMIT), "page": str(page)})
 

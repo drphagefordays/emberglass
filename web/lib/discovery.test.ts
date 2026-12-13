@@ -25,10 +25,11 @@ import {
 } from "./discovery"
 import { bookSimilarity, nearestNeighbours } from "./similarity"
 
-const data = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, "../../data", f), "utf-8"))
+const data = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/fixtures/snapshot", f), "utf-8"))
 const authors = (data("authors.json") as AuthorsData).authors
 const taste = data("taste.json") as TasteData
 const books = (data("books.json") as BooksData).books
+const shipped = books
 const boostOf = (k: string) => awardInfo(k).boost
 // Fixed "today" so nothing depends on the clock.
 const TODAY = "2026-12-12"
@@ -94,6 +95,12 @@ describe("similarity", () => {
   }
 
   it("without embeddings or tag_probs matches the old tag cosine", () => {
+    const books = shipped.map((b) => {
+      const c = { ...b }
+      delete c.embedding
+      delete c.tag_probs
+      return c
+    })
     for (const a of books.slice(0, 8)) for (const b of books) {
       expect(bookSimilarity(a, b, authors)).toBeCloseTo(oldCos(oldVector(a), oldVector(b)), 12)
     }
@@ -130,7 +137,7 @@ describe("similarity", () => {
 describe("rankForYou", () => {
   it("orders candidates by expected rating and explains in words", () => {
     const withWin = books.map((b, i) =>
-      i === 0 ? { ...b, honors: [{ award: "clarke", result: "won" as const, year: 2026 }] } : b
+      i === 0 ? { ...b, honors: [{ award: "edgar", result: "won" as const, year: 2026 }] } : b
     )
     const m = realModel(withWin)
     const r = rankForYou(m, withWin, { authors, taste })
@@ -139,10 +146,11 @@ describe("rankForYou", () => {
     const top = r[0]
     expect(top.prediction.rating).toBeGreaterThan(0)
     expect(top.explanation.length).toBeGreaterThan(0)
-    const clarke = r.find((x) => x.book.id === withWin[0].id)!
-    expect(clarke.explanation).toContain("Clarke winner")
-    const hard = r.find((x) => (x.book.tags ?? [])[0] === "hard-sf")!
-    expect(hard.explanation).toContain("Hard Science Fiction you rate highly")
+    const edgar = r.find((x) => x.book.id === withWin[0].id)!
+    expect(edgar.explanation).toContain("Edgar winner")
+    // Only the top reasons are shown, so look for one arcane-mystery book that names its subgenre.
+    const arcane = r.filter((x) => (x.book.tags ?? [])[0] === "arcane-mystery").map((x) => x.explanation)
+    expect(arcane.some((e) => e.includes("Arcane & Fantasy Mystery you rate highly"))).toBe(true)
   })
 
   it("candidatesOnly: false sorts everything", () => {
@@ -369,41 +377,41 @@ describe("frontier slot (F5)", () => {
     ...taste,
     feedback_history: [],
     tag_weights: {
-      "climate-sf": { label: "Climate SF", weight: 1.8 },
-      "space-opera": { label: "Space Opera", weight: 1.0 },
+      "whimsical-folklore": { label: "Dark Folklore", weight: 1.8 },
+      "dragons-mythic-beasts": { label: "Dragons", weight: 1.0 },
     },
   }
-  const known: Author = { id: "known", name: "Known Author", tier: "core", affinity: 5, tags: ["space-opera"] }
+  const known: Author = { id: "known", name: "Known Author", tier: "core", affinity: 5, tags: ["dragons-mythic-beasts"] }
   const cat: BookRecord[] = [
     // Three rated books by "known": not frontier.
-    ...[1, 2, 3].map((i) => book(`k-read-${i}`, { author: "Known Author", author_id: "known", tags: ["space-opera"], reading_status: "read", rating: 4 })),
-    ...[1, 2, 3].map((i) => book(`k-new-${i}`, { author: "Known Author", author_id: "known", tags: ["space-opera"] })),
-    book("solar-1", { author: "Known Author", author_id: "known", tags: ["climate-sf"], theme_probs: { solarpunk: 0.9 } }),
-    book("other", { author: "Known Author", author_id: "known", tags: ["climate-sf"] }),
+    ...[1, 2, 3].map((i) => book(`k-read-${i}`, { author: "Known Author", author_id: "known", tags: ["dragons-mythic-beasts"], reading_status: "read", rating: 4 })),
+    ...[1, 2, 3].map((i) => book(`k-new-${i}`, { author: "Known Author", author_id: "known", tags: ["dragons-mythic-beasts"] })),
+    book("solar-1", { author: "Known Author", author_id: "known", tags: ["whimsical-folklore"], theme_probs: { solarpunk: 0.9 } }),
+    book("other", { author: "Known Author", author_id: "known", tags: ["whimsical-folklore"] }),
   ]
   const themes: ThemesData = {
     schema_version: 2,
     updated_at: "",
-    themes: [{ key: "solarpunk", label: "Solarpunk", parent: "climate-sf", status: "active", added: "2026-12-01" }],
+    themes: [{ key: "solarpunk", label: "Solarpunk", parent: "whimsical-folklore", status: "active", added: "2026-12-01" }],
   }
   const m = buildModel({ books: cat, authors: [known], taste: t, awardBoostOf: boostOf, themes, today: TODAY })
 
   it("only books with an under-evidenced author or theme qualify, named theme first", () => {
     expect(frontierElements(m, cat, cat.find((b) => b.id === "k-new-1")!, { authors: [known], themes: m.themes })).toEqual([])
     const el = frontierElements(m, cat, cat.find((b) => b.id === "solar-1")!, { authors: [known], themes: m.themes, taste: t })
-    expect(el).toEqual([{ kind: "theme", key: "solarpunk", label: "Solarpunk", rated: 0, parent: "climate-sf", parentLabel: "Climate SF" }])
+    expect(el).toEqual([{ kind: "theme", key: "solarpunk", label: "Solarpunk", rated: 0, parent: "whimsical-folklore", parentLabel: "Dark Folklore" }])
   })
 
   it("picks the frontier book and explains it through the parent", () => {
     const f = frontierSlots(m, cat, "2026-W50", 1, { authors: [known], themes: m.themes, taste: t })
     expect(f).toHaveLength(1)
     expect(f[0].book.id).toBe("solar-1")
-    expect(f[0].explanation.startsWith("new theme for you: Solarpunk, because you like Climate SF")).toBe(true)
+    expect(f[0].explanation.startsWith("new theme for you: Solarpunk, because you like Dark Folklore")).toBe(true)
     expect(f).toEqual(frontierSlots(m, [...cat].reverse(), "2026-W50", 1, { authors: [known], themes: m.themes, taste: t }))
   })
 
   it("buildList closes with the frontier slot, never duplicating", () => {
-    const cat2 = [...cat, book("solar-2", { author: "Known Author", author_id: "known", tags: ["space-opera"], theme_probs: { solarpunk: 0.8 } })]
+    const cat2 = [...cat, book("solar-2", { author: "Known Author", author_id: "known", tags: ["dragons-mythic-beasts"], theme_probs: { solarpunk: 0.8 } })]
     const m2 = buildModel({ books: cat2, authors: [known], taste: t, awardBoostOf: boostOf, themes, today: TODAY })
     const l = buildList(m2, cat2, { authors: [known], taste: t, themes: m2.themes, week: "2026-W50", k: 5, exploreK: 1 })
     expect(l[l.length - 1]).toMatchObject({ slot: "frontier", frontier: { kind: "theme", key: "solarpunk" } })
@@ -413,7 +421,7 @@ describe("frontier slot (F5)", () => {
 
   it("ranked explanations name the child theme through its parent", () => {
     const r = rankForYou(m, cat, { authors: [known], taste: t, themes: m.themes }).find((x) => x.book.id === "solar-1")!
-    expect(r.explanation).toContain("Solarpunk, because you like Climate SF")
+    expect(r.explanation).toContain("Solarpunk, because you like Dark Folklore")
   })
 })
 

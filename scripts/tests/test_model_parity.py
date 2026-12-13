@@ -264,10 +264,16 @@ def test_adding_an_active_theme_changes_no_prediction_mean():
 def test_migrated_custom_theme_keeps_its_tag_feature():
     taste = copy.deepcopy(INP["taste"])
     taste["tag_weights"]["solar-sails"] = {"label": "Solar sails", "weight": 1.25}
-    a = M.build_model(INP["books"], INP["authors"], taste, legacy_pairs=INP["legacy_pairs"])
-    b = M.build_model(INP["books"], INP["authors"], taste, legacy_pairs=INP["legacy_pairs"],
+    # The golden inputs carry sci-fi tags, none of which is a base subgenre here;
+    # give the custom theme's only book a base tag so the migration has a parent.
+    books = copy.deepcopy(INP["books"])
+    half = next(bk for bk in books if bk["id"] == "half-gone")
+    half["tags"] = ["whimsical-folklore" if t == "climate-sf" else t for t in half["tags"]]
+    taste["tag_weights"]["whimsical-folklore"] = taste["tag_weights"].pop("climate-sf")
+    a = M.build_model(books, INP["authors"], taste, legacy_pairs=INP["legacy_pairs"])
+    b = M.build_model(books, INP["authors"], taste, legacy_pairs=INP["legacy_pairs"],
                       themes={"schema_version": 2, "updated_at": "", "themes": []})
     assert a.post.space["names"] == b.post.space["names"]
     assert a.post.mean == b.post.mean
     mig = next(t for t in b.themes if t["key"] == "solar-sails")
-    assert mig["feature"] == "tag" and mig["source"] == "migration" and mig["parent"] == "climate-sf"
+    assert mig["feature"] == "tag" and mig["source"] == "migration" and mig["parent"] == "whimsical-folklore"

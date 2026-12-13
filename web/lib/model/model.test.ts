@@ -18,7 +18,7 @@ import {
 } from "./index"
 
 const data = (f: string) =>
-  JSON.parse(fs.readFileSync(path.join(__dirname, "../../../data", f), "utf-8"))
+  JSON.parse(fs.readFileSync(path.join(__dirname, "../../../data/fixtures/snapshot", f), "utf-8"))
 const authors = (data("authors.json") as AuthorsData).authors
 const taste = data("taste.json") as TasteData
 const books = (data("books.json") as BooksData).books
@@ -50,7 +50,7 @@ describe("preference model", () => {
       expect(p.pLike).toBeLessThan(1)
     }
     const view = tagWeightView(m.post, taste)
-    expect(view["hard-sf"].weight).toBeCloseTo(taste.tag_weights["hard-sf"].weight, 2)
+    expect(view["arcane-mystery"].weight).toBeCloseTo(taste.tag_weights["arcane-mystery"].weight, 2)
   })
 
   it("a 5★ rating raises similar books and a 1★ lowers them", () => {
@@ -66,7 +66,7 @@ describe("preference model", () => {
   })
 
   it("repeating the same A/B answer has diminishing effect (B4)", () => {
-    const pair = { a: { title: "A", tags: ["hard-sf"] }, b: { title: "B", tags: ["cozy-humanist-sf"] }, winner: "a" as const }
+    const pair = { a: { title: "A", tags: ["arcane-mystery"] }, b: { title: "B", tags: ["atmospheric-noir"] }, winner: "a" as const }
     const withN = (n: number) =>
       model(books, {
         ...taste,
@@ -77,7 +77,7 @@ describe("preference model", () => {
           pair,
         })),
       })
-    const w = (n: number) => tagWeightView(withN(n).post, taste)["hard-sf"].weight
+    const w = (n: number) => tagWeightView(withN(n).post, taste)["arcane-mystery"].weight
     const d1 = w(1) - w(0)
     const d5 = w(5) - w(4)
     expect(d1).toBeGreaterThan(0)
@@ -175,8 +175,8 @@ describe("observation rules", () => {
   })
   it("a legacy A/B entry is pinned by its soften entry", () => {
     const pairs = [
-      { a: { title: "X", tags: ["hard-sf"] }, b: { title: "Y", tags: ["cozy-humanist-sf"] } },
-      { a: { title: "X", tags: ["hard-sf"] }, b: { title: "Z", tags: ["space-opera"] } },
+      { a: { title: "X", tags: ["arcane-mystery"] }, b: { title: "Y", tags: ["atmospheric-noir"] } },
+      { a: { title: "X", tags: ["arcane-mystery"] }, b: { title: "Z", tags: ["space-opera"] } },
     ]
     const log = [
       { date: "2026-05-01", action: "matchup-soften", target: "Z" },
@@ -189,13 +189,13 @@ describe("observation rules", () => {
   it("legacy event nudges are removed from the prior; slider tunes are kept", () => {
     const t: TasteData = {
       ...taste,
-      tag_weights: { ...taste.tag_weights, "hard-sf": { ...taste.tag_weights["hard-sf"], weight: 1.62 } },
+      tag_weights: { ...taste.tag_weights, "arcane-mystery": { ...taste.tag_weights["arcane-mystery"], weight: 1.62 } },
       feedback_history: [
-        { date: "2026-05-02", action: "tune", target: "hard-sf", deltas: { "hard-sf": 0.1 } },
-        { date: "2026-05-01", action: "rate", target: "x", deltas: { "hard-sf": 0.12 } },
+        { date: "2026-05-02", action: "tune", target: "arcane-mystery", deltas: { "arcane-mystery": 0.1 } },
+        { date: "2026-05-01", action: "rate", target: "x", deltas: { "arcane-mystery": 0.12 } },
       ],
     }
-    expect(sliderWeights(t)["hard-sf"]).toBeCloseTo(1.5, 9)
+    expect(sliderWeights(t)["arcane-mystery"]).toBeCloseTo(1.5, 9)
   })
 })
 

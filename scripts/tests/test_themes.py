@@ -24,15 +24,18 @@ from perihelion import schema as S
 from perihelion.enrich import claude as cl
 from perihelion.enrich import embeddings as emb
 from perihelion.enrich import themes as th
-from test_enrich import DESC, FakeClient, answer, message, no_ol
+from test_enrich import DESC, TAGS, FakeClient, answer, message, no_ol
 
 GOLDEN = json.loads((ROOT / "data" / "fixtures" / "model_golden.json").read_text(encoding="utf-8"))
 TH = GOLDEN["themed"]
 INP = GOLDEN["inputs"]
-TASTE = json.loads((ROOT / "data" / "taste.json").read_text(encoding="utf-8"))
+TASTE = json.loads((ROOT / "data" / "fixtures" / "snapshot" / "taste.json").read_text(encoding="utf-8"))
+# Base subgenres only: the shipped sliders beyond BASE_TAGS are custom themes that
+# the migration would add to every proposal, which these unit tests are not about.
+TASTE["tag_weights"] = {k: v for k, v in TASTE["tag_weights"].items() if k in M.BASE_TAGS}
 
 
-def _book(i, themes, tags=("space-opera",)):
+def _book(i, themes, tags=("dragons-mythic-beasts",)):
     return {"id": f"b{i}", "title": f"Book {i}", "author": f"Author {i}", "release_date": "2027-01-01",
             "tags": list(tags), "llm_profile": {"description": DESC, "themes": themes}}
 
@@ -61,9 +64,9 @@ def test_validate_themes_is_lenient_and_normalised():
 
 
 def test_schema_asks_for_themes_and_profile_carries_them():
-    s = cl.book_schema(cl.tag_vocabulary(TASTE))
+    s = cl.book_schema(TAGS)
     assert "themes" in s["required"] and s["properties"]["themes"]["items"]["additionalProperties"] is False
-    prof = {**cl.validate_profile(answer(themes=[_t("generation ship")]), cl.tag_vocabulary(TASTE)), "input_hash": "h"}
+    prof = {**cl.validate_profile(answer(themes=[_t("generation ship")]), TAGS), "input_hash": "h"}
     b: dict = {"id": "x"}
     cl.apply_profile(b, prof)
     assert b["llm_profile"]["themes"] == [{"label": "generation ship", "description": "", "confidence": 0.8}]
@@ -116,9 +119,9 @@ def test_average_linkage_edge_cases():
 
 def _catalogue():
     return [
-        _book(1, [_t("generation ship", 0.9, "a voyage across centuries"), _t("hard science fiction", 0.9)]),
-        _book(2, [_t("generation ship", 0.8), _t("hard science fiction", 0.8), _t("pirate queen", 0.9)]),
-        _book(3, [_t("generation ship", 0.7), _t("hard science fiction", 0.7), _t("pirate queen", 0.9)]),
+        _book(1, [_t("generation ship", 0.9, "a voyage across centuries"), _t("cozy whodunit", 0.9)]),
+        _book(2, [_t("generation ship", 0.8), _t("cozy whodunit", 0.8), _t("pirate queen", 0.9)]),
+        _book(3, [_t("generation ship", 0.7), _t("cozy whodunit", 0.7), _t("pirate queen", 0.9)]),
         _book(4, [_t("generation ship", 0.3), _t("lonely lighthouse", 0.9)]),  # below MIN_CONFIDENCE
     ]
 
@@ -128,10 +131,10 @@ def test_propose_makes_candidates_with_support_cohesion_and_distinctness():
     e = _embedder(books)
     out, st = th.propose(books, [], TASTE, None, e, None, "2026-12-12")
     keys = {t["key"]: t for t in out["themes"]}
-    assert set(keys) == {"generation-ship"}  # pirate queen: 2 books; hard SF: a base subgenre
+    assert set(keys) == {"generation-ship"}  # pirate queen: 2 books; cozy whodunit: a base subgenre
     g = keys["generation-ship"]
     assert g["status"] == "candidate" and g["support"] == 3 and g["source"] == "enrichment"
-    assert g["parent"] == "space-opera" and g["examples"] == ["b1", "b2", "b3"]
+    assert g["parent"] == "dragons-mythic-beasts" and g["examples"] == ["b1", "b2", "b3"]
     assert g["description"] == "a voyage across centuries"
     assert st["dropped_known"] == 1 and st["dropped_support"] >= 1 and st["new"] == 1
     assert S.validate("themes", out) == []
@@ -160,10 +163,10 @@ def test_known_themes_are_refreshed_or_dropped_never_reproposed_or_activated():
 def test_custom_themes_are_migrated_into_the_file():
     taste = copy.deepcopy(TASTE)
     taste["tag_weights"]["space-pirates"] = {"label": "Space pirates", "weight": 1.25}
-    books = [_book(1, [], tags=("space-pirates", "space-opera"))]
+    books = [_book(1, [], tags=("space-pirates", "dragons-mythic-beasts"))]
     out, st = th.propose(books, [], taste, None, _embedder([_book(9, [_t("x y")])]), None, "2026-12-12")
     assert st["migrated"] == 1
-    assert out["themes"] == [{"key": "space-pirates", "label": "Space pirates", "parent": "space-opera", "aliases": [],
+    assert out["themes"] == [{"key": "space-pirates", "label": "Space pirates", "parent": "dragons-mythic-beasts", "aliases": [],
                               "status": "active", "added": TASTE["updated_at"][:10], "support": 1, "feature": "tag",
                               "source": "migration"}]
     assert S.validate("themes", out) == []
@@ -188,20 +191,21 @@ def test_theme_probs_for_non_retired_child_themes():
 
 def test_cli_writes_candidates_from_claude_themes(tmp_path):
     for name in ("books.json", "authors.json", "taste.json", "award_catalog.json", "themes.json"):
-        shutil.copy(ROOT / "data" / name, tmp_path / name)
+        shutil.copy(ROOT / "data" / "fixtures" / "snapshot" / name, tmp_path / name)
     themed = message(answer(themes=[_t("generation ship", 0.9, "multigenerational voyage"), _t("found family", 0.6)]))
     client = FakeClient(default=themed)
     s = enrich.run(["--today", "2026-12-12"], data_dir=tmp_path, client=client, embedder=emb.HashedTfidfEmbedder(),
                    fetch=no_ol, sleep=lambda _s: None, log=lambda *_: None)
     assert s["themes"]["new"] >= 1
-    out = json.loads((tmp_path / "themes.json").read_text())
+    out = json.loads((tmp_path / "themes.json").read_text(encoding="utf-8"))
     assert S.validate("themes", out) == []
     assert {t["key"] for t in out["themes"]} >= {"generation-ship"}
-    assert all(t["status"] == "candidate" for t in out["themes"])
-    books = json.loads((tmp_path / "books.json").read_text())["books"]
+    shipped = {t["key"] for t in json.loads((ROOT / "data" / "fixtures" / "snapshot" / "themes.json").read_text(encoding="utf-8"))["themes"]}
+    assert all(t["status"] == "candidate" for t in out["themes"] if t["key"] not in shipped)
+    books = json.loads((tmp_path / "books.json").read_text(encoding="utf-8"))["books"]
     assert all(b["theme_probs"].get("generation-ship") == 0.9 for b in books)
     # The model ignores candidates: scores equal a model without themes.
-    taste = json.loads((tmp_path / "taste.json").read_text())
+    taste = json.loads((tmp_path / "taste.json").read_text(encoding="utf-8"))
     a = M.build_model(books, [], taste)
     b = M.build_model(books, [], taste, themes=out)
     assert a.post.space["names"] == b.post.space["names"]
@@ -246,8 +250,8 @@ def test_email_theme_reply_parsing_and_idempotence():
     taste = copy.deepcopy(TASTE)
     authors = {"authors": []}
     books = {"books": []}
-    r = F.apply_feedback_command('Theme: accept "Solarpunk" under Climate & Ecological SF', authors, taste, "2026-12-12", books, themes)
-    assert r["status"] == "applied" and r["entry"]["theme"] == {"decision": "accept", "key": "solarpunk", "parent": "climate-sf"}
+    r = F.apply_feedback_command('Theme: accept "Solarpunk" under Dark Folklore & Fae', authors, taste, "2026-12-12", books, themes)
+    assert r["status"] == "applied" and r["entry"]["theme"] == {"decision": "accept", "key": "solarpunk", "parent": "whimsical-folklore"}
     again = F.apply_feedback_command("theme accept solarpunk", authors, taste, "2026-12-12", books, themes)
     assert again["status"] == "noop"
     assert F.apply_feedback_command("theme frobnicate x", authors, taste, "2026-12-12", books, themes)["status"] == "ignored"

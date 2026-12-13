@@ -7,7 +7,7 @@ import { scoreBooks } from "./scoring"
 import { type Model, type Posterior, buildModel, predict } from "./model"
 import { catalogHonor, hasCatalogPedigree, pickWildcard, wildcardRegard } from "./wildcard"
 
-const data = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, "../../data", f), "utf-8"))
+const data = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/fixtures/snapshot", f), "utf-8"))
 const authors = (data("authors.json") as AuthorsData).authors
 const taste = data("taste.json") as TasteData
 const rawBooks = (data("books.json") as BooksData).books
@@ -262,15 +262,16 @@ describe("award reasons use the catalogue (H10)", () => {
 
   it("'Award-winning author' only for a catalogued award", () => {
     expect(reasonsOf({ awards: ["Hugo"] })).toContain("Award-winning author")
-    expect(reasonsOf({ awards: ["Arthur C. Clarke"] })).toContain("Award-winning author")
-    expect(reasonsOf({ awards: ["Campbell Memorial"] })).toContain("Award-winning author")
+    expect(reasonsOf({ awards: ["Edgar"] })).toContain("Award-winning author")
+    expect(reasonsOf({ awards: ["CWA Dagger"] })).toContain("Award-winning author")
+    expect(reasonsOf({ awards: ["Arthur C. Clarke"] })).not.toContain("Award-winning author") // not in this catalogue
     expect(reasonsOf({ awards: ["Tiptree"] })).not.toContain("Award-winning author")
     expect(reasonsOf({ awards: ["Hugoesque"] })).not.toContain("Award-winning author") // word match, not substring
     expect(hasCatalogPedigree(book("q", [], { awards: [] }))).toBe(false)
   })
 
   it("'Award winner' only for a catalogued win", () => {
-    expect(reasonsOf({ honors: [{ award: "clarke", result: "won" }] })).toContain("Award winner")
+    expect(reasonsOf({ honors: [{ award: "edgar", result: "won" }] })).toContain("Award winner")
     const unknown = reasonsOf({ honors: [{ award: "made-up-prize", result: "won" }] })
     expect(unknown).not.toContain("Award winner")
     expect(unknown).not.toContain("Award nominee")
@@ -286,9 +287,9 @@ describe("award reasons use the catalogue (H10)", () => {
     expect(nom("shortlist", "made-up-prize")).not.toContain("Award nominee")
     // A win beats a nomination; longlist + win still says winner.
     expect(
-      catalogHonor(book("w", [], { honors: [{ award: "bsfa", result: "nominated", stage: "longlist" }, { award: "bsfa", result: "won" }] }))
+      catalogHonor(book("w", [], { honors: [{ award: "cwa-dagger", result: "nominated", stage: "longlist" }, { award: "cwa-dagger", result: "won" }] }))
     ).toBe("won")
-    expect(catalogHonor(book("l", [], { honors: [{ award: "bsfa", result: "nominated", stage: "longlist" }] }))).toBeNull()
+    expect(catalogHonor(book("l", [], { honors: [{ award: "cwa-dagger", result: "nominated", stage: "longlist" }] }))).toBeNull()
   })
 
   it("wildcardRegard ranks own honors above pedigree", () => {

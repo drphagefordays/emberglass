@@ -77,35 +77,52 @@ describe("child-theme features (F2)", () => {
   })
 })
 
+/* The golden fixture carries sci-fi tags, none of which is a base subgenre in this
+ * catalogue (they would all migrate as custom themes). The migration tests rename
+ * them onto base subgenres so a parent can be found. */
+const RENAME: Record<string, string> = {
+  "climate-sf": "whimsical-folklore",
+  "space-opera": "dragons-mythic-beasts",
+  "hard-sf": "arcane-mystery",
+  "first-contact": "dark-romantasy",
+  "cozy-humanist-sf": "cozy-tavern-hearth",
+  "post-human-ai": "elemental-spellcraft",
+}
+const BASE_TASTE: TasteData = {
+  ...FIXTURE_TASTE,
+  tag_weights: Object.fromEntries(Object.entries(FIXTURE_TASTE.tag_weights).map(([k, v]) => [RENAME[k] ?? k, v])),
+}
+const BASE_BOOKS: BookRecord[] = FIXTURE_BOOKS.map((b) => ({ ...b, tags: (b.tags ?? []).map((t) => RENAME[t] ?? t) }))
+
 describe("custom theme migration (F1)", () => {
   it("keeps the tag feature and prior, so no prediction moves", () => {
-    const taste = { ...FIXTURE_TASTE, tag_weights: { ...FIXTURE_TASTE.tag_weights, "solar-sails": { label: "Solar sails", weight: 1.25 } } }
-    const books = FIXTURE_BOOKS.map((b) => (b.id === "half-gone" ? { ...b, tags: ["climate-sf", "solar-sails"] } : b))
+    const taste = { ...BASE_TASTE, tag_weights: { ...BASE_TASTE.tag_weights, "solar-sails": { label: "Solar sails", weight: 1.25 } } }
+    const books = BASE_BOOKS.map((b) => (b.id === "half-gone" ? { ...b, tags: ["whimsical-folklore", "solar-sails"] } : b))
     const before = model(books, taste)
     const after = model(books, taste, themesFile([]))
     expect(after.post.space.names).toEqual(before.post.space.names)
     expect(after.post.mean).toEqual(before.post.mean)
     const t = after.themes!.find((x) => x.key === "solar-sails")!
-    expect(t).toMatchObject({ feature: "tag", status: "active", source: "migration", parent: "climate-sf", support: 1 })
+    expect(t).toMatchObject({ feature: "tag", status: "active", source: "migration", parent: "whimsical-folklore", support: 1 })
   })
 
   it("parent = base tag with the largest co-occurrence; none → null", () => {
-    const taste = { ...FIXTURE_TASTE, tag_weights: { ...FIXTURE_TASTE.tag_weights, x: { label: "X", weight: 1 } } }
+    const taste = { ...BASE_TASTE, tag_weights: { ...BASE_TASTE.tag_weights, x: { label: "X", weight: 1 } } }
     const bs: BookRecord[] = [
-      { id: "1", title: "1", author: "Z", release_date: "", tags: ["x", "hard-sf"] },
-      { id: "2", title: "2", author: "Z", release_date: "", tags: ["space-opera", "x"] },
-      { id: "3", title: "3", author: "Z", release_date: "", tags: ["x", "space-opera"] },
+      { id: "1", title: "1", author: "Z", release_date: "", tags: ["x", "arcane-mystery"] },
+      { id: "2", title: "2", author: "Z", release_date: "", tags: ["dragons-mythic-beasts", "x"] },
+      { id: "3", title: "3", author: "Z", release_date: "", tags: ["x", "dragons-mythic-beasts"] },
     ]
-    // hard-sf: 1·0.8 = 0.8; space-opera: 0.8·1 + 1·0.8 = 1.6
-    expect(coOccurrenceParent("x", taste, bs, [])).toBe("space-opera")
+    // arcane-mystery: 1·0.8 = 0.8; dragons-mythic-beasts: 0.8·1 + 1·0.8 = 1.6
+    expect(coOccurrenceParent("x", taste, bs, [])).toBe("dragons-mythic-beasts")
     expect(coOccurrenceParent("x", taste, [], [])).toBeNull()
   })
 
   it("a themes.json entry wins over the migration (one entry per key, tag-backed)", () => {
-    const taste = { ...FIXTURE_TASTE, tag_weights: { ...FIXTURE_TASTE.tag_weights, x: { label: "X", weight: 1 } } }
-    const r = resolveThemes(themesFile([{ key: "x", label: "Ex", parent: "hard-sf", status: "active", added: "2026-01-01" }]), taste)
+    const taste = { ...BASE_TASTE, tag_weights: { ...BASE_TASTE.tag_weights, x: { label: "X", weight: 1 } } }
+    const r = resolveThemes(themesFile([{ key: "x", label: "Ex", parent: "arcane-mystery", status: "active", added: "2026-01-01" }]), taste)
     expect(r).toHaveLength(1)
-    expect(r[0]).toMatchObject({ key: "x", label: "Ex", feature: "tag", parent: "hard-sf" })
+    expect(r[0]).toMatchObject({ key: "x", label: "Ex", feature: "tag", parent: "arcane-mystery" })
   })
 })
 
@@ -118,14 +135,14 @@ describe("decisions replay (F4)", () => {
     theme: { decision, key },
   })
   it("never auto-activates; replays in date order regardless of log order", () => {
-    expect(resolveThemes(file, FIXTURE_TASTE)[0].status).toBe("candidate")
-    const t1 = { ...FIXTURE_TASTE, feedback_history: [at("2026-02-01", "reject"), at("2026-01-01", "accept")] }
-    const t2 = { ...FIXTURE_TASTE, feedback_history: [at("2026-01-01", "accept"), at("2026-02-01", "reject")] }
+    expect(resolveThemes(file, BASE_TASTE)[0].status).toBe("candidate")
+    const t1 = { ...BASE_TASTE, feedback_history: [at("2026-02-01", "reject"), at("2026-01-01", "accept")] }
+    const t2 = { ...BASE_TASTE, feedback_history: [at("2026-01-01", "accept"), at("2026-02-01", "reject")] }
     expect(resolveThemes(file, t1)[0].status).toBe("retired")
     expect(resolveThemes(file, t2)[0].status).toBe("retired")
   })
   it("same-day decisions: the newer (lower log index) wins", () => {
-    const t = { ...FIXTURE_TASTE, feedback_history: [at("2026-01-01", "accept"), at("2026-01-01", "reject")] }
+    const t = { ...BASE_TASTE, feedback_history: [at("2026-01-01", "accept"), at("2026-01-01", "reject")] }
     expect(resolveThemes(file, t)[0].status).toBe("active")
   })
   it("entries name the theme by key and are found by label or alias", () => {

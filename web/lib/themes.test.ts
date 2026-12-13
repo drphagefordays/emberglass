@@ -21,9 +21,9 @@ const taste: TasteData = {
   email_threshold: 73,
   tier_base_scores: {},
   tag_weights: {
-    "climate-sf": tw("Climate SF", 1.6),
-    "space-opera": tw("Space Opera", 1.0),
-    "hard-sf": tw("Hard SF", 0.6),
+    "whimsical-folklore": tw("Dark Folklore", 1.6),
+    "dragons-mythic-beasts": tw("Dragons", 1.0),
+    "arcane-mystery": tw("Arcane Mystery", 0.6),
     "pirates": tw("Space pirates", 1.25),
   },
   award_boosts: {},
@@ -40,22 +40,22 @@ const b = (id: string, tags: string[], extra: Partial<BookRecord> = {}): BookRec
   ...extra,
 })
 const books: BookRecord[] = [
-  b("c1", ["climate-sf"], { theme_probs: { solarpunk: 0.9 } }),
-  b("c2", ["climate-sf"], { theme_probs: { solarpunk: 0.8, drowned: 0.7 } }),
-  b("c3", ["climate-sf"], { theme_probs: { drowned: 0.2 } }),
-  b("s1", ["space-opera", "pirates"]),
-  b("s2", ["space-opera"]),
-  b("s3", ["space-opera"]),
-  b("s4", ["space-opera"]),
-  b("h1", ["hard-sf"]),
+  b("c1", ["whimsical-folklore"], { theme_probs: { solarpunk: 0.9 } }),
+  b("c2", ["whimsical-folklore"], { theme_probs: { solarpunk: 0.8, drowned: 0.7 } }),
+  b("c3", ["whimsical-folklore"], { theme_probs: { drowned: 0.2 } }),
+  b("s1", ["dragons-mythic-beasts", "pirates"]),
+  b("s2", ["dragons-mythic-beasts"]),
+  b("s3", ["dragons-mythic-beasts"]),
+  b("s4", ["dragons-mythic-beasts"]),
+  b("h1", ["arcane-mystery"]),
 ]
 const themes: ThemesData = {
   schema_version: 2,
   updated_at: "",
   themes: [
-    { key: "solarpunk", label: "Solarpunk", parent: "climate-sf", status: "active", added: "2026-12-01" },
-    { key: "drowned", label: "Drowned worlds", parent: "climate-sf", status: "active", added: "2026-12-01" },
-    { key: "cand", label: "Cand", parent: "climate-sf", status: "candidate", added: "2026-12-01" },
+    { key: "solarpunk", label: "Solarpunk", parent: "whimsical-folklore", status: "active", added: "2026-12-01" },
+    { key: "drowned", label: "Drowned worlds", parent: "whimsical-folklore", status: "active", added: "2026-12-01" },
+    { key: "cand", label: "Cand", parent: "whimsical-folklore", status: "candidate", added: "2026-12-01" },
   ],
 }
 const m = buildModel({ books, authors: [], taste, awardBoostOf: boostOf, themes, today: "2026-12-12" })
@@ -65,7 +65,7 @@ describe("themeDistribution (F6 data)", () => {
 
   it("ranks parents by weight × support, children under their parent, candidates hidden", () => {
     // climate: w̄ = mean(1.6, 1.0, 0.6) = 1.067 → weight 1.6, support 3 → 4.8; space opera 1.0 × 4 = 4.0; hard 0.6 × 1.
-    expect(d.map((a) => a.key)).toEqual(["climate-sf", "space-opera", "hard-sf"])
+    expect(d.map((a) => a.key)).toEqual(["whimsical-folklore", "dragons-mythic-beasts", "arcane-mystery"])
     const climate = d[0]
     expect(climate.children.map((c) => c.key)).toEqual(["solarpunk", "drowned"])
     expect(climate.children[0]).toMatchObject({ kind: "child", feature: "theme", weight: 1.6, support: 2, rated: 0, frontier: true })
@@ -87,7 +87,7 @@ describe("themeDistribution (F6 data)", () => {
     const rated = books.map((x) => (x.id === "c1" ? { ...x, reading_status: "read" as const, rating: 5 } : x))
     const r = buildModel({ books: rated, authors: [], taste, awardBoostOf: boostOf, themes, today: "2026-12-12" })
     const dd = themeDistribution(r, r.themes!, 8, { taste })
-    const climate = dd.find((a) => a.key === "climate-sf")!
+    const climate = dd.find((a) => a.key === "whimsical-folklore")!
     const solar = climate.children.find((c) => c.key === "solarpunk")!
     expect(solar.rated).toBe(1)
     expect(solar.weight).toBeGreaterThan(climate.weight)
@@ -96,8 +96,8 @@ describe("themeDistribution (F6 data)", () => {
 
 describe("Theme Horizons & stretch nudges (plan J1/J2)", () => {
   const authors: Author[] = [
-    { id: "core-a", name: "Core Author", tier: "core", affinity: 5, tags: ["hard-sf"] },
-    { id: "core-b", name: "Other Core", tier: "core", affinity: 5, tags: ["space-opera"] },
+    { id: "core-a", name: "Core Author", tier: "core", affinity: 5, tags: ["arcane-mystery"] },
+    { id: "core-b", name: "Other Core", tier: "core", affinity: 5, tags: ["dragons-mythic-beasts"] },
   ]
   const testTaste: TasteData = {
     ...taste,
@@ -116,13 +116,13 @@ describe("Theme Horizons & stretch nudges (plan J1/J2)", () => {
     ...extra,
   })
   const pool: BookRecord[] = [
-    mk("read-1", "Core Author", ["hard-sf"], { author_id: "core-a", reading_status: "read", rating: 5 }),
-    mk("read-2", "Core Author", ["hard-sf"], { author_id: "core-a", reading_status: "read", rating: 4.5 }),
-    mk("high-core", "Core Author", ["hard-sf"], { author_id: "core-a" }),
-    mk("core-2", "Other Core", ["space-opera"], { author_id: "core-b" }),
+    mk("read-1", "Core Author", ["arcane-mystery"], { author_id: "core-a", reading_status: "read", rating: 5 }),
+    mk("read-2", "Core Author", ["arcane-mystery"], { author_id: "core-a", reading_status: "read", rating: 4.5 }),
+    mk("high-core", "Core Author", ["arcane-mystery"], { author_id: "core-a" }),
+    mk("core-2", "Other Core", ["dragons-mythic-beasts"], { author_id: "core-b" }),
     mk("bio-1", "Jeff VanderMeer", ["biopunk-ecology"]),
     mk("bio-2", "Sue Burke", ["biopunk-ecology"]),
-    mk("bio-3", "Sue Burke", ["biopunk-ecology", "climate-sf"]),
+    mk("bio-3", "Sue Burke", ["biopunk-ecology", "whimsical-folklore"]),
     mk("weird-1", "Vajra Chandrasekera", ["weird-slipstream"]),
     mk("liked-1", "Liked Person", ["weird-slipstream"], { user_signal: "liked" }),
   ]
@@ -134,7 +134,7 @@ describe("Theme Horizons & stretch nudges (plan J1/J2)", () => {
     const dynamic = buildDynamicThemes(testTaste, scored, authors)
     const kind = (k: string) => dynamic.find((t) => t.key === k)!.horizonKind
     expect(kind("biopunk-ecology")).toBe("frontier") // only untracked authors, nothing read
-    expect(kind("hard-sf")).not.toBe("frontier") // read, rated and tracked
+    expect(kind("arcane-mystery")).not.toBe("frontier") // read, rated and tracked
     const bio = dynamic.find((t) => t.key === "biopunk-ecology")!
     expect(bio.newAuthorCount).toBe(3)
   })
