@@ -2,8 +2,7 @@
 
 import { bookIsbns } from "@/lib/covers"
 import * as React from "react"
-import { Button } from "@ui-sdk/react/button"
-import { ShuffleIcon, ArrowRightIcon, KeyRoundIcon } from "lucide-react"
+import { ArrowRightIcon, KeyRoundIcon, ShuffleIcon } from "lucide-react"
 import type { ScoredBook, TasteData } from "@/lib/types"
 import type { Model } from "@/lib/model"
 import { isoWeek } from "@/lib/similarity"
@@ -18,7 +17,6 @@ const SKIP_KEY = "emberglass_wildcard_v1"
 
 interface WildcardCardProps {
   books: ScoredBook[]
-  /** The preference model (buildModel), built over the same books. */
   model: Model
   taste: TasteData
   todayIso: string | null
@@ -58,9 +56,9 @@ function saveWeek(state: WeekState) {
 }
 
 /**
- * The Unopened Parcel (Weekly Curio):
- * Arrives bound in twine and crimson wax showing three archival clues and
- * predicted fit before you break the seal to unveil the cover & title.
+ * Weekly Unopened Parcel (Blind-Date Curio):
+ * Arrives bound in twine and crimson wax showing archival clues before you
+ * crack the seal to unveil the cover and title.
  */
 export function WildcardCard({ books, model, taste, todayIso, onOpen }: WildcardCardProps) {
   const week = todayIso ? isoWeek(todayIso) : null
@@ -126,24 +124,21 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
     setBreaking(false)
   }
 
-  // Three terse archival blind-date clues shown while the parcel is still sealed
   const clues: string[] = []
   if (book.imprint) clues.push(`Imprint: ${book.imprint}`)
   if (book.pages) clues.push(`Length: ${book.pages} pages`)
-  if (book.release_date) clues.push(`Arrival: ${book.release_date}`)
+  if (book.release_date) clues.push(`Release: ${book.release_date}`)
   if (clues.length < 3 && book.status) clues.push(`Status: ${book.status}`)
 
   return (
     <section
       aria-labelledby="wildcard-heading"
-      className="wildcard hull relative overflow-hidden rounded-md border p-4"
+      className="relative overflow-hidden rounded-lg border border-[#b69872]/28 bg-gradient-to-br from-[#161211] via-[#100d0e] to-[#0b090a] p-6 shadow-2xl"
       style={{ "--genre": style.hex } as React.CSSProperties}
     >
-      <div key={book.id} aria-hidden="true" className="wildcard-comet" />
-
       {!unsealed ? (
-        <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="neuro-socket relative flex h-24 w-32 shrink-0 items-center justify-center overflow-hidden rounded">
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
+          <div className="neuro-socket relative flex h-28 w-36 shrink-0 items-center justify-center overflow-hidden rounded border border-[#b69872]/25">
             <SpriteAnimation
               src={spritePath("sealed-parcel.webp")}
               alt="Wax-sealed archival parcel"
@@ -155,8 +150,8 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
               className="h-full w-full"
             />
           </div>
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -167,7 +162,7 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
                 />
                 <h3
                   id="wildcard-heading"
-                  className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#cf7b34]"
+                  className="font-mono text-[10.5px] tracking-[0.18em] text-[#d8863c] uppercase"
                 >
                   Unopened Parcel · Week {week.slice(-2)}
                 </h3>
@@ -178,15 +173,15 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
               </span>
             </div>
 
-            <p className="font-display text-base italic text-[#ece3d4]">
-              A volume from outside your usual shelves, bound in twine &amp; crimson wax.
+            <p className="font-display text-xl italic text-[#f1e7d5]">
+              A surprise volume from outside your usual shelves, bound in twine &amp; crimson wax.
             </p>
 
             <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-[#c7bba6]">
               {pick.outside.slice(0, 2).map((t) => (
                 <span
                   key={t}
-                  className="inline-flex items-center gap-1 rounded border border-[#c49e6c]/25 bg-[#121311] px-2 py-0.5"
+                  className="inline-flex items-center gap-1.5 rounded border border-[#c49e6c]/25 bg-[#0e0c0d] px-2.5 py-0.5"
                 >
                   <span className="size-1.5 rounded-full" style={{ backgroundColor: getSubgenreStyle(t).hex }} />
                   {taste.tag_weights[t]?.label ?? t}
@@ -195,32 +190,36 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
               {clues.slice(0, 2).map((c) => (
                 <span
                   key={c}
-                  className="rounded border border-[#c49e6c]/18 bg-[#121311] px-2 py-0.5 text-[#a99e8c]"
+                  className="rounded border border-[#c49e6c]/18 bg-[#0e0c0d] px-2.5 py-0.5 text-[#a99e8c]"
                 >
                   {c}
                 </span>
               ))}
             </div>
 
-            <div className="mt-1 flex flex-wrap gap-2">
-              <Button
-                data-variant="solid"
-                className="h-7 gap-1.5 px-3 text-[11px]"
+            <div className="mt-1.5 flex flex-wrap gap-2">
+              <button
+                type="button"
                 disabled={breaking}
                 onClick={handleUnseal}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b83240]/75 bg-gradient-to-b from-[#8c1d28] to-[#5e1119] px-3.5 py-1.5 font-mono text-[10.5px] font-semibold tracking-wider text-[#f8eae4] uppercase transition-colors hover:from-[#a02330] disabled:opacity-60"
               >
-                <KeyRoundIcon className="size-3" />
-                <span>{breaking ? "Breaking Seal..." : "Break Seal"}</span>
-              </Button>
-              <Button data-variant="ghost" className="h-7 gap-1 px-2 text-xs text-[#9e9381]" onClick={skip}>
+                <KeyRoundIcon className="size-3.5" />
+                <span>{breaking ? "Breaking Seal..." : "Break Crimson Seal"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={skip}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b69872]/25 bg-[#120f10] px-3 py-1.5 font-mono text-[10.5px] tracking-wider text-[#a69b89] uppercase transition-colors hover:text-[#f3e8d6]"
+              >
                 <ShuffleIcon className="size-3.5" />
-                <span>Another Parcel</span>
-              </Button>
+                <span>Draw Another</span>
+              </button>
             </div>
           </div>
         </div>
       ) : (
-        <div className="relative flex gap-4">
+        <div className="relative flex flex-col gap-5 sm:flex-row">
           <div className="shrink-0">
             <BookCover
               bookId={book.id}
@@ -236,23 +235,23 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
             />
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3
                 id="wildcard-heading"
-                className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#cf7b34]"
+                className="font-mono text-[10.5px] tracking-[0.18em] text-[#d8863c] uppercase"
               >
-                Unsealed Curio · Week {week.slice(-2)}
+                Unsealed Parcel · Week {week.slice(-2)}
               </h3>
               <span className="font-mono text-[10.5px] text-[#a99e8c]">
-                fit {pick.alignment >= 0 ? "+" : ""}
+                {formatPrediction(book.prediction)} · fit {pick.alignment >= 0 ? "+" : ""}
                 {pick.alignment.toFixed(2)}
               </span>
             </div>
-            <p className="font-display truncate text-base font-semibold text-[#f3e8d6]">{book.title}</p>
-            <p className="-mt-1 truncate text-xs text-[#a99e8c]">{book.author}</p>
+            <p className="font-display text-2xl font-semibold text-[#f3e8d6]">{book.title}</p>
+            <p className="-mt-1 text-xs text-[#a99e8c]">{book.author}</p>
             {pick.outside.length > 0 && (
               <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#b4a792]">
-                <span>Beyond your shelves:</span>
+                <span>Beyond your usual genres:</span>
                 {pick.outside.slice(0, 2).map((t) => (
                   <span key={t} className="inline-flex items-center gap-1 font-mono">
                     <span className="size-1.5 rounded-full" style={{ backgroundColor: getSubgenreStyle(t).hex }} />
@@ -262,19 +261,25 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
               </p>
             )}
             {pick.reasons.length > 0 && (
-              <p className="font-mono text-[10.5px] text-[#d8a75c]">
-                {pick.reasons.join(" · ")}
-              </p>
+              <p className="font-mono text-[10.5px] text-[#cfa15a]">{pick.reasons.join(" · ")}</p>
             )}
-            <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
-              <Button data-variant="outline" className="h-7 gap-1 px-2.5 text-xs" onClick={() => onOpen(book)}>
-                <span>Open Case File</span>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => onOpen(book)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#cfa15a]/55 bg-[#251a12] px-3.5 py-1.5 font-mono text-[10.5px] tracking-wider text-[#f3e8d6] uppercase transition-colors hover:border-[#d8863c]"
+              >
+                <span>Open Two-Page Spread</span>
                 <ArrowRightIcon className="size-3.5" />
-              </Button>
-              <Button data-variant="ghost" className="h-7 gap-1 px-2 text-xs text-[#9e9381]" onClick={skip}>
+              </button>
+              <button
+                type="button"
+                onClick={skip}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b69872]/22 px-3 py-1.5 font-mono text-[10.5px] tracking-wider text-[#9e9381] uppercase transition-colors hover:text-[#f3e8d6]"
+              >
                 <ShuffleIcon className="size-3.5" />
-                <span>Another</span>
-              </Button>
+                <span>Another Parcel</span>
+              </button>
             </div>
           </div>
         </div>

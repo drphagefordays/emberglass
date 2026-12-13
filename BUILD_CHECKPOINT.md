@@ -13,6 +13,6 @@
 - [x] **Phase 2**: Delete `sanctum-audio.ts`, upgrade `tonal-profile.ts` (4-point compass, 4 Great Houses, Related Leads), strip Perihelion CSS from `globals.css`, author complete `emberglass.css`. (`tsc --noEmit` clean, `ZERO_AUDIO_VERIFIED`.)
 - [x] **Phase 3**: Build `iron-bookmark-rail.tsx`, `guild-coin.tsx`, `house-alcoves-gallery.tsx` (Fluid Releases/Genre/Author/Wall grouping + Face-Out/Leather Spines, zero cheesy Great Houses), upgrade `scrying-loupe.tsx`. (`typecheck` + `eslint` clean.)
 - [x] **Phase 4**: Build `two-page-spread.tsx` (3D hinged two-page 221B grimoire spread with 4-point compass, series chain, animated wax signet, flipping bronze coin, marginalia, related leads). (`typecheck` + `eslint` clean.)
-- [ ] **Phase 5**: Build `runic-astrolabe.tsx`, `correspondence-table.tsx`, and restyle audio-free `wildcard-card.tsx`.
+- [x] **Phase 5**: Build `runic-astrolabe.tsx` (dynamic catalog-driven brass sectors, miniature framed portraits, silver-crimson runic bonds), `correspondence-table.tsx` (unfurling wax-sealed letter duels + live 12-genre posterior), and restyle audio-free `wildcard-card.tsx`. (`typecheck` + `eslint` clean.)
 - [ ] **Phase 6**: Build `archive-ledger.tsx`, upgrade `author-onboarding.tsx`, restyle `command-palette.tsx` & `launch-sequence.tsx`, build `emberglass-sanctum.tsx`, wire `web/app/page.tsx`.
 - [ ] **Phase 7**: Final boundary audit, zero-audio audit, full pytest + typecheck + eslint + static build verification, dev server check, and `walkthrough.md`.
