@@ -17,7 +17,7 @@
 import type { Author, BookRecord, TasteData } from "./types"
 import type { FollowState } from "./follows"
 import type { SavedCrucibleBrew } from "./local-memory"
-import { AUTHOR_GOAL_MIN } from "./expansion"
+import { AUTHOR_GOAL_MIN, computeAuthorEngagement } from "./expansion"
 
 export const PROGRESSION_SCALE_VERSION = 2
 
@@ -445,6 +445,15 @@ export function computeEmberglassProgression(input: {
     followedAuthorsCount + Object.keys(input.follows?.series ?? {}).length
   const followPoints = Math.min(followedTotal, 40) * 2 + Math.max(0, followedTotal - 40)
 
+  const engagementByAuthor = computeAuthorEngagement(activeAuthors, input.books, input.marginalia)
+  let engagedAuthorsCount = 0
+  let devotedAuthorsCount = 0
+  for (const st of engagementByAuthor.values()) {
+    if (st.engaged) engagedAuthorsCount++
+    if (st.devoted) devotedAuthorsCount++
+  }
+  const authorDepthPoints = engagedAuthorsCount * 10 + devotedAuthorsCount * 25
+
   // 6 Original Ex Libris Wax Crests + 6 Progressive Sanctum Accolades
   const crests: CrestCommendation[] = [
     {
@@ -555,6 +564,24 @@ export function computeEmberglassProgression(input: {
       unlocked: masteredHouses >= 3,
       tier: "master",
     },
+    {
+      id: "crest-engaged-voices-5",
+      patchId: "patch-5",
+      label: "Five Voices Read",
+      criteria: "Read, rate, or seal volumes across 5+ different authors",
+      bonusPoints: 45,
+      unlocked: engagedAuthorsCount >= 5,
+      tier: "veteran",
+    },
+    {
+      id: "crest-patron-authors-3",
+      patchId: "patch-1",
+      label: "Patron of Authors",
+      criteria: "Finish or highly rate 2+ volumes each from 3+ authors",
+      bonusPoints: 90,
+      unlocked: devotedAuthorsCount >= 3,
+      tier: "master",
+    },
   ]
 
   // Endless Sanctum Milestones so veteran archivists always have new goals ahead
@@ -656,6 +683,16 @@ export function computeEmberglassProgression(input: {
       hint: rosterGoalMet
         ? "+4/+3/+2 ER per author · +25 ER 20-author goal earned"
         : `+4 ER per author · +25 ER bonus at ${AUTHOR_GOAL_MIN} authors`,
+    },
+    {
+      id: "author-depth",
+      label: "Author Engagement & Patronage",
+      count: engagedAuthorsCount,
+      points: authorDepthPoints,
+      hint:
+        devotedAuthorsCount > 0
+          ? `+10 ER per engaged author · +25 ER each for ${devotedAuthorsCount} devoted (2+ volumes)`
+          : "+10 ER per author whose volumes you read/save · +25 ER at 2+ volumes",
     },
     {
       id: "houses",

@@ -52,6 +52,8 @@ import {
   pruneUntouchedLiveBooks,
 } from "@/lib/live-catalog"
 import {
+  type BookAuthorEngagementReason,
+  expandAuthorFromBook,
   pickExpansionTargetTags,
   seedTasteFromRoster,
   suggestExpansionAuthors,
@@ -960,6 +962,77 @@ export function EmberglassSanctum({
     [ratePromptBookId, scoredBooks]
   )
 
+  /**
+   * Automatically inscribe or promote an author whenever a reader elects a
+   * volume to read (Want, Reading, Read, Wax Seal/Save, Crucible Discovery, or
+   * Rate >= 3.5★). Respects explicit Muted authors and quietly fetches extra
+   * titles in the background for brand-new voices.
+   */
+  const maybeExpandAuthorForBook = React.useCallback(
+    (
+      book: BookRecord,
+      reason: BookAuthorEngagementReason,
+      opts?: { rating?: number; baseState?: SignalState }
+    ): { action: "none" | "added" | "promoted"; authorName?: string; tier?: AuthorTier } => {
+      const base = opts?.baseState ?? latestStateRef.current
+      const res = expandAuthorFromBook(base, {
+        book,
+        reason,
+        todayIso: effectiveToday,
+        catalogAuthors: initialAuthors.authors,
+        rating: opts?.rating,
+      })
+      if (res.action === "none" || !res.author) {
+        return { action: "none" }
+      }
+      const author = res.author
+      if (res.action === "added") {
+        const nextFollows = followAuthor(
+          followsRef.current,
+          author.id,
+          res.state.booksData.books,
+          effectiveToday,
+          res.state.authorsData.authors
+        )
+        followsRef.current = nextFollows
+        setFollows(nextFollows)
+        saveFollows(PROFILE_ID, nextFollows)
+      }
+      persistState(res.state)
+
+      if (res.action === "added") {
+        const knownTags = Object.keys(res.state.tasteData.tag_weights ?? {})
+        void fetchBooksForAuthor(author.name, {
+          knownTagKeys: knownTags,
+          authorId: author.id,
+          aliases: author.aliases,
+          tier: author.tier,
+          fallbackTags: author.tags,
+          maxBooks: 3,
+          todayIso: effectiveToday,
+          language: preferredLanguageRef.current,
+        }).then((fetched) => {
+          const latest = latestStateRef.current
+          const { books: merged, addedCount } = mergeFetchedBooks(latest.booksData.books, fetched)
+          if (addedCount > 0) {
+            const snap = snapshotFor(merged, followsRef.current, latest.authorsData.authors)
+            const syncedFollows = { ...followsRef.current, ...snap }
+            followsRef.current = syncedFollows
+            setFollows(syncedFollows)
+            saveFollows(PROFILE_ID, syncedFollows)
+            persistState({
+              ...latest,
+              booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
+            })
+          }
+        })
+      }
+
+      return { action: res.action, authorName: author.name, tier: author.tier }
+    },
+    [effectiveToday, initialAuthors.authors, persistState]
+  )
+
   // Signal & Ritual Handlers
   const handleToggleSeal = React.useCallback(
     (bookId: string) => {
@@ -970,14 +1043,19 @@ export function EmberglassSanctum({
       if (!res.entry) return
       persistState(res.state)
       if (turningOn) {
+        const exp = maybeExpandAuthorForBook(target, "save", { baseState: res.state })
         setWyrmStirKey((k) => k + 1)
         setBurstKey((k) => k + 1)
-        showNotice(`Saved "${target.title}" to your reading list`)
+        showNotice(
+          exp.action === "added" && exp.authorName
+            ? `Saved "${target.title}" · Inscribed ${exp.authorName} to Watchlist`
+            : `Saved "${target.title}" to your reading list`
+        )
       } else {
         showNotice(`Removed "${target.title}" from Saved`)
       }
     },
-    [booksData.books, currentSignalState, effectiveToday, persistState, showNotice]
+    [booksData.books, currentSignalState, effectiveToday, maybeExpandAuthorForBook, persistState, showNotice]
   )
 
   const handleChangeStatus = React.useCallback(
@@ -1010,13 +1088,28 @@ export function EmberglassSanctum({
             : b
         ),
       }
-      persistState({ authorsData, booksData: nextBooks, tasteData })
-      showNotice(nextStatus ? `"${target.title}" → ${nextStatus}` : `Cleared reading status on "${target.title}"`)
+      const nextState = { authorsData, booksData: nextBooks, tasteData }
+      persistState(nextState)
+      const exp =
+        nextStatus === "want" || nextStatus === "reading" || nextStatus === "read"
+          ? maybeExpandAuthorForBook(target, nextStatus, { baseState: nextState })
+          : { action: "none" as const }
+      const suffix =
+        exp.action === "added" && exp.authorName
+          ? ` · Inscribed ${exp.authorName} to ${exp.tier === "core" ? "Core" : "Watchlist"}`
+          : exp.action === "promoted" && exp.authorName
+            ? ` · Promoted ${exp.authorName} to Core Authors`
+            : ""
+      showNotice(
+        nextStatus
+          ? `"${target.title}" → ${nextStatus}${suffix}`
+          : `Cleared reading status on "${target.title}"`
+      )
       if (nextStatus === "read" && !target.rating) {
         setRatePromptBookId(bookId)
       }
     },
-    [authorsData, booksData, tasteData, currentSignalState, effectiveToday, persistState, showNotice]
+    [authorsData, booksData, tasteData, currentSignalState, effectiveToday, maybeExpandAuthorForBook, persistState, showNotice]
   )
 
   const handleRate = React.useCallback(
@@ -1025,11 +1118,25 @@ export function EmberglassSanctum({
       const res = recordRating(currentSignalState(), { bookId, rating }, effectiveToday)
       if (!res.entry) return
       persistState(res.state)
+      const exp =
+        target && rating >= 3.5
+          ? maybeExpandAuthorForBook(target, "rate", { rating, baseState: res.state })
+          : { action: "none" as const }
       if (target) {
-        showNotice(rating > 0 ? `Rated "${target.title}" ${rating}★` : `Cleared rating for "${target.title}"`)
+        const suffix =
+          exp.action === "added" && exp.authorName
+            ? ` · Inscribed ${exp.authorName} (${exp.tier === "core" ? "Core" : "Watchlist"})`
+            : exp.action === "promoted" && exp.authorName
+              ? ` · Promoted ${exp.authorName} to Core`
+              : ""
+        showNotice(
+          rating > 0
+            ? `Rated "${target.title}" ${rating}★${suffix}`
+            : `Cleared rating for "${target.title}"`
+        )
       }
     },
-    [booksData.books, currentSignalState, effectiveToday, persistState, showNotice]
+    [booksData.books, currentSignalState, effectiveToday, maybeExpandAuthorForBook, persistState, showNotice]
   )
 
   const handleRecordMatchup = React.useCallback(
@@ -1774,17 +1881,23 @@ export function EmberglassSanctum({
       const latest = latestStateRef.current
       const { books: merged, addedCount } = mergeFetchedBooks(latest.booksData.books, [rec])
       if (addedCount > 0) {
-        persistState({
+        const nextState: SignalState = {
           ...latest,
           booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
-        })
+        }
+        persistState(nextState)
+        const exp = maybeExpandAuthorForBook(rec, "discover", { baseState: nextState })
         setBurstKey((k) => k + 1)
-        showNotice(`Added "${rec.title}" to your library`)
+        showNotice(
+          exp.action === "added" && exp.authorName
+            ? `Added "${rec.title}" · Inscribed ${exp.authorName} to Watchlist`
+            : `Added "${rec.title}" to your library`
+        )
       } else {
         showNotice(`"${rec.title}" is already in your library`)
       }
     },
-    [persistState, showNotice]
+    [maybeExpandAuthorForBook, persistState, showNotice]
   )
 
   const handleSaveCustomBrew = React.useCallback(

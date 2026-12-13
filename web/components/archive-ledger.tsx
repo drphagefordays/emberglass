@@ -38,7 +38,12 @@ import {
   XIcon,
 } from "lucide-react"
 import type { Author, AuthorTier, ReadingStatus, ScoredBook, TasteData } from "@/lib/types"
-import type { AuthorExpansionSuggestion } from "@/lib/expansion"
+import {
+  AUTHOR_GOAL_MIN,
+  type AuthorExpansionSuggestion,
+  bookEngagementPrompt,
+  computeAuthorEngagement,
+} from "@/lib/expansion"
 import { type FollowState, sameAuthor } from "@/lib/follows"
 import { AWARD_CATALOG, awardInfo, honorStageLabel, sortHonors } from "@/lib/honors"
 import { EX_LIBRIS_CRESTS } from "@/lib/assets"
@@ -154,7 +159,7 @@ export function ArchiveLedger({
   onExportArchive,
 }: ArchiveLedgerProps) {
   const [tab, setTab] = React.useState<LedgerTab>("authors")
-  const [tierFilter, setTierFilter] = React.useState<"all" | AuthorTier>("all")
+  const [tierFilter, setTierFilter] = React.useState<"all" | "engaged" | AuthorTier>("all")
   const [queueFilter, setQueueFilter] = React.useState<QueueFilter>("active")
   const [authorQuery, setAuthorQuery] = React.useState("")
   const [authorTier, setAuthorTier] = React.useState<AuthorTier>("core")
@@ -237,24 +242,57 @@ export function ArchiveLedger({
 
   const knownTagKeys = React.useMemo(() => Object.keys(taste.tag_weights ?? {}), [taste.tag_weights])
 
-  const bookCountByAuthor = React.useMemo(() => {
-    const counts = new Map<string, number>()
-    for (const a of authors) {
-      let n = 0
-      for (const b of books) {
-        if (b.author_id === a.id || sameAuthor(b.author, a, authors)) n++
-      }
-      counts.set(a.id, n)
+  const engagementByAuthor = React.useMemo(
+    () => computeAuthorEngagement(authors, books, marginalia),
+    [authors, books, marginalia]
+  )
+
+  const rosterEngagementSummary = React.useMemo(() => {
+    const active = authors.filter((a) => a.tier !== "muted")
+    let engaged = 0
+    let devoted = 0
+    for (const a of active) {
+      const st = engagementByAuthor.get(a.id)
+      if (st?.engaged) engaged++
+      if (st?.devoted) devoted++
     }
-    return counts
-  }, [authors, books])
+    const nextGoal =
+      active.length < AUTHOR_GOAL_MIN
+        ? AUTHOR_GOAL_MIN
+        : active.length < 40
+          ? 40
+          : Math.floor((active.length - 50) / 25) * 25 + 75
+    return { activeCount: active.length, engaged, devoted, nextGoal }
+  }, [authors, engagementByAuthor])
 
   const filteredAuthors = React.useMemo(() => {
     const order: Record<string, number> = { core: 0, watchlist: 1, muted: 2 }
+    const bondOrder: Record<string, number> = {
+      patron: 0,
+      devoted: 1,
+      explored: 2,
+      queued: 3,
+      unexplored: 4,
+    }
     return authors
-      .filter((a) => tierFilter === "all" || a.tier === tierFilter)
-      .sort((a, b) => (order[a.tier] ?? 9) - (order[b.tier] ?? 9) || a.name.localeCompare(b.name))
-  }, [authors, tierFilter])
+      .filter((a) => {
+        if (tierFilter === "all") return true
+        if (tierFilter === "engaged") return a.tier !== "muted" && Boolean(engagementByAuthor.get(a.id)?.engaged)
+        return a.tier === tierFilter
+      })
+      .sort((a, b) => {
+        if (tierFilter === "engaged") {
+          const ea = engagementByAuthor.get(a.id)
+          const eb = engagementByAuthor.get(b.id)
+          return (
+            (bondOrder[ea?.bond ?? "unexplored"] ?? 9) - (bondOrder[eb?.bond ?? "unexplored"] ?? 9) ||
+            (eb?.readCount ?? 0) - (ea?.readCount ?? 0) ||
+            a.name.localeCompare(b.name)
+          )
+        }
+        return (order[a.tier] ?? 9) - (order[b.tier] ?? 9) || a.name.localeCompare(b.name)
+      })
+  }, [authors, tierFilter, engagementByAuthor])
 
   const pickLiveHit = (hit: LiveAuthorHit) => {
     const tags = mapSubjectsToTags(hit.subjects, knownTagKeys)
@@ -410,6 +448,7 @@ export function ArchiveLedger({
               {queueBooks.map((book) => {
                 const sealed = book.user_signal === "liked"
                 const note = marginalia[book.id] ?? book.user_note
+                const chip = bookEngagementPrompt(book, marginalia[book.id], "ER")
                 return (
                   <div
                     key={book.id}
@@ -431,7 +470,7 @@ export function ArchiveLedger({
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-baseline gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <h3 className="font-display truncate text-xl font-semibold text-[#f3e8d6] group-hover:text-[#e8be7d]">
                             {book.title}
                           </h3>
@@ -441,6 +480,15 @@ export function ArchiveLedger({
                           {book.rating ? (
                             <span className="font-mono text-[10px] text-[#f0c784]">· Rated {book.rating}★</span>
                           ) : null}
+                          <span
+                            className={`rounded border px-1.5 py-0.5 font-mono text-[9px] uppercase ${
+                              chip.kind === "complete"
+                                ? "border-[#5d8c68]/55 bg-[#122016] text-[#9be2aa]"
+                                : "border-[#cfa15a]/40 bg-[#201710] text-[#f0c784]"
+                            }`}
+                          >
+                            {chip.label}
+                          </span>
                         </div>
                         <p className="text-xs text-[#a59a88]">
                           {book.author}
@@ -750,12 +798,29 @@ export function ArchiveLedger({
             )}
           </div>
 
+          {/* Roster Engagement Summary Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#cfa15a]/30 bg-[#15100f] px-4 py-3">
+            <div className="min-w-0">
+              <div className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[#f0c784] uppercase">
+                {rosterEngagementSummary.engaged} Engaged Voices · {rosterEngagementSummary.devoted} Devoted Patronage
+              </div>
+              <p className="mt-0.5 text-xs text-[#a69b89]">
+                Electing any new author&apos;s volume to read or seal automatically inscribes them here (+10 ER per
+                engaged author, +25 ER at 2+ volumes).
+              </p>
+            </div>
+            <span className="shrink-0 rounded border border-[#cfa15a]/40 bg-[#211711] px-2.5 py-1 font-mono text-[10px] text-[#f3d49c]">
+              {rosterEngagementSummary.activeCount}/{rosterEngagementSummary.nextGoal} next circle milestone
+            </span>
+          </div>
+
           {/* Tier Filter Pills for Flexible Roster Refinement */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
                   { id: "all", label: `All (${authors.length})` },
+                  { id: "engaged", label: `Engaged (${rosterEngagementSummary.engaged})` },
                   { id: "core", label: `Core (${authors.filter((a) => a.tier === "core").length})` },
                   { id: "watchlist", label: `Watchlist (${authors.filter((a) => a.tier === "watchlist").length})` },
                   { id: "muted", label: `Muted (${authors.filter((a) => a.tier === "muted").length})` },
@@ -780,7 +845,24 @@ export function ArchiveLedger({
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {filteredAuthors.map((a) => {
               const followed = Boolean(follows.authors[a.id])
-              const count = bookCountByAuthor.get(a.id) ?? 0
+              const stats = engagementByAuthor.get(a.id)
+              const count = stats?.totalBooks ?? 0
+              const engageBits: string[] = []
+              if (stats?.readCount) engageBits.push(`${stats.readCount} read`)
+              if (stats?.readingCount) engageBits.push(`${stats.readingCount} reading`)
+              if (stats?.queuedCount) engageBits.push(`${stats.queuedCount} saved`)
+              if (stats?.avgRating) engageBits.push(`${stats.avgRating.toFixed(1)}★ avg`)
+              if (stats?.reviewCount) engageBits.push(`${stats.reviewCount} notes`)
+              const bondTone =
+                stats?.bond === "patron"
+                  ? "border-[#f0c784]/60 bg-[#2b1e11] text-[#f6d08a]"
+                  : stats?.bond === "devoted"
+                    ? "border-[#5d8c68]/60 bg-[#122016] text-[#9be2aa]"
+                    : stats?.bond === "explored"
+                      ? "border-[#cfa15a]/50 bg-[#221810] text-[#f0c784]"
+                      : stats?.bond === "queued"
+                        ? "border-[#b83240]/50 bg-[#261115] text-[#f2c4c9]"
+                        : ""
               return (
                 <div
                   key={a.id}
@@ -789,10 +871,23 @@ export function ArchiveLedger({
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <h3 className="font-display truncate text-xl font-semibold text-[#f3e8d6]">{a.name}</h3>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <h3 className="font-display truncate text-xl font-semibold text-[#f3e8d6]">{a.name}</h3>
+                          {stats && stats.bond !== "unexplored" && (
+                            <span
+                              className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[8.5px] font-semibold uppercase ${bondTone}`}
+                            >
+                              {stats.bondLabel}
+                            </span>
+                          )}
+                        </div>
                         <p className="font-mono text-[10px] text-[#8d8374]">
                           {count} {count === 1 ? "volume" : "volumes"} on shelf
-                          {a.notable_works?.[0] ? ` · ${a.notable_works[0]}` : ""}
+                          {engageBits.length > 0
+                            ? ` · ${engageBits.join(" · ")}`
+                            : a.notable_works?.[0]
+                              ? ` · ${a.notable_works[0]}`
+                              : ""}
                         </p>
                       </div>
                       <span

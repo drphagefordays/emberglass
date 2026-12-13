@@ -143,13 +143,14 @@ describe("Emberglass expansive Ember Renown engine (v2)", () => {
     // Marginalia: 2*30 + 1*20 = 80
     // Ratings: 2*20 = 40
     // Authors: 20*4 + 25 = 105
+    // Author Engagement: 1 engaged (+10) + 1 devoted (+25) = 35
     // Houses: 3*15 = 45
     // Duels: 2*8 = 16
     // Brews: 1*20 = 20
     // Follows: 3*2 = 6
     // Crests: patch-1(25)+patch-2(25)+patch-3(25)+patch-4(25)+patch-5(30)+patch-6(35)+circle-20(40) = 205
-    // Total = 595 ER -> Rank 3 (Lantern Keeper, >= 400, < 750)
-    expect(summary.points).toBe(595)
+    // Total = 630 ER -> Rank 3 (Lantern Keeper, >= 400, < 750)
+    expect(summary.points).toBe(630)
     expect(summary.rank.id).toBe("lantern-keeper")
     expect(summary.nextRank.id).toBe("marginalia-scribe")
   })
@@ -217,7 +218,7 @@ describe("Emberglass expansive Ember Renown engine (v2)", () => {
       updated_at: "2026-12-13T10:00:00.000Z",
     })!
     expect(mergeProgressionRecords(synced, legacyV1)!.scale_version).toBe(PROGRESSION_SCALE_VERSION)
-    expect(mergeProgressionRecords(synced, legacyV1)!.points).toBe(213)
+    expect(mergeProgressionRecords(synced, legacyV1)!.points).toBe(223)
 
     const remoteV2 = normalizeProgressionRecord({
       scale_version: PROGRESSION_SCALE_VERSION,

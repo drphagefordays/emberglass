@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest"
 import fs from "node:fs"
 import path from "node:path"
-import type { Author, TasteData } from "./types"
+import type { Author, BookRecord, TasteData } from "./types"
 import { buildModel } from "./model"
 import {
   AUTHOR_GOAL_MIN,
+  bookEngagementPrompt,
+  computeAuthorEngagement,
+  expandAuthorFromBook,
   pickExpansionTargetTags,
   seedTasteFromRoster,
   suggestExpansionAuthors,
@@ -95,5 +98,107 @@ describe("expansion engine & roster prior seeding", () => {
     const bridge = suggestions.find((s) => s.id === "bridge-one")!
     expect(bridge.kind).toBe("bridge")
     expect(bridge.reason).toContain("Anchor Alpha")
+  })
+
+  it("expandAuthorFromBook inscribes new authors on book election, promotes watchlist->core on 2nd read or 4.5★, and respects muted authors", () => {
+    const taste = readTaste()
+    const baseState = {
+      authorsData: {
+        schema_version: 1,
+        updated_at: "2026-12-13T00:00:00.000Z",
+        authors: [
+          { id: "muted-author", name: "Muted Writer", tier: "muted" as const, affinity: 1, tags: [] },
+        ],
+      },
+      booksData: {
+        schema_version: 1,
+        updated_at: "2026-12-13T00:00:00.000Z",
+        books: [] as BookRecord[],
+      },
+      tasteData: taste,
+    }
+
+    const book1: BookRecord = {
+      id: "new-book-1",
+      title: "The Lantern Vault",
+      author: "Katherine Addison",
+      author_id: "katherine-addison",
+      release_date: "2026-06-01",
+      tags: [Object.keys(taste.tag_weights)[0]],
+      reading_status: "read",
+    }
+    const r1 = expandAuthorFromBook(
+      { ...baseState, booksData: { ...baseState.booksData, books: [book1] } },
+      { book: book1, reason: "read", todayIso: "2026-12-13" }
+    )
+    expect(r1.action).toBe("added")
+    expect(r1.author?.tier).toBe("watchlist")
+
+    // Finishing a 2nd volume promotes Watchlist -> Core automatically
+    const book2: BookRecord = {
+      id: "new-book-2",
+      title: "The Brass Tower",
+      author: "Katherine Addison",
+      author_id: "katherine-addison",
+      release_date: "2026-10-01",
+      tags: [Object.keys(taste.tag_weights)[0]],
+      reading_status: "read",
+    }
+    const r2 = expandAuthorFromBook(
+      { ...r1.state, booksData: { ...r1.state.booksData, books: [book1, book2] } },
+      { book: book2, reason: "read", todayIso: "2026-12-13" }
+    )
+    expect(r2.action).toBe("promoted")
+    expect(r2.author?.tier).toBe("core")
+
+    // Explicitly muted author stays muted
+    const mutedBook: BookRecord = {
+      id: "muted-book",
+      title: "Ashen Veil",
+      author: "Muted Writer",
+      author_id: "muted-author",
+      release_date: "2026-01-01",
+      tags: [],
+    }
+    const rMuted = expandAuthorFromBook(r2.state, {
+      book: mutedBook,
+      reason: "save",
+      todayIso: "2026-12-13",
+    })
+    expect(rMuted.action).toBe("none")
+    expect(rMuted.state.authorsData.authors.find((a) => a.id === "muted-author")?.tier).toBe("muted")
+  })
+
+  it("computeAuthorEngagement and bookEngagementPrompt surface gothic bond depth and ER prompts", () => {
+    const authors: Author[] = [{ id: "a1", name: "Robin Hobb", tier: "core", affinity: 5, tags: [] }]
+    const books: BookRecord[] = [
+      {
+        id: "b1",
+        title: "Assassin's Apprentice",
+        author: "Robin Hobb",
+        author_id: "a1",
+        release_date: "1995-05-01",
+        tags: [],
+        reading_status: "read",
+        rating: 5,
+      },
+      {
+        id: "b2",
+        title: "Royal Assassin",
+        author: "Robin Hobb",
+        author_id: "a1",
+        release_date: "1996-05-01",
+        tags: [],
+        reading_status: "read",
+        rating: 5,
+      },
+    ]
+    const map = computeAuthorEngagement(authors, books, {
+      b1: "Heartbreaking, luminous character craft from the very first chapter.",
+    })
+    expect(map.get("a1")?.bond).toBe("patron")
+    expect(map.get("a1")?.reviewCount).toBe(1)
+    expect(bookEngagementPrompt(books[0], "Heartbreaking, luminous character craft from the very first chapter.", "ER").label).toBe("Illuminated")
+    expect(bookEngagementPrompt(books[1], undefined, "ER").label).toBe("Review (+30 ER)")
   })
 })
