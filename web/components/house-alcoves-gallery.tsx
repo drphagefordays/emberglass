@@ -20,7 +20,7 @@ import type { AuthorResolver, FollowState } from "@/lib/follows"
 import { isFollowed } from "@/lib/follows"
 import { formatPrediction } from "@/lib/scoring"
 import { getPrimarySubgenre } from "@/lib/subgenres"
-import { FRONTIER_MATCH_CUTOFF, type DynamicTheme } from "@/lib/themes"
+import { horizonCutoff, type DynamicTheme } from "@/lib/themes"
 import { spritePath, surfacePath } from "@/lib/assets"
 import {
   type ShelfGrouping,
@@ -98,9 +98,12 @@ export function HouseAlcovesGallery({
     el.style.setProperty("--my", `${e.clientY}px`)
   }
 
+  // Stretch-lane cut-off (lib/themes.ts horizonCutoff): 75, raised only when
+  // fewer than a fifth of the unread books sit under 75%.
+  const horizonCut = React.useMemo(() => horizonCutoff(books), [books])
   const horizonCount = React.useMemo(
-    () => books.filter((b) => b.user_signal !== "dismissed" && b.match_score < FRONTIER_MATCH_CUTOFF).length,
-    [books]
+    () => books.filter((b) => b.user_signal !== "dismissed" && b.match_score < horizonCut).length,
+    [books, horizonCut]
   )
 
   // Fluidly expose all active core & adjacent frontier tags across the archive
@@ -137,7 +140,7 @@ export function HouseAlcovesGallery({
       if (b.user_signal === "dismissed") return false
       if (scope === "upcoming" && b.days_until_release !== null && b.days_until_release < 0) return false
       if (scope === "sealed" && b.user_signal !== "liked") return false
-      if (scope === "horizons" && b.match_score >= FRONTIER_MATCH_CUTOFF) return false
+      if (scope === "horizons" && b.match_score >= horizonCut) return false
       if (activeTag) {
         const set = new Set([...(b.tags ?? []), ...(b.matched_tags ?? [])])
         if (!set.has(activeTag)) return false
@@ -145,7 +148,7 @@ export function HouseAlcovesGallery({
       if (followedOnly && !isFollowed(b, follows, authorResolver, books)) return false
       return true
     })
-  }, [books, scope, activeTag, followedOnly, follows, authorResolver])
+  }, [books, scope, activeTag, followedOnly, follows, authorResolver, horizonCut])
 
   const groups = React.useMemo(
     () => buildFluidShelves(visibleBooks, grouping, taste),
@@ -294,7 +297,7 @@ export function HouseAlcovesGallery({
               { id: "all", label: "All" },
               { id: "upcoming", label: "Forthcoming" },
               { id: "sealed", label: "Wax-Sealed" },
-              { id: "horizons", label: `<75% Horizons (${horizonCount})` },
+              { id: "horizons", label: `<${horizonCut}% Horizons (${horizonCount})` },
             ] as const
           ).map((item) => (
             <button
@@ -511,7 +514,7 @@ export function HouseAlcovesGallery({
                               {badge.text}
                             </span>
 
-                            {book.match_score < FRONTIER_MATCH_CUTOFF && book.tier === "discovered" && (
+                            {book.match_score < horizonCut && book.tier === "discovered" && (
                               <span className="absolute top-2.5 right-2.5 z-10 rounded border border-[#b982d8]/55 bg-[#1d1124]/90 px-1.5 py-0.5 font-mono text-[8.5px] font-semibold tracking-wider text-[#eccbfa] uppercase backdrop-blur-[2px]">
                                 New Voice · {book.match_score}%
                               </span>
