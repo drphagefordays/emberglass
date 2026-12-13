@@ -9,14 +9,21 @@ import {
   BookmarkPlusIcon,
   CheckIcon,
   ChevronDownIcon,
+  CloudIcon,
+  CloudOffIcon,
   CompassIcon,
+  CopyIcon,
+  CrownIcon,
   DownloadIcon,
   FeatherIcon,
   FolderOpenIcon,
   GlobeIcon,
   HardDriveIcon,
+  KeyRoundIcon,
+  Link2Icon,
   Link2OffIcon,
   Loader2Icon,
+  LockIcon,
   PlusIcon,
   RefreshCwIcon,
   RotateCcwIcon,
@@ -25,6 +32,7 @@ import {
   SparklesIcon,
   StampIcon,
   Trash2Icon,
+  TrophyIcon,
   UploadIcon,
   UsersIcon,
   XIcon,
@@ -43,6 +51,8 @@ import {
   mapSubjectsToTags,
   searchAuthorsLive,
 } from "@/lib/live-catalog"
+import { type CloudSyncState, buildMagicSyncLink, isValidSyncKey } from "@/lib/cloud-sync"
+import type { ProgressionSummary } from "@/lib/progression"
 import { GuildCoin } from "./guild-coin"
 
 export interface AddAuthorMeta {
@@ -57,8 +67,17 @@ export interface ArchiveLedgerProps {
   taste: TasteData
   follows: FollowState
   marginalia: Record<string, string>
+  progression?: ProgressionSummary
+  onOpenStandingDrawer?: () => void
   fetchingStatus: string | null
   preferredLanguage?: EditionLanguage
+  cloudSyncKey?: string
+  cloudSyncStatus?: CloudSyncState
+  cloudSyncVersion?: number
+  cloudSyncLastAt?: string | null
+  cloudSyncError?: string | null
+  onSyncCloudNow?: () => void
+  onLinkCloudKey?: (rawKey: string) => Promise<boolean>
   linkedFileName: string | null
   linkedFileNeedsReconnect: boolean
   supportsDiskMemory: boolean
@@ -96,8 +115,17 @@ export function ArchiveLedger({
   taste,
   follows,
   marginalia,
+  progression,
+  onOpenStandingDrawer,
   fetchingStatus,
   preferredLanguage = DEFAULT_EDITION_LANGUAGE,
+  cloudSyncKey = "",
+  cloudSyncStatus = "idle",
+  cloudSyncVersion = 0,
+  cloudSyncLastAt = null,
+  cloudSyncError = null,
+  onSyncCloudNow,
+  onLinkCloudKey,
   linkedFileName,
   linkedFileNeedsReconnect,
   supportsDiskMemory,
@@ -136,7 +164,37 @@ export function ArchiveLedger({
   const [searchError, setSearchError] = React.useState<string | null>(null)
   const [retryNonce, setRetryNonce] = React.useState(0)
   const [activeHitIdx, setActiveHitIdx] = React.useState(0)
+  const [copiedCloud, setCopiedCloud] = React.useState<"key" | "link" | null>(null)
+  const [cloudKeyInput, setCloudKeyInput] = React.useState("")
+  const [linkingCloud, setLinkingCloud] = React.useState(false)
+  const [cloudInputErr, setCloudInputErr] = React.useState<string | null>(null)
   const fileInputRef = React.useRef<HTMLInputElement>(null)
+
+  const copyCloudValue = (text: string, which: "key" | "link") => {
+    if (!text) return
+    void navigator.clipboard?.writeText(text).then(() => {
+      setCopiedCloud(which)
+      window.setTimeout(() => setCopiedCloud((cur) => (cur === which ? null : cur)), 1800)
+    })
+  }
+
+  const handleLinkCloudSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!onLinkCloudKey) return
+    if (!isValidSyncKey(cloudKeyInput)) {
+      setCloudInputErr("Paste a valid Sync Key or Magic Sync Link.")
+      return
+    }
+    setLinkingCloud(true)
+    setCloudInputErr(null)
+    const ok = await onLinkCloudKey(cloudKeyInput)
+    setLinkingCloud(false)
+    if (ok) {
+      setCloudKeyInput("")
+    } else {
+      setCloudInputErr("Could not unlock vault with that key.")
+    }
+  }
 
   const trimmedAuthorQuery = authorQuery.trim()
   React.useEffect(() => {
@@ -283,7 +341,7 @@ export function ArchiveLedger({
             [
               { id: "authors", label: `Authors (${authors.length})`, icon: UsersIcon },
               { id: "queue", label: "Reading List", icon: StampIcon },
-              { id: "exlibris", label: "Local Backup & Badges", icon: ShieldIcon },
+              { id: "exlibris", label: "Cloud Sync & Badges", icon: ShieldIcon },
               { id: "honors", label: "Awards", icon: AwardIcon },
             ] as const
           ).map((t) => {
@@ -940,10 +998,65 @@ export function ArchiveLedger({
           ============================================================ */}
       {tab === "exlibris" && (
         <section className="space-y-8">
+          {progression && (
+            <div
+              className="flex flex-col gap-4 rounded-lg border p-6 sm:flex-row sm:items-center sm:justify-between"
+              style={{
+                borderColor: `${progression.rank.accentHex}55`,
+                background: `linear-gradient(135deg, ${progression.rank.accentHex}1c, rgba(16,12,13,0.96) 62%)`,
+              }}
+            >
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <div
+                  className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase"
+                  style={{ color: progression.rank.accentHex }}
+                >
+                  <CrownIcon className="size-3.5" />
+                  <span>
+                    Archivist Standing · Rank {progression.rank.index + 1} of 8 ·{" "}
+                    {progression.points.toLocaleString()} ER
+                  </span>
+                </div>
+                <h2 className="font-display text-3xl font-semibold text-[#f8ecd6]">
+                  {progression.rank.title}
+                </h2>
+                <p className="text-xs text-[#cfc3b0]">
+                  {progression.rank.motto}{" "}
+                  {progression.nextRank ? (
+                    <span className="font-mono text-[#f0c784]">
+                      ({progression.pointsToNextRank.toLocaleString()} ER to {progression.nextRank.title})
+                    </span>
+                  ) : (
+                    <span className="font-mono text-[#f6d08a]">(Highest Illuminated Order rank attained)</span>
+                  )}
+                </p>
+                <div className="mt-2 h-1.5 max-w-md overflow-hidden rounded-full bg-white/10">
+                  <div
+                    className="h-full rounded-full transition-all duration-500"
+                    style={{
+                      width: `${progression.progressPct}%`,
+                      backgroundColor: progression.rank.accentHex,
+                    }}
+                  />
+                </div>
+              </div>
+              {onOpenStandingDrawer && (
+                <button
+                  type="button"
+                  onClick={onOpenStandingDrawer}
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded border border-[#cfa15a]/65 bg-[#241810] px-4 py-2 font-mono text-[10px] font-semibold tracking-wider text-[#f8ecd6] uppercase hover:border-[#f0c784] hover:bg-[#322115]"
+                >
+                  <TrophyIcon className="size-3.5 text-[#f0c784]" />
+                  <span>View Order Ladder &amp; Replay</span>
+                </button>
+              )}
+            </div>
+          )}
+
           <div>
             <h2 className="font-display text-2xl font-semibold text-[#f3e8d6]">Ex Libris Wax Crests</h2>
             <p className="mt-1 text-xs text-[#9b907f]">
-              Forged dark-wax crests earned naturally as you curate your archive.
+              Forged dark-wax crests earned naturally as you curate your archive (+50 ER each).
             </p>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {EX_LIBRIS_CRESTS.map((crest) => {
@@ -967,8 +1080,9 @@ export function ArchiveLedger({
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="font-mono text-[9px] tracking-[0.16em] text-[#cfa15a] uppercase">
-                        {unlocked ? "Earned Seal" : "Unclaimed"}
+                      <div className="flex items-center gap-2 font-mono text-[9px] tracking-[0.16em] text-[#cfa15a] uppercase">
+                        <span>{unlocked ? "Earned Seal" : "Unclaimed"}</span>
+                        <span className="text-[#f0c784]">· +50 ER</span>
                       </div>
                       <h3 className="font-display text-xl font-semibold text-[#f3e8d6]">{crest.label}</h3>
                       <p className="mt-0.5 text-xs text-[#9b907f]">{status?.criteria}</p>
@@ -979,11 +1093,125 @@ export function ArchiveLedger({
             </div>
           </div>
 
+          {cloudSyncKey && (
+            <div className="space-y-4 rounded-lg border border-[#5d8c68]/45 bg-[#101612] p-6">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#8dc79b] uppercase">
+                    <LockIcon className="size-3.5" />
+                    <span>Zero-Knowledge E2E Encrypted</span>
+                  </div>
+                  <h2 className="font-display mt-1 text-2xl font-semibold text-[#f3e8d6]">
+                    Automatic Cloud Sync
+                  </h2>
+                  <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#a69b89]">
+                    Your ratings, wax seals, author roster, marginalia, Archivist Rank &amp; Ember Renown, and custom
+                    Crucible mixes are encrypted in your browser before syncing to Cloudflare Workers—no account or save
+                    files needed.
+                    {cloudSyncLastAt
+                      ? ` Last synced ${new Date(cloudSyncLastAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}.`
+                      : ""}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded border border-[#5d8c68]/50 bg-[#132116] px-2.5 py-1 font-mono text-[10px] text-[#b4e7bf]">
+                  {cloudSyncStatus === "syncing" ? (
+                    <Loader2Icon className="size-3 animate-spin text-[#f0c784]" />
+                  ) : cloudSyncStatus === "offline" || cloudSyncStatus === "error" ? (
+                    <CloudOffIcon className="size-3 text-[#e6a04c]" />
+                  ) : (
+                    <CloudIcon className="size-3" />
+                  )}
+                  <span>
+                    {cloudSyncStatus === "syncing"
+                      ? "Syncing…"
+                      : cloudSyncStatus === "offline"
+                        ? "Offline"
+                        : cloudSyncVersion > 0
+                          ? `Synced · v${cloudSyncVersion}`
+                          : "Ready"}
+                  </span>
+                </span>
+              </div>
+
+              {cloudSyncError && (
+                <p className="rounded border border-[#d8863c]/40 bg-[#26170f] px-3 py-2 text-xs text-[#f5cfa0]">
+                  {cloudSyncError}
+                </p>
+              )}
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded border border-[#b69872]/28 bg-[#090809] px-3 py-2">
+                  <code className="truncate font-mono text-xs tracking-wider text-[#f0c784] select-all">
+                    {cloudSyncKey}
+                  </code>
+                  <button
+                    type="button"
+                    onClick={() => copyCloudValue(cloudSyncKey, "key")}
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded bg-[#271b12] px-2 py-1 font-mono text-[10px] text-[#f0c784] uppercase hover:bg-[#372416]"
+                  >
+                    {copiedCloud === "key" ? <CheckIcon className="size-3 text-[#78d28e]" /> : <CopyIcon className="size-3" />}
+                    {copiedCloud === "key" ? "Copied" : "Copy Key"}
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => copyCloudValue(buildMagicSyncLink(cloudSyncKey), "link")}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#cfa15a]/55 bg-[#251a11] px-3.5 py-2 font-mono text-[10px] font-semibold tracking-wider text-[#f8ead2] uppercase hover:border-[#f0c784]"
+                >
+                  {copiedCloud === "link" ? <CheckIcon className="size-3.5 text-[#78d28e]" /> : <Link2Icon className="size-3.5" />}
+                  {copiedCloud === "link" ? "Magic Link Copied!" : "Copy Magic Sync Link"}
+                </button>
+
+                {onSyncCloudNow && (
+                  <button
+                    type="button"
+                    disabled={cloudSyncStatus === "syncing"}
+                    onClick={onSyncCloudNow}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#5d8c68]/55 bg-[#132116] px-3.5 py-2 font-mono text-[10px] tracking-wider text-[#b4e7bf] uppercase hover:border-[#8dc79b] disabled:opacity-50"
+                  >
+                    <RefreshCwIcon className={`size-3.5 ${cloudSyncStatus === "syncing" ? "animate-spin" : ""}`} />
+                    Sync Now
+                  </button>
+                )}
+              </div>
+
+              {onLinkCloudKey && (
+                <form onSubmit={handleLinkCloudSubmit} className="space-y-2 border-t border-[#5d8c68]/25 pt-4">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-[#cfa15a] uppercase">
+                    <KeyRoundIcon className="size-3.5" />
+                    <span>Link Another Device / Restore from Sync Key</span>
+                  </div>
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    <input
+                      type="text"
+                      value={cloudKeyInput}
+                      onChange={(e) => {
+                        setCloudKeyInput(e.target.value)
+                        setCloudInputErr(null)
+                      }}
+                      placeholder="Paste Sync Key or Magic Sync Link..."
+                      className="h-9 min-w-0 flex-1 rounded border border-[#b69872]/30 bg-[#090809] px-3 font-mono text-xs text-[#f5ebd8] outline-none placeholder:text-[#6f665a] focus:border-[#d8863c]"
+                    />
+                    <button
+                      type="submit"
+                      disabled={linkingCloud || !cloudKeyInput.trim()}
+                      className="h-9 shrink-0 cursor-pointer rounded border border-[#d8863c]/75 bg-[#2a1a11] px-4 font-mono text-[10px] font-semibold tracking-wider text-[#f5ebd8] uppercase hover:bg-[#382316] disabled:opacity-50"
+                    >
+                      {linkingCloud ? "Restoring…" : "Restore Profile"}
+                    </button>
+                  </div>
+                  {cloudInputErr && <p className="text-xs text-[#e5929a]">{cloudInputErr}</p>}
+                </form>
+              )}
+            </div>
+          )}
+
           <div className="space-y-4 rounded-lg border border-[#b69872]/25 bg-[#100e0f] p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="font-display text-2xl font-semibold text-[#f3e8d6]">
-                  Local Memory File &amp; Safe Updates
+                  Offline File Backup &amp; Safe Updates
                 </h2>
                 <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#9b907f]">
                   Your ratings, wax seals, reading coins, author roster, and marginalia stay privately in your browser—and

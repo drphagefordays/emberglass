@@ -7,6 +7,7 @@ import {
   awardInfo,
   awardSeason,
   collectHonorAlerts,
+  groupHonorAlertsByBook,
   honorAlertAliases,
   honorAlertKey,
   honorKey,
@@ -223,5 +224,21 @@ describe("honor alerts (H9)", () => {
       book("kept", [h]),
     ])
     expect(alerts.map((a) => a.book.id)).toEqual(["kept"])
+  })
+
+  it("deduplicates identical honors, suppresses superseded nominations, and groups per book", () => {
+    const b1 = book("corruption", [
+      { award: "hugo", year: 2026, result: "nominated", stage: "finalist", detected: "2026-04-01" },
+      { award: "hugo", year: 2026, result: "won", detected: "2026-08-18" },
+      { award: "hugo", year: 2026, result: "won", detected: "2026-08-18" },
+      { award: "world-fantasy", category: "Novel", year: 2026, result: "won", detected: "2026-10-30" },
+    ])
+    const alerts = collectHonorAlerts([b1, b1])
+    expect(alerts).toHaveLength(2)
+    const groups = groupHonorAlertsByBook(alerts)
+    expect(groups).toHaveLength(1)
+    expect(groups[0].alerts).toHaveLength(2)
+    expect(groups[0].keys).toHaveLength(2)
+    expect(groups[0].hasWin).toBe(true)
   })
 })

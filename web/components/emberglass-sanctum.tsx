@@ -15,7 +15,15 @@ import type {
   ThemesData,
 } from "@/lib/types"
 import type { DiscoveryHints } from "@/lib/discovery-hints"
-import { awardInfo } from "@/lib/honors"
+import {
+  awardInfo,
+  collectHonorAlerts,
+  groupHonorAlertsByBook,
+  honorStageLabel,
+  isWin,
+  seenAlertKeys,
+  unseenHonorAlerts,
+} from "@/lib/honors"
 import { buildModel } from "@/lib/model"
 import { localIsoDate, scoreBooks, slugify } from "@/lib/scoring"
 import {
@@ -66,12 +74,27 @@ import {
   writeEnvelopeToHandle,
 } from "@/lib/local-memory"
 import {
+  type CloudSyncMeta,
+  type CloudSyncState,
+  cloudSyncStorageKey,
+  ensureCloudSyncMeta,
+  extractSyncKeyFromHash,
+  mergeMemoryEnvelopes,
+  normalizeSyncKey,
+  pullCloudProfile,
+  pushCloudProfile,
+  requestPersistentStorage,
+  saveCloudSyncMeta,
+} from "@/lib/cloud-sync"
+import {
   EMPTY_FOLLOWS,
   type FollowState,
+  collectFollowAlerts,
   followAuthor,
   followAuthors,
   loadFollows,
   makeAuthorResolver,
+  markAlertsSeen,
   sameAuthor,
   saveFollows,
   snapshotFor,
@@ -96,9 +119,26 @@ import { CorrespondenceTable } from "./correspondence-table"
 import { type AddAuthorMeta, ArchiveLedger } from "./archive-ledger"
 import { ScryingLoupe } from "./scrying-loupe"
 import { AuthorOnboarding, STARTER_POOL } from "./author-onboarding"
+import { AwardWatchDrawer, type EmberglassAlertTab } from "./award-watch-drawer"
 import { SanctumPalette } from "./sanctum-palette"
 import { RatePrompt } from "./rate-prompt"
 import { LaunchSequence } from "./launch-sequence"
+import {
+  computeEmberglassProgression,
+  createBaselineProgressionRecord,
+  detectProgressionEvents,
+  loadProgressionRecord,
+  saveProgressionRecord,
+  syncProgressionRecord,
+  type ArchivistRank,
+  type ProgressionRecord,
+} from "@/lib/progression"
+import {
+  SanctumCelebrationOverlay,
+  SanctumStandingDrawer,
+  eventToSanctumCelebration,
+  type SanctumCelebrationPayload,
+} from "./progression-celebration"
 
 const STATE_KEY = "emberglass_state_v1"
 const INITIATED_KEY = "emberglass_initiated_v1"
@@ -109,6 +149,7 @@ const CUSTOM_BREWS_KEY = "emberglass_custom_brews_v1"
 const PROFILE_NAME_KEY = "emberglass_profile_name_v1"
 const PREFERRED_LANGUAGE_KEY = "emberglass_preferred_language_v1"
 const DISMISSED_EXPANSION_KEY = "emberglass_dismissed_expansion_v1"
+const HONOR_SEEN_KEY = "emberglass_honor_seen_v1"
 const ATMO_KEY = "emberglass_atmosphere_v1"
 const CATALOG_FP_KEY = "emberglass_catalog_fp_v1"
 const PROFILE_ID = "default"
@@ -154,6 +195,10 @@ export function EmberglassSanctum({
   const [loupePinned, setLoupePinned] = React.useState(false)
   const [shiftHeld, setShiftHeld] = React.useState(false)
   const [paletteOpen, setPaletteOpen] = React.useState(false)
+  const [awardsDrawerOpen, setAwardsDrawerOpen] = React.useState(false)
+  const [alertTab, setAlertTab] = React.useState<EmberglassAlertTab>("awards")
+  const [seenHonors, setSeenHonors] = React.useState<Set<string> | null>(null)
+  const [dismissedAlertSig, setDismissedAlertSig] = React.useState<string | null>(null)
   const [onboardingOpen, setOnboardingOpen] = React.useState(false)
   const [onboardingSessionKey, setOnboardingSessionKey] = React.useState(0)
   const [isFirstLaunch, setIsFirstLaunch] = React.useState(false)
@@ -173,9 +218,28 @@ export function EmberglassSanctum({
   const [diskSupported, setDiskSupported] = React.useState(false)
   const [handleChecked, setHandleChecked] = React.useState(false)
   const [saveNudgeDismissed, setSaveNudgeDismissed] = React.useState(true)
+  const [cloudSyncKey, setCloudSyncKey] = React.useState<string>("")
+  const [cloudSyncStatus, setCloudSyncStatus] = React.useState<CloudSyncState>("idle")
+  const [cloudSyncVersion, setCloudSyncVersion] = React.useState<number>(0)
+  const [cloudSyncLastAt, setCloudSyncLastAt] = React.useState<string | null>(null)
+  const [cloudSyncError, setCloudSyncError] = React.useState<string | null>(null)
+  const [standingDrawerOpen, setStandingDrawerOpen] = React.useState(false)
+  const [activeCelebration, setActiveCelebration] = React.useState<SanctumCelebrationPayload | null>(null)
+  const [floatingEr, setFloatingEr] = React.useState<{ delta: number; seq: number } | null>(null)
 
   const fileHandleRef = React.useRef<LocalFileHandle | null>(null)
+  const progressionRecordRef = React.useRef<ProgressionRecord | null>(null)
+  const progressionHydratedRef = React.useRef<boolean>(false)
+  const prevPointsRef = React.useRef<number | null>(null)
+  const celebrationSeqRef = React.useRef<number>(1)
+  const cloudMetaRef = React.useRef<CloudSyncMeta | null>(null)
+  const cloudTimerRef = React.useRef<number | null>(null)
+  const cloudInFlightRef = React.useRef<boolean>(false)
+  const cloudPendingRef = React.useRef<boolean>(false)
+  const flushCloudSyncRef = React.useRef<((silent?: boolean) => Promise<void>) | null>(null)
+  const applyEnvelopeRef = React.useRef<((env: MemoryFileEnvelope, opts?: { skipCloudPush?: boolean }) => void) | null>(null)
   const followsRef = React.useRef<FollowState>(EMPTY_FOLLOWS)
+  const seenHonorsRef = React.useRef<Set<string>>(new Set())
   const marginaliaRef = React.useRef<Record<string, string>>({})
   const customBrewsRef = React.useRef<SavedCrucibleBrew[]>([])
   const profileNameRef = React.useRef<string>("")
@@ -209,6 +273,13 @@ export function EmberglassSanctum({
     [upstreamSnapshot]
   )
 
+  const noticeTimerRef = React.useRef<number | null>(null)
+  const showNotice = React.useCallback((msg: string) => {
+    setNotice(msg)
+    if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current)
+    noticeTimerRef.current = window.setTimeout(() => setNotice(null), 2600)
+  }, [])
+
   const buildEnvelope = React.useCallback(
     (
       state: SignalState,
@@ -218,6 +289,17 @@ export function EmberglassSanctum({
       nextLanguage?: EditionLanguage
     ): MemoryFileEnvelope => {
       const cleanName = (nextProfileName ?? profileNameRef.current).trim()
+      const effFollows = nextFollows ?? followsRef.current
+      const effMarg = nextMarg ?? marginaliaRef.current
+      const liveSummary = computeEmberglassProgression({
+        authors: state.authorsData.authors,
+        books: state.booksData.books,
+        taste: state.tasteData,
+        follows: effFollows,
+        marginalia: effMarg,
+        customBrews: customBrewsRef.current,
+      })
+      const progressionSnapshot = syncProgressionRecord(progressionRecordRef.current, liveSummary)
       return {
         app: "emberglass",
         schema_version: 1,
@@ -226,12 +308,125 @@ export function EmberglassSanctum({
         preferred_language: nextLanguage ?? preferredLanguageRef.current,
         catalog_fingerprint: upstreamCatalogFp,
         state,
-        follows: nextFollows ?? followsRef.current,
-        marginalia: nextMarg ?? marginaliaRef.current,
+        follows: effFollows,
+        seen_honors: [...seenHonorsRef.current],
+        progression: progressionSnapshot,
+        marginalia: effMarg,
         custom_brews: customBrewsRef.current.length > 0 ? customBrewsRef.current : undefined,
       }
     },
     [upstreamCatalogFp]
+  )
+
+  const flushCloudSyncNow = React.useCallback(
+    async (silent = true) => {
+      const meta = cloudMetaRef.current
+      if (!meta || !meta.enabled || !meta.syncKey) return
+      if (cloudInFlightRef.current) {
+        cloudPendingRef.current = true
+        return
+      }
+      cloudInFlightRef.current = true
+      setCloudSyncStatus("syncing")
+      setCloudSyncError(null)
+      const envelope = buildEnvelope(latestStateRef.current)
+
+      const res = await pushCloudProfile({
+        app: "emberglass",
+        syncKey: meta.syncKey,
+        envelope,
+        expectedVersion: meta.version,
+      })
+
+      cloudInFlightRef.current = false
+      if (res.status === "ok") {
+        const nextMeta: CloudSyncMeta = {
+          ...meta,
+          version: res.version,
+          lastSyncedAt: res.updatedAt,
+        }
+        cloudMetaRef.current = nextMeta
+        saveCloudSyncMeta(cloudSyncStorageKey("emberglass"), nextMeta)
+        setCloudSyncVersion(res.version)
+        setCloudSyncLastAt(res.updatedAt)
+        setCloudSyncStatus("synced")
+        setCloudSyncError(null)
+        if (res.mergedEnvelope) {
+          applyEnvelopeRef.current?.(res.mergedEnvelope, { skipCloudPush: true })
+        }
+        if (!silent) {
+          showNotice(`Encrypted cloud profile synced (v${res.version})`)
+        }
+      } else {
+        setCloudSyncStatus(res.offline ? "offline" : "error")
+        setCloudSyncError(res.offline ? null : res.message)
+        if (!silent) {
+          showNotice(`Cloud sync paused: ${res.message}`)
+        }
+      }
+
+      if (cloudPendingRef.current) {
+        cloudPendingRef.current = false
+        if (cloudTimerRef.current) window.clearTimeout(cloudTimerRef.current)
+        cloudTimerRef.current = window.setTimeout(() => {
+          cloudTimerRef.current = null
+          void flushCloudSyncRef.current?.(true)
+        }, 500)
+      }
+    },
+    [buildEnvelope, showNotice]
+  )
+  React.useEffect(() => {
+    flushCloudSyncRef.current = flushCloudSyncNow
+  }, [flushCloudSyncNow])
+
+  const scheduleCloudPush = React.useCallback(
+    (delayMs = 1500) => {
+      const meta = cloudMetaRef.current
+      if (!meta || !meta.enabled || !meta.syncKey) return
+      if (cloudTimerRef.current) window.clearTimeout(cloudTimerRef.current)
+      cloudTimerRef.current = window.setTimeout(() => {
+        cloudTimerRef.current = null
+        void flushCloudSyncNow(true)
+      }, delayMs)
+    },
+    [flushCloudSyncNow]
+  )
+
+  const handleLinkCloudKey = React.useCallback(
+    async (rawKey: string): Promise<boolean> => {
+      const normalized = normalizeSyncKey(rawKey)
+      if (!normalized) return false
+      setCloudSyncStatus("syncing")
+      setCloudSyncError(null)
+      const res = await pullCloudProfile({ app: "emberglass", syncKey: normalized })
+      if (res.status === "ok") {
+        const nextMeta: CloudSyncMeta = {
+          syncKey: normalized,
+          version: res.version,
+          lastSyncedAt: res.updatedAt,
+          enabled: true,
+        }
+        cloudMetaRef.current = nextMeta
+        saveCloudSyncMeta(cloudSyncStorageKey("emberglass"), nextMeta)
+        setCloudSyncKey(normalized)
+        setCloudSyncVersion(res.version)
+        setCloudSyncLastAt(res.updatedAt)
+        setCloudSyncStatus("synced")
+        setCloudSyncError(null)
+        applyEnvelopeRef.current?.(res.envelope, { skipCloudPush: true })
+        showNotice(`Restored encrypted archive from Cloud Sync (v${res.version})`)
+        return true
+      }
+      if (res.status === "error") {
+        setCloudSyncStatus(res.offline ? "offline" : "error")
+        setCloudSyncError(res.message)
+      } else {
+        setCloudSyncStatus(cloudMetaRef.current?.version ? "synced" : "idle")
+      }
+      return false
+    },
+    [showNotice]
   )
 
   const mirrorToLinkedFile = React.useCallback(
@@ -240,27 +435,25 @@ export function EmberglassSanctum({
       nextFollows?: FollowState,
       nextMarg?: Record<string, string>,
       nextProfileName?: string,
-      nextLanguage?: EditionLanguage
+      nextLanguage?: EditionLanguage,
+      opts?: { skipCloudPush?: boolean }
     ) => {
       const handle = fileHandleRef.current
-      if (!handle) return
-      void writeEnvelopeToHandle(
-        handle,
-        buildEnvelope(state, nextFollows, nextMarg, nextProfileName, nextLanguage),
-        false
-      ).then((ok) => {
-        if (!ok) setLinkedFileNeedsReconnect(true)
-      })
+      if (handle) {
+        void writeEnvelopeToHandle(
+          handle,
+          buildEnvelope(state, nextFollows, nextMarg, nextProfileName, nextLanguage),
+          false
+        ).then((ok) => {
+          if (!ok) setLinkedFileNeedsReconnect(true)
+        })
+      }
+      if (!opts?.skipCloudPush) {
+        scheduleCloudPush()
+      }
     },
-    [buildEnvelope]
+    [buildEnvelope, scheduleCloudPush]
   )
-
-  const noticeTimerRef = React.useRef<number | null>(null)
-  const showNotice = React.useCallback((msg: string) => {
-    setNotice(msg)
-    if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current)
-    noticeTimerRef.current = window.setTimeout(() => setNotice(null), 2600)
-  }, [])
 
   // Hydrate persisted browser state, check linked disk memory file, and detect opt-in catalog updates
   React.useEffect(() => {
@@ -309,6 +502,33 @@ export function EmberglassSanctum({
       const loadedFollows = loadFollows(PROFILE_ID)
       followsRef.current = loadedFollows
       setFollows(loadedFollows)
+      try {
+        const rawSeen = localStorage.getItem(HONOR_SEEN_KEY)
+        if (rawSeen === null) {
+          // Baseline-seed existing showcase honors on first visit so they appear
+          // cleanly under Award Watch ("Earlier") without an immediate popup.
+          const baseline = collectHonorAlerts(initialBooks.books).map((a) => a.key)
+          const baselineSet = new Set(baseline)
+          seenHonorsRef.current = baselineSet
+          setSeenHonors(baselineSet)
+          try {
+            localStorage.setItem(HONOR_SEEN_KEY, JSON.stringify(baseline))
+          } catch {
+            // Ignore storage errors
+          }
+        } else {
+          const parsedSeen = JSON.parse(rawSeen)
+          const loadedSeen = new Set<string>(
+            Array.isArray(parsedSeen) ? parsedSeen.filter((x): x is string => typeof x === "string") : []
+          )
+          seenHonorsRef.current = loadedSeen
+          setSeenHonors(loadedSeen)
+        }
+      } catch {
+        const baselineSet = new Set(collectHonorAlerts(initialBooks.books).map((a) => a.key))
+        seenHonorsRef.current = baselineSet
+        setSeenHonors(baselineSet)
+      }
       const rawMarg = localStorage.getItem(MARGINALIA_KEY)
       if (rawMarg) {
         const parsedMarg = JSON.parse(rawMarg)
@@ -336,9 +556,9 @@ export function EmberglassSanctum({
       setSaveNudgeDismissed(nudgeDismissed)
 
       const initiatedMode = localStorage.getItem(INITIATED_KEY)
-      const wizardSeen = localStorage.getItem(PROFILE_WIZARD_KEY) === "done"
+      const hashSyncKey = extractSyncKeyFromHash(window.location.hash)
 
-      if (!initiatedMode) {
+      if (!initiatedMode && !hashSyncKey) {
         setIsFirstLaunch(true)
         setCanCloseOnboarding(false)
         setOnboardingSessionKey((k) => k + 1)
@@ -359,26 +579,97 @@ export function EmberglassSanctum({
         }
       }
 
-      // Restore previously linked local disk file handle if available, and prompt
-      // returning pre-profile browsers once to set up their profile & backup.
+      // Restore previously linked local disk file handle if available
       void loadStoredFileHandle("emberglass").then(async (handle) => {
         if (handle) {
           fileHandleRef.current = handle
           setLinkedFileName(handle.name)
           const granted = await ensureHandlePermission(handle, "readwrite", false)
           setLinkedFileNeedsReconnect(!granted)
-        } else if (initiatedMode && !wizardSeen && !savedName) {
-          setIsFirstLaunch(true)
-          setCanCloseOnboarding(true)
-          setOnboardingSessionKey((k) => k + 1)
-          setOnboardingOpen(true)
         }
         setHandleChecked(true)
       })
+
+      // Initialize zero-knowledge encrypted Cloud Sync (auto-generates Sync Key or imports #sync= link)
+      void requestPersistentStorage()
+      if (hashSyncKey) {
+        try {
+          window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`)
+        } catch {
+          // Ignore history errors
+        }
+        void handleLinkCloudKey(hashSyncKey).then((found) => {
+          if (!found) {
+            const nextMeta: CloudSyncMeta = {
+              syncKey: hashSyncKey,
+              version: 0,
+              lastSyncedAt: null,
+              enabled: true,
+            }
+            cloudMetaRef.current = nextMeta
+            saveCloudSyncMeta(cloudSyncStorageKey("emberglass"), nextMeta)
+            setCloudSyncKey(hashSyncKey)
+            setCloudSyncVersion(0)
+            setCloudSyncLastAt(null)
+            scheduleCloudPush(400)
+          }
+        })
+      } else {
+        const meta = ensureCloudSyncMeta(cloudSyncStorageKey("emberglass"))
+        cloudMetaRef.current = meta
+        setCloudSyncKey(meta.syncKey)
+        setCloudSyncVersion(meta.version)
+        setCloudSyncLastAt(meta.lastSyncedAt)
+        setCloudSyncStatus(meta.version > 0 ? "synced" : "idle")
+
+        if (meta.version > 0) {
+          void pullCloudProfile({ app: "emberglass", syncKey: meta.syncKey }).then((res) => {
+            if (res.status === "ok" && res.version > meta.version) {
+              const localEnv = buildEnvelope(latestStateRef.current)
+              const merged = mergeMemoryEnvelopes(res.envelope, localEnv)
+              const nextMeta: CloudSyncMeta = {
+                ...meta,
+                version: res.version,
+                lastSyncedAt: res.updatedAt,
+              }
+              cloudMetaRef.current = nextMeta
+              saveCloudSyncMeta(cloudSyncStorageKey("emberglass"), nextMeta)
+              setCloudSyncVersion(res.version)
+              setCloudSyncLastAt(res.updatedAt)
+              setCloudSyncStatus("synced")
+              applyEnvelopeRef.current?.(merged, { skipCloudPush: true })
+            }
+          })
+        } else if (initiatedMode) {
+          scheduleCloudPush(1600)
+        }
+      }
     } catch {
       setHandleChecked(true)
     }
-  }, [upstreamCatalogFp, upstreamSnapshot])
+  }, [buildEnvelope, handleLinkCloudKey, initialBooks.books, scheduleCloudPush, upstreamCatalogFp, upstreamSnapshot])
+
+  // Flush pending encrypted cloud sync on tab hide or network reconnect
+  React.useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden" && cloudTimerRef.current) {
+        window.clearTimeout(cloudTimerRef.current)
+        cloudTimerRef.current = null
+        void flushCloudSyncNow(true)
+      }
+    }
+    const onOnline = () => {
+      if (cloudMetaRef.current?.enabled) {
+        void flushCloudSyncNow(true)
+      }
+    }
+    document.addEventListener("visibilitychange", onVisibility)
+    window.addEventListener("online", onOnline)
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility)
+      window.removeEventListener("online", onOnline)
+    }
+  }, [flushCloudSyncNow])
 
   // Global keyboard shortcuts: Shift (Scrying Loupe) & Ctrl/Cmd+K (Quick Index)
   React.useEffect(() => {
@@ -411,7 +702,7 @@ export function EmberglassSanctum({
   }, [])
 
   const persistState = React.useCallback(
-    (next: SignalState) => {
+    (next: SignalState, opts?: { skipCloudPush?: boolean }) => {
       latestStateRef.current = next
       setAuthorsData(next.authorsData)
       setBooksData(next.booksData)
@@ -421,7 +712,7 @@ export function EmberglassSanctum({
       } catch {
         // Ignore storage quota errors
       }
-      mirrorToLinkedFile(next)
+      mirrorToLinkedFile(next, undefined, undefined, undefined, undefined, opts)
     },
     [mirrorToLinkedFile]
   )
@@ -456,6 +747,176 @@ export function EmberglassSanctum({
     () => makeAuthorResolver(booksData.books, authorsData.authors),
     [booksData.books, authorsData.authors]
   )
+
+  const honorAlerts = React.useMemo(() => collectHonorAlerts(scoredBooks), [scoredBooks])
+  const unreadHonors = React.useMemo(
+    () => (seenHonors ? unseenHonorAlerts(honorAlerts, seenHonors) : []),
+    [honorAlerts, seenHonors]
+  )
+  const unreadHonorGroups = React.useMemo(() => groupHonorAlertsByBook(unreadHonors), [unreadHonors])
+  const seenHonorKeys = React.useMemo(
+    () => seenAlertKeys(honorAlerts, seenHonors ?? new Set()),
+    [honorAlerts, seenHonors]
+  )
+
+  const followAlerts = React.useMemo(
+    () => collectFollowAlerts(scoredBooks, follows, authorsData.authors),
+    [scoredBooks, follows, authorsData.authors]
+  )
+  const unreadFollows = React.useMemo(() => {
+    const seen = new Set(follows.seen)
+    return followAlerts.filter((a) => !seen.has(a.key))
+  }, [followAlerts, follows.seen])
+
+  const unreadAlertsCount = unreadHonorGroups.length + unreadFollows.length
+
+  // Archivist Ember Renown (ER) & Illuminated Order progression
+  const progression = React.useMemo(
+    () =>
+      computeEmberglassProgression({
+        authors: authorsData.authors,
+        books: booksData.books,
+        taste: tasteData,
+        follows,
+        marginalia,
+        customBrews,
+      }),
+    [authorsData.authors, booksData.books, tasteData, follows, marginalia, customBrews]
+  )
+
+  React.useEffect(() => {
+    if (seenHonors === null) return
+    if (!progressionHydratedRef.current) {
+      const existing = progressionRecordRef.current ?? loadProgressionRecord()
+      const synced = syncProgressionRecord(existing, progression)
+      progressionRecordRef.current = synced
+      saveProgressionRecord(synced)
+      prevPointsRef.current = progression.points
+      progressionHydratedRef.current = true
+      return
+    }
+    if (onboardingOpen) return
+
+    const prevPts = prevPointsRef.current ?? progression.points
+    const curRec = progressionRecordRef.current ?? createBaselineProgressionRecord(progression)
+    const ev = detectProgressionEvents(prevPts, progression, curRec)
+    const nextRec = syncProgressionRecord(curRec, progression)
+    progressionRecordRef.current = nextRec
+    prevPointsRef.current = progression.points
+    saveProgressionRecord(nextRec)
+
+    if (!ev) return
+    const seq = ++celebrationSeqRef.current
+    const payload = eventToSanctumCelebration(ev, seq)
+    const triggerTimer = window.setTimeout(() => {
+      if (ev.pointDelta > 0) {
+        setFloatingEr({ delta: ev.pointDelta, seq })
+      }
+      if (payload) {
+        setActiveCelebration(payload)
+        setBurstKey((k) => k + 1)
+        if (ev.stirWyrm) {
+          setWyrmStirKey((k) => k + 1)
+        }
+      }
+    }, 0)
+    const clearFloatTimer =
+      ev.pointDelta > 0
+        ? window.setTimeout(() => {
+            setFloatingEr((cur) => (cur?.seq === seq ? null : cur))
+          }, 2200)
+        : null
+    return () => {
+      window.clearTimeout(triggerTimer)
+      if (clearFloatTimer !== null) window.clearTimeout(clearFloatTimer)
+    }
+  }, [progression, seenHonors, onboardingOpen])
+
+  const handlePreviewRankAnimation = React.useCallback(
+    (rank: ArchivistRank) => {
+      const seq = ++celebrationSeqRef.current
+      setStandingDrawerOpen(false)
+      setBurstKey((k) => k + 1)
+      if (rank.index >= 4) {
+        setWyrmStirKey((k) => k + 1)
+      }
+      setActiveCelebration({
+        id: seq,
+        title: rank.title,
+        subtitle: rank.motto,
+        badgeLabel: `Rank ${rank.index + 1} Replay · ${rank.animationLabel}`,
+        accentHex: rank.accentHex,
+        animation: rank.animation === "none" ? "hearth-burst" : rank.animation,
+        points: progression.points,
+      })
+    },
+    [progression.points]
+  )
+
+  const markHonorsSeen = React.useCallback((keys: string[]) => {
+    setSeenHonors((prev) => {
+      const next = new Set(prev ?? [])
+      for (const k of keys) next.add(k)
+      seenHonorsRef.current = next
+      try {
+        localStorage.setItem(HONOR_SEEN_KEY, JSON.stringify([...next]))
+      } catch {
+        // Ignore storage errors
+      }
+      return next
+    })
+    scheduleCloudPush()
+  }, [scheduleCloudPush])
+
+  const alertSig = React.useMemo(
+    () =>
+      [
+        ...unreadHonorGroups.flatMap((g) => g.keys),
+        ...unreadFollows.map((f) => f.key),
+      ].join(","),
+    [unreadHonorGroups, unreadFollows]
+  )
+
+  const alertWhisper = React.useMemo<{
+    title: string
+    detail: string
+    tab: EmberglassAlertTab
+  } | null>(() => {
+    if (seenHonors === null || onboardingOpen || awardsDrawerOpen || !alertSig || dismissedAlertSig === alertSig) {
+      return null
+    }
+    if (unreadHonorGroups.length > 0) {
+      const firstGroup = unreadHonorGroups[0]
+      const lead = firstGroup.alerts[0].honor
+      const verb = isWin(lead) ? "Won" : honorStageLabel(lead)
+      const names = [...new Set(firstGroup.alerts.map((a) => awardInfo(a.honor.award).short))]
+      return {
+        title:
+          unreadHonorGroups.length === 1
+            ? `${verb}: ${names.length === 1 ? awardInfo(lead.award).label : names.join(" & ")}`
+            : `${unreadHonorGroups.length} volumes with new award alerts`,
+        detail:
+          unreadHonorGroups.length === 1
+            ? `"${firstGroup.book.title}" by ${firstGroup.book.author}`
+            : `Latest: "${firstGroup.book.title}", ${verb.toLowerCase()} ${names.join(" & ")}`,
+        tab: "awards",
+      }
+    }
+    if (unreadFollows.length > 0) {
+      const first = unreadFollows[0]
+      return {
+        title:
+          unreadFollows.length === 1
+            ? first.kind === "announced"
+              ? "New release announced"
+              : "Release date updated"
+            : `${unreadFollows.length} updates from followed authors`,
+        detail: `"${first.book.title}" via ${first.via}`,
+        tab: "following",
+      }
+    }
+    return null
+  }, [seenHonors, onboardingOpen, awardsDrawerOpen, alertSig, dismissedAlertSig, unreadHonorGroups, unreadFollows])
 
   const expansionSuggestions = React.useMemo(() => {
     const pool = [
@@ -711,6 +1172,20 @@ export function EmberglassSanctum({
       setFollows(nextFollows)
       saveFollows(PROFILE_ID, nextFollows)
 
+      if (isFirstLaunch && picked.length > 0) {
+        const zeroSummary = computeEmberglassProgression({
+          authors: [],
+          books: [],
+          taste: { ...initialTaste, feedback_history: [] },
+          follows: EMPTY_FOLLOWS,
+          marginalia: {},
+          customBrews: [],
+        })
+        progressionRecordRef.current = createBaselineProgressionRecord(zeroSummary)
+        prevPointsRef.current = 0
+        progressionHydratedRef.current = true
+      }
+
       persistState({ authorsData: nextAuthors, booksData: nextBooks, tasteData: nextTaste })
 
       try {
@@ -760,7 +1235,7 @@ export function EmberglassSanctum({
         }
       })
     },
-    [initialBooks.books, effectiveToday, persistState, showNotice]
+    [initialBooks.books, initialTaste, isFirstLaunch, effectiveToday, persistState, showNotice]
   )
 
   const handleAddAuthorLive = React.useCallback(
@@ -1050,6 +1525,8 @@ export function EmberglassSanctum({
   }, [effectiveToday, persistState, showNotice])
 
   const handleLoadShowcase = React.useCallback(() => {
+    progressionHydratedRef.current = false
+    prevPointsRef.current = null
     const latestTaste = latestStateRef.current.tasteData
     const keepQuizTaste = (latestTaste.feedback_history?.length ?? 0) > 0
     persistState({
@@ -1104,7 +1581,7 @@ export function EmberglassSanctum({
   }, [buildEnvelope, effectiveToday, showNotice])
 
   const applyMemoryEnvelope = React.useCallback(
-    (env: MemoryFileEnvelope) => {
+    (env: MemoryFileEnvelope, opts?: { skipCloudPush?: boolean }) => {
       if (env.profile_name !== undefined) {
         profileNameRef.current = env.profile_name
         setProfileName(env.profile_name)
@@ -1129,6 +1606,16 @@ export function EmberglassSanctum({
         setFollows(env.follows)
         saveFollows(PROFILE_ID, env.follows)
       }
+      if (env.seen_honors) {
+        const nextSeen = new Set(env.seen_honors)
+        seenHonorsRef.current = nextSeen
+        setSeenHonors(nextSeen)
+        try {
+          localStorage.setItem(HONOR_SEEN_KEY, JSON.stringify(env.seen_honors))
+        } catch {
+          // Ignore storage errors
+        }
+      }
       if (env.marginalia) {
         marginaliaRef.current = env.marginalia
         setMarginalia(env.marginalia)
@@ -1147,7 +1634,13 @@ export function EmberglassSanctum({
           // Ignore errors
         }
       }
-      persistState(env.state)
+      if (env.progression) {
+        progressionRecordRef.current = env.progression
+        saveProgressionRecord(env.progression)
+      }
+      progressionHydratedRef.current = false
+      prevPointsRef.current = null
+      persistState(env.state, opts)
       try {
         localStorage.setItem(INITIATED_KEY, "custom")
         localStorage.setItem(PROFILE_WIZARD_KEY, "done")
@@ -1162,6 +1655,9 @@ export function EmberglassSanctum({
     },
     [persistState]
   )
+  React.useEffect(() => {
+    applyEnvelopeRef.current = applyMemoryEnvelope
+  }, [applyMemoryEnvelope])
 
   const handleImportArchive = React.useCallback(
     (file: File) => {
@@ -1396,8 +1892,26 @@ export function EmberglassSanctum({
         onOpenSearch={() => setPaletteOpen(true)}
         savedCount={sealedCount}
         readingCount={readingCount}
+        unreadAlertsCount={unreadAlertsCount}
+        onOpenAlerts={() => {
+          setAlertTab(unreadHonorGroups.length === 0 && unreadFollows.length > 0 ? "following" : "awards")
+          if (alertSig) setDismissedAlertSig(alertSig)
+          setAwardsDrawerOpen(true)
+        }}
+        progression={progression}
+        floatingEr={floatingEr}
+        onOpenStanding={() => setStandingDrawerOpen(true)}
         profileName={profileName}
         onChangeProfileName={handleChangeProfileName}
+        cloudSyncKey={cloudSyncKey}
+        cloudSyncStatus={cloudSyncStatus}
+        cloudSyncVersion={cloudSyncVersion}
+        cloudSyncLastAt={cloudSyncLastAt}
+        cloudSyncError={cloudSyncError}
+        onSyncCloudNow={() => {
+          void flushCloudSyncNow(false)
+        }}
+        onLinkCloudKey={handleLinkCloudKey}
         linkedFileName={linkedFileName}
         linkedFileNeedsReconnect={linkedFileNeedsReconnect}
         supportsDiskMemory={diskSupported}
@@ -1452,8 +1966,8 @@ export function EmberglassSanctum({
 
       {/* Main Active Full-Bleed View */}
       <main className="eg-stage-main">
-        {/* Visible Dismissible Save-Profile Nudge (shown when no local backup file is linked yet) */}
-        {handleChecked && !onboardingOpen && !linkedFileName && !saveNudgeDismissed && (
+        {/* Visible Dismissible Save-Profile Nudge (only if neither Cloud Sync nor local file is active) */}
+        {handleChecked && !onboardingOpen && !linkedFileName && !cloudSyncKey && !saveNudgeDismissed && (
           <div
             role="region"
             aria-label="Profile backup reminder"
@@ -1582,8 +2096,19 @@ export function EmberglassSanctum({
             taste={tasteData}
             follows={follows}
             marginalia={marginalia}
+            progression={progression}
+            onOpenStandingDrawer={() => setStandingDrawerOpen(true)}
             fetchingStatus={fetchingStatus}
             preferredLanguage={preferredLanguage}
+            cloudSyncKey={cloudSyncKey}
+            cloudSyncStatus={cloudSyncStatus}
+            cloudSyncVersion={cloudSyncVersion}
+            cloudSyncLastAt={cloudSyncLastAt}
+            cloudSyncError={cloudSyncError}
+            onSyncCloudNow={() => {
+              void flushCloudSyncNow(false)
+            }}
+            onLinkCloudKey={handleLinkCloudKey}
             linkedFileName={linkedFileName}
             linkedFileNeedsReconnect={linkedFileNeedsReconnect}
             supportsDiskMemory={diskSupported}
@@ -1648,6 +2173,8 @@ export function EmberglassSanctum({
         catalogAuthors={initialAuthors.authors}
         profileName={profileName}
         preferredLanguage={preferredLanguage}
+        cloudSyncKey={cloudSyncKey}
+        onLinkCloudKey={handleLinkCloudKey}
         linkedFileName={linkedFileName}
         supportsDiskMemory={diskSupported}
         onChangeProfileName={handleChangeProfileName}
@@ -1669,6 +2196,50 @@ export function EmberglassSanctum({
         }}
         onComplete={handleCompleteOnboarding}
         onLoadShowcase={handleLoadShowcase}
+      />
+
+      {/* Award Watch & Following Alerts Drawer */}
+      <AwardWatchDrawer
+        open={awardsDrawerOpen}
+        onOpenChange={setAwardsDrawerOpen}
+        tab={alertTab}
+        onTabChange={setAlertTab}
+        alerts={honorAlerts}
+        seenHonorKeys={seenHonorKeys}
+        followAlerts={followAlerts}
+        follows={follows}
+        books={scoredBooks}
+        authors={authorsData.authors}
+        todayIso={effectiveToday}
+        onOpenBookFromHonor={(bookId, keys) => {
+          markHonorsSeen(keys)
+          setAwardsDrawerOpen(false)
+          setSpreadBookId(bookId)
+        }}
+        onMarkAllHonorsRead={() => markHonorsSeen(honorAlerts.map((a) => a.key))}
+        onOpenBookFromFollow={(bookId, alertKey) => {
+          if (alertKey) {
+            const alert = followAlerts.find((a) => a.key === alertKey)
+            if (alert) {
+              const next = markAlertsSeen(followsRef.current, [alert])
+              followsRef.current = next
+              setFollows(next)
+              saveFollows(PROFILE_ID, next)
+              mirrorToLinkedFile(latestStateRef.current, next)
+            }
+          }
+          setAwardsDrawerOpen(false)
+          setSpreadBookId(bookId)
+        }}
+        onMarkAllFollowsRead={() => {
+          const next = markAlertsSeen(followsRef.current, unreadFollows)
+          followsRef.current = next
+          setFollows(next)
+          saveFollows(PROFILE_ID, next)
+          mirrorToLinkedFile(latestStateRef.current, next)
+        }}
+        onToggleFollowAuthor={handleToggleFollowAuthor}
+        onToggleFollowSeries={handleToggleFollowSeries}
       />
 
       {/* Quick Index Palette (Ctrl+K) */}
@@ -1713,8 +2284,43 @@ export function EmberglassSanctum({
         </div>
       )}
 
+      {/* Actionable Award / Follow Alert Whisper (only for genuinely new unseen alerts) */}
+      {alertWhisper && !onboardingOpen && !fetchingStatus && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed right-5 bottom-20 z-90 flex max-w-sm items-center gap-3 rounded-lg border border-[#cfa15a]/55 bg-[#15100e]/96 px-4 py-3 text-xs text-[#f5ebd8] shadow-2xl backdrop-blur-md md:bottom-5"
+        >
+          <div className="min-w-0 flex-1">
+            <div className="font-mono text-[10px] font-semibold tracking-wider text-[#f0c784] uppercase">
+              {alertWhisper.title}
+            </div>
+            <div className="mt-0.5 truncate text-[11.5px] text-[#dfd4c2]">{alertWhisper.detail}</div>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setAlertTab(alertWhisper.tab)
+              if (alertSig) setDismissedAlertSig(alertSig)
+              setAwardsDrawerOpen(true)
+            }}
+            className="shrink-0 cursor-pointer rounded border border-[#d8863c]/75 bg-[#2d1b11] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#f9ebd4] uppercase hover:bg-[#3f2617]"
+          >
+            View
+          </button>
+          <button
+            type="button"
+            onClick={() => setDismissedAlertSig(alertSig)}
+            aria-label="Dismiss alert"
+            className="shrink-0 cursor-pointer px-1 font-mono text-sm text-[#9b907f] hover:text-white"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
       {/* Quiet Dark-Vellum Status Whisper */}
-      {notice && !fetchingStatus && (
+      {notice && !fetchingStatus && !alertWhisper && (
         <div
           role="status"
           aria-live="polite"
@@ -1723,6 +2329,21 @@ export function EmberglassSanctum({
           {notice}
         </div>
       )}
+
+      {/* Archivist Standing Drawer & Renown Threshold Celebrations */}
+      <SanctumStandingDrawer
+        open={standingDrawerOpen}
+        onOpenChange={setStandingDrawerOpen}
+        summary={progression}
+        profileName={profileName}
+        onPreviewRank={handlePreviewRankAnimation}
+      />
+
+      <SanctumCelebrationOverlay
+        celebration={activeCelebration}
+        onDismiss={() => setActiveCelebration(null)}
+        onOpenStandingDrawer={() => setStandingDrawerOpen(true)}
+      />
     </div>
   )
 }

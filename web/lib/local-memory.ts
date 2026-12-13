@@ -17,6 +17,7 @@ import type { FollowState } from "./follows"
 import { type EditionLanguage, normalizeEditionLanguage } from "./live-catalog"
 import { type ProfileSnapshot, mergeProfileData, sameBook } from "./merge"
 import { fnv1a } from "./model"
+import { type ProgressionRecord, normalizeProgressionRecord } from "./progression"
 import { slugify } from "./scoring"
 
 export type MemoryAppId = "emberglass" | "perihelion"
@@ -36,6 +37,8 @@ export interface MemoryFileEnvelope {
   catalog_fingerprint?: string
   state: ProfileSnapshot
   follows?: FollowState
+  seen_honors?: string[]
+  progression?: ProgressionRecord
   marginalia?: Record<string, string>
   custom_brews?: SavedCrucibleBrew[]
 }
@@ -407,6 +410,10 @@ export function parseMemoryEnvelope(
         typeof raw.catalog_fingerprint === "string" ? raw.catalog_fingerprint : undefined,
       state: { authorsData, booksData, tasteData },
       follows: raw.follows && typeof raw.follows === "object" ? (raw.follows as FollowState) : undefined,
+      seen_honors: Array.isArray(raw.seen_honors)
+        ? raw.seen_honors.filter((x): x is string => typeof x === "string")
+        : undefined,
+      progression: normalizeProgressionRecord(raw.progression),
       marginalia:
         raw.marginalia && typeof raw.marginalia === "object"
           ? (raw.marginalia as Record<string, string>)
