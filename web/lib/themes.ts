@@ -4,6 +4,7 @@ import { subgenreEmblemPath } from "./assets"
 import { sameAuthor } from "./follows"
 import { hash01 } from "./similarity"
 import { BASE_TAGS, NEUTRAL_TAG_WEIGHT, TAG_SCALE, type Model, type ResolvedTheme } from "./model"
+import { FRONTIER_MAX_RATED as FRONTIER_MAX_RATED_TAGS, stretchList } from "./discovery"
 
 /** Match-score threshold separating comfort-zone picks from <75% horizon stretch volumes. */
 export const FRONTIER_MATCH_CUTOFF = 75
@@ -179,9 +180,22 @@ export function buildDynamicThemes(
     )
   }
 
+  const familiarCounts = new Map<string, number>()
   for (const book of books) {
     if (book.user_signal === "dismissed") continue
     const seenForBook = new Set<string>([...(book.matched_tags ?? []), ...(book.tags ?? [])])
+    const familiar =
+      book.reading_status === "read" ||
+      book.reading_status === "reading" ||
+      (book.rating ?? 0) > 0 ||
+      book.user_signal === "liked" ||
+      isTrackedAuthor(book)
+    if (familiar) {
+      for (const raw of seenForBook) {
+        const k = raw.trim().toLowerCase()
+        if (k) familiarCounts.set(k, (familiarCounts.get(k) ?? 0) + 1)
+      }
+    }
     const isFrontier = book.match_score < cutoff
     const isNewAuthor = book.tier === "discovered" || !isTrackedAuthor(book)
     for (const raw of seenForBook) {
@@ -201,11 +215,16 @@ export function buildDynamicThemes(
     const style = resolveThemeStyle(key)
     const emblemSrc = subgenreEmblemPath(key)
     const count = counts.get(key) ?? 0
-    const horizonKind: ThemeHorizonKind = FRONTIER_THEME_KEYS.has(key)
-      ? "frontier"
-      : EMBERGLASS_CORE_THEME_KEYS.has(key) || Boolean(emblemSrc)
-        ? "core"
-        : "custom"
+    // Frontier by evidence (plan J2), not by a fixed list: a theme is
+    // frontier while fewer than FRONTIER_MAX_RATED books carrying it are in
+    // familiar territory (read, reading, rated, elected, or by an author
+    // you track). It graduates to core/custom by itself as you engage.
+    const horizonKind: ThemeHorizonKind =
+      (familiarCounts.get(key) ?? 0) < FRONTIER_MAX_RATED_TAGS
+        ? "frontier"
+        : EMBERGLASS_CORE_THEME_KEYS.has(key) || Boolean(emblemSrc)
+          ? "core"
+          : "custom"
     list.push({
       key,
       label: entry?.label ?? prettifyThemeKey(key),
@@ -276,17 +295,35 @@ export interface HorizonNudge {
   reason: string
 }
 
+export interface HorizonNudgeContext {
+  /** The model the scores came from (workspace `model`). */
+  model: Model
+  /** ISO week (lib/similarity isoWeek): seeds the explore and frontier draws. */
+  week: string
+  /** model.themes: child themes for frontier picks and explanations. */
+  themes?: ResolvedTheme[]
+}
+
 /**
- * Curates a balanced set of <75% stretch nudges toward adjacent genres,
- * subgenres, and untracked authors (max 1 per author, maximizing theme spread).
+ * The Horizon nudges: the stretch lane's list from discovery.stretchList
+ * (plan J1), one book per author. Each slot keeps its meaning:
+ *   frontier slot → "new-genre" (an under-rated genre or child theme) or
+ *                   "new-author" (an author with < 3 rated books)
+ *   explore slot  → Thompson pick: "new-author" when untracked, else "adjacent-bridge"
+ *   exploit slot  → best expected stars inside the lane, MMR-diversified
+ * The reason is the model's own explanation (frontier element first). No hand
+ * weights: what used to be 30·new genre + 24·new author + 0.45·score + 6·award
+ * is now the posterior's Thompson draw and expected rating.
  */
 export function pickHorizonNudges(
   books: readonly ScoredBook[],
   authors: readonly Author[],
   taste: TasteData,
   limit = 6,
-  cutoff: number = horizonCutoff(books)
+  cutoff: number = horizonCutoff(books),
+  ctx?: HorizonNudgeContext
 ): HorizonNudge[] {
+  if (!ctx || limit <= 0) return []
   const activeAuthors = authors.filter((a) => a.tier !== "muted")
   const isTracked = (b: ScoredBook) =>
     activeAuthors.some(
@@ -294,77 +331,52 @@ export function pickHorizonNudges(
         (b.author_id && a.id === b.author_id) ||
         sameAuthor({ id: b.author_id, name: b.author }, a, activeAuthors)
     )
-
-  const candidates = books.filter(
-    (b) =>
-      b.match_score < cutoff &&
-      b.user_signal !== "dismissed" &&
-      b.reading_status !== "read" &&
-      b.reading_status !== "dnf"
-  )
-
-  const scored = candidates.map((book) => {
+  const list = stretchList(ctx.model, [...books], {
+    authors: [...authors],
+    week: ctx.week,
+    taste,
+    themes: ctx.themes,
+    k: limit,
+    cutoff,
+  })
+  const ratedTagCounts = new Map<string, number>()
+  for (const b of books) {
+    if (!((b.rating ?? 0) > 0)) continue
+    for (const t of new Set(b.tags ?? [])) ratedTagCounts.set(t, (ratedTagCounts.get(t) ?? 0) + 1)
+  }
+  return list.map((item) => {
+    const book = item.book
     const isNewAuthor = book.tier === "discovered" || !isTracked(book)
     const tags = [...new Set([...(book.tags ?? []), ...(book.matched_tags ?? [])])]
-    const frontierTag = tags.find((t) => FRONTIER_THEME_KEYS.has(t))
-    const primaryKey = frontierTag ?? tags[0] ?? "weird-surreal"
-    const themeLabel = taste.tag_weights?.[primaryKey]?.label ?? prettifyThemeKey(primaryKey)
-    const themeHex = resolveThemeStyle(primaryKey).hex
-    const kind: HorizonNudge["kind"] = frontierTag
-      ? "new-genre"
-      : isNewAuthor
-        ? "new-author"
-        : "adjacent-bridge"
+    const el = item.frontier
+    const genreKey =
+      el && el.kind !== "author"
+        ? el.key
+        : tags.find((t) => (ratedTagCounts.get(t) ?? 0) < FRONTIER_MAX_RATED_TAGS) ?? tags[0] ?? "weird-slipstream"
+    const themeLabel = el && el.kind !== "author" ? el.label : taste.tag_weights?.[genreKey]?.label ?? prettifyThemeKey(genreKey)
+    const kind: HorizonNudge["kind"] =
+      item.slot === "frontier" && el && el.kind !== "author"
+        ? "new-genre"
+        : isNewAuthor || (el && el.kind === "author")
+          ? "new-author"
+          : "adjacent-bridge"
     const badge =
       kind === "new-genre"
         ? `New Genre · ${book.match_score}%`
         : kind === "new-author"
           ? `New Voice · ${book.match_score}%`
-          : `Beyond Orbit · ${book.match_score}%`
-    const reason =
-      kind === "new-genre" && isNewAuthor
-        ? `Nudges into ${themeLabel} via a new voice (${book.author})`
-        : kind === "new-genre"
-          ? `Expands into ${themeLabel} outside your usual shelves`
-          : isNewAuthor
-            ? `Different author (${book.author}) exploring ${themeLabel}`
-            : `Adjacent stretch volume in ${themeLabel}`
-
-    const priority =
-      (frontierTag ? 30 : 0) +
-      (isNewAuthor ? 24 : 0) +
-      book.match_score * 0.45 +
-      ((book.awards?.length ?? 0) > 0 || (book.honors?.length ?? 0) > 0 ? 6 : 0)
-
+          : `Stretch Orbit · ${book.match_score}%`
     return {
-      nudge: { book, isNewAuthor, themeKey: primaryKey, themeLabel, themeHex, kind, badge, reason },
-      priority,
+      book,
+      isNewAuthor,
+      themeKey: genreKey,
+      themeLabel,
+      themeHex: resolveThemeStyle(genreKey).hex,
+      kind,
+      badge,
+      reason: item.explanation || item.uncertainty || `Stretch in ${themeLabel}`,
     }
   })
-
-  scored.sort((a, b) => b.priority - a.priority || b.nudge.book.match_score - a.nudge.book.match_score)
-
-  const picked: HorizonNudge[] = []
-  const usedAuthors = new Set<string>()
-  const usedThemes = new Set<string>()
-
-  for (const item of scored) {
-    if (picked.length >= limit) break
-    const aKey = item.nudge.book.author.toLowerCase().trim()
-    if (usedAuthors.has(aKey) || usedThemes.has(item.nudge.themeKey)) continue
-    usedAuthors.add(aKey)
-    usedThemes.add(item.nudge.themeKey)
-    picked.push(item.nudge)
-  }
-  for (const item of scored) {
-    if (picked.length >= limit) break
-    const aKey = item.nudge.book.author.toLowerCase().trim()
-    if (usedAuthors.has(aKey)) continue
-    usedAuthors.add(aKey)
-    picked.push(item.nudge)
-  }
-
-  return picked
 }
 
 const EMBERGLASS_THEME_QUERIES: Record<string, string> = {
