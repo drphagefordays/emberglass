@@ -602,6 +602,328 @@
       "url": "https://us.macmillan.com/",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/40/da/1d40daaf-9b0b-b90a-7700-987aaace33af/9781250884268.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "madeline-miller-mestra",
+      "author": "Madeline Miller",
+      "author_id": "madeline-miller",
+      "title": "Mestra",
+      "tier": "discovered",
+      "release_date": "2026-09-29",
+      "status": "Horizon Stretch · New Release",
+      "tags": [
+        "mythic-retelling",
+        "whimsical-folklore"
+      ],
+      "theme_probs": {
+        "oracle-retellings": 0.95
+      },
+      "awards": [
+        "Women's Prize"
+      ],
+      "imprint": "Ecco",
+      "pages": 128,
+      "source_name": "Ecco / Apple Books",
+      "synopsis": "Madeline Miller returns to ancient Greece to reimagine the forgotten myth of Mestra—a shapeshifting daughter caught between a cursed father's insatiable hunger and divine cruelty.",
+      "url": "https://books.apple.com/us/book/mestra/id6758157173?uo=4",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/a2/28/b0/a228b025-31c2-ced1-cf9b-6c01b9ceb28c/9780063566293.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "natalie-haynes-no-friend-to-this-house",
+      "author": "Natalie Haynes",
+      "author_id": "natalie-haynes",
+      "title": "No Friend to This House",
+      "tier": "discovered",
+      "release_date": "2026-03-10",
+      "status": "Horizon Stretch · 2026",
+      "tags": [
+        "mythic-retelling",
+        "historical-speculative"
+      ],
+      "theme_probs": {
+        "oracle-retellings": 0.95
+      },
+      "awards": [],
+      "imprint": "Harper",
+      "pages": 368,
+      "source_name": "Harper / Apple Books",
+      "synopsis": "A fierce, luminous reimagining of Medea and the voyage of the Argonauts that strips away heroic propaganda to reveal the witch-princess who paid the real price for the Golden Fleece.",
+      "url": "https://books.apple.com/us/book/no-friend-to-this-house/id6745016122?uo=4",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/6c/b5/51/6cb55183-d103-4a60-2eec-182303871100/9780063258464.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "alix-e-harrow-the-slantwise-histories",
+      "author": "Alix E. Harrow",
+      "author_id": "alix-e-harrow",
+      "title": "The Slantwise Histories",
+      "tier": "discovered",
+      "release_date": "2026-10-20",
+      "status": "Horizon Stretch · New Release",
+      "tags": [
+        "weird-surreal",
+        "historical-speculative"
+      ],
+      "theme_probs": {
+        "labyrinthine-architecture": 0.85
+      },
+      "awards": [
+        "Hugo"
+      ],
+      "imprint": "Tor",
+      "pages": 352,
+      "source_name": "Tor / Apple Books",
+      "synopsis": "Secret doorways, bruised fairy tales, and slantwise secret histories—Alix E. Harrow gathers uncanny tales of the past as it almost was, and the haunted doors that still open onto it.",
+      "url": "https://books.apple.com/us/book/the-slantwise-histories/id6761375589?uo=4",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/8c/3e/8f/8c3e8f23-73f2-c686-5562-fa408cbf28cb/9781250345370.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "r-f-kuang-katabasis",
+      "author": "R. F. Kuang",
+      "author_id": "r-f-kuang",
+      "title": "Katabasis",
+      "tier": "discovered",
+      "release_date": "2025-08-26",
+      "status": "Horizon Stretch · Acclaimed",
+      "tags": [
+        "weird-surreal",
+        "historical-speculative"
+      ],
+      "theme_probs": {
+        "labyrinthine-architecture": 0.95,
+        "cursed-bookshops": 0.72
+      },
+      "awards": [
+        "Nebula",
+        "Locus"
+      ],
+      "imprint": "Harper Voyager",
+      "pages": 544,
+      "source_name": "Harper Voyager / Apple Books",
+      "synopsis": "Dante's Inferno meets Piranesi in dark-academia Cambridge as two fiercely rivalrous magick graduate students descend into the bureaucratic circles of Hell to retrieve their dead advisor's soul.",
+      "url": "https://books.apple.com/us/book/katabasis/id6479694621?uo=4",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/f4/bb/20/f4bb2040-2d7a-4a9e-321d-9b346a3dd812/9780063021495.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "shannon-chakraborty-the-tapestry-of-fate",
+      "author": "Shannon Chakraborty",
+      "author_id": "shannon-chakraborty",
+      "title": "The Tapestry of Fate",
+      "series": "Amina al-Sirafi",
+      "series_number": 2,
+      "tier": "discovered",
+      "release_date": "2026-05-12",
+      "status": "Horizon Stretch · 2026",
+      "tags": [
+        "epic-political-fantasy",
+        "arcane-heist-noir"
+      ],
+      "theme_probs": {
+        "dynastic-alchemy": 0.92,
+        "obsidian-heists": 0.75
+      },
+      "awards": [
+        "Hugo"
+      ],
+      "imprint": "Harper Voyager",
+      "pages": 496,
+      "source_name": "Harper Voyager / Apple Books",
+      "synopsis": "Notorious Indian Ocean pirate captain Amina al-Sirafi sets sail in pursuit of stolen magical artifacts, steering straight into a sorceress's enchanted island labyrinth.",
+      "url": "https://books.apple.com/us/book/the-tapestry-of-fate/id6752489505?uo=4",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/e5/55/9a/e5559a0b-5326-2a87-c840-80995a4a54fb/9780062963567.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "tade-thompson-antara",
+      "author": "Tade Thompson",
+      "author_id": "tade-thompson",
+      "title": "Antara",
+      "tier": "discovered",
+      "release_date": "2027-03-23",
+      "status": "Horizon Stretch · Forthcoming",
+      "tags": [
+        "epic-political-fantasy",
+        "mythic-retelling"
+      ],
+      "theme_probs": {
+        "dynastic-alchemy": 0.88,
+        "oracle-retellings": 0.75
+      },
+      "awards": [],
+      "imprint": "Orbit",
+      "pages": 448,
+      "source_name": "Orbit / Apple Books",
+      "synopsis": "In the shifting deserts of pre-Islamic Arabia, legend and brutal history collide around the warrior-poet Antara ibn Shaddad in an incandescent mythic epic.",
+      "url": "https://books.apple.com/us/book/antara/id6820317833?uo=4",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/aa/0c/71/aa0c7105-0b00-984d-4c7c-74596255a2c6/9781915556844.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "fonda-lee-jade-city",
+      "author": "Fonda Lee",
+      "author_id": "fonda-lee",
+      "title": "Jade City",
+      "series": "The Green Bone Saga",
+      "series_number": 1,
+      "tier": "discovered",
+      "release_date": "2017-11-07",
+      "status": "Horizon Stretch · World Fantasy Winner",
+      "tags": [
+        "epic-political-fantasy",
+        "arcane-heist-noir"
+      ],
+      "theme_probs": {
+        "dynastic-alchemy": 0.96,
+        "obsidian-heists": 0.78
+      },
+      "awards": [
+        "World Fantasy"
+      ],
+      "imprint": "Orbit",
+      "pages": 560,
+      "source_name": "Orbit / Apple Books",
+      "synopsis": "On the island metropolis of Kekon, rival syndicate clans wield bio-energetic jade in a ferocious generational war over honor, commerce, and political power.",
+      "url": "https://books.apple.com/us/book/jade-city/id1217356239?uo=4",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/c5/34/f0/c534f0a2-ad66-ef99-6212-962d6746b68c/9780316440899.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "c-l-polk-the-feywild-job",
+      "author": "C. L. Polk",
+      "author_id": "c-l-polk",
+      "title": "The Feywild Job",
+      "tier": "discovered",
+      "release_date": "2026-06-30",
+      "status": "Horizon Stretch · 2026",
+      "tags": [
+        "arcane-heist-noir",
+        "whimsical-folklore"
+      ],
+      "theme_probs": {
+        "obsidian-heists": 0.95
+      },
+      "awards": [
+        "World Fantasy"
+      ],
+      "imprint": "Del Rey",
+      "pages": 336,
+      "source_name": "Del Rey / Apple Books",
+      "synopsis": "Bitter ex-partners are forced to reunite for an impossible Feywild vault heist packed with shifting bargains, glittering traps, and razor-edged banter.",
+      "url": "https://books.apple.com/us/book/the-feywild-job/id6756904577?uo=4",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/0b/18/ec/0b18ec15-27d9-963c-0654-e75a870e75a9/9780593599808.d.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "scott-lynch-the-lies-of-locke-lamora",
+      "author": "Scott Lynch",
+      "author_id": "scott-lynch",
+      "title": "The Lies of Locke Lamora",
+      "series": "Gentleman Bastard",
+      "series_number": 1,
+      "tier": "discovered",
+      "release_date": "2006-06-27",
+      "status": "Horizon Stretch · Heist Classic",
+      "tags": [
+        "arcane-heist-noir",
+        "gaslamp-manners"
+      ],
+      "theme_probs": {
+        "obsidian-heists": 0.98
+      },
+      "awards": [
+        "British Fantasy"
+      ],
+      "imprint": "Del Rey",
+      "pages": 722,
+      "source_name": "Del Rey / Apple Books",
+      "synopsis": "In the canal-laced city of Camorr, orphan con-artist Locke Lamora and his Gentleman Bastards orchestrate dazzling schemes against the decadent nobility—until a shadowy killer disrupts the underworld.",
+      "url": "https://books.apple.com/us/book/the-lies-of-locke-lamora/id419968238?uo=4",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/6f/1b/40/6f1b40a1-92f4-d8dd-134e-d53a4ce2a8a1/9780553902716.d.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "lavie-tidhar-the-three-coffin-problem",
+      "author": "Lavie Tidhar",
+      "author_id": "lavie-tidhar",
+      "title": "The Three Coffin Problem",
+      "tier": "discovered",
+      "release_date": "2026-06-16",
+      "status": "Horizon Stretch · 2026",
+      "tags": [
+        "folk-horror-haunting",
+        "locked-room-puzzle"
+      ],
+      "theme_probs": {
+        "haunted-manors": 0.92,
+        "alchemical-forensics": 0.72
+      },
+      "awards": [
+        "World Fantasy"
+      ],
+      "imprint": "Solaris",
+      "pages": 320,
+      "source_name": "Solaris / Apple Books",
+      "synopsis": "Across shadowed medieval castles and isolated monasteries, an ancient taboo is broken when one vampire murders another inside an impossible sealed crypt.",
+      "url": "https://books.apple.com/us/book/the-three-coffin-problem/id6749695731?uo=4",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/22/54/ae/2254ae02-bed1-aa2e-4eac-c43f7187303a/08bbd14b-2441-444c-8f5f-4514e50c9443_cover_image.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "silvia-moreno-garcia-mexican-gothic",
+      "author": "Silvia Moreno-Garcia",
+      "author_id": "silvia-moreno-garcia",
+      "title": "Mexican Gothic",
+      "tier": "discovered",
+      "release_date": "2020-06-30",
+      "status": "Horizon Stretch · Gothic Landmark",
+      "tags": [
+        "folk-horror-haunting",
+        "atmospheric-noir"
+      ],
+      "theme_probs": {
+        "haunted-manors": 0.98
+      },
+      "awards": [
+        "British Fantasy",
+        "Locus"
+      ],
+      "imprint": "Del Rey",
+      "pages": 320,
+      "source_name": "Del Rey / Apple Books",
+      "synopsis": "Summoned by a frantic letter to a decaying fog-shrouded mansion in 1950s Mexico, glamorous debutante Noemí Taboada confronts an eerie aristocratic family whose walls breathe fungal nightmares.",
+      "url": "https://books.apple.com/us/book/mexican-gothic/id1481770953?uo=4",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication115/v4/7c/b9/4f/7cb94f7d-aa00-ea9b-6cff-121b9ab66ab1/9780525620792.d.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "tamsyn-muir-floralinda",
+      "author": "Tamsyn Muir",
+      "author_id": "tamsyn-muir",
+      "title": "Floralinda",
+      "tier": "discovered",
+      "release_date": "2027-07-27",
+      "status": "Horizon Stretch · Forthcoming",
+      "tags": [
+        "weird-surreal",
+        "folk-horror-haunting"
+      ],
+      "theme_probs": {
+        "labyrinthine-architecture": 0.88,
+        "haunted-manors": 0.72
+      },
+      "awards": [
+        "Locus"
+      ],
+      "imprint": "Tordotcom",
+      "pages": 288,
+      "source_name": "Tor / Apple Books",
+      "synopsis": "Trapped atop a forty-flight cursed tower packed with bizarre monsters and fairy-tale horrors, an exasperated princess realizes no rescue is coming and begins fighting her own way down.",
+      "url": "https://books.apple.com/us/book/floralinda/id6808301964?uo=4",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/8d/ec/1d8dec63-78d0-dc33-c33a-4caee30f9c8a/9781250479648.jpg/600x600bb.jpg"
     }
   ]
 }

@@ -193,7 +193,13 @@ const TAG_KEYWORDS: [string, RegExp][] = [
   ["bibliomystery", /\b(booksellers?|librarians?|libraries|manuscripts?|bookshops?|epistolary)\b/i],
   ["gaslamp-manners", /\b(steampunk|gaslamp|victorian|edwardian|regency|alternate\s*history)\b/i],
   ["historical-mystery", /\b(historical\s*mystery|historical\s*fiction|historical)\b/i],
-  ["atmospheric-noir", /\b(gothic|noir|dark\s*fantasy|horror|thriller|suspense|crime|macabre)\b/i],
+  ["atmospheric-noir", /\b(gothic|noir|dark\s*fantasy|thriller|suspense|crime|macabre)\b/i],
+  ["mythic-retelling", /\b(mythic|mythology|greek\s*myth|retelling|classical|medea|circe|olympus|legend|oracle)\b/i],
+  ["epic-political-fantasy", /\b(epic\s*fantasy|political\s*fantasy|dynast|empire|clan|pirate|maritime\s*fantasy|silk\s*road|statecraft)\b/i],
+  ["arcane-heist-noir", /\b(heist|thieves?|thief|capers?|underworld|con\s*artist|guild|smuggler|syndicate)\b/i],
+  ["historical-speculative", /\b(historical\s*fantasy|secret\s*history|time-?slip|dark\s*academia|alternate\s*history|occult\s*history)\b/i],
+  ["weird-surreal", /\b(weird\s*fiction|new\s*weird|surreal|labyrinth|uncanny|dreamlike|slipstream|magical\s*realism)\b/i],
+  ["folk-horror-haunting", /\b(folk\s*horror|haunted|ghost|manor|gothic\s*horror|horror|vampire|curse|fungal)\b/i],
 
   // Perihelion SF/Literary tags
   ["hard-sf", /\b(hard\s*science\s*fiction|astrophysics|physics|engineering|orbital)\b/i],
@@ -1003,6 +1009,12 @@ const TAG_TO_OPEN_LIBRARY_SUBJECT: Record<string, string> = {
   "gaslamp-manners": "gaslamp steampunk fantasy",
   "historical-mystery": "historical mystery",
   "atmospheric-noir": "gothic dark fantasy",
+  "mythic-retelling": "mythology retelling fantasy",
+  "epic-political-fantasy": "political epic fantasy",
+  "arcane-heist-noir": "fantasy heist thieves",
+  "historical-speculative": "dark academia historical fantasy",
+  "weird-surreal": "new weird surreal fantasy",
+  "folk-horror-haunting": "folk horror gothic manor",
   // Perihelion SF tags
   "hard-sf": "hard science fiction",
   "space-opera": "space opera",
@@ -1015,6 +1027,12 @@ const TAG_TO_OPEN_LIBRARY_SUBJECT: Record<string, string> = {
   cosmology: "far future science fiction",
   "cozy-humanist-sf": "solarpunk science fiction",
   "speculative-history": "alternate history science fiction",
+  "biopunk-ecology": "biopunk ecological science fiction",
+  "cyberpunk-noir": "cyberpunk noir science fiction",
+  "temporal-paradox": "time travel science fiction",
+  "weird-slipstream": "new weird speculative fiction",
+  "solarpunk-futures": "solarpunk climate fiction",
+  "science-fantasy": "science fantasy dying earth",
 }
 
 /**
@@ -1256,7 +1274,12 @@ export async function searchBooksLiveByQuery(
     const id = `${authorId}-${slugify(c.cleanTitle)}`
     if (opts.excludeIds?.has(id)) continue
     const mappedTags = mapSubjectsToTags(c.subjects, opts.knownTagKeys)
-    const tags = mappedTags.length > 0 ? mappedTags : (opts.fallbackTags ?? []).slice(0, 2)
+    const primaryFallback = opts.fallbackTags?.[0]
+    const tags = primaryFallback
+      ? [...new Set([primaryFallback, ...mappedTags, ...(opts.fallbackTags ?? [])])].slice(0, 3)
+      : mappedTags.length > 0
+        ? mappedTags
+        : []
     const isUpcoming = Boolean(c.releaseDate && c.releaseDate.length >= 10 && c.releaseDate >= todayIso)
     out.push({
       id,

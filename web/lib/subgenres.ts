@@ -1,16 +1,22 @@
 import {
   BookOpenIcon,
+  ClockIcon,
   CoffeeIcon,
   CompassIcon,
+  CrownIcon,
+  EyeIcon,
   FeatherIcon,
   FlameIcon,
+  GhostIcon,
   HourglassIcon,
   KeyRoundIcon,
   LampIcon,
   MoonIcon,
   SearchIcon,
   SparklesIcon,
+  SunIcon,
   SwordsIcon,
+  VenetianMaskIcon,
   type LucideIcon,
 } from "lucide-react"
 
@@ -106,6 +112,49 @@ export const SUBGENRE_STYLES: Record<string, SubgenreStyle> = {
     softBg: "rgba(97, 118, 140, 0.15)",
     border: "rgba(97, 118, 140, 0.36)",
     icon: FeatherIcon,
+  },
+  // Frontier & adjacent genres (<75% horizon nudges)
+  "mythic-retelling": {
+    hex: "#d49b4b", // antique oracle bronze-gold
+    dotClass: "bg-amber-500",
+    softBg: "rgba(212, 155, 75, 0.15)",
+    border: "rgba(212, 155, 75, 0.38)",
+    icon: SunIcon,
+  },
+  "epic-political-fantasy": {
+    hex: "#c46b48", // imperial lacquer vermilion
+    dotClass: "bg-orange-700",
+    softBg: "rgba(196, 107, 72, 0.15)",
+    border: "rgba(196, 107, 72, 0.38)",
+    icon: CrownIcon,
+  },
+  "arcane-heist-noir": {
+    hex: "#4f8a8b", // canal-night verdigris
+    dotClass: "bg-teal-600",
+    softBg: "rgba(79, 138, 139, 0.15)",
+    border: "rgba(79, 138, 139, 0.38)",
+    icon: VenetianMaskIcon,
+  },
+  "historical-speculative": {
+    hex: "#9b7e63", // archival vellum umber
+    dotClass: "bg-stone-500",
+    softBg: "rgba(155, 126, 99, 0.15)",
+    border: "rgba(155, 126, 99, 0.38)",
+    icon: ClockIcon,
+  },
+  "weird-surreal": {
+    hex: "#9a72b0", // labyrinthine amethyst ink
+    dotClass: "bg-purple-700",
+    softBg: "rgba(154, 114, 176, 0.16)",
+    border: "rgba(154, 114, 176, 0.4)",
+    icon: EyeIcon,
+  },
+  "folk-horror-haunting": {
+    hex: "#824554", // manor-rot burgundy
+    dotClass: "bg-rose-900",
+    softBg: "rgba(130, 69, 84, 0.16)",
+    border: "rgba(130, 69, 84, 0.4)",
+    icon: GhostIcon,
   },
 }
 

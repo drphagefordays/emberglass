@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest"
-import type { BookRecord, TasteData, ThemesData } from "./types"
+import type { Author, BookRecord, ScoredBook, TasteData, ThemesData } from "./types"
 import { awardInfo } from "./honors"
 import { buildModel } from "./model"
-import { themeDistribution, CHILDREN_PER_PARENT } from "./themes"
+import {
+  buildDynamicThemes,
+  CHILDREN_PER_PARENT,
+  FRONTIER_MATCH_CUTOFF,
+  pickHorizonNudges,
+  themeDistribution,
+  themeSearchQuery,
+} from "./themes"
 
 const boostOf = (k: string) => awardInfo(k).boost
 const tw = (label: string, weight: number) => ({ label, weight })
@@ -82,5 +89,51 @@ describe("themeDistribution (F6 data)", () => {
     const solar = climate.children.find((c) => c.key === "solarpunk")!
     expect(solar.rated).toBe(1)
     expect(solar.weight).toBeGreaterThan(climate.weight)
+  })
+})
+
+describe("Theme Horizons & <75% nudges", () => {
+  const mkScored = (id: string, author: string, tags: string[], matchScore: number, tier: "core" | "watchlist" | "discovered" = "discovered"): ScoredBook => ({
+    id,
+    title: id,
+    author,
+    release_date: "2027-01-01",
+    tags,
+    tier,
+    match_score: matchScore,
+    matched_tags: tags,
+    days_until_release: 10,
+    triggers_email: false,
+    breakdown: { tierBase: 40, affinityBonus: 0, tagScore: 10, awardScore: 5, imprintScore: 0, launchBonus: 0, feedbackBonus: 0 },
+  })
+
+  it("classifies frontier genres, counts <75% stretch & new authors, and diversifies nudges", () => {
+    const authors: Author[] = [{ id: "core-a", name: "Core Author", tier: "core", affinity: 5, tags: ["arcane-mystery"] }]
+    const testTaste: TasteData = {
+      ...taste,
+      tag_weights: {
+        ...taste.tag_weights,
+        "mythic-retelling": tw("Mythic & Classical Retellings", 1.08),
+        "arcane-heist-noir": tw("Arcane Heist & Underworld", 1.06),
+      },
+    }
+    const pool: ScoredBook[] = [
+      mkScored("high-core", "Core Author", ["arcane-mystery"], 88, "core"),
+      mkScored("myth-1", "Madeline Miller", ["mythic-retelling"], 60, "discovered"),
+      mkScored("myth-2", "Natalie Haynes", ["mythic-retelling"], 54, "discovered"),
+      mkScored("heist-1", "Scott Lynch", ["arcane-heist-noir"], 60, "discovered"),
+    ]
+    const dynamic = buildDynamicThemes(testTaste, pool, authors)
+    const myth = dynamic.find((t) => t.key === "mythic-retelling")!
+    expect(myth.horizonKind).toBe("frontier")
+    expect(myth.frontierCount).toBe(2)
+    expect(myth.newAuthorCount).toBe(2)
+
+    const nudges = pickHorizonNudges(pool, authors, testTaste, 4)
+    expect(nudges.every((n) => n.book.match_score < FRONTIER_MATCH_CUTOFF)).toBe(true)
+    expect(nudges.map((n) => n.book.id)).not.toContain("high-core")
+    expect(new Set(nudges.slice(0, 2).map((n) => n.themeKey)).size).toBe(2)
+    expect(nudges[0].isNewAuthor).toBe(true)
+    expect(themeSearchQuery("arcane-heist-noir", "Arcane Heist")).toContain("heist")
   })
 })

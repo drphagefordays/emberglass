@@ -4,13 +4,27 @@ import * as React from "react"
 import {
   BookOpenIcon,
   CheckIcon,
+  CompassIcon,
+  FlaskConicalIcon,
+  Loader2Icon,
   MailOpenIcon,
+  PlusIcon,
   RotateCcwIcon,
   ShuffleIcon,
+  SparklesIcon,
   StampIcon,
+  XIcon,
 } from "lucide-react"
 import type { PairSide, ScoredBook, TasteData } from "@/lib/types"
-import { ARCHETYPES, type ArchetypeMatchup, type Model, tagWeightView } from "@/lib/model"
+import {
+  ARCHETYPES,
+  type ArchetypeMatchup,
+  type Model,
+  type ResolvedTheme,
+  type ThemeDecisionArgs,
+  tagWeightView,
+} from "@/lib/model"
+import type { DynamicTheme, HorizonNudge } from "@/lib/themes"
 import { subgenreEmblemPath, surfacePath } from "@/lib/assets"
 import { getSubgenreStyle } from "@/lib/subgenres"
 import { DecodedText } from "./decoded-text"
@@ -20,9 +34,18 @@ export interface CorrespondenceTableProps {
   books: ScoredBook[]
   model: Model
   taste: TasteData
+  dynamicThemes?: DynamicTheme[]
+  horizonNudges?: HorizonNudge[]
+  themeCandidates?: ResolvedTheme[]
+  scoutingThemeKey?: string | null
   todayIso: string | null
   onRecordMatchup: (pair: { a: PairSide; b: PairSide; winner: "a" | "b" }) => void
   onOpenBook: (book: ScoredBook) => void
+  onToggleSeal?: (bookId: string) => void
+  onMixInCrucible?: (book: ScoredBook) => void
+  onThemeDecision?: (args: ThemeDecisionArgs) => void
+  onAddCustomTheme?: (name: string) => void
+  onScoutTheme?: (themeKey: string, label: string) => void
 }
 
 const ROMAN = ["I", "II", "III", "IV"]
@@ -68,11 +91,21 @@ export function CorrespondenceTable({
   books,
   model,
   taste,
+  dynamicThemes = [],
+  horizonNudges = [],
+  themeCandidates = [],
+  scoutingThemeKey = null,
   todayIso,
   onRecordMatchup,
   onOpenBook,
+  onToggleSeal,
+  onMixInCrucible,
+  onThemeDecision,
+  onAddCustomTheme,
+  onScoutTheme,
 }: CorrespondenceTableProps) {
   const [quizMode, setQuizMode] = React.useState<QuizMode>("directions")
+  const [customThemeInput, setCustomThemeInput] = React.useState("")
   const [duelIndex, setDuelIndex] = React.useState(0)
   const [libIndex, setLibIndex] = React.useState(0)
   const [pickedSides, setPickedSides] = React.useState<Record<string, "a" | "b">>({})
@@ -448,7 +481,274 @@ export function CorrespondenceTable({
         onOpen={onOpenBook}
       />
 
-      {/* Live 12-Genre Bayesian Affinity Ledger with Instant Delta Highlights */}
+      {/* Theme Horizons & Adjacent Genres (<75% Nudges + New Themes Spotted) */}
+      <section className="space-y-6 rounded-lg border border-[#9a72b0]/32 bg-gradient-to-br from-[#130e16]/95 via-[#100d10]/95 to-[#0c0a0b]/95 p-6 shadow-2xl">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#b69872]/18 pb-4">
+          <div>
+            <p className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-[#cda2e6] uppercase">
+              <CompassIcon className="size-3.5" />
+              Expand Your Horizons · &lt;75% Stretch Themes &amp; Voices
+            </p>
+            <h2 className="font-display mt-1 text-2xl font-semibold text-[#f3e8d6]">
+              Adjacent Genres, Finer Themes &amp; New Authors
+            </h2>
+            <p className="mt-0.5 max-w-2xl text-xs text-[#a69b89]">
+              Gentle nudges outside your core shelves. Accept emerging motifs, scout fresh books online for any adjacent
+              genre, or save a &lt;75% stretch volume to automatically inscribe its author.
+            </p>
+          </div>
+          {onAddCustomTheme && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                const clean = customThemeInput.trim()
+                if (!clean) return
+                onAddCustomTheme(clean)
+                setCustomThemeInput("")
+              }}
+              className="flex items-center gap-1.5"
+            >
+              <input
+                type="text"
+                value={customThemeInput}
+                onChange={(e) => setCustomThemeInput(e.target.value)}
+                placeholder="Track custom theme..."
+                className="h-8 w-44 rounded border border-[#b69872]/28 bg-[#0b090a] px-2.5 text-xs text-[#f3e8d6] outline-none placeholder:text-[#746b5f] focus:border-[#cfa15a]"
+              />
+              <button
+                type="submit"
+                className="inline-flex h-8 cursor-pointer items-center gap-1 rounded border border-[#cfa15a]/55 bg-[#231811] px-3 font-mono text-[10px] font-semibold text-[#f5ebd8] uppercase hover:border-[#e6b669]"
+              >
+                <PlusIcon className="size-3" />
+                Track
+              </button>
+            </form>
+          )}
+        </div>
+
+        {/* Adjacent Frontier Genres Grid */}
+        {dynamicThemes.some((t) => t.horizonKind !== "core") && (
+          <div>
+            <div className="mb-2.5 flex items-center justify-between">
+              <h3 className="font-mono text-[10.5px] font-semibold tracking-[0.16em] text-[#e8c68b] uppercase">
+                Adjacent &amp; Frontier Genres
+              </h3>
+              <span className="font-mono text-[9.5px] text-[#9b907f]">Click Scout to pull fresh books online</span>
+            </div>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+              {dynamicThemes
+                .filter((t) => t.horizonKind !== "core")
+                .map((t) => {
+                  const ThemeIcon = t.style.icon
+                  return (
+                    <div
+                      key={t.key}
+                      className="flex flex-col justify-between gap-2.5 rounded-md border border-[#b69872]/20 bg-[#120e13]/92 p-3.5"
+                      style={{ borderLeftWidth: 2, borderLeftColor: t.hex }}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#f4ead7]">
+                            <ThemeIcon className="size-3.5 shrink-0" style={{ color: t.hex }} />
+                            <span className="truncate">{t.label}</span>
+                          </span>
+                          <span className="shrink-0 font-mono text-[9.5px] text-[#cda2e6]">
+                            {t.frontierCount} &lt;75%
+                          </span>
+                        </div>
+                        {t.description && (
+                          <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[#9d9284]">
+                            {t.description}
+                          </p>
+                        )}
+                      </div>
+                      <div className="flex items-center justify-between gap-2 pt-1">
+                        <span className="font-mono text-[9.5px] text-[#8d8374]">
+                          {t.count} {t.count === 1 ? "vol" : "vols"} · {t.newAuthorCount} new{" "}
+                          {t.newAuthorCount === 1 ? "voice" : "voices"}
+                        </span>
+                        {onScoutTheme && (
+                          <button
+                            type="button"
+                            disabled={scoutingThemeKey !== null}
+                            onClick={() => onScoutTheme(t.key, t.label)}
+                            className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#b982d8]/45 bg-[#201326] px-2.5 py-1 font-mono text-[9.5px] font-semibold text-[#efd8fa] uppercase hover:border-[#d3a4ec] disabled:opacity-50"
+                          >
+                            {scoutingThemeKey === t.key ? (
+                              <Loader2Icon className="size-3 animate-spin" />
+                            ) : (
+                              <SparklesIcon className="size-3 text-[#cfa15a]" />
+                            )}
+                            <span>{scoutingThemeKey === t.key ? "Scouting..." : "Scout Online"}</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )
+                })}
+            </div>
+          </div>
+        )}
+
+        {/* <75% Stretch Picks by Different Authors */}
+        {horizonNudges.length > 0 && (
+          <div>
+            <div className="mb-2.5 flex items-center justify-between">
+              <h3 className="font-mono text-[10.5px] font-semibold tracking-[0.16em] text-[#dcb5f5] uppercase">
+                &lt;75% Stretch Picks · Different Authors
+              </h3>
+              <span className="font-mono text-[9.5px] text-[#9b907f]">
+                Saving auto-inscribes the author to your roster
+              </span>
+            </div>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {horizonNudges.slice(0, 4).map((n) => {
+                const sealed = n.book.user_signal === "liked"
+                return (
+                  <div
+                    key={n.book.id}
+                    className="flex items-start gap-3 rounded-md border border-[#b69872]/20 bg-[#141015]/92 p-3"
+                    style={{ borderLeftWidth: 2, borderLeftColor: n.themeHex }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onOpenBook(n.book)}
+                      className="h-20 w-13 shrink-0 cursor-pointer overflow-hidden rounded-xs border border-[#b69872]/30 bg-black"
+                    >
+                      {n.book.cover_url ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src={n.book.cover_url}
+                          alt={`${n.book.title} cover`}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center font-mono text-[9px] text-[#cfa15a]">
+                          TBA
+                        </div>
+                      )}
+                    </button>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onOpenBook(n.book)}
+                          className="font-display cursor-pointer truncate text-left text-lg leading-tight font-semibold text-[#f4ead7] hover:text-[#f0c784]"
+                        >
+                          {n.book.title}
+                        </button>
+                        <span
+                          className="shrink-0 rounded border px-1.5 py-0.5 font-mono text-[8.5px] font-semibold uppercase"
+                          style={{ borderColor: `${n.themeHex}55`, color: n.themeHex }}
+                        >
+                          {n.badge}
+                        </span>
+                      </div>
+                      <div className="text-xs text-[#a69b89]">{n.book.author}</div>
+                      <p className="mt-1 font-mono text-[9.5px] text-[#c7b3d1]">{n.reason}</p>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => onOpenBook(n.book)}
+                          className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#cfa15a]/40 bg-[#221811] px-2 py-0.5 font-mono text-[9.5px] text-[#f3e6d0] uppercase hover:border-[#e6b669]"
+                        >
+                          <BookOpenIcon className="size-2.5" />
+                          Open
+                        </button>
+                        {onToggleSeal && (
+                          <button
+                            type="button"
+                            onClick={() => onToggleSeal(n.book.id)}
+                            className={`inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-0.5 font-mono text-[9.5px] uppercase ${
+                              sealed
+                                ? "border-[#d46972]/70 bg-[#7a1923] text-[#fbece6]"
+                                : "border-[#b69872]/25 bg-[#120f10] text-[#c5b9a6] hover:border-[#b83240]"
+                            }`}
+                          >
+                            <StampIcon className="size-2.5" />
+                            {sealed ? "Saved" : "Save"}
+                          </button>
+                        )}
+                        {onMixInCrucible && (
+                          <button
+                            type="button"
+                            onClick={() => onMixInCrucible(n.book)}
+                            className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#9a72b0]/35 bg-[#1b1222] px-2 py-0.5 font-mono text-[9.5px] text-[#dfc3f2] uppercase hover:border-[#d8863c]"
+                          >
+                            <FlaskConicalIcon className="size-2.5" />
+                            Crucible
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* New Finer Themes Spotted (data/themes.json candidates) */}
+        {themeCandidates.length > 0 && onThemeDecision && (
+          <div className="border-t border-[#b69872]/15 pt-4">
+            <div className="mb-2.5 flex items-center justify-between gap-2">
+              <h3 className="font-mono text-[10.5px] font-semibold tracking-[0.16em] text-[#f0c784] uppercase">
+                New Motifs &amp; Sub-Themes Spotted ({themeCandidates.length})
+              </h3>
+              <span className="font-mono text-[9.5px] text-[#9b907f]">
+                Accept to add finer axes under their parent genre
+              </span>
+            </div>
+            <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+              {themeCandidates.map((cand) => {
+                const parentLabel = cand.parent ? taste.tag_weights?.[cand.parent]?.label ?? cand.parent : null
+                const st = getSubgenreStyle(cand.parent ?? cand.key)
+                return (
+                  <div
+                    key={cand.key}
+                    className="flex flex-col justify-between gap-2 rounded-md border border-[#b69872]/20 bg-[#120f10]/90 p-3"
+                    style={{ borderLeftWidth: 2, borderLeftColor: st.hex }}
+                  >
+                    <div>
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="text-sm font-semibold text-[#f3e8d6]">{cand.label}</span>
+                        {parentLabel && (
+                          <span className="font-mono text-[9.5px] text-[#9b907f]">under {parentLabel}</span>
+                        )}
+                      </div>
+                      {cand.description && (
+                        <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[#a69b89]">
+                          {cand.description}
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-1.5 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => onThemeDecision({ decision: "accept", theme: cand.key })}
+                        className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#cfa15a]/55 bg-[#241a12] px-2.5 py-1 font-mono text-[9.5px] font-semibold text-[#f5ebd8] uppercase hover:border-[#e6b669]"
+                      >
+                        <CheckIcon className="size-3 text-[#9be2aa]" />
+                        Accept
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onThemeDecision({ decision: "reject", theme: cand.key })}
+                        className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#b69872]/20 px-2.5 py-1 font-mono text-[9.5px] text-[#9b907f] uppercase hover:border-[#b83240] hover:text-[#f2c8cd]"
+                      >
+                        <XIcon className="size-3" />
+                        Dismiss
+                      </button>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Live Genre Bayesian Affinity Ledger with Instant Delta Highlights */}
       <section className="rounded-lg border border-[#b69872]/22 bg-[#0e0c0d]/95 p-6">
         <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#b69872]/15 pb-3">
           <div>

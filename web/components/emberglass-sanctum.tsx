@@ -24,8 +24,8 @@ import {
   seenAlertKeys,
   unseenHonorAlerts,
 } from "@/lib/honors"
-import { buildModel } from "@/lib/model"
-import { localIsoDate, scoreBooks, slugify } from "@/lib/scoring"
+import { buildModel, type ThemeDecisionArgs } from "@/lib/model"
+import { computeDiscoveryFocus, localIsoDate, scoreBooks, slugify } from "@/lib/scoring"
 import {
   type SignalState,
   recordAddAuthor,
@@ -35,6 +35,7 @@ import {
   recordMoveAuthor,
   recordRating,
   recordRemoveAuthor,
+  recordThemeDecision,
 } from "@/lib/signals"
 import {
   DEFAULT_EDITION_LANGUAGE,
@@ -50,7 +51,15 @@ import {
   mergeFetchedBooks,
   normalizeEditionLanguage,
   pruneUntouchedLiveBooks,
+  searchBooksLiveByQuery,
 } from "@/lib/live-catalog"
+import { normalize, stripSeriesSuffix } from "@/lib/covers"
+import {
+  buildDynamicThemes,
+  pickHorizonNudges,
+  slugifyTheme,
+  themeSearchQuery,
+} from "@/lib/themes"
 import {
   type BookAuthorEngagementReason,
   expandAuthorFromBook,
@@ -187,6 +196,7 @@ export function EmberglassSanctum({
   const [spotlightBook, setSpotlightBook] = React.useState<ScoredBook | null>(null)
   const [crucibleSeedBookId, setCrucibleSeedBookId] = React.useState<string | null>(null)
   const [crucibleSessionKey, setCrucibleSessionKey] = React.useState(0)
+  const [scoutingThemeKey, setScoutingThemeKey] = React.useState<string | null>(null)
   const [crucibleColors, setCrucibleColors] = React.useState<{ primary: string; secondary: string }>({
     primary: "#d8863c",
     secondary: "#8c1d28",
@@ -748,6 +758,19 @@ export function EmberglassSanctum({
   const authorResolver = React.useMemo(
     () => makeAuthorResolver(booksData.books, authorsData.authors),
     [booksData.books, authorsData.authors]
+  )
+
+  const dynamicThemes = React.useMemo(
+    () => buildDynamicThemes(tasteData, scoredBooks, authorsData.authors),
+    [tasteData, scoredBooks, authorsData.authors]
+  )
+  const horizonNudges = React.useMemo(
+    () => pickHorizonNudges(scoredBooks, authorsData.authors, tasteData, 6),
+    [scoredBooks, authorsData.authors, tasteData]
+  )
+  const themeCandidates = React.useMemo(
+    () => (model.themes ?? []).filter((t) => t.status === "candidate"),
+    [model.themes]
   )
 
   const honorAlerts = React.useMemo(() => collectHonorAlerts(scoredBooks), [scoredBooks])
@@ -1900,6 +1923,107 @@ export function EmberglassSanctum({
     [maybeExpandAuthorForBook, persistState, showNotice]
   )
 
+  const handleThemeDecision = React.useCallback(
+    (args: ThemeDecisionArgs) => {
+      const r = recordThemeDecision(latestStateRef.current, args, effectiveToday, themesData)
+      if (!r.entry) return
+      persistState(r.state)
+      const label = themeCandidates.find((t) => t.key === args.theme)?.label ?? args.theme
+      showNotice(
+        args.decision === "accept"
+          ? `Accepted theme "${label}" into your archive`
+          : args.decision === "reject"
+            ? `Dismissed theme "${label}"`
+            : `Updated theme "${label}"`
+      )
+    },
+    [effectiveToday, themesData, persistState, themeCandidates, showNotice]
+  )
+
+  const handleAddCustomTheme = React.useCallback(
+    (rawName: string) => {
+      const clean = rawName.trim()
+      if (!clean) return
+      const key = slugifyTheme(clean)
+      if (!key) return
+      const latest = latestStateRef.current
+      if (latest.tasteData.tag_weights[key]) {
+        showNotice(`Theme "${clean}" is already tracked`)
+        return
+      }
+      const nextTaste: TasteData = {
+        ...latest.tasteData,
+        tag_weights: {
+          ...latest.tasteData.tag_weights,
+          [key]: {
+            label: clean,
+            weight: 1.08,
+            description: `Custom horizon theme added by reader`,
+          },
+        },
+        feedback_history: [
+          {
+            date: effectiveToday,
+            action: "theme_add",
+            target: clean,
+            note: `Added custom horizon theme "${clean}" (1.08×)`,
+          },
+          ...latest.tasteData.feedback_history,
+        ],
+      }
+      nextTaste.discovery_focus = computeDiscoveryFocus(nextTaste)
+      persistState({ ...latest, tasteData: nextTaste })
+      setBurstKey((k) => k + 1)
+      showNotice(`Tracking new theme "${clean}" — click Scout to pull books live`)
+    },
+    [effectiveToday, persistState, showNotice]
+  )
+
+  const handleScoutThemeLive = React.useCallback(
+    async (themeKey: string, label: string) => {
+      if (scoutingThemeKey) return
+      setScoutingThemeKey(themeKey)
+      try {
+        const latest = latestStateRef.current
+        const excludeIds = new Set(latest.booksData.books.map((b) => b.id))
+        const excludeNormTitles = new Set(
+          latest.booksData.books.map((b) => normalize(stripSeriesSuffix(b.title)))
+        )
+        const query = themeSearchQuery(themeKey, label)
+        const found = await searchBooksLiveByQuery(query, {
+          knownTagKeys: Object.keys(latest.tasteData.tag_weights ?? {}),
+          fallbackTags: [themeKey],
+          excludeIds,
+          excludeNormTitles,
+          limit: 5,
+          todayIso: effectiveToday,
+          language: preferredLanguageRef.current,
+        })
+        if (found.length === 0) {
+          showNotice(`No fresh volumes returned right now for ${label}`)
+          return
+        }
+        const cur = latestStateRef.current
+        const { books: merged, addedCount } = mergeFetchedBooks(cur.booksData.books, found)
+        if (addedCount > 0) {
+          persistState({
+            ...cur,
+            booksData: { ...cur.booksData, updated_at: new Date().toISOString(), books: merged },
+          })
+          setBurstKey((k) => k + 1)
+          showNotice(
+            `Scouted ${addedCount} fresh ${addedCount === 1 ? "volume" : "volumes"} for ${label} (<75% Horizons)`
+          )
+        } else {
+          showNotice(`Top volumes for ${label} are already in your archive`)
+        }
+      } finally {
+        setScoutingThemeKey(null)
+      }
+    },
+    [scoutingThemeKey, effectiveToday, persistState, showNotice]
+  )
+
   const handleSaveCustomBrew = React.useCallback(
     (brew: SavedCrucibleBrew) => {
       setCustomBrews((prev) => {
@@ -2142,6 +2266,8 @@ export function EmberglassSanctum({
               taste={tasteData}
               follows={follows}
               authorResolver={authorResolver}
+              dynamicThemes={dynamicThemes}
+              scoutingThemeKey={scoutingThemeKey}
               wyrmStirKey={wyrmStirKey}
               onSpotlightChange={setSpotlightBook}
               onOpenBook={(b) => setSpreadBookId(b.id)}
@@ -2150,6 +2276,7 @@ export function EmberglassSanctum({
               onChangeStatus={handleChangeStatus}
               onRate={handleRate}
               onMixInCrucible={handleMixInCrucible}
+              onScoutTheme={(k, lbl) => void handleScoutThemeLive(k, lbl)}
               onTriggerBurst={handleTriggerBurst}
               onSwitchToGrid={() => setLibraryView("grid")}
               onOpenInitiation={openAuthorsSetup}
@@ -2160,10 +2287,13 @@ export function EmberglassSanctum({
               taste={tasteData}
               follows={follows}
               authorResolver={authorResolver}
+              dynamicThemes={dynamicThemes}
+              scoutingThemeKey={scoutingThemeKey}
               onOpenBook={(b) => setSpreadBookId(b.id)}
               onHoverBookId={setHoveredBookId}
               onToggleSeal={handleToggleSeal}
               onChangeStatus={handleChangeStatus}
+              onScoutTheme={(k, lbl) => void handleScoutThemeLive(k, lbl)}
               onSwitchToStage={() => setLibraryView("stage")}
               onOpenInitiation={openAuthorsSetup}
             />
@@ -2174,6 +2304,7 @@ export function EmberglassSanctum({
             key={crucibleSessionKey}
             books={scoredBooks}
             taste={tasteData}
+            horizonNudges={horizonNudges}
             todayIso={todayIso}
             preferredLanguage={preferredLanguage}
             seedBookId={crucibleSeedBookId}
@@ -2196,9 +2327,18 @@ export function EmberglassSanctum({
             books={scoredBooks}
             model={model}
             taste={tasteData}
+            dynamicThemes={dynamicThemes}
+            horizonNudges={horizonNudges}
+            themeCandidates={themeCandidates}
+            scoutingThemeKey={scoutingThemeKey}
             todayIso={todayIso}
             onRecordMatchup={handleRecordMatchup}
             onOpenBook={(b) => setSpreadBookId(b.id)}
+            onToggleSeal={handleToggleSeal}
+            onMixInCrucible={handleMixInCrucible}
+            onThemeDecision={handleThemeDecision}
+            onAddCustomTheme={handleAddCustomTheme}
+            onScoutTheme={(k, lbl) => void handleScoutThemeLive(k, lbl)}
           />
         )}
 

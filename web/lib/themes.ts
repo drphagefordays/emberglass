@@ -1,14 +1,50 @@
-import type { ScoredBook, TasteData } from "./types"
+import type { Author, ScoredBook, TasteData } from "./types"
 import { getSubgenreStyle, type SubgenreStyle } from "./subgenres"
 import { subgenreEmblemPath } from "./assets"
+import { sameAuthor } from "./follows"
 import { hash01 } from "./similarity"
 import { BASE_TAGS, NEUTRAL_TAG_WEIGHT, TAG_SCALE, type Model, type ResolvedTheme } from "./model"
+
+/** Match-score threshold separating comfort-zone picks from <75% horizon stretch volumes. */
+export const FRONTIER_MATCH_CUTOFF = 75
+
+/** Curated adjacent Fantasy/Mystery/Speculative genres designed to enrich the <75% horizon. */
+export const FRONTIER_THEME_KEYS = new Set<string>([
+  "mythic-retelling",
+  "epic-political-fantasy",
+  "arcane-heist-noir",
+  "historical-speculative",
+  "weird-surreal",
+  "folk-horror-haunting",
+])
+
+const EMBERGLASS_CORE_THEME_KEYS = new Set<string>([
+  "arcane-mystery",
+  "dragons-mythic-beasts",
+  "elemental-spellcraft",
+  "locked-room-puzzle",
+  "whimsical-folklore",
+  "cozy-tavern-hearth",
+  "cozy-whodunit",
+  "dark-romantasy",
+  "bibliomystery",
+  "gaslamp-manners",
+  "historical-mystery",
+  "atmospheric-noir",
+])
+
+export type ThemeHorizonKind = "core" | "frontier" | "custom"
 
 export interface DynamicTheme {
   key: string
   label: string
+  description?: string
   weight: number
   count: number
+  frontierCount: number
+  newAuthorCount: number
+  avgMatch: number | null
+  horizonKind: ThemeHorizonKind
   hex: string
   softBg: string
   border: string
@@ -67,20 +103,43 @@ export function resolveThemeStyle(key: string): SubgenreStyle {
 
 /**
  * Dynamically builds the active theme set from `taste.tag_weights` union every tag
- * appearing on tracked books — automatically surfacing newly discovered themes
- * without any hardcoded 8-genre ceiling.
+ * appearing on tracked books — automatically surfacing core, frontier (<75%), and
+ * user-created themes without any hardcoded ceiling.
  */
-export function buildDynamicThemes(taste: TasteData, books: ScoredBook[]): DynamicTheme[] {
+export function buildDynamicThemes(
+  taste: TasteData,
+  books: ScoredBook[],
+  authors: readonly Author[] = []
+): DynamicTheme[] {
   const counts = new Map<string, number>()
+  const frontierCounts = new Map<string, number>()
+  const newAuthorCounts = new Map<string, number>()
+  const matchSums = new Map<string, number>()
   const allKeys = new Set<string>(Object.keys(taste.tag_weights ?? {}))
+  const activeAuthors = authors.filter((a) => a.tier !== "muted")
+
+  const isTrackedAuthor = (book: ScoredBook): boolean => {
+    if (authors.length === 0) return book.tier !== "discovered"
+    return activeAuthors.some(
+      (a) =>
+        (book.author_id && a.id === book.author_id) ||
+        sameAuthor({ id: book.author_id, name: book.author }, a, activeAuthors)
+    )
+  }
 
   for (const book of books) {
+    if (book.user_signal === "dismissed") continue
     const seenForBook = new Set<string>([...(book.matched_tags ?? []), ...(book.tags ?? [])])
+    const isFrontier = book.match_score < FRONTIER_MATCH_CUTOFF
+    const isNewAuthor = book.tier === "discovered" || !isTrackedAuthor(book)
     for (const raw of seenForBook) {
       const k = raw.trim().toLowerCase()
       if (!k) continue
       allKeys.add(k)
       counts.set(k, (counts.get(k) ?? 0) + 1)
+      matchSums.set(k, (matchSums.get(k) ?? 0) + book.match_score)
+      if (isFrontier) frontierCounts.set(k, (frontierCounts.get(k) ?? 0) + 1)
+      if (isNewAuthor) newAuthorCounts.set(k, (newAuthorCounts.get(k) ?? 0) + 1)
     }
   }
 
@@ -89,11 +148,22 @@ export function buildDynamicThemes(taste: TasteData, books: ScoredBook[]): Dynam
     const entry = taste.tag_weights?.[key]
     const style = resolveThemeStyle(key)
     const emblemSrc = subgenreEmblemPath(key)
+    const count = counts.get(key) ?? 0
+    const horizonKind: ThemeHorizonKind = FRONTIER_THEME_KEYS.has(key)
+      ? "frontier"
+      : EMBERGLASS_CORE_THEME_KEYS.has(key) || Boolean(emblemSrc)
+        ? "core"
+        : "custom"
     list.push({
       key,
       label: entry?.label ?? prettifyThemeKey(key),
+      description: entry?.description,
       weight: Number(entry?.weight ?? 1.0),
-      count: counts.get(key) ?? 0,
+      count,
+      frontierCount: frontierCounts.get(key) ?? 0,
+      newAuthorCount: newAuthorCounts.get(key) ?? 0,
+      avgMatch: count > 0 ? Math.round((matchSums.get(key) ?? 0) / count) : null,
+      horizonKind,
       hex: style.hex,
       softBg: style.softBg,
       border: style.border,
@@ -103,11 +173,14 @@ export function buildDynamicThemes(taste: TasteData, books: ScoredBook[]): Dynam
     })
   }
 
-  // Sort active themes (with books) first, then highest taste weight, then count
+  const kindRank = (k: ThemeHorizonKind) => (k === "core" ? 0 : k === "frontier" ? 1 : 2)
   list.sort((a, b) => {
     const aHas = a.count > 0 ? 1 : 0
     const bHas = b.count > 0 ? 1 : 0
     if (aHas !== bHas) return bHas - aHas
+    if (kindRank(a.horizonKind) !== kindRank(b.horizonKind)) {
+      return kindRank(a.horizonKind) - kindRank(b.horizonKind)
+    }
     if (Math.abs(b.weight - a.weight) > 0.01) return b.weight - a.weight
     if (b.count !== a.count) return b.count - a.count
     return a.label.localeCompare(b.label)
@@ -127,6 +200,10 @@ export function primaryThemeForBook(book: ScoredBook, themes: DynamicTheme[]): D
     label: "Arcane & Fantasy Mystery",
     weight: 1,
     count: 1,
+    frontierCount: 0,
+    newAuthorCount: 0,
+    avgMatch: 75,
+    horizonKind: "core",
     hex: "#cf7b34",
     softBg: "rgba(207, 123, 52, 0.14)",
     border: "rgba(207, 123, 52, 0.34)",
@@ -134,6 +211,132 @@ export function primaryThemeForBook(book: ScoredBook, themes: DynamicTheme[]): D
     style: getSubgenreStyle("arcane-mystery"),
     isCustom: false,
   }
+}
+
+export interface HorizonNudge {
+  book: ScoredBook
+  isNewAuthor: boolean
+  themeKey: string
+  themeLabel: string
+  themeHex: string
+  kind: "new-genre" | "new-author" | "adjacent-bridge"
+  badge: string
+  reason: string
+}
+
+/**
+ * Curates a balanced set of <75% stretch nudges toward adjacent genres,
+ * subgenres, and untracked authors (max 1 per author, maximizing theme spread).
+ */
+export function pickHorizonNudges(
+  books: readonly ScoredBook[],
+  authors: readonly Author[],
+  taste: TasteData,
+  limit = 6
+): HorizonNudge[] {
+  const activeAuthors = authors.filter((a) => a.tier !== "muted")
+  const isTracked = (b: ScoredBook) =>
+    activeAuthors.some(
+      (a) =>
+        (b.author_id && a.id === b.author_id) ||
+        sameAuthor({ id: b.author_id, name: b.author }, a, activeAuthors)
+    )
+
+  const candidates = books.filter(
+    (b) =>
+      b.match_score < FRONTIER_MATCH_CUTOFF &&
+      b.user_signal !== "dismissed" &&
+      b.reading_status !== "read" &&
+      b.reading_status !== "dnf"
+  )
+
+  const scored = candidates.map((book) => {
+    const isNewAuthor = book.tier === "discovered" || !isTracked(book)
+    const tags = [...new Set([...(book.tags ?? []), ...(book.matched_tags ?? [])])]
+    const frontierTag = tags.find((t) => FRONTIER_THEME_KEYS.has(t))
+    const primaryKey = frontierTag ?? tags[0] ?? "weird-surreal"
+    const themeLabel = taste.tag_weights?.[primaryKey]?.label ?? prettifyThemeKey(primaryKey)
+    const themeHex = resolveThemeStyle(primaryKey).hex
+    const kind: HorizonNudge["kind"] = frontierTag
+      ? "new-genre"
+      : isNewAuthor
+        ? "new-author"
+        : "adjacent-bridge"
+    const badge =
+      kind === "new-genre"
+        ? `New Genre · ${book.match_score}%`
+        : kind === "new-author"
+          ? `New Voice · ${book.match_score}%`
+          : `Beyond Orbit · ${book.match_score}%`
+    const reason =
+      kind === "new-genre" && isNewAuthor
+        ? `Nudges into ${themeLabel} via a new voice (${book.author})`
+        : kind === "new-genre"
+          ? `Expands into ${themeLabel} outside your usual shelves`
+          : isNewAuthor
+            ? `Different author (${book.author}) exploring ${themeLabel}`
+            : `Adjacent stretch volume in ${themeLabel}`
+
+    const priority =
+      (frontierTag ? 30 : 0) +
+      (isNewAuthor ? 24 : 0) +
+      book.match_score * 0.45 +
+      ((book.awards?.length ?? 0) > 0 || (book.honors?.length ?? 0) > 0 ? 6 : 0)
+
+    return {
+      nudge: { book, isNewAuthor, themeKey: primaryKey, themeLabel, themeHex, kind, badge, reason },
+      priority,
+    }
+  })
+
+  scored.sort((a, b) => b.priority - a.priority || b.nudge.book.match_score - a.nudge.book.match_score)
+
+  const picked: HorizonNudge[] = []
+  const usedAuthors = new Set<string>()
+  const usedThemes = new Set<string>()
+
+  for (const item of scored) {
+    if (picked.length >= limit) break
+    const aKey = item.nudge.book.author.toLowerCase().trim()
+    if (usedAuthors.has(aKey) || usedThemes.has(item.nudge.themeKey)) continue
+    usedAuthors.add(aKey)
+    usedThemes.add(item.nudge.themeKey)
+    picked.push(item.nudge)
+  }
+  for (const item of scored) {
+    if (picked.length >= limit) break
+    const aKey = item.nudge.book.author.toLowerCase().trim()
+    if (usedAuthors.has(aKey)) continue
+    usedAuthors.add(aKey)
+    picked.push(item.nudge)
+  }
+
+  return picked
+}
+
+const EMBERGLASS_THEME_QUERIES: Record<string, string> = {
+  "mythic-retelling": "mythology retelling fantasy novel",
+  "epic-political-fantasy": "political epic fantasy dynasty novel",
+  "arcane-heist-noir": "fantasy heist thieves guild caper novel",
+  "historical-speculative": "dark academia historical fantasy secret history novel",
+  "weird-surreal": "new weird labyrinth surreal fantasy novel",
+  "folk-horror-haunting": "folk horror gothic haunted manor novel",
+  "arcane-mystery": "fantasy mystery magical detective novel",
+  "dragons-mythic-beasts": "dragon epic fantasy novel",
+  "elemental-spellcraft": "alchemy magic system fantasy novel",
+  "locked-room-puzzle": "locked room fair play murder mystery novel",
+  "whimsical-folklore": "dark folklore fae fairy tale fantasy novel",
+  "cozy-tavern-hearth": "cozy fantasy bookshop tavern novel",
+  "cozy-whodunit": "cozy village whodunit mystery novel",
+  "dark-romantasy": "dark romantasy gothic fantasy romance novel",
+  bibliomystery: "bookshop library literary mystery novel",
+  "gaslamp-manners": "gaslamp victorian fantasy mystery novel",
+  "historical-mystery": "historical mystery regency victorian detective novel",
+  "atmospheric-noir": "gothic atmospheric noir mystery novel",
+}
+
+export function themeSearchQuery(themeKey: string, label: string): string {
+  return EMBERGLASS_THEME_QUERIES[themeKey] ?? `${label} fantasy mystery novel`
 }
 
 // ---- Theme distribution (plan F6, data part) ------------------------------------

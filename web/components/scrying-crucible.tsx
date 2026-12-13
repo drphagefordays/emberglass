@@ -5,7 +5,9 @@ import {
   BookOpenIcon,
   BookmarkIcon,
   CheckIcon,
+  CompassIcon,
   CrownIcon,
+  EyeIcon,
   FlameIcon,
   FlaskConicalIcon,
   GlobeIcon,
@@ -17,10 +19,13 @@ import {
   SearchIcon,
   SparklesIcon,
   StampIcon,
+  SunIcon,
+  VenetianMaskIcon,
   XIcon,
 } from "lucide-react"
 import type { BookRecord, ScoredBook, TasteData } from "@/lib/types"
 import type { SavedCrucibleBrew } from "@/lib/local-memory"
+import type { HorizonNudge } from "@/lib/themes"
 import { formatPrediction } from "@/lib/scoring"
 import { getPrimarySubgenre } from "@/lib/subgenres"
 import { computeTonalProfile } from "@/lib/tonal-profile"
@@ -41,7 +46,8 @@ export interface MoodReagent {
   intrigue: number
   tags: string[]
   searchKeywords: string
-  icon: "moon" | "flame" | "search" | "hearth" | "heart" | "crown"
+  icon: "moon" | "flame" | "search" | "hearth" | "heart" | "crown" | "sun" | "eye" | "mask"
+  frontier?: boolean
 }
 
 export const MOOD_REAGENTS: MoodReagent[] = [
@@ -123,6 +129,48 @@ export const MOOD_REAGENTS: MoodReagent[] = [
     searchKeywords: "fantasy court intrigue political conspiracy",
     icon: "crown",
   },
+  {
+    id: "mythic-oracles",
+    label: "Mythic & Oracles",
+    hint: "Ancient deities, tragic legends, sweeping dynasties",
+    hex: "#d49b4b",
+    gloom: 3.6,
+    magic: 4.4,
+    mystery: 2.6,
+    intrigue: 4.3,
+    tags: ["mythic-retelling", "epic-political-fantasy"],
+    searchKeywords: "mythology retelling epic political fantasy novel",
+    icon: "sun",
+    frontier: true,
+  },
+  {
+    id: "weird-labyrinth",
+    label: "Weird & Labyrinth",
+    hint: "Impossible houses, dark academia, secret histories",
+    hex: "#9a72b0",
+    gloom: 4.2,
+    magic: 4.2,
+    mystery: 4.1,
+    intrigue: 3.2,
+    tags: ["weird-surreal", "historical-speculative"],
+    searchKeywords: "new weird labyrinth dark academia fantasy novel",
+    icon: "eye",
+    frontier: true,
+  },
+  {
+    id: "heists-hauntings",
+    label: "Heists & Folk Dread",
+    hint: "Thieves' guilds, gothic manors, arcane cons & curses",
+    hex: "#4f8a8b",
+    gloom: 4.4,
+    magic: 3.6,
+    mystery: 4.1,
+    intrigue: 3.8,
+    tags: ["arcane-heist-noir", "folk-horror-haunting"],
+    searchKeywords: "fantasy heist thieves guild folk horror gothic novel",
+    icon: "mask",
+    frontier: true,
+  },
 ]
 
 const STARTER_BREWS: { label: string; moodIds: string[] }[] = [
@@ -130,6 +178,8 @@ const STARTER_BREWS: { label: string; moodIds: string[] }[] = [
   { label: "Rainy Cozy Mystery", moodIds: ["clever-mystery", "cozy-warm"] },
   { label: "Gothic Dark Romance", moodIds: ["dark-romance", "dark-grim"] },
   { label: "Courtly Murder Plot", moodIds: ["clever-mystery", "courtly-schemes"] },
+  { label: "Mythic Weird Labyrinth", moodIds: ["mythic-oracles", "weird-labyrinth"] },
+  { label: "Arcane Guild Heist", moodIds: ["heists-hauntings", "clever-mystery"] },
 ]
 
 export type CrucibleIngredient =
@@ -139,6 +189,7 @@ export type CrucibleIngredient =
 export interface ScryingCrucibleProps {
   books: ScoredBook[]
   taste: TasteData
+  horizonNudges?: HorizonNudge[]
   todayIso: string | null
   preferredLanguage?: EditionLanguage
   seedBookId?: string | null
@@ -169,12 +220,19 @@ function ReagentIcon({ kind, className }: { kind: MoodReagent["icon"]; className
       return <HeartIcon className={className} />
     case "crown":
       return <CrownIcon className={className} />
+    case "sun":
+      return <SunIcon className={className} />
+    case "eye":
+      return <EyeIcon className={className} />
+    case "mask":
+      return <VenetianMaskIcon className={className} />
   }
 }
 
 export function ScryingCrucible({
   books,
   taste,
+  horizonNudges = [],
   todayIso,
   preferredLanguage = DEFAULT_EDITION_LANGUAGE,
   seedBookId,
@@ -1282,6 +1340,87 @@ export function ScryingCrucible({
               </div>
             )}
           </div>
+
+          {/* <75% Horizon Stretch Nudges (Outside Your Usual Orbit) */}
+          {horizonNudges.length > 0 && (
+            <div className="rounded-lg border border-[#9a72b0]/38 bg-[#120d15]/92 p-4 shadow-2xl">
+              <div className="mb-2.5 flex items-center justify-between gap-2">
+                <h2 className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold tracking-[0.16em] text-[#dcb5f5] uppercase">
+                  <CompassIcon className="size-3.5 text-[#c692e4]" />
+                  &lt;75% Stretch Horizons · Different Voices
+                </h2>
+                <span className="font-mono text-[9.5px] text-[#9b907f]">New genres &amp; authors</span>
+              </div>
+              <p className="mb-3 text-[11px] leading-snug text-[#a99ea9]">
+                Volumes just beyond your usual comfort zone. Save any title to automatically inscribe its author to your
+                roster, or toss it into the Crucible to remix.
+              </p>
+              <div className="space-y-2">
+                {horizonNudges.slice(0, 3).map((n) => {
+                  const sealed = n.book.user_signal === "liked"
+                  return (
+                    <div
+                      key={n.book.id}
+                      className="flex items-start justify-between gap-3 rounded-md border border-[#9a72b0]/22 bg-[#16101a]/90 p-2.5"
+                      style={{ borderLeftWidth: 2, borderLeftColor: n.themeHex }}
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => onOpenBook(n.book)}
+                            className="font-display cursor-pointer truncate text-left text-base font-semibold text-[#f4ead7] hover:text-[#f0c784]"
+                          >
+                            {n.book.title}
+                          </button>
+                          <span
+                            className="rounded border px-1.5 py-px font-mono text-[8.5px] font-semibold uppercase"
+                            style={{ borderColor: `${n.themeHex}55`, color: n.themeHex }}
+                          >
+                            {n.badge}
+                          </span>
+                        </div>
+                        <div className="text-[11.5px] text-[#a69b89]">{n.book.author}</div>
+                        <p className="mt-0.5 font-mono text-[9.5px] text-[#c3b1cf]">{n.reason}</p>
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => onOpenBook(n.book)}
+                            className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#cfa15a]/40 bg-[#221811] px-2 py-0.5 font-mono text-[9px] text-[#f3e6d0] uppercase hover:border-[#e6b669]"
+                          >
+                            Open
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onToggleSeal(n.book.id)
+                              if (!sealed) onTriggerBurst()
+                            }}
+                            className={`inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-0.5 font-mono text-[9px] uppercase ${
+                              sealed
+                                ? "border-[#d46972]/70 bg-[#7a1923] text-[#fbece6]"
+                                : "border-[#b69872]/25 bg-[#120f10] text-[#c5b9a6] hover:border-[#b83240]"
+                            }`}
+                          >
+                            <StampIcon className="size-2.5" />
+                            {sealed ? "Saved" : "Save"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => addBook(n.book)}
+                            className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#9a72b0]/35 bg-[#1b1222] px-2 py-0.5 font-mono text-[9px] text-[#dfc3f2] uppercase hover:border-[#d8863c]"
+                          >
+                            <PlusIcon className="size-2.5" />
+                            Mix In
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          )}
 
           {/* Live Online Discoveries (Apple Books + Open Library) */}
           {(searchingOnline || onlineResults.length > 0 || onlineQueryUsed) && (

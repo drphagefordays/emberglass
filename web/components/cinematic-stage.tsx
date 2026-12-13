@@ -6,12 +6,15 @@ import {
   BookOpenIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  CompassIcon,
   DicesIcon,
   FeatherIcon,
   FlaskConicalIcon,
   LayoutGridIcon,
+  Loader2Icon,
   MoveHorizontalIcon,
   RotateCwIcon,
+  SparklesIcon,
   StampIcon,
   StarIcon,
   UsersIcon,
@@ -21,6 +24,7 @@ import type { AuthorResolver, FollowState } from "@/lib/follows"
 import { isFollowed } from "@/lib/follows"
 import { formatPrediction, formatRelativeDate } from "@/lib/scoring"
 import { getPrimarySubgenre } from "@/lib/subgenres"
+import { FRONTIER_MATCH_CUTOFF, type DynamicTheme } from "@/lib/themes"
 import { spritePath, subgenreEmblemPath } from "@/lib/assets"
 import { computeRelatedLeads, computeTonalProfile } from "@/lib/tonal-profile"
 import { DecodedText } from "./decoded-text"
@@ -32,6 +36,8 @@ export interface CinematicStageProps {
   taste: TasteData
   follows: FollowState
   authorResolver: AuthorResolver
+  dynamicThemes?: DynamicTheme[]
+  scoutingThemeKey?: string | null
   wyrmStirKey: number
   onSpotlightChange: (book: ScoredBook | null) => void
   onOpenBook: (book: ScoredBook) => void
@@ -40,18 +46,21 @@ export interface CinematicStageProps {
   onChangeStatus: (bookId: string, next: ReadingStatus | undefined) => void
   onRate: (bookId: string, rating: number) => void
   onMixInCrucible: (book: ScoredBook) => void
+  onScoutTheme?: (themeKey: string, label: string) => void
   onTriggerBurst: () => void
   onSwitchToGrid: () => void
   onOpenInitiation: () => void
 }
 
-type StageScope = "all" | "upcoming" | "saved"
+type StageScope = "all" | "upcoming" | "saved" | "horizons"
 
 export function CinematicStage({
   books,
   taste,
   follows,
   authorResolver,
+  dynamicThemes = [],
+  scoutingThemeKey = null,
   wyrmStirKey,
   onSpotlightChange,
   onOpenBook,
@@ -60,6 +69,7 @@ export function CinematicStage({
   onChangeStatus,
   onRate,
   onMixInCrucible,
+  onScoutTheme,
   onTriggerBurst,
   onSwitchToGrid,
   onOpenInitiation,
@@ -68,6 +78,7 @@ export function CinematicStage({
   const [activeTag, setActiveTag] = React.useState<string | null>(null)
   const [followedOnly, setFollowedOnly] = React.useState(false)
   const [activeIndex, setActiveIndex] = React.useState(0)
+  const [pinnedBookId, setPinnedBookId] = React.useState<string | null>(null)
   const [spinning, setSpinning] = React.useState(false)
   const [hoverStar, setHoverStar] = React.useState<number | null>(null)
   const [stampKey, setStampKey] = React.useState(0)
@@ -85,8 +96,15 @@ export function CinematicStage({
     return () => window.clearTimeout(timer)
   }, [combinedWyrmKey])
 
-  // Fluid genre pills derived from whatever books the reader currently holds
+  // Fluid genre pills derived from dynamicThemes (separating core vs <75% frontier themes)
+  const horizonCount = React.useMemo(
+    () => books.filter((b) => b.user_signal !== "dismissed" && b.match_score < FRONTIER_MATCH_CUTOFF).length,
+    [books]
+  )
   const catalogTags = React.useMemo(() => {
+    if (dynamicThemes.length > 0) {
+      return dynamicThemes.filter((t) => t.count > 0 || t.key === activeTag)
+    }
     const counts = new Map<string, number>()
     for (const b of books) {
       if (b.user_signal === "dismissed") continue
@@ -95,12 +113,20 @@ export function CinematicStage({
     }
     return [...counts.entries()]
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .slice(0, 7)
-      .map(([key]) => ({
+      .map(([key, count]) => ({
         key,
         label: taste.tag_weights?.[key]?.label ?? key.replace(/-/g, " "),
+        count,
+        horizonKind: "core" as const,
+        hex: "#cfa15a",
+        frontierCount: 0,
       }))
-  }, [books, taste])
+  }, [dynamicThemes, books, taste, activeTag])
+
+  const activeThemeObj = React.useMemo(
+    () => (activeTag ? catalogTags.find((t) => t.key === activeTag) ?? null : null),
+    [activeTag, catalogTags]
+  )
 
   const deck = React.useMemo(() => {
     return books
@@ -108,6 +134,7 @@ export function CinematicStage({
         if (b.user_signal === "dismissed") return false
         if (scope === "upcoming" && b.days_until_release !== null && b.days_until_release < 0) return false
         if (scope === "saved" && b.user_signal !== "liked") return false
+        if (scope === "horizons" && b.match_score >= FRONTIER_MATCH_CUTOFF) return false
         if (activeTag) {
           const set = new Set([...(b.tags ?? []), ...(b.matched_tags ?? [])])
           if (!set.has(activeTag)) return false
@@ -116,14 +143,36 @@ export function CinematicStage({
         return true
       })
       .sort((a, b) => {
+        if (scope === "horizons") {
+          const discDiff = (b.tier === "discovered" ? 1 : 0) - (a.tier === "discovered" ? 1 : 0)
+          if (discDiff !== 0) return discDiff
+          return b.match_score - a.match_score
+        }
         const savedDiff = (b.user_signal === "liked" ? 1 : 0) - (a.user_signal === "liked" ? 1 : 0)
         if (savedDiff !== 0) return savedDiff
         return b.match_score - a.match_score
       })
   }, [books, scope, activeTag, followedOnly, follows, authorResolver])
 
-  const clampedIndex = deck.length > 0 ? ((activeIndex % deck.length) + deck.length) % deck.length : 0
+  const pinnedIdx = pinnedBookId ? deck.findIndex((b) => b.id === pinnedBookId) : -1
+  const clampedIndex =
+    pinnedIdx >= 0
+      ? pinnedIdx
+      : deck.length > 0
+        ? ((activeIndex % deck.length) + deck.length) % deck.length
+        : 0
   const spotlight = deck[clampedIndex] ?? null
+
+  const stepIndex = React.useCallback(
+    (delta: number) => {
+      setPinnedBookId(null)
+      setActiveIndex((cur) => {
+        const base = pinnedIdx >= 0 ? pinnedIdx : cur
+        return base + delta
+      })
+    },
+    [pinnedIdx]
+  )
 
   React.useEffect(() => {
     onSpotlightChange(spotlight)
@@ -144,15 +193,15 @@ export function CinematicStage({
       }
       if (e.key === "ArrowLeft") {
         e.preventDefault()
-        setActiveIndex((i) => i - 1)
+        stepIndex(-1)
       } else if (e.key === "ArrowRight") {
         e.preventDefault()
-        setActiveIndex((i) => i + 1)
+        stepIndex(1)
       }
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [deck.length])
+  }, [deck.length, stepIndex])
 
   // Interactive 3D Hero Book rotation (hover tilt + grab-to-spin 360°)
   const heroBodyRef = React.useRef<HTMLDivElement>(null)
@@ -282,7 +331,7 @@ export function CinematicStage({
     const now = performance.now()
     if (now - wheelCooldownRef.current < 130) return
     wheelCooldownRef.current = now
-    setActiveIndex((i) => i + (delta > 0 ? 1 : -1))
+    stepIndex(delta > 0 ? 1 : -1)
   }
 
   const handleDeckPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -297,7 +346,7 @@ export function CinematicStage({
     if (Math.abs(deckDragRef.current.acc) >= 72) {
       const steps = deckDragRef.current.acc > 0 ? -1 : 1
       deckDragRef.current.acc = 0
-      setActiveIndex((i) => i + steps)
+      stepIndex(steps)
     }
   }
 
@@ -314,6 +363,7 @@ export function CinematicStage({
     let tick = 0
     const step = () => {
       tick += 1
+      setPinnedBookId(null)
       setActiveIndex((i) => i + 1)
       if (tick < totalTicks) {
         const delay = 55 + tick * tick * 9
@@ -328,6 +378,7 @@ export function CinematicStage({
 
   const handleStageSave = () => {
     if (!spotlight) return
+    setPinnedBookId(spotlight.id)
     const turningOn = spotlight.user_signal !== "liked"
     onToggleSeal(spotlight.id)
     if (turningOn) {
@@ -363,99 +414,146 @@ export function CinematicStage({
   return (
     <div className="eg-stage-viewport mx-auto w-full max-w-[1440px] px-5 pt-2 pb-5 sm:px-9 lg:px-12">
       {/* Slim Stage Filter & View Controls */}
-      <div className="relative z-20 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 font-mono text-[10px] tracking-[0.14em] text-[#9b907f] uppercase">
-            {deck.length > 0 ? `${clampedIndex + 1} of ${deck.length}` : "0 books"}
-          </span>
+      <div className="relative z-20 flex flex-col gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 font-mono text-[10px] tracking-[0.14em] text-[#9b907f] uppercase">
+              {deck.length > 0 ? `${clampedIndex + 1} of ${deck.length}` : "0 books"}
+            </span>
 
-          {(
-            [
-              { id: "all", label: "All Books" },
-              { id: "upcoming", label: "Upcoming" },
-              { id: "saved", label: "Saved to Read" },
-            ] as const
-          ).map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => {
-                setScope(s.id)
-                setActiveIndex(0)
-              }}
-              className={`cursor-pointer rounded border px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors ${
-                scope === s.id
-                  ? "border-[#d8863c]/75 bg-[#251811] text-[#f5ebd8]"
-                  : "border-[#b69872]/20 bg-[#0d0b0c]/75 text-[#9d9383] hover:text-[#ece3d2]"
-              }`}
-            >
-              {s.label}
-            </button>
-          ))}
-
-          {catalogTags.slice(0, 5).map((tag) => {
-            const active = activeTag === tag.key
-            return (
+            {(
+              [
+                { id: "all", label: "All Books" },
+                { id: "upcoming", label: "Upcoming" },
+                { id: "saved", label: "Saved to Read" },
+                { id: "horizons", label: `<75% Horizons (${horizonCount})` },
+              ] as const
+            ).map((s) => (
               <button
-                key={tag.key}
+                key={s.id}
                 type="button"
                 onClick={() => {
-                  setActiveTag(active ? null : tag.key)
+                  setScope(s.id)
+                  setPinnedBookId(null)
                   setActiveIndex(0)
                 }}
-                className={`hidden cursor-pointer rounded border px-2.5 py-1 font-mono text-[10px] transition-colors xl:inline-block ${
-                  active
-                    ? "border-[#cfa15a]/75 bg-[#241913] text-[#f5ebd8]"
-                    : "border-[#b69872]/15 bg-[#0d0b0c]/60 text-[#968c7b] hover:text-[#dfd4c2]"
+                className={`inline-flex cursor-pointer items-center gap-1 rounded border px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors ${
+                  scope === s.id
+                    ? s.id === "horizons"
+                      ? "border-[#b982d8]/80 bg-[#23152a] text-[#f2defc]"
+                      : "border-[#d8863c]/75 bg-[#251811] text-[#f5ebd8]"
+                    : s.id === "horizons"
+                      ? "border-[#9a72b0]/40 bg-[#140e18]/80 text-[#d1b4e2] hover:border-[#b982d8]"
+                      : "border-[#b69872]/20 bg-[#0d0b0c]/75 text-[#9d9383] hover:text-[#ece3d2]"
                 }`}
               >
-                {tag.label}
+                {s.id === "horizons" && <CompassIcon className="size-3 text-[#c692e4]" />}
+                <span>{s.label}</span>
               </button>
-            )
-          })}
+            ))}
 
-          {hasFollows && (
+            {hasFollows && (
+              <button
+                type="button"
+                onClick={() => {
+                  setFollowedOnly((v) => !v)
+                  setPinnedBookId(null)
+                  setActiveIndex(0)
+                }}
+                aria-pressed={followedOnly}
+                className={`inline-flex cursor-pointer items-center gap-1 rounded border px-2.5 py-1 font-mono text-[10px] uppercase transition-colors ${
+                  followedOnly
+                    ? "border-[#cfa15a]/70 bg-[#251912] text-[#f0c784]"
+                    : "border-[#b69872]/20 bg-[#0d0b0c]/65 text-[#9d9383] hover:text-[#ece3d2]"
+                }`}
+              >
+                <UsersIcon className="size-3" />
+                Followed
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2">
+            {activeThemeObj && onScoutTheme && (
+              <button
+                type="button"
+                disabled={scoutingThemeKey !== null}
+                onClick={() => onScoutTheme(activeThemeObj.key, activeThemeObj.label)}
+                title={`Scout fresh external books & new authors for ${activeThemeObj.label}`}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b982d8]/55 bg-[#201326]/90 px-3 py-1.5 font-mono text-[10px] tracking-wider text-[#efd8fa] uppercase transition-colors hover:border-[#d3a4ec] disabled:opacity-50"
+              >
+                {scoutingThemeKey === activeThemeObj.key ? (
+                  <Loader2Icon className="size-3.5 animate-spin" />
+                ) : (
+                  <SparklesIcon className="size-3.5 text-[#cfa15a]" />
+                )}
+                <span>{scoutingThemeKey === activeThemeObj.key ? "Scouting..." : `Scout ${activeThemeObj.label.split(" ")[0]}`}</span>
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => {
-                setFollowedOnly((v) => !v)
-                setActiveIndex(0)
-              }}
-              aria-pressed={followedOnly}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded border px-2.5 py-1 font-mono text-[10px] uppercase transition-colors ${
-                followedOnly
-                  ? "border-[#cfa15a]/70 bg-[#251912] text-[#f0c784]"
-                  : "border-[#b69872]/20 bg-[#0d0b0c]/65 text-[#9d9383] hover:text-[#ece3d2]"
-              }`}
+              disabled={spinning || deck.length <= 1}
+              onClick={handleRandomPick}
+              title="Spin the 3D deck to pick a random book"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#cfa15a]/45 bg-[#1b1410]/90 px-3 py-1.5 font-mono text-[10px] tracking-wider text-[#f0ce91] uppercase transition-colors hover:border-[#d8863c] hover:bg-[#2a1c12] disabled:opacity-45"
             >
-              <UsersIcon className="size-3" />
-              Followed
+              <DicesIcon className={`size-3.5 ${spinning ? "animate-spin" : ""}`} />
+              <span>{spinning ? "Picking..." : "Random Pick"}</span>
             </button>
-          )}
+
+            <button
+              type="button"
+              onClick={onSwitchToGrid}
+              title="Switch to full grid & bookshelf spines view"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b69872]/28 bg-[#110e0f]/90 px-3 py-1.5 font-mono text-[10px] tracking-wider text-[#cfc3b0] uppercase transition-colors hover:border-[#cfa15a] hover:text-[#f5ebd8]"
+            >
+              <LayoutGridIcon className="size-3.5" />
+              <span>Grid &amp; Spines</span>
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            disabled={spinning || deck.length <= 1}
-            onClick={handleRandomPick}
-            title="Spin the 3D deck to pick a random book"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#cfa15a]/45 bg-[#1b1410]/90 px-3 py-1.5 font-mono text-[10px] tracking-wider text-[#f0ce91] uppercase transition-colors hover:border-[#d8863c] hover:bg-[#2a1c12] disabled:opacity-45"
-          >
-            <DicesIcon className={`size-3.5 ${spinning ? "animate-spin" : ""}`} />
-            <span>{spinning ? "Picking..." : "Random Pick"}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onSwitchToGrid}
-            title="Switch to full grid & bookshelf spines view"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b69872]/28 bg-[#110e0f]/90 px-3 py-1.5 font-mono text-[10px] tracking-wider text-[#cfc3b0] uppercase transition-colors hover:border-[#cfa15a] hover:text-[#f5ebd8]"
-          >
-            <LayoutGridIcon className="size-3.5" />
-            <span>Grid &amp; Spines</span>
-          </button>
-        </div>
+        {/* Scrollable Core & Frontier Theme Ribbon */}
+        {catalogTags.length > 0 && (
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+            {catalogTags.map((tag, idx) => {
+              const active = activeTag === tag.key
+              const isFrontier = tag.horizonKind !== "core"
+              const prevIsCore = idx > 0 && catalogTags[idx - 1].horizonKind === "core"
+              return (
+                <React.Fragment key={tag.key}>
+                  {isFrontier && prevIsCore && (
+                    <span className="mx-1 shrink-0 rounded border border-[#9a72b0]/35 bg-[#1a1120] px-1.5 py-0.5 font-mono text-[8.5px] font-semibold tracking-[0.14em] text-[#cda2e6] uppercase">
+                      Adjacent
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTag(active ? null : tag.key)
+                      setPinnedBookId(null)
+                      setActiveIndex(0)
+                    }}
+                    className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded border px-2.5 py-0.5 font-mono text-[10px] transition-colors ${
+                      active
+                        ? "border-[#cfa15a]/75 bg-[#241913] text-[#f5ebd8]"
+                        : isFrontier
+                          ? "border-dashed border-[#9a72b0]/35 bg-[#120d15]/70 text-[#c9b4d6] hover:border-[#c294de] hover:text-[#f4e6fc]"
+                          : "border-[#b69872]/18 bg-[#0d0b0c]/60 text-[#968c7b] hover:text-[#dfd4c2]"
+                    }`}
+                  >
+                    <span
+                      className="size-1.5 rounded-full"
+                      style={{ backgroundColor: tag.hex }}
+                    />
+                    <span>{tag.label}</span>
+                    <span className="opacity-65">{tag.count}</span>
+                  </button>
+                </React.Fragment>
+              )
+            })}
+          </div>
+        )}
       </div>
 
       {/* ============================================================
@@ -670,6 +768,11 @@ export function CinematicStage({
                   <span className="text-[#cfa15a]">{formatPrediction(spotlight.prediction)} predicted</span>
                   <span className="text-[#786f62]">·</span>
                   <span className="text-[#a69b89]">{spotlight.match_score}% match</span>
+                  {spotlight.match_score < FRONTIER_MATCH_CUTOFF && (
+                    <span className="rounded border border-[#b982d8]/45 bg-[#201326] px-1.5 py-0.5 text-[9px] font-semibold text-[#e6c4fa]">
+                      {spotlight.tier === "discovered" ? "New Voice · <75% Horizon" : "<75% Horizon Stretch"}
+                    </span>
+                  )}
                 </div>
 
                 <h1 className="font-display text-4xl leading-[1.06] font-semibold text-[#f5ebd8] sm:text-5xl">
@@ -824,8 +927,10 @@ export function CinematicStage({
                     type="button"
                     onClick={() => {
                       const idx = deck.findIndex((b) => b.id === lead.book.id)
-                      if (idx !== -1) setActiveIndex(idx)
-                      else onOpenBook(lead.book)
+                      if (idx !== -1) {
+                        setPinnedBookId(lead.book.id)
+                        setActiveIndex(idx)
+                      } else onOpenBook(lead.book)
                     }}
                     className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b9a4bc]/28 bg-[#130f14]/85 px-2.5 py-1 text-xs text-[#dfd2e3] transition-colors hover:border-[#cfa15a]/60 hover:text-[#f6ebd8]"
                   >
@@ -850,7 +955,7 @@ export function CinematicStage({
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => setActiveIndex((i) => i - 1)}
+                onClick={() => stepIndex(-1)}
                 aria-label="Previous book"
                 className="flex size-7 cursor-pointer items-center justify-center rounded border border-[#b69872]/25 bg-[#110e0f] text-[#c7bba6] hover:border-[#cfa15a] hover:text-white"
               >
@@ -858,7 +963,7 @@ export function CinematicStage({
               </button>
               <button
                 type="button"
-                onClick={() => setActiveIndex((i) => i + 1)}
+                onClick={() => stepIndex(1)}
                 aria-label="Next book"
                 className="flex size-7 cursor-pointer items-center justify-center rounded border border-[#b69872]/25 bg-[#110e0f] text-[#c7bba6] hover:border-[#cfa15a] hover:text-white"
               >
@@ -902,7 +1007,10 @@ export function CinematicStage({
                   onMouseLeave={() => onHoverBookId(null)}
                   onClick={() => {
                     if (absD === 0) onOpenBook(book)
-                    else setActiveIndex(idx)
+                    else {
+                      setPinnedBookId(book.id)
+                      setActiveIndex(idx)
+                    }
                   }}
                   title={`${book.title} — ${book.author}`}
                   className="eg-riffle-card cursor-pointer"

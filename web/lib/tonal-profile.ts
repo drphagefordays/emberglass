@@ -80,6 +80,12 @@ const TAG_TONES: Record<string, RawTagTone> = {
   "gaslamp-manners": { gloom: 3.8, magic: 3.6, mystery: 3.4, intrigue: 4.4 },
   "historical-mystery": { gloom: 3.5, magic: 1.5, mystery: 4.4, intrigue: 3.3 },
   "atmospheric-noir": { gloom: 4.9, magic: 2.1, mystery: 4.3, intrigue: 3.8 },
+  "mythic-retelling": { gloom: 3.4, magic: 4.4, mystery: 2.5, intrigue: 3.8 },
+  "epic-political-fantasy": { gloom: 3.9, magic: 4.1, mystery: 2.8, intrigue: 4.8 },
+  "arcane-heist-noir": { gloom: 3.7, magic: 3.5, mystery: 4.2, intrigue: 4.4 },
+  "historical-speculative": { gloom: 3.8, magic: 3.4, mystery: 3.9, intrigue: 3.6 },
+  "weird-surreal": { gloom: 4.3, magic: 4.6, mystery: 4.1, intrigue: 2.9 },
+  "folk-horror-haunting": { gloom: 5.0, magic: 3.6, mystery: 4.0, intrigue: 2.8 },
 }
 
 const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]

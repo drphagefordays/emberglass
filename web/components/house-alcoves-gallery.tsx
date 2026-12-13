@@ -3,11 +3,13 @@
 import * as React from "react"
 import {
   CalendarIcon,
+  CompassIcon,
   FeatherIcon,
   Grid2x2Icon,
   LayersIcon,
   LayoutGridIcon,
   LibraryIcon,
+  Loader2Icon,
   SparklesIcon,
   StampIcon,
   UserIcon,
@@ -18,6 +20,7 @@ import type { AuthorResolver, FollowState } from "@/lib/follows"
 import { isFollowed } from "@/lib/follows"
 import { formatPrediction } from "@/lib/scoring"
 import { getPrimarySubgenre } from "@/lib/subgenres"
+import { FRONTIER_MATCH_CUTOFF, type DynamicTheme } from "@/lib/themes"
 import { spritePath, surfacePath } from "@/lib/assets"
 import {
   type ShelfGrouping,
@@ -32,16 +35,19 @@ export interface HouseAlcovesGalleryProps {
   taste: TasteData
   follows: FollowState
   authorResolver: AuthorResolver
+  dynamicThemes?: DynamicTheme[]
+  scoutingThemeKey?: string | null
   onOpenBook: (book: ScoredBook) => void
   onHoverBookId: (bookId: string | null) => void
   onToggleSeal: (bookId: string) => void
   onChangeStatus: (bookId: string, next: ReadingStatus | undefined) => void
+  onScoutTheme?: (themeKey: string, label: string) => void
   onOpenInitiation: () => void
   onSwitchToStage?: () => void
 }
 
 type ShelfMode = "covers" | "spines"
-type QuickScope = "all" | "upcoming" | "sealed"
+type QuickScope = "all" | "upcoming" | "sealed" | "horizons"
 
 function countdownBadge(book: ScoredBook): { text: string; urgent?: boolean } {
   const d = book.days_until_release
@@ -66,10 +72,13 @@ export function HouseAlcovesGallery({
   taste,
   follows,
   authorResolver,
+  dynamicThemes = [],
+  scoutingThemeKey = null,
   onOpenBook,
   onHoverBookId,
   onToggleSeal,
   onChangeStatus,
+  onScoutTheme,
   onOpenInitiation,
   onSwitchToStage,
 }: HouseAlcovesGalleryProps) {
@@ -89,8 +98,16 @@ export function HouseAlcovesGallery({
     el.style.setProperty("--my", `${e.clientY}px`)
   }
 
-  // Fluidly discover whichever tags actually exist across the reader's current library
+  const horizonCount = React.useMemo(
+    () => books.filter((b) => b.user_signal !== "dismissed" && b.match_score < FRONTIER_MATCH_CUTOFF).length,
+    [books]
+  )
+
+  // Fluidly expose all active core & adjacent frontier tags across the archive
   const catalogTags = React.useMemo(() => {
+    if (dynamicThemes.length > 0) {
+      return dynamicThemes.filter((t) => t.count > 0 || t.key === activeTag)
+    }
     const counts = new Map<string, number>()
     for (const b of books) {
       if (b.user_signal === "dismissed") continue
@@ -101,19 +118,26 @@ export function HouseAlcovesGallery({
     }
     return [...counts.entries()]
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .slice(0, 8)
       .map(([key, count]) => ({
         key,
         count,
         label: taste.tag_weights?.[key]?.label ?? key.replace(/-/g, " "),
+        horizonKind: "core" as const,
+        hex: "#cfa15a",
       }))
-  }, [books, taste])
+  }, [dynamicThemes, books, taste, activeTag])
+
+  const activeThemeObj = React.useMemo(
+    () => (activeTag ? catalogTags.find((t) => t.key === activeTag) ?? null : null),
+    [activeTag, catalogTags]
+  )
 
   const visibleBooks = React.useMemo(() => {
     return books.filter((b) => {
       if (b.user_signal === "dismissed") return false
       if (scope === "upcoming" && b.days_until_release !== null && b.days_until_release < 0) return false
       if (scope === "sealed" && b.user_signal !== "liked") return false
+      if (scope === "horizons" && b.match_score >= FRONTIER_MATCH_CUTOFF) return false
       if (activeTag) {
         const set = new Set([...(b.tags ?? []), ...(b.matched_tags ?? [])])
         if (!set.has(activeTag)) return false
@@ -270,41 +294,75 @@ export function HouseAlcovesGallery({
               { id: "all", label: "All" },
               { id: "upcoming", label: "Forthcoming" },
               { id: "sealed", label: "Wax-Sealed" },
+              { id: "horizons", label: `<75% Horizons (${horizonCount})` },
             ] as const
           ).map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setScope(item.id)}
-              className={`cursor-pointer rounded border px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] uppercase transition-colors ${
+              className={`inline-flex cursor-pointer items-center gap-1 rounded border px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] uppercase transition-colors ${
                 scope === item.id
-                  ? "border-[#d8863c]/70 bg-[#231812] text-[#f4e6ce]"
-                  : "border-[#b69872]/18 bg-transparent text-[#8f8575] hover:border-[#b69872]/42 hover:text-[#dfd4c2]"
+                  ? item.id === "horizons"
+                    ? "border-[#b982d8]/80 bg-[#23152a] text-[#f2defc]"
+                    : "border-[#d8863c]/70 bg-[#231812] text-[#f4e6ce]"
+                  : item.id === "horizons"
+                    ? "border-[#9a72b0]/40 bg-[#140e18]/75 text-[#d1b4e2] hover:border-[#b982d8]"
+                    : "border-[#b69872]/18 bg-transparent text-[#8f8575] hover:border-[#b69872]/42 hover:text-[#dfd4c2]"
               }`}
             >
-              {item.label}
+              {item.id === "horizons" && <CompassIcon className="size-3 text-[#c692e4]" />}
+              <span>{item.label}</span>
             </button>
           ))}
 
           {catalogTags.length > 0 && <span className="mx-1 h-4 w-px bg-[#b69872]/20" aria-hidden="true" />}
 
-          {catalogTags.map((tag) => {
+          {catalogTags.map((tag, idx) => {
             const active = activeTag === tag.key
+            const isFrontier = tag.horizonKind !== "core"
+            const prevIsCore = idx > 0 && catalogTags[idx - 1].horizonKind === "core"
             return (
-              <button
-                key={tag.key}
-                type="button"
-                onClick={() => setActiveTag(active ? null : tag.key)}
-                className={`cursor-pointer rounded border px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] transition-colors ${
-                  active
-                    ? "border-[#cfa15a]/75 bg-[#251a14] text-[#f4e6ce]"
-                    : "border-[#b69872]/15 bg-transparent text-[#948a7a] hover:border-[#b69872]/38 hover:text-[#dfd4c2]"
-                }`}
-              >
-                {tag.label}
-              </button>
+              <React.Fragment key={tag.key}>
+                {isFrontier && prevIsCore && (
+                  <span className="mx-0.5 rounded border border-[#9a72b0]/35 bg-[#1a1120] px-1.5 py-0.5 font-mono text-[8.5px] font-semibold tracking-[0.14em] text-[#cda2e6] uppercase">
+                    Adjacent
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setActiveTag(active ? null : tag.key)}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded border px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] transition-colors ${
+                    active
+                      ? "border-[#cfa15a]/75 bg-[#251a14] text-[#f4e6ce]"
+                      : isFrontier
+                        ? "border-dashed border-[#9a72b0]/35 bg-[#130e17]/70 text-[#cbb6d8] hover:border-[#c294de] hover:text-[#f4e6fc]"
+                        : "border-[#b69872]/15 bg-transparent text-[#948a7a] hover:border-[#b69872]/38 hover:text-[#dfd4c2]"
+                  }`}
+                >
+                  <span className="size-1.5 rounded-full" style={{ backgroundColor: tag.hex }} />
+                  <span>{tag.label}</span>
+                  <span className="opacity-65">{tag.count}</span>
+                </button>
+              </React.Fragment>
             )
           })}
+
+          {activeThemeObj && onScoutTheme && (
+            <button
+              type="button"
+              disabled={scoutingThemeKey !== null}
+              onClick={() => onScoutTheme(activeThemeObj.key, activeThemeObj.label)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b982d8]/60 bg-[#201326] px-2.5 py-1 font-mono text-[10px] text-[#efd8fa] uppercase hover:border-[#d3a4ec] disabled:opacity-50"
+            >
+              {scoutingThemeKey === activeThemeObj.key ? (
+                <Loader2Icon className="size-3 animate-spin" />
+              ) : (
+                <SparklesIcon className="size-3 text-[#cfa15a]" />
+              )}
+              <span>Scout Fresh {activeThemeObj.label.split(" ")[0]}</span>
+            </button>
+          )}
         </div>
       </header>
 
@@ -452,6 +510,12 @@ export function HouseAlcovesGallery({
                             >
                               {badge.text}
                             </span>
+
+                            {book.match_score < FRONTIER_MATCH_CUTOFF && book.tier === "discovered" && (
+                              <span className="absolute top-2.5 right-2.5 z-10 rounded border border-[#b982d8]/55 bg-[#1d1124]/90 px-1.5 py-0.5 font-mono text-[8.5px] font-semibold tracking-wider text-[#eccbfa] uppercase backdrop-blur-[2px]">
+                                New Voice · {book.match_score}%
+                              </span>
+                            )}
 
                             {/* Bottom hover whisper on cover */}
                             <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between px-3 py-2.5">
