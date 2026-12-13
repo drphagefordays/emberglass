@@ -1,4 +1,4 @@
-const BASE_PATH = process.env.NODE_ENV === "production" ? "/emberglass" : ""
+const BASE_PATH = ""
 const SPRITE_VERSION = "eg1"
 
 export function spritePath(rel: string): string {
