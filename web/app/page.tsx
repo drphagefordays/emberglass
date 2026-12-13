@@ -1,4 +1,4 @@
-import { BookRadarWorkspace } from "@/components/book-radar-workspace"
+import { EmberglassSanctum } from "@/components/emberglass-sanctum"
 import { loadInitialRadarData } from "@/lib/data"
 
 export default async function HomePage() {
@@ -6,7 +6,7 @@ export default async function HomePage() {
     await loadInitialRadarData()
 
   return (
-    <BookRadarWorkspace
+    <EmberglassSanctum
       initialAuthors={authorsData}
       initialTaste={tasteData}
       initialBooks={booksData}
