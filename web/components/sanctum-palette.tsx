@@ -5,6 +5,7 @@ import {
   BookOpenIcon,
   EyeIcon,
   FlaskConicalIcon,
+  GlobeIcon,
   ScaleIcon,
   SearchIcon,
   SparklesIcon,
@@ -20,6 +21,7 @@ export interface SanctumPaletteProps {
   onOpenChange: (open: boolean) => void
   books: ScoredBook[]
   onSelectBook: (bookId: string) => void
+  onMixInCrucible?: (book: ScoredBook) => void
   onSelectChapter: (chapter: SanctumChapter) => void
   onToggleLoupe: () => void
   onOpenInitiation: () => void
@@ -30,25 +32,14 @@ export function SanctumPalette({
   onOpenChange,
   books,
   onSelectBook,
+  onMixInCrucible,
   onSelectChapter,
   onToggleLoupe,
   onOpenInitiation,
 }: SanctumPaletteProps) {
   const [query, setQuery] = React.useState("")
+  const [rawSelectedIndex, setRawSelectedIndex] = React.useState(0)
   const inputRef = React.useRef<HTMLInputElement>(null)
-
-  React.useEffect(() => {
-    if (!open) return
-    const id = window.requestAnimationFrame(() => inputRef.current?.focus())
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onOpenChange(false)
-    }
-    window.addEventListener("keydown", onKey)
-    return () => {
-      window.cancelAnimationFrame(id)
-      window.removeEventListener("keydown", onKey)
-    }
-  }, [open, onOpenChange])
 
   const matches = React.useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -63,32 +54,68 @@ export function SanctumPalette({
     )
   }, [books, query])
 
-  if (!open) return null
+  const selectedIndex = matches.length > 0 ? Math.min(rawSelectedIndex, matches.length - 1) : -1
 
-  const closeAnd = (fn: () => void) => {
-    setQuery("")
-    onOpenChange(false)
-    fn()
-  }
+  const closeAnd = React.useCallback(
+    (fn: () => void) => {
+      setQuery("")
+      setRawSelectedIndex(0)
+      onOpenChange(false)
+      fn()
+    },
+    [onOpenChange]
+  )
+
+  React.useEffect(() => {
+    if (!open) return
+    const id = window.requestAnimationFrame(() => inputRef.current?.focus())
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onOpenChange(false)
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault()
+        setRawSelectedIndex((i) => (matches.length > 0 ? (i + 1) % matches.length : 0))
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault()
+        setRawSelectedIndex((i) =>
+          matches.length > 0 ? (i - 1 + matches.length) % matches.length : 0
+        )
+      } else if (e.key === "Enter" && selectedIndex >= 0 && matches[selectedIndex]) {
+        e.preventDefault()
+        const picked = matches[selectedIndex]
+        closeAnd(() => onSelectBook(picked.id))
+      }
+    }
+    window.addEventListener("keydown", onKey)
+    return () => {
+      window.cancelAnimationFrame(id)
+      window.removeEventListener("keydown", onKey)
+    }
+  }, [open, onOpenChange, matches, selectedIndex, closeAnd, onSelectBook])
+
+  if (!open) return null
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Quick Search"
-      className="fixed inset-0 z-80 flex items-start justify-center bg-black/78 px-4 pt-[12dvh] backdrop-blur-xs"
+      className="fixed inset-0 z-80 flex items-start justify-center bg-black/78 px-4 pt-[11dvh] backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) onOpenChange(false)
       }}
     >
-      <div className="w-full max-w-xl overflow-hidden rounded-md border border-[#cfa15a]/40 bg-[#110e0f] shadow-2xl">
+      <div className="w-full max-w-xl overflow-hidden rounded-lg border border-[#cfa15a]/45 bg-[#110e0f] shadow-2xl">
         <div className="flex items-center gap-2.5 border-b border-[#b69872]/20 px-4 py-3">
           <SearchIcon className="size-4 text-[#cfa15a]" />
           <input
             ref={inputRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setRawSelectedIndex(0)
+            }}
             placeholder="Search by title, author, series, or genre..."
             className="w-full bg-transparent text-sm text-[#f3e8d6] outline-none placeholder:text-[#786f62]"
           />
@@ -102,7 +129,7 @@ export function SanctumPalette({
           </button>
         </div>
 
-        <div className="max-h-[62dvh] overflow-y-auto p-2">
+        <div className="max-h-[64dvh] overflow-y-auto p-2">
           <div className="px-2 py-1 font-mono text-[9.5px] tracking-[0.18em] text-[#8d8374] uppercase">
             Quick Jump
           </div>
@@ -132,35 +159,84 @@ export function SanctumPalette({
 
           <div className="my-1 border-t border-[#b69872]/15" />
 
-          <div className="px-2 py-1 font-mono text-[9.5px] tracking-[0.18em] text-[#8d8374] uppercase">
-            Books ({matches.length})
+          <div className="flex items-center justify-between px-2 py-1 font-mono text-[9.5px] tracking-[0.18em] text-[#8d8374] uppercase">
+            <span>Books ({matches.length})</span>
+            <span className="hidden text-[9px] text-[#786f62] sm:inline">↑↓ Navigate · Enter Open</span>
           </div>
 
           {matches.length === 0 ? (
-            <p className="px-3 py-6 text-center text-xs text-[#8d8374]">No matching books found.</p>
+            <div className="flex flex-col items-center gap-3 px-4 py-7 text-center">
+              <p className="text-xs text-[#9b907f]">
+                No books in your library match &ldquo;{query.trim()}&rdquo;.
+              </p>
+              <button
+                type="button"
+                onClick={() => closeAnd(() => onSelectChapter("authors"))}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#cfa15a]/55 bg-[#231811] px-3 py-1.5 font-mono text-[10px] font-semibold text-[#f5e7cf] uppercase hover:border-[#f0c784]"
+              >
+                <GlobeIcon className="size-3 text-[#d8863c]" />
+                <span>Search Worldwide in Authors &amp; Backup →</span>
+              </button>
+            </div>
           ) : (
             <div className="space-y-0.5">
-              {matches.map((book) => (
-                <button
-                  key={book.id}
-                  type="button"
-                  onClick={() => closeAnd(() => onSelectBook(book.id))}
-                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded px-2.5 py-2 text-left transition-colors hover:bg-[#1c1617]"
-                >
-                  <div className="min-w-0">
-                    <div className="font-display truncate text-base font-semibold text-[#f2e8d5]">
-                      {book.title}
-                    </div>
-                    <div className="truncate text-[11px] text-[#9b907f]">
-                      {book.author}
-                      {book.series ? ` · ${book.series}` : ""}
+              {matches.map((book, idx) => {
+                const isSelected = idx === selectedIndex
+                return (
+                  <div
+                    key={book.id}
+                    onMouseEnter={() => setRawSelectedIndex(idx)}
+                    className={`flex items-center justify-between gap-2 rounded px-2 py-1.5 transition-colors ${
+                      isSelected
+                        ? "border border-[#cfa15a]/45 bg-[#201816]"
+                        : "border border-transparent hover:bg-[#1a1516]"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => closeAnd(() => onSelectBook(book.id))}
+                      className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left"
+                    >
+                      <div className="h-11 w-7.5 shrink-0 overflow-hidden rounded-xs border border-[#b69872]/25 bg-black">
+                        {book.cover_url ? (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img src={book.cover_url} alt="" aria-hidden="true" className="h-full w-full object-cover" />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center font-mono text-[7px] text-[#cfa15a]">
+                            TBA
+                          </div>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-display truncate text-base font-semibold text-[#f2e8d5]">
+                          {book.title}
+                        </div>
+                        <div className="truncate text-[11px] text-[#9b907f]">
+                          {book.author}
+                          {book.series ? ` · ${book.series}` : ""}
+                        </div>
+                      </div>
+                    </button>
+
+                    <div className="flex shrink-0 items-center gap-2">
+                      <span className="font-mono text-[10px] text-[#cfa15a]">
+                        {formatPrediction(book.prediction)}
+                      </span>
+                      {onMixInCrucible && (
+                        <button
+                          type="button"
+                          title="Mix this book in the Scrying Crucible"
+                          onClick={() => closeAnd(() => onMixInCrucible(book))}
+                          className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#b9a4bc]/35 bg-[#19131b] px-2 py-1 font-mono text-[9px] text-[#e7d6ea] uppercase hover:border-[#d8863c] hover:text-white"
+                        >
+                          <FlaskConicalIcon className="size-2.5 text-[#d8863c]" />
+                          <span>Mix</span>
+                        </button>
+                      )}
                     </div>
                   </div>
-                  <span className="shrink-0 font-mono text-[10.5px] text-[#cfa15a]">
-                    {formatPrediction(book.prediction)}
-                  </span>
-                </button>
-              ))}
+                )
+              })}
             </div>
           )}
         </div>

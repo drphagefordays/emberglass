@@ -35,6 +35,7 @@ import {
   type CatalogUpdateDiff,
   type LocalFileHandle,
   type MemoryFileEnvelope,
+  type SavedCrucibleBrew,
   clearStoredFileHandle,
   computeCatalogFingerprint,
   ensureHandlePermission,
@@ -79,7 +80,10 @@ import { LaunchSequence } from "./launch-sequence"
 
 const STATE_KEY = "emberglass_state_v1"
 const INITIATED_KEY = "emberglass_initiated_v1"
+const PROFILE_WIZARD_KEY = "emberglass_profile_wizard_v1"
+const SAVE_NUDGE_DISMISSED_KEY = "emberglass_save_nudge_dismissed_v1"
 const MARGINALIA_KEY = "emberglass_marginalia_v1"
+const CUSTOM_BREWS_KEY = "emberglass_custom_brews_v1"
 const PROFILE_NAME_KEY = "emberglass_profile_name_v1"
 const ATMO_KEY = "emberglass_atmosphere_v1"
 const CATALOG_FP_KEY = "emberglass_catalog_fp_v1"
@@ -107,6 +111,7 @@ export function EmberglassSanctum({
   const [booksData, setBooksData] = React.useState<BooksData>(initialBooks)
   const [follows, setFollows] = React.useState<FollowState>(EMPTY_FOLLOWS)
   const [marginalia, setMarginalia] = React.useState<Record<string, string>>({})
+  const [customBrews, setCustomBrews] = React.useState<SavedCrucibleBrew[]>([])
   const [atmosphere, setAtmosphere] = React.useState<AtmosphereMode>("auto")
   const [todayIso, setTodayIso] = React.useState<string | null>(null)
 
@@ -138,10 +143,13 @@ export function EmberglassSanctum({
   const [linkedFileName, setLinkedFileName] = React.useState<string | null>(null)
   const [linkedFileNeedsReconnect, setLinkedFileNeedsReconnect] = React.useState(false)
   const [diskSupported, setDiskSupported] = React.useState(false)
+  const [handleChecked, setHandleChecked] = React.useState(false)
+  const [saveNudgeDismissed, setSaveNudgeDismissed] = React.useState(true)
 
   const fileHandleRef = React.useRef<LocalFileHandle | null>(null)
   const followsRef = React.useRef<FollowState>(EMPTY_FOLLOWS)
   const marginaliaRef = React.useRef<Record<string, string>>({})
+  const customBrewsRef = React.useRef<SavedCrucibleBrew[]>([])
   const profileNameRef = React.useRef<string>("")
   const latestStateRef = React.useRef<SignalState>({ authorsData, booksData, tasteData })
   React.useEffect(() => {
@@ -153,6 +161,9 @@ export function EmberglassSanctum({
   React.useEffect(() => {
     marginaliaRef.current = marginalia
   }, [marginalia])
+  React.useEffect(() => {
+    customBrewsRef.current = customBrews
+  }, [customBrews])
   React.useEffect(() => {
     profileNameRef.current = profileName
   }, [profileName])
@@ -183,6 +194,7 @@ export function EmberglassSanctum({
         state,
         follows: nextFollows ?? followsRef.current,
         marginalia: nextMarg ?? marginaliaRef.current,
+        custom_brews: customBrewsRef.current.length > 0 ? customBrewsRef.current : undefined,
       }
     },
     [upstreamCatalogFp]
@@ -248,15 +260,27 @@ export function EmberglassSanctum({
           setMarginalia(parsedMarg as Record<string, string>)
         }
       }
+      const rawBrews = localStorage.getItem(CUSTOM_BREWS_KEY)
+      if (rawBrews) {
+        const parsedBrews = JSON.parse(rawBrews)
+        if (Array.isArray(parsedBrews)) {
+          customBrewsRef.current = parsedBrews as SavedCrucibleBrew[]
+          setCustomBrews(parsedBrews as SavedCrucibleBrew[])
+        }
+      }
       const rawAtmo = localStorage.getItem(ATMO_KEY) as AtmosphereMode | null
       if (rawAtmo && ATMO_ORDER.includes(rawAtmo)) setAtmosphere(rawAtmo)
-      const savedName = localStorage.getItem(PROFILE_NAME_KEY)
+      const savedName = localStorage.getItem(PROFILE_NAME_KEY) ?? ""
       if (savedName) {
         profileNameRef.current = savedName
         setProfileName(savedName)
       }
+      const nudgeDismissed = localStorage.getItem(SAVE_NUDGE_DISMISSED_KEY) === "1"
+      setSaveNudgeDismissed(nudgeDismissed)
 
       const initiatedMode = localStorage.getItem(INITIATED_KEY)
+      const wizardSeen = localStorage.getItem(PROFILE_WIZARD_KEY) === "done"
+
       if (!initiatedMode) {
         setIsFirstLaunch(true)
         setCanCloseOnboarding(false)
@@ -277,18 +301,26 @@ export function EmberglassSanctum({
           }
         }
       }
-    } catch {
-      // Ignore storage failures and stay on initial static catalog
-    }
 
-    // Restore previously linked local disk file handle if available
-    void loadStoredFileHandle("emberglass").then(async (handle) => {
-      if (!handle) return
-      fileHandleRef.current = handle
-      setLinkedFileName(handle.name)
-      const granted = await ensureHandlePermission(handle, "readwrite", false)
-      setLinkedFileNeedsReconnect(!granted)
-    })
+      // Restore previously linked local disk file handle if available, and prompt
+      // returning pre-profile browsers once to set up their profile & backup.
+      void loadStoredFileHandle("emberglass").then(async (handle) => {
+        if (handle) {
+          fileHandleRef.current = handle
+          setLinkedFileName(handle.name)
+          const granted = await ensureHandlePermission(handle, "readwrite", false)
+          setLinkedFileNeedsReconnect(!granted)
+        } else if (initiatedMode && !wizardSeen && !savedName) {
+          setIsFirstLaunch(true)
+          setCanCloseOnboarding(true)
+          setOnboardingSessionKey((k) => k + 1)
+          setOnboardingOpen(true)
+        }
+        setHandleChecked(true)
+      })
+    } catch {
+      setHandleChecked(true)
+    }
   }, [upstreamCatalogFp, upstreamSnapshot])
 
   // Global keyboard shortcuts: Shift (Scrying Loupe) & Ctrl/Cmd+K (Quick Index)
@@ -544,6 +576,7 @@ export function EmberglassSanctum({
 
       try {
         localStorage.setItem(INITIATED_KEY, "custom")
+        localStorage.setItem(PROFILE_WIZARD_KEY, "done")
       } catch {
         // Ignore storage errors
       }
@@ -655,6 +688,7 @@ export function EmberglassSanctum({
     })
     try {
       localStorage.setItem(INITIATED_KEY, "showcase")
+      localStorage.setItem(PROFILE_WIZARD_KEY, "done")
     } catch {
       // Ignore storage errors
     }
@@ -689,6 +723,12 @@ export function EmberglassSanctum({
       : `emberglass-profile-${effectiveToday}.json`
     a.click()
     URL.revokeObjectURL(url)
+    try {
+      localStorage.setItem(SAVE_NUDGE_DISMISSED_KEY, "1")
+    } catch {
+      // Ignore errors
+    }
+    setSaveNudgeDismissed(true)
     showNotice("Downloaded local profile backup")
   }, [buildEnvelope, effectiveToday, showNotice])
 
@@ -718,12 +758,24 @@ export function EmberglassSanctum({
           // Ignore errors
         }
       }
+      if (env.custom_brews) {
+        customBrewsRef.current = env.custom_brews
+        setCustomBrews(env.custom_brews)
+        try {
+          localStorage.setItem(CUSTOM_BREWS_KEY, JSON.stringify(env.custom_brews))
+        } catch {
+          // Ignore errors
+        }
+      }
       try {
         localStorage.setItem(INITIATED_KEY, "custom")
+        localStorage.setItem(PROFILE_WIZARD_KEY, "done")
+        localStorage.setItem(SAVE_NUDGE_DISMISSED_KEY, "1")
         if (env.catalog_fingerprint) localStorage.setItem(CATALOG_FP_KEY, env.catalog_fingerprint)
       } catch {
         // Ignore errors
       }
+      setSaveNudgeDismissed(true)
       setIsFirstLaunch(false)
       setOnboardingOpen(false)
     },
@@ -753,6 +805,12 @@ export function EmberglassSanctum({
       fileHandleRef.current = handle
       setLinkedFileName(handle.name)
       setLinkedFileNeedsReconnect(false)
+      setSaveNudgeDismissed(true)
+      try {
+        localStorage.setItem(SAVE_NUDGE_DISMISSED_KEY, "1")
+      } catch {
+        // Ignore errors
+      }
       showNotice(`Linked auto-saving memory file: ${handle.name}`)
     })
   }, [buildEnvelope, showNotice])
@@ -851,6 +909,49 @@ export function EmberglassSanctum({
     },
     [persistState, showNotice]
   )
+
+  const handleSaveCustomBrew = React.useCallback(
+    (brew: SavedCrucibleBrew) => {
+      setCustomBrews((prev) => {
+        if (prev.some((b) => b.id === brew.id)) return prev
+        const next = [brew, ...prev].slice(0, 6)
+        customBrewsRef.current = next
+        try {
+          localStorage.setItem(CUSTOM_BREWS_KEY, JSON.stringify(next))
+        } catch {
+          // Ignore storage errors
+        }
+        mirrorToLinkedFile(latestStateRef.current)
+        return next
+      })
+      showNotice(`Pinned mix: ${brew.label}`)
+    },
+    [mirrorToLinkedFile, showNotice]
+  )
+
+  const handleDeleteCustomBrew = React.useCallback(
+    (brewId: string) => {
+      setCustomBrews((prev) => {
+        const next = prev.filter((b) => b.id !== brewId)
+        customBrewsRef.current = next
+        try {
+          localStorage.setItem(CUSTOM_BREWS_KEY, JSON.stringify(next))
+        } catch {
+          // Ignore storage errors
+        }
+        mirrorToLinkedFile(latestStateRef.current)
+        return next
+      })
+    },
+    [mirrorToLinkedFile]
+  )
+
+  const openAuthorsSetup = React.useCallback(() => {
+    setIsFirstLaunch(false)
+    setCanCloseOnboarding(true)
+    setOnboardingSessionKey((k) => k + 1)
+    setOnboardingOpen(true)
+  }, [])
 
   const loupeActive = loupePinned || shiftHeld
   const sealedCount = React.useMemo(
@@ -970,6 +1071,62 @@ export function EmberglassSanctum({
 
       {/* Main Active Full-Bleed View */}
       <main className="eg-stage-main">
+        {/* Visible Dismissible Save-Profile Nudge (shown when no local backup file is linked yet) */}
+        {handleChecked && !onboardingOpen && !linkedFileName && !saveNudgeDismissed && (
+          <div
+            role="region"
+            aria-label="Profile backup reminder"
+            className="mx-auto mb-3 max-w-[1380px] px-5 sm:px-9 lg:px-12"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#d8863c]/45 bg-gradient-to-r from-[#23150e]/95 via-[#181110]/95 to-[#161012]/95 px-4 py-2.5 shadow-xl backdrop-blur-sm">
+              <div className="flex min-w-0 items-center gap-2.5 text-xs text-[#ebd8ba]">
+                <span className="size-2 shrink-0 animate-pulse rounded-full bg-[#e6a04c]" />
+                <span>
+                  <strong className="font-semibold text-[#f8ebd4]">Save your profile locally:</strong>{" "}
+                  Link an auto-saving file or download a backup so your authors, ratings, and Taste Quiz stay yours across
+                  visits &amp; updates.
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsFirstLaunch(true)
+                    setCanCloseOnboarding(true)
+                    setOnboardingSessionKey((k) => k + 1)
+                    setOnboardingOpen(true)
+                  }}
+                  className="cursor-pointer rounded border border-[#d8863c]/80 bg-[#321e13] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#f9ebd4] uppercase transition-colors hover:border-[#f0c784] hover:bg-[#412617]"
+                >
+                  Create Profile &amp; Quiz
+                </button>
+                <button
+                  type="button"
+                  onClick={diskSupported ? handleLinkNewMemoryFile : handleExportArchive}
+                  className="cursor-pointer rounded border border-[#cfa15a]/45 bg-[#191311] px-2.5 py-1 font-mono text-[10px] tracking-wider text-[#e8d2ad] uppercase transition-colors hover:border-[#e6b669] hover:text-white"
+                >
+                  {diskSupported ? "Link Save File" : "Download Backup"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSaveNudgeDismissed(true)
+                    try {
+                      localStorage.setItem(SAVE_NUDGE_DISMISSED_KEY, "1")
+                    } catch {
+                      // Ignore errors
+                    }
+                  }}
+                  aria-label="Dismiss save reminder"
+                  className="cursor-pointer rounded px-1.5 py-0.5 font-mono text-xs text-[#9b907f] hover:text-white"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {activeChapter === "library" &&
           (libraryView === "stage" ? (
             <CinematicStage
@@ -987,10 +1144,7 @@ export function EmberglassSanctum({
               onMixInCrucible={handleMixInCrucible}
               onTriggerBurst={handleTriggerBurst}
               onSwitchToGrid={() => setLibraryView("grid")}
-              onOpenInitiation={() => {
-                setIsFirstLaunch(false)
-                setOnboardingOpen(true)
-              }}
+              onOpenInitiation={openAuthorsSetup}
             />
           ) : (
             <HouseAlcovesGallery
@@ -1003,10 +1157,7 @@ export function EmberglassSanctum({
               onToggleSeal={handleToggleSeal}
               onChangeStatus={handleChangeStatus}
               onSwitchToStage={() => setLibraryView("stage")}
-              onOpenInitiation={() => {
-                setIsFirstLaunch(false)
-                setOnboardingOpen(true)
-              }}
+              onOpenInitiation={openAuthorsSetup}
             />
           ))}
 
@@ -1017,8 +1168,12 @@ export function EmberglassSanctum({
             taste={tasteData}
             todayIso={todayIso}
             seedBookId={crucibleSeedBookId}
+            customBrews={customBrews}
+            onSaveCustomBrew={handleSaveCustomBrew}
+            onDeleteCustomBrew={handleDeleteCustomBrew}
             onConsumeSeedBook={handleConsumeCrucibleSeed}
             onOpenBook={(b) => setSpreadBookId(b.id)}
+            onOpenBookById={(id) => setSpreadBookId(id)}
             onHoverBookId={setHoveredBookId}
             onToggleSeal={handleToggleSeal}
             onAddDiscoveredBook={handleAddDiscoveredBook}
@@ -1055,10 +1210,7 @@ export function EmberglassSanctum({
             onToggleFollowAuthor={handleToggleFollowAuthor}
             onAddAuthor={handleAddAuthorLive}
             onRefreshCatalog={handleRefreshCatalog}
-            onOpenInitiation={() => {
-              setIsFirstLaunch(false)
-              setOnboardingOpen(true)
-            }}
+            onOpenInitiation={openAuthorsSetup}
             onResetShowcase={handleLoadShowcase}
             onLinkNewMemoryFile={handleLinkNewMemoryFile}
             onOpenMemoryFile={handleOpenMemoryFile}
@@ -1110,7 +1262,16 @@ export function EmberglassSanctum({
         onImportArchive={handleImportArchive}
         onExportArchive={handleExportArchive}
         onRecordMatchup={handleRecordMatchup}
-        onOpenChange={setOnboardingOpen}
+        onOpenChange={(nextOpen) => {
+          setOnboardingOpen(nextOpen)
+          if (!nextOpen) {
+            try {
+              localStorage.setItem(PROFILE_WIZARD_KEY, "done")
+            } catch {
+              // Ignore errors
+            }
+          }
+        }}
         onComplete={handleCompleteOnboarding}
         onLoadShowcase={handleLoadShowcase}
       />
@@ -1121,20 +1282,19 @@ export function EmberglassSanctum({
         onOpenChange={setPaletteOpen}
         books={scoredBooks}
         onSelectBook={(id) => setSpreadBookId(id)}
+        onMixInCrucible={handleMixInCrucible}
         onSelectChapter={setActiveChapter}
         onToggleLoupe={() => setLoupePinned((v) => !v)}
-        onOpenInitiation={() => {
-          setIsFirstLaunch(false)
-          setOnboardingOpen(true)
-        }}
+        onOpenInitiation={openAuthorsSetup}
       />
 
-      {/* Rating Prompt when flipping a volume to Read */}
+      {/* Rating Prompt when flipping a book to Read */}
       <RatePrompt
         book={ratePromptBook}
         taste={tasteData}
         model={model}
         onRate={handleRate}
+        onTriggerBurst={handleTriggerBurst}
         onClose={() => setRatePromptBookId(null)}
       />
 

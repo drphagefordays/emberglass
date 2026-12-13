@@ -3,6 +3,7 @@
 import * as React from "react"
 import {
   BookOpenIcon,
+  BookmarkIcon,
   CheckIcon,
   CrownIcon,
   FlameIcon,
@@ -19,6 +20,7 @@ import {
   XIcon,
 } from "lucide-react"
 import type { BookRecord, ScoredBook, TasteData } from "@/lib/types"
+import type { SavedCrucibleBrew } from "@/lib/local-memory"
 import { formatPrediction } from "@/lib/scoring"
 import { getPrimarySubgenre } from "@/lib/subgenres"
 import { computeTonalProfile } from "@/lib/tonal-profile"
@@ -139,8 +141,12 @@ export interface ScryingCrucibleProps {
   taste: TasteData
   todayIso: string | null
   seedBookId?: string | null
+  customBrews?: SavedCrucibleBrew[]
+  onSaveCustomBrew?: (brew: SavedCrucibleBrew) => void
+  onDeleteCustomBrew?: (brewId: string) => void
   onConsumeSeedBook?: () => void
   onOpenBook: (book: ScoredBook) => void
+  onOpenBookById?: (bookId: string) => void
   onHoverBookId: (bookId: string | null) => void
   onToggleSeal: (bookId: string) => void
   onAddDiscoveredBook: (book: BookRecord) => void
@@ -170,8 +176,12 @@ export function ScryingCrucible({
   taste,
   todayIso,
   seedBookId,
+  customBrews = [],
+  onSaveCustomBrew,
+  onDeleteCustomBrew,
   onConsumeSeedBook,
   onOpenBook,
+  onOpenBookById,
   onHoverBookId,
   onToggleSeal,
   onAddDiscoveredBook,
@@ -192,11 +202,13 @@ export function ScryingCrucible({
     ]
   })
   const [bookFilter, setBookFilter] = React.useState("")
+  const [keywordNudge, setKeywordNudge] = React.useState("")
   const [dragOver, setDragOver] = React.useState(false)
   const [splashKey, setSplashKey] = React.useState(0)
   const [searchingOnline, setSearchingOnline] = React.useState(false)
   const [onlineResults, setOnlineResults] = React.useState<BookRecord[]>([])
   const [onlineQueryUsed, setOnlineQueryUsed] = React.useState<string | null>(null)
+  const [onlineRecipeSig, setOnlineRecipeSig] = React.useState<string | null>(null)
   const [addedOnlineIds, setAddedOnlineIds] = React.useState<Record<string, boolean>>({})
 
   React.useEffect(() => {
@@ -254,6 +266,43 @@ export function ScryingCrucible({
       .map((mood) => ({ kind: "mood", id: `mood:${mood.id}`, mood }))
     setIngredients(picked)
     setSplashKey((k) => k + 1)
+    onTriggerBurst()
+  }
+
+  const applySavedBrew = (brew: SavedCrucibleBrew) => {
+    const resolved: CrucibleIngredient[] = []
+    for (const item of brew.items) {
+      if (item.kind === "mood") {
+        const mood = MOOD_REAGENTS.find((m) => m.id === item.id)
+        if (mood) resolved.push({ kind: "mood", id: `mood:${mood.id}`, mood })
+      } else {
+        const book = books.find((b) => b.id === item.id)
+        if (book) resolved.push({ kind: "book", id: `book:${book.id}`, book })
+      }
+    }
+    if (resolved.length > 0) {
+      setIngredients(resolved.slice(0, 3))
+      setSplashKey((k) => k + 1)
+      onTriggerBurst()
+    }
+  }
+
+  const handlePinCurrentBrew = () => {
+    if (!onSaveCustomBrew || syncedIngredients.length === 0) return
+    const items = syncedIngredients.map((item) =>
+      item.kind === "mood"
+        ? { kind: "mood" as const, id: item.mood.id }
+        : { kind: "book" as const, id: item.book.id }
+    )
+    const id = items.map((x) => `${x.kind}:${x.id}`).join("|")
+    const shortLabels = syncedIngredients.map((item) =>
+      item.kind === "mood" ? item.mood.label : item.book.title.split(":")[0].slice(0, 18)
+    )
+    onSaveCustomBrew({
+      id,
+      label: shortLabels.join(" + "),
+      items,
+    })
     onTriggerBurst()
   }
 
@@ -425,14 +474,24 @@ export function ScryingCrucible({
       .slice(0, 14)
   }, [books, bookFilter])
 
+  const currentRecipeSig = `${brewProfile.recipeTitle}::${keywordNudge.trim().toLowerCase()}`
+  const currentBrewPinnedId = syncedIngredients
+    .map((item) => (item.kind === "mood" ? `mood:${item.mood.id}` : `book:${item.book.id}`))
+    .join("|")
+  const isCurrentBrewPinned = Boolean(
+    currentBrewPinnedId && customBrews.some((b) => b.id === currentBrewPinnedId)
+  )
+
   // Live online discovery powered by Apple Books + Open Library (free, $0, CORS *)
   const handleSearchOnline = async () => {
     if (searchingOnline) return
     setSearchingOnline(true)
     setSplashKey((k) => k + 1)
     onTriggerBurst()
-    const q = brewProfile.searchQuery
+    const nudge = keywordNudge.trim()
+    const q = nudge ? `${brewProfile.searchQuery} ${nudge}` : brewProfile.searchQuery
     setOnlineQueryUsed(q)
+    setOnlineRecipeSig(currentRecipeSig)
 
     const excludeIds = new Set(books.map((b) => b.id))
     const excludeNormTitles = new Set(books.map((b) => normalize(stripSeriesSuffix(b.title))))
@@ -502,6 +561,31 @@ export function ScryingCrucible({
             >
               {preset.label}
             </button>
+          ))}
+          {customBrews.map((brew) => (
+            <span
+              key={brew.id}
+              className="inline-flex items-center overflow-hidden rounded border border-[#cfa15a]/45 bg-[#201610]/90"
+            >
+              <button
+                type="button"
+                onClick={() => applySavedBrew(brew)}
+                title={`Load pinned mix: ${brew.label}`}
+                className="cursor-pointer px-2 py-1 font-mono text-[10px] text-[#f4d8a6] hover:bg-[#2d1e14]"
+              >
+                ★ {brew.label}
+              </button>
+              {onDeleteCustomBrew && (
+                <button
+                  type="button"
+                  onClick={() => onDeleteCustomBrew(brew.id)}
+                  aria-label={`Remove pinned mix ${brew.label}`}
+                  className="cursor-pointer border-l border-[#cfa15a]/25 px-1.5 py-1 text-[#9b8d7a] hover:bg-[#3a161b] hover:text-white"
+                >
+                  <XIcon className="size-2.5" />
+                </button>
+              )}
+            </span>
           ))}
           {syncedIngredients.length > 0 && (
             <button
@@ -739,6 +823,11 @@ export function ScryingCrucible({
             key={splashKey}
             className="eg-crucible-vessel relative my-4 flex h-[288px] w-[288px] items-center justify-center"
           >
+            {dragOver && (
+              <div className="pointer-events-none absolute top-5 z-30 animate-pulse rounded-full border border-[#f0c784]/80 bg-[#24160e]/95 px-3.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#f9ebd4] uppercase shadow-[0_0_24px_rgba(216,134,60,0.55)]">
+                Release to Drop into Crucible
+              </div>
+            )}
             {/* Radiant Behind-Vessel Glow */}
             <div
               aria-hidden="true"
@@ -978,7 +1067,25 @@ export function ScryingCrucible({
                   />
                 </div>
               </div>
-              <FlaskConicalIcon className="size-4 shrink-0" style={{ color: brewProfile.primaryHex }} />
+              <div className="flex shrink-0 items-center gap-1.5">
+                {onSaveCustomBrew && syncedIngredients.length > 0 && (
+                  <button
+                    type="button"
+                    disabled={isCurrentBrewPinned}
+                    onClick={handlePinCurrentBrew}
+                    title={isCurrentBrewPinned ? "This mix is pinned" : "Pin this mix to Quick Mixes"}
+                    className={`inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 font-mono text-[9px] uppercase transition-colors ${
+                      isCurrentBrewPinned
+                        ? "border-[#5d8c68]/50 bg-[#142218] text-[#9fdba9]"
+                        : "border-[#cfa15a]/35 bg-[#1a1410] text-[#e8be7d] hover:border-[#f0c784]"
+                    }`}
+                  >
+                    <BookmarkIcon className="size-2.5" />
+                    <span>{isCurrentBrewPinned ? "Pinned" : "Pin Mix"}</span>
+                  </button>
+                )}
+                <FlaskConicalIcon className="size-4 shrink-0" style={{ color: brewProfile.primaryHex }} />
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-x-4 gap-y-2 font-mono text-[10px]">
@@ -1006,25 +1113,38 @@ export function ScryingCrucible({
               ))}
             </div>
 
-            {/* Primary Summon Online Button */}
-            <button
-              type="button"
-              disabled={searchingOnline}
-              onClick={handleSearchOnline}
-              className="mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded border border-[#d8863c]/75 bg-gradient-to-b from-[#331f13] to-[#1e120c] px-4 py-2.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-[#f9ebd4] uppercase shadow-lg transition-all hover:border-[#f0c784] hover:shadow-[0_0_24px_rgba(216,134,60,0.34)] disabled:opacity-60"
-            >
-              {searchingOnline ? (
-                <>
-                  <Loader2Icon className="size-4 animate-spin text-[#f0c784]" />
-                  <span>Searching Online Catalogs...</span>
-                </>
-              ) : (
-                <>
-                  <GlobeIcon className="size-4 text-[#f0c784]" />
-                  <span>Find More Books Online</span>
-                </>
-              )}
-            </button>
+            {/* Optional Keyword Nudge + Primary Summon Online Button */}
+            <div className="space-y-2 pt-0.5">
+              <input
+                type="text"
+                value={keywordNudge}
+                onChange={(e) => setKeywordNudge(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") void handleSearchOnline()
+                }}
+                placeholder="Optional keyword nudge (e.g. dragons, locked room, 2026)..."
+                aria-label="Optional online search keyword"
+                className="w-full rounded border border-[#b69872]/22 bg-[#0a090a] px-3 py-1.5 text-xs text-[#f3e8d6] outline-none placeholder:text-[#726a5e] focus:border-[#d8863c]/70"
+              />
+              <button
+                type="button"
+                disabled={searchingOnline}
+                onClick={handleSearchOnline}
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded border border-[#d8863c]/75 bg-gradient-to-b from-[#331f13] to-[#1e120c] px-4 py-2.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-[#f9ebd4] uppercase shadow-lg transition-all hover:border-[#f0c784] hover:shadow-[0_0_24px_rgba(216,134,60,0.34)] disabled:opacity-60"
+              >
+                {searchingOnline ? (
+                  <>
+                    <Loader2Icon className="size-4 animate-spin text-[#f0c784]" />
+                    <span>Searching Online Catalogs...</span>
+                  </>
+                ) : (
+                  <>
+                    <GlobeIcon className="size-4 text-[#f0c784]" />
+                    <span>Find More Books Online</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </section>
 
@@ -1174,6 +1294,19 @@ export function ScryingCrucible({
                 )}
               </div>
 
+              {onlineRecipeSig && onlineRecipeSig !== currentRecipeSig && !searchingOnline && (
+                <div className="mb-3 flex items-center justify-between gap-2 rounded border border-[#cfa15a]/35 bg-[#1f1610] px-3 py-1.5 font-mono text-[10px] text-[#ebd09c]">
+                  <span>Mix changed — click below to refresh online discoveries</span>
+                  <button
+                    type="button"
+                    onClick={handleSearchOnline}
+                    className="shrink-0 cursor-pointer underline hover:text-white"
+                  >
+                    Refresh
+                  </button>
+                </div>
+              )}
+
               {searchingOnline ? (
                 <div className="flex items-center justify-center gap-2 py-8 font-mono text-xs text-[#cfa15a]">
                   <Loader2Icon className="size-4 animate-spin" />
@@ -1208,7 +1341,11 @@ export function ScryingCrucible({
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="font-display truncate text-base font-semibold text-[#f4ead7]">
-                            {rec.title}
+                            <DecodedText
+                              text={rec.title}
+                              triggerKey={`${onlineQueryUsed}:${rec.id}`}
+                              durationMs={620}
+                            />
                           </div>
                           <div className="text-xs text-[#a69b89]">
                             {rec.author}
@@ -1219,7 +1356,7 @@ export function ScryingCrucible({
                               {rec.synopsis}
                             </p>
                           )}
-                          <div className="mt-2 flex items-center gap-2">
+                          <div className="mt-2 flex flex-wrap items-center gap-2">
                             <button
                               type="button"
                               disabled={added}
@@ -1237,6 +1374,16 @@ export function ScryingCrucible({
                               {added ? <CheckIcon className="size-3" /> : <PlusIcon className="size-3" />}
                               <span>{added ? "Added to Library" : "Add to Library"}</span>
                             </button>
+                            {added && onOpenBookById && (
+                              <button
+                                type="button"
+                                onClick={() => onOpenBookById(rec.id)}
+                                className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#cfa15a]/55 bg-[#221811] px-2.5 py-1 font-mono text-[9.5px] font-semibold text-[#f5e7cf] uppercase hover:border-[#f0c784]"
+                              >
+                                <BookOpenIcon className="size-3" />
+                                <span>Open Book</span>
+                              </button>
+                            )}
                             <span className="font-mono text-[9px] text-[#7f7668]">
                               {rec.source_name}
                             </span>

@@ -11,11 +11,12 @@ interface ScryingLoupeProps {
   taste: TasteData
 }
 
+const LENS_HALF = 118
+
 /**
- * Engraved-Memory Scrying Loupe (The Tainted Cup × Sherlock Holmes):
- * Hold Shift anywhere or toggle the brass loupe on the wrought-iron rail to
- * sweep a smoked-brass lens over any cover and expose Bayesian μ ± σ star
- * predictions, signed deductive clue pushes, and 4-point affinity scores.
+ * Smoked-Brass Hover Preview Glass:
+ * Hold Shift anywhere or toggle "Glass" in the top bar to sweep a circular
+ * quick-inspect lens over any book cover without leaving your view.
  */
 export function ScryingLoupe({ active, book, taste }: ScryingLoupeProps) {
   const [pos, setPos] = React.useState<{ x: number; y: number } | null>(null)
@@ -23,7 +24,9 @@ export function ScryingLoupe({ active, book, taste }: ScryingLoupeProps) {
   React.useEffect(() => {
     if (!active) return
     const onMove = (e: PointerEvent) => {
-      setPos({ x: e.clientX, y: e.clientY })
+      const clampedX = Math.max(LENS_HALF, Math.min(window.innerWidth - LENS_HALF, e.clientX))
+      const clampedY = Math.max(LENS_HALF, Math.min(window.innerHeight - LENS_HALF, e.clientY))
+      setPos({ x: clampedX, y: clampedY })
     }
     window.addEventListener("pointermove", onMove, { passive: true })
     return () => window.removeEventListener("pointermove", onMove)
@@ -35,8 +38,8 @@ export function ScryingLoupe({ active, book, taste }: ScryingLoupeProps) {
   const pushes: { label: string; val: number }[] = bd
     ? [
         { label: "Genre", val: bd.tagScore },
-        { label: "Honors", val: bd.awardScore },
-        { label: "Imprint", val: bd.imprintScore },
+        { label: "Awards", val: bd.awardScore },
+        { label: "Publisher", val: bd.imprintScore },
         { label: "Series", val: bd.affinityBonus },
       ]
         .filter((x) => x.val !== 0)
@@ -52,8 +55,8 @@ export function ScryingLoupe({ active, book, taste }: ScryingLoupeProps) {
 
   return (
     <div aria-hidden="true" className="scrying-loupe" style={{ left: pos.x, top: pos.y }}>
-      <div className="font-mono text-[8.5px] tracking-[0.24em] text-[#d8863c] uppercase">
-        Engraved Scrying Glass
+      <div className="font-mono text-[8.5px] tracking-[0.22em] text-[#d8863c] uppercase">
+        Quick Preview
       </div>
 
       {book && tone ? (
@@ -61,17 +64,17 @@ export function ScryingLoupe({ active, book, taste }: ScryingLoupeProps) {
           <div className="font-display line-clamp-2 text-[15px] leading-tight font-semibold text-[#f3e8d6]">
             {book.title}
           </div>
-          <div className="rounded border border-[#cfa15a]/40 bg-[#18130e]/90 px-2.5 py-0.5 font-mono text-[11.5px] font-semibold text-[#ebd09c]">
+          <div className="rounded border border-[#cfa15a]/40 bg-[#18130e]/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#ebd09c]">
             {pred ?? `${book.match_score}%`}
           </div>
           {topTag && (
             <div className="max-w-full truncate font-mono text-[9px] text-[#b4a792]">
-              {topTag} · {book.match_score}% P(≥4★)
+              {topTag} · {book.match_score}% match
             </div>
           )}
-          <div className="mt-0.5 grid w-full grid-cols-4 gap-1 px-1 font-mono text-[8px] text-[#a79c8a]">
+          <div className="mt-0.5 grid w-full grid-cols-4 gap-1 px-0.5 font-mono text-[7.5px] text-[#a79c8a]">
             <div className="rounded bg-black/50 py-0.5">
-              <div className="text-[#8e8476]">GLM</div>
+              <div className="text-[#8e8476]">DARK</div>
               <div className="font-semibold text-[#ece3d2]">{tone.gloom}</div>
             </div>
             <div className="rounded bg-black/50 py-0.5">
@@ -83,7 +86,7 @@ export function ScryingLoupe({ active, book, taste }: ScryingLoupeProps) {
               <div className="font-semibold text-[#cfa15a]">{tone.mystery}</div>
             </div>
             <div className="rounded bg-black/50 py-0.5">
-              <div className="text-[#8e8476]">VOW</div>
+              <div className="text-[#8e8476]">ROM</div>
               <div className="font-semibold text-[#c596b3]">{tone.intrigue}</div>
             </div>
           </div>
@@ -106,8 +109,8 @@ export function ScryingLoupe({ active, book, taste }: ScryingLoupeProps) {
         </div>
       ) : (
         <div className="mt-2 space-y-1">
-          <p className="font-display text-sm italic text-[#d5c8b3]">Pass glass over any volume</p>
-          <p className="font-mono text-[9px] text-[#948977]">Exposes Bayesian μ ± σ &amp; 4-axis chemistry</p>
+          <p className="font-display text-sm italic text-[#d5c8b3]">Hover over any book</p>
+          <p className="font-mono text-[9px] text-[#948977]">Shows predicted rating &amp; mood</p>
         </div>
       )}
     </div>

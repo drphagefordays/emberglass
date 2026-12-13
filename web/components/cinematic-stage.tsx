@@ -11,6 +11,7 @@ import {
   FlaskConicalIcon,
   LayoutGridIcon,
   MoveHorizontalIcon,
+  RotateCwIcon,
   StampIcon,
   StarIcon,
   UsersIcon,
@@ -73,6 +74,7 @@ export function CinematicStage({
   const [stampingId, setStampingId] = React.useState<string | null>(null)
   const [wyrmSettledKey, setWyrmSettledKey] = React.useState(0)
   const [localWyrmKey, setLocalWyrmKey] = React.useState(0)
+  const [flippedBookId, setFlippedBookId] = React.useState<string | null>(null)
 
   const combinedWyrmKey = wyrmStirKey + localWyrmKey
   const wyrmFlaring = combinedWyrmKey > 0 && wyrmSettledKey !== combinedWyrmKey
@@ -242,10 +244,27 @@ export function CinematicStage({
     const body = heroBodyRef.current
     if (!body) return
     delete body.dataset.tracking
-    bookDragRef.current.curRy = -18
+    const showingBack = spotlight !== null && flippedBookId === spotlight.id
+    const restRy = showingBack ? 168 : -18
+    bookDragRef.current.curRy = restRy
     bookDragRef.current.curRx = 3
-    body.style.setProperty("--ry", "-18deg")
+    body.style.setProperty("--ry", `${restRy}deg`)
     body.style.setProperty("--rx", "3deg")
+  }
+
+  const handleFlipCover = () => {
+    if (!spotlight) return
+    const body = heroBodyRef.current
+    const nextFlipped = flippedBookId === spotlight.id ? null : spotlight.id
+    setFlippedBookId(nextFlipped)
+    if (body) {
+      delete body.dataset.tracking
+      const targetRy = nextFlipped ? 168 : -18
+      bookDragRef.current.curRy = targetRy
+      bookDragRef.current.curRx = 3
+      body.style.setProperty("--ry", `${targetRy}deg`)
+      body.style.setProperty("--rx", "3deg")
+    }
   }
 
   // Curved 3D Riffling Deck drag & wheel physics
@@ -622,9 +641,20 @@ export function CinematicStage({
               <div className="eg-hero-floor-shadow" aria-hidden="true" />
             </div>
 
-            <div className="mt-6 flex items-center gap-2 font-mono text-[9.5px] tracking-[0.14em] text-[#948a7a] uppercase">
-              <MoveHorizontalIcon className="size-3 text-[#cfa15a]" />
-              <span>Drag book to rotate 360° · Click cover to open</span>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 font-mono text-[9.5px] tracking-[0.14em] text-[#948a7a] uppercase">
+              <span className="inline-flex items-center gap-1.5">
+                <MoveHorizontalIcon className="size-3 text-[#cfa15a]" />
+                <span>Drag to rotate · Click to open</span>
+              </span>
+              <button
+                type="button"
+                onClick={handleFlipCover}
+                title="Flip the 3D hardcover to inspect the back cover blurb"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#b69872]/30 bg-[#120e10]/90 px-2.5 py-0.5 font-mono text-[9px] text-[#dfd4c2] uppercase transition-colors hover:border-[#cfa15a] hover:text-[#f8eedb]"
+              >
+                <RotateCwIcon className="size-2.5 text-[#d8863c]" />
+                <span>{flippedBookId === spotlight.id ? "Front Cover" : "Flip Cover"}</span>
+              </button>
             </div>
           </div>
 

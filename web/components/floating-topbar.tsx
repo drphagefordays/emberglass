@@ -55,13 +55,14 @@ export interface FloatingTopbarProps {
 const NAV_ITEMS: {
   id: SanctumChapter
   label: string
+  shortLabel: string
   hint: string
   icon: typeof BookOpenIcon
 }[] = [
-  { id: "library", label: "Library", hint: "3D Stage & Shelves", icon: BookOpenIcon },
-  { id: "crucible", label: "Crucible", hint: "Mix & Discover", icon: FlaskConicalIcon },
-  { id: "quiz", label: "Taste Quiz", hint: "Train Picks", icon: ScaleIcon },
-  { id: "authors", label: "Authors & Backup", hint: "Roster & Save File", icon: UsersIcon },
+  { id: "library", label: "Library", shortLabel: "Library", hint: "3D Stage & Shelves", icon: BookOpenIcon },
+  { id: "crucible", label: "Crucible", shortLabel: "Crucible", hint: "Mix & Discover", icon: FlaskConicalIcon },
+  { id: "quiz", label: "Taste Quiz", shortLabel: "Quiz", hint: "Train Picks", icon: ScaleIcon },
+  { id: "authors", label: "Authors & Backup", shortLabel: "Authors", hint: "Roster & Save File", icon: UsersIcon },
 ]
 
 function weatherLabel(mode: AtmosphereMode, effective: WeatherPreset): { text: string; icon: typeof FlameIcon } {
@@ -188,7 +189,8 @@ export function FloatingTopbar({
                     active ? "text-[#f0c784]" : "text-[#9c8c73] group-hover:text-[#e5c286]"
                   }`}
                 />
-                <span className="text-xs font-medium whitespace-nowrap">{item.label}</span>
+                <span className="text-xs font-medium whitespace-nowrap sm:hidden">{item.shortLabel}</span>
+                <span className="hidden text-xs font-medium whitespace-nowrap sm:inline">{item.label}</span>
               </button>
             )
           })}
@@ -199,11 +201,12 @@ export function FloatingTopbar({
           <button
             type="button"
             onClick={onCycleAtmosphere}
-            title="Cycle backdrop weather (Auto shifts with each book & brew)"
-            className="hidden cursor-pointer items-center gap-1.5 rounded-full border border-[#b69872]/25 bg-[#120e10]/85 px-2.5 py-1.5 font-mono text-[10px] text-[#cfc3b0] transition-colors hover:border-[#cfa15a]/65 hover:text-[#f6ebd8] xl:inline-flex"
+            title={`Weather: ${weatherInfo.text} — click to cycle (Auto shifts with each book & brew)`}
+            aria-label={`Backdrop weather: ${weatherInfo.text}. Click to cycle.`}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#b69872]/25 bg-[#120e10]/85 px-2 py-1.5 font-mono text-[10px] text-[#cfc3b0] transition-colors hover:border-[#cfa15a]/65 hover:text-[#f6ebd8] xl:px-2.5"
           >
             <WeatherIcon className="size-3.5 text-[#d8863c]" />
-            <span>{weatherInfo.text}</span>
+            <span className="hidden xl:inline">{weatherInfo.text}</span>
           </button>
 
           {/* Persistent Profile & Save Backup Nudge + Quick Popover */}
@@ -245,17 +248,17 @@ export function FloatingTopbar({
               {linkedFileName && !linkedFileNeedsReconnect ? (
                 <>
                   <span className="size-2 rounded-full bg-[#6ec482]" />
-                  <span className="hidden sm:inline">Saved</span>
+                  <span>Saved</span>
                 </>
               ) : linkedFileName && linkedFileNeedsReconnect ? (
                 <>
                   <span className="size-2 animate-pulse rounded-full bg-[#e6a04c]" />
-                  <span className="hidden sm:inline">Reconnect Save</span>
+                  <span>Reconnect Save</span>
                 </>
               ) : (
                 <>
                   <ShieldCheckIcon className="size-3.5 text-[#f0c784]" />
-                  <span className="hidden sm:inline">Save Profile</span>
+                  <span>Save Profile</span>
                 </>
               )}
             </button>

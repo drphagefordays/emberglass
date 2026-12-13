@@ -186,6 +186,15 @@ export function TwoPageSpread({
   const [stampAnimKey, setStampAnimKey] = React.useState(0)
   const [stampingBookId, setStampingBookId] = React.useState<string | null>(null)
   const [hoverStar, setHoverStar] = React.useState<number | null>(null)
+  const [turnMeta, setTurnMeta] = React.useState<{ dir: "prev" | "next"; seq: number } | null>(null)
+
+  const navigateWithTurn = React.useCallback(
+    (targetId: string, dir: "prev" | "next") => {
+      setTurnMeta((prev) => ({ dir, seq: (prev?.seq ?? 0) + 1 }))
+      onNavigateBook(targetId)
+    },
+    [onNavigateBook]
+  )
 
   const navigableBooks = React.useMemo(
     () => allBooks.filter((b) => b.user_signal !== "dismissed"),
@@ -207,15 +216,15 @@ export function TwoPageSpread({
         onClose()
       } else if (!typing && e.key === "ArrowLeft" && prevBook) {
         e.preventDefault()
-        onNavigateBook(prevBook.id)
+        navigateWithTurn(prevBook.id, "prev")
       } else if (!typing && e.key === "ArrowRight" && nextBook) {
         e.preventDefault()
-        onNavigateBook(nextBook.id)
+        navigateWithTurn(nextBook.id, "next")
       }
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [book, prevBook, nextBook, onClose, onNavigateBook])
+  }, [book, prevBook, nextBook, onClose, navigateWithTurn])
 
   const authorResolver = React.useMemo(
     () => makeAuthorResolver(allBooks, authors),
@@ -285,7 +294,11 @@ export function TwoPageSpread({
         {/* ============================================================
             LEFT PAGE: ARCANE FRONTISPIECE, 4-POINT COMPASS & SERIES CHAIN
             ============================================================ */}
-        <div className="eg-codex-page eg-codex-page--left flex flex-col gap-5">
+        <div
+          key={`left-${turnMeta?.seq ?? 0}`}
+          data-turn={turnMeta?.dir}
+          className="eg-codex-page eg-codex-page--left flex flex-col gap-5"
+        >
           {/* Top quiet foliation */}
           <div className="flex items-center justify-between font-mono text-[9.5px] tracking-[0.18em] text-[#8d8374] uppercase">
             <span>Book Details · {tone.verdict}</span>
@@ -444,7 +457,11 @@ export function TwoPageSpread({
         {/* ============================================================
             RIGHT PAGE: 221B DEDUCTION DOSSIER, RITUALS & MARGINALIA
             ============================================================ */}
-        <div className="eg-codex-page eg-codex-page--right flex flex-col gap-5">
+        <div
+          key={`right-${turnMeta?.seq ?? 0}`}
+          data-turn={turnMeta?.dir}
+          className="eg-codex-page eg-codex-page--right flex flex-col gap-5"
+        >
           {/* Top Navigation & Date Ribbon */}
           <div className="flex items-center justify-between gap-2 border-b border-[#b69872]/18 pb-3">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-[#a79c8a] uppercase">
@@ -458,9 +475,9 @@ export function TwoPageSpread({
               <button
                 type="button"
                 disabled={!prevBook}
-                onClick={() => prevBook && onNavigateBook(prevBook.id)}
-                title="Previous volume (←)"
-                aria-label="Previous volume"
+                onClick={() => prevBook && navigateWithTurn(prevBook.id, "prev")}
+                title="Previous book (←)"
+                aria-label="Previous book"
                 className="flex size-7 cursor-pointer items-center justify-center rounded border border-[#b69872]/22 text-[#a79c8a] transition-colors hover:border-[#cfa15a]/50 hover:text-[#f3e8d6] disabled:cursor-not-allowed disabled:opacity-30"
               >
                 <ChevronLeftIcon className="size-4" />
@@ -468,9 +485,9 @@ export function TwoPageSpread({
               <button
                 type="button"
                 disabled={!nextBook}
-                onClick={() => nextBook && onNavigateBook(nextBook.id)}
-                title="Next volume (→)"
-                aria-label="Next volume"
+                onClick={() => nextBook && navigateWithTurn(nextBook.id, "next")}
+                title="Next book (→)"
+                aria-label="Next book"
                 className="flex size-7 cursor-pointer items-center justify-center rounded border border-[#b69872]/22 text-[#a79c8a] transition-colors hover:border-[#cfa15a]/50 hover:text-[#f3e8d6] disabled:cursor-not-allowed disabled:opacity-30"
               >
                 <ChevronRightIcon className="size-4" />
@@ -478,8 +495,8 @@ export function TwoPageSpread({
               <button
                 type="button"
                 onClick={onClose}
-                title="Close dossier (Esc)"
-                aria-label="Close dossier"
+                title="Close book (Esc)"
+                aria-label="Close book"
                 className="ml-1 flex size-7 cursor-pointer items-center justify-center rounded border border-[#b69872]/25 bg-[#191415] text-[#c7bba6] transition-colors hover:border-[#d8863c] hover:text-white"
               >
                 <XIcon className="size-4" />
@@ -598,7 +615,7 @@ export function TwoPageSpread({
                   {formatPrediction(book.prediction)}
                 </span>
                 <span className="text-[#8e8476]">·</span>
-                <span className="text-[#c7bba6]">{book.match_score}% P(≥4★)</span>
+                <span className="text-[#c7bba6]">{book.match_score}% match</span>
               </div>
             </div>
 
@@ -698,7 +715,7 @@ export function TwoPageSpread({
 
           {/* Bottom Spread Footer */}
           <div className="mt-auto flex items-center justify-between border-t border-[#b69872]/15 pt-3 font-mono text-[9.5px] text-[#7f7668]">
-            <span>Use ← / → keys to turn volumes · Esc to close</span>
+            <span>Use ← / → keys to flip between books · Esc to close</span>
             {book.url && (
               <a
                 href={book.url}

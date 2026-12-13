@@ -20,6 +20,12 @@ import { slugify } from "./scoring"
 
 export type MemoryAppId = "emberglass" | "perihelion"
 
+export interface SavedCrucibleBrew {
+  id: string
+  label: string
+  items: { kind: "mood" | "book"; id: string }[]
+}
+
 export interface MemoryFileEnvelope {
   app: MemoryAppId
   schema_version: 1
@@ -29,6 +35,7 @@ export interface MemoryFileEnvelope {
   state: ProfileSnapshot
   follows?: FollowState
   marginalia?: Record<string, string>
+  custom_brews?: SavedCrucibleBrew[]
 }
 
 export interface CatalogUpdateDiff {
@@ -398,6 +405,9 @@ export function parseMemoryEnvelope(
         raw.marginalia && typeof raw.marginalia === "object"
           ? (raw.marginalia as Record<string, string>)
           : undefined,
+      custom_brews: Array.isArray(raw.custom_brews)
+        ? (raw.custom_brews as SavedCrucibleBrew[])
+        : undefined,
     }
   } catch {
     return null

@@ -13,8 +13,8 @@ interface DecodedTextProps {
 /**
  * Mysterious Elven Language Translation Modulation:
  * Sweeps left-to-right from glowing, mist-softened Elven calligraphy into
- * crisp English ink whenever a book title, synopsis, brew verdict, or blind
- * mystery reveal appears.
+ * crisp English ink whenever a book title, synopsis, brew verdict, or mystery
+ * reveal appears, keeping unread text softly veiled in mist until reached.
  */
 export function DecodedText({
   text,
@@ -22,7 +22,7 @@ export function DecodedText({
   durationMs = 680,
   triggerKey,
 }: DecodedTextProps) {
-  const { settled, edge, tail, decoding } = useDecodeTextState(text, durationMs, triggerKey)
+  const { settled, edge, tail, veil, decoding } = useDecodeTextState(text, durationMs, triggerKey)
 
   return (
     <span
@@ -34,6 +34,7 @@ export function DecodedText({
         {settled}
         {decoding && edge && <span className="eg-elven-edge">{edge}</span>}
         {decoding && tail && <span className="eg-elven-tail">{tail}</span>}
+        {decoding && veil && <span className="eg-elven-veil">{veil}</span>}
       </span>
     </span>
   )

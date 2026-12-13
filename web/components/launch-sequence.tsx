@@ -2,7 +2,6 @@
 
 import { bookIsbns } from "@/lib/covers"
 import * as React from "react"
-import { Button } from "@ui-sdk/react/button"
 import {
   Dialog,
   DialogBackdrop,
@@ -16,6 +15,7 @@ import { getPrimarySubgenre } from "@/lib/subgenres"
 import { spritePath, surfacePath } from "@/lib/assets"
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion"
 import { BookCover } from "./book-cover"
+import { DecodedText } from "./decoded-text"
 import { SpriteAnimation } from "./sprite-animation"
 
 const LAUNCHED_KEY = "emberglass_arrived_v1"
@@ -141,7 +141,7 @@ export function LaunchSequence({
             <div aria-hidden="true" className="launch-flare" />
 
             <p className="launch-kicker relative font-mono text-[10.5px] uppercase tracking-[0.25em]">
-              Archival Arrival · {book.release_date}
+              Out Today · {book.release_date}
             </p>
 
             <div className="launch-stage relative mt-4 grid h-52 w-full place-items-center">
@@ -191,10 +191,10 @@ export function LaunchSequence({
               {unsealed ? (
                 <>
                   <BookOpenIcon className="mr-2 inline size-5 align-[-3px]" style={{ color: style.hex }} />
-                  {book.title}
+                  <DecodedText text={book.title} triggerKey={`${book.id}:unsealed`} durationMs={720} />
                 </>
               ) : (
-                <>A Sealed Parcel Has Arrived</>
+                <>A New Release Has Arrived</>
               )}
             </DialogTitle>
             <DialogDescription className="relative mt-1 text-sm">
@@ -205,22 +205,39 @@ export function LaunchSequence({
 
             <div className="relative mt-5 flex flex-wrap justify-center gap-2">
               {!unsealed ? (
-                <Button data-variant="solid" className="h-8 px-4 text-xs" disabled={breaking} onClick={handleBreakSeal}>
-                  {breaking ? "Unsealing..." : "Break Wax Seal"}
-                </Button>
+                <button
+                  type="button"
+                  disabled={breaking}
+                  onClick={handleBreakSeal}
+                  className="cursor-pointer rounded border border-[#b83240]/75 bg-gradient-to-b from-[#8c1d28] to-[#5e1119] px-4 py-1.5 font-mono text-[10.5px] font-semibold tracking-wider text-[#f9eae4] uppercase shadow-lg transition-colors hover:from-[#a02330] disabled:opacity-60"
+                >
+                  {breaking ? "Unwrapping..." : "Unwrap New Release"}
+                </button>
               ) : (
-                <Button data-variant="solid" className="h-8 px-4 text-xs" onClick={() => finish(onOpenBook)}>
-                  Open Case File
-                </Button>
+                <button
+                  type="button"
+                  onClick={() => finish(onOpenBook)}
+                  className="cursor-pointer rounded border border-[#cfa15a]/70 bg-gradient-to-b from-[#2f1f14] to-[#1a120d] px-4 py-1.5 font-mono text-[10.5px] font-semibold tracking-wider text-[#f8ebd5] uppercase transition-colors hover:border-[#f0c784]"
+                >
+                  Open Book
+                </button>
               )}
               {book.reading_status !== "want" && book.reading_status !== "reading" && (
-                <Button data-variant="outline" className="h-8 px-3 text-xs" onClick={() => finish(onWantToRead)}>
-                  Shelve to TBR
-                </Button>
+                <button
+                  type="button"
+                  onClick={() => finish(onWantToRead)}
+                  className="cursor-pointer rounded border border-[#b69872]/35 bg-[#161213] px-3.5 py-1.5 font-mono text-[10.5px] tracking-wider text-[#dfd4c2] uppercase transition-colors hover:border-[#cfa15a] hover:text-white"
+                >
+                  Add to Reading List
+                </button>
               )}
-              <Button data-variant="ghost" className="h-8 px-3 text-xs" onClick={() => finish()}>
+              <button
+                type="button"
+                onClick={() => finish()}
+                className="cursor-pointer rounded border border-transparent px-3 py-1.5 font-mono text-[10.5px] tracking-wider text-[#9b907f] uppercase transition-colors hover:text-[#ece3d2]"
+              >
                 {unsealed ? "Close" : "Later"}
-              </Button>
+              </button>
             </div>
           </div>
         )}

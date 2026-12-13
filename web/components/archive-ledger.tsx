@@ -254,10 +254,9 @@ export function ArchiveLedger({
           {queueBooks.length === 0 ? (
             <div className="rounded-lg border border-[#b69872]/20 bg-[#100e0f]/90 px-8 py-16 text-center">
               <FeatherIcon className="mx-auto size-7 text-[#9c7a4c]" />
-              <p className="font-display mt-3 text-2xl text-[#f3e8d6]">No entries logged under this filter yet</p>
+              <p className="font-display mt-3 text-2xl text-[#f3e8d6]">No books under this filter yet</p>
               <p className="mt-1 text-sm text-[#9b907f]">
-                Stamp a Crimson Wax Seal or flip any volume&apos;s reading coin from the Bookshop Shelves to populate
-                your ledger.
+                Click &ldquo;Save to Read&rdquo; or set a reading status on any book in your Library to track it here.
               </p>
             </div>
           ) : (
@@ -311,7 +310,7 @@ export function ArchiveLedger({
                       <button
                         type="button"
                         onClick={() => onToggleSeal(book.id)}
-                        title={sealed ? "Remove Wax Seal" : "Stamp Crimson Wax Seal"}
+                        title={sealed ? "Remove from Saved" : "Save to Read"}
                         className={`flex size-8 cursor-pointer items-center justify-center rounded-full border transition-colors ${
                           sealed
                             ? "border-[#e28c88]/70 bg-[#8c1d28] text-[#fae6dc]"
@@ -332,7 +331,7 @@ export function ArchiveLedger({
                         onClick={() => onOpenBook(book)}
                         className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#b69872]/22 px-2.5 py-1 font-mono text-[10px] text-[#c7bba6] hover:border-[#cfa15a] hover:text-[#f3e8d6]"
                       >
-                        <span>Spread</span>
+                        <span>Open</span>
                         <ArrowRightIcon className="size-3" />
                       </button>
                     </div>

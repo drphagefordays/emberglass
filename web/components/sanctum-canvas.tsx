@@ -13,7 +13,7 @@ export interface SanctumCanvasProps {
   accentHex: string
   /** Optional secondary accent for blended Crucible flames / twilight */
   secondaryHex?: string
-  /** Increment to trigger a dramatic golden-crimson spark burst */
+  /** Increment to trigger a dramatic golden-crimson spark burst & ripple */
   burstKey: number
   /** When true (Crucible view), ambient sparks & mist gently swirl toward center */
   vortexActive?: boolean
@@ -64,6 +64,16 @@ interface FireflyMote {
   warm: boolean
 }
 
+interface ShockwaveRing {
+  x: number
+  y: number
+  r: number
+  maxR: number
+  life: number
+  maxLife: number
+  primary: boolean
+}
+
 function hexToRgb(hex: string): [number, number, number] {
   const clean = hex.replace("#", "")
   if (clean.length !== 6) return [216, 134, 60]
@@ -72,15 +82,29 @@ function hexToRgb(hex: string): [number, number, number] {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
 }
 
+const PUFF_SIZE = 128
+
+function paintMistSprite(sprite: HTMLCanvasElement, rgb: string) {
+  const sctx = sprite.getContext("2d")
+  if (!sctx) return
+  sctx.clearRect(0, 0, PUFF_SIZE, PUFF_SIZE)
+  const half = PUFF_SIZE / 2
+  const g = sctx.createRadialGradient(half, half, 0, half, half, half)
+  g.addColorStop(0, `rgba(${rgb}, 1)`)
+  g.addColorStop(0.52, `rgba(${rgb}, 0.46)`)
+  g.addColorStop(1, `rgba(${rgb}, 0)`)
+  sctx.fillStyle = g
+  sctx.fillRect(0, 0, PUFF_SIZE, PUFF_SIZE)
+}
+
 /**
  * Silent 60fps Dynamic Reactive Backdrop, Living Fog & Weather Engine:
- *  - Multi-layered slow-drifting parallax mist & rolling low fog banks tinted live
- *    to the active mood (silver-indigo mystery mist, smoky amber dragonfire haze,
- *    violet-silver moonlit fog, swirling dual-color Crucible vapor).
- *  - Interactive "Part the Fog" lantern effect: cursor glow softly thins and gently
- *    nudges aside nearby mist banks as you sweep across the dark library.
- *  - Slow-twinkling silver-gold starlight / firefly motes hovering in the upper mist.
- *  - Living rain streaks, dragonfire embers, hearth dust, and radial ember bursts.
+ *  - Pre-rendered offscreen mist puff sprites for silky 60fps rolling fog banks
+ *    with proportional resize redistribution and automatic tab-visibility pause.
+ *  - Interactive "Part the Fog" lantern effect around the cursor.
+ *  - Expanding dual-tone Crucible / ember shockwave rings on brews & saves.
+ *  - Slow-twinkling silver-gold starlight / firefly motes, gothic rain streaks,
+ *    dragonfire embers, and subtle Crucible alchemy vortex.
  */
 export function SanctumCanvas({
   weather,
@@ -142,26 +166,18 @@ export function SanctumCanvas({
     let height = window.innerHeight
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
 
-    const resize = () => {
-      width = window.innerWidth
-      height = window.innerHeight
-      canvas.width = Math.round(width * dpr)
-      canvas.height = Math.round(height * dpr)
-      canvas.style.width = `${width}px`
-      canvas.style.height = `${height}px`
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    }
-    resize()
-    window.addEventListener("resize", resize)
-
-    const onPointerMove = (e: PointerEvent) => {
-      pointerRef.current = { x: e.clientX, y: e.clientY, active: true }
-    }
-    window.addEventListener("pointermove", onPointerMove, { passive: true })
+    // Pre-rendered radial mist puff canvases (updated only when mood RGB shifts)
+    const puffPrimary = document.createElement("canvas")
+    puffPrimary.width = PUFF_SIZE
+    puffPrimary.height = PUFF_SIZE
+    const puffSecondary = document.createElement("canvas")
+    puffSecondary.width = PUFF_SIZE
+    puffSecondary.height = PUFF_SIZE
+    let lastFogPrimaryKey = ""
+    let lastFogSecondaryKey = ""
 
     // Seed two parallax layers of dense, mystical drifting fog banks (16 billows total)
     const fogBanks: FogBank[] = [
-      // Layer 0: slow atmospheric mid-viewport veil
       ...Array.from({ length: 8 }, (_, i) => ({
         x: (width / 7) * i - 100 + Math.random() * 140,
         y: height * (0.24 + Math.random() * 0.46),
@@ -174,7 +190,6 @@ export function SanctumCanvas({
         pushX: 0,
         pushY: 0,
       })),
-      // Layer 1: richer rolling ground & lower-stage mist banks
       ...Array.from({ length: 8 }, (_, i) => ({
         x: (width / 7) * i - 80 + Math.random() * 120,
         y: height * (0.64 + Math.random() * 0.34),
@@ -209,6 +224,45 @@ export function SanctumCanvas({
       speed: 7.5 + Math.random() * 8,
       alpha: 0.055 + Math.random() * 0.125,
     }))
+
+    const shockwaves: ShockwaveRing[] = []
+
+    const resize = () => {
+      const prevW = Math.max(1, width)
+      const prevH = Math.max(1, height)
+      width = window.innerWidth
+      height = window.innerHeight
+      canvas.width = Math.round(width * dpr)
+      canvas.height = Math.round(height * dpr)
+      canvas.style.width = `${width}px`
+      canvas.style.height = `${height}px`
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+      // Proportionally redistribute mist banks & fireflies so widened screens stay evenly veiled
+      const sx = width / prevW
+      const sy = height / prevH
+      if (Math.abs(sx - 1) > 0.01 || Math.abs(sy - 1) > 0.01) {
+        for (const bank of fogBanks) {
+          bank.x *= sx
+          bank.y *= sy
+        }
+        for (const f of fireflies) {
+          f.x *= sx
+          f.y *= sy
+        }
+        for (const drop of rain) {
+          drop.x *= sx
+          drop.y *= sy
+        }
+      }
+    }
+    resize()
+    window.addEventListener("resize", resize)
+
+    const onPointerMove = (e: PointerEvent) => {
+      pointerRef.current = { x: e.clientX, y: e.clientY, active: true }
+    }
+    window.addEventListener("pointermove", onPointerMove, { passive: true })
 
     // Seed ambient sparks / embers / moonlit motes
     const particles: AmbientParticle[] = []
@@ -260,8 +314,32 @@ export function SanctumCanvas({
     for (let i = 0; i < baseTargetCount; i++) particles.push(spawnAmbient(true))
 
     const spawnBurst = () => {
-      const originX = vortexRef.current ? width * 0.5 : width * 0.36
-      const originY = vortexRef.current ? height * 0.42 : height * 0.44
+      const isVortex = vortexRef.current
+      const originX = isVortex ? width * 0.5 : width * 0.36
+      const originY = isVortex ? height * 0.42 : height * 0.44
+
+      // Dual-tone expanding alchemical shockwave rings (especially dramatic in Crucible mode)
+      shockwaves.push(
+        {
+          x: originX,
+          y: originY,
+          r: isVortex ? 48 : 34,
+          maxR: isVortex ? 320 : 230,
+          life: 0,
+          maxLife: 48,
+          primary: true,
+        },
+        {
+          x: originX,
+          y: originY,
+          r: isVortex ? 24 : 18,
+          maxR: isVortex ? 240 : 170,
+          life: 0,
+          maxLife: 56,
+          primary: false,
+        }
+      )
+
       for (let i = 0; i < 48; i++) {
         const angle = Math.random() * Math.PI * 2
         const speed = 1.8 + Math.random() * 5.8
@@ -281,6 +359,7 @@ export function SanctumCanvas({
     }
 
     let rafId = 0
+    let paused = document.visibilityState === "hidden"
     let t = 0
     let rainOpacity = weatherRef.current === "rain" ? 1 : 0
     let curR = accentRef.current[0]
@@ -291,6 +370,7 @@ export function SanctumCanvas({
     let secB = secondaryRef.current[2]
 
     const draw = () => {
+      if (paused) return
       t += 0.016
       ctx.clearRect(0, 0, width, height)
 
@@ -350,14 +430,15 @@ export function SanctumCanvas({
       ctx.fillStyle = rimAura
       ctx.fillRect(0, 0, width, height)
 
-      // 2. Layered Living Parallax Fog & Rolling Mist with "Part the Fog" Lantern Physics
+      // 2. Layered Living Parallax Fog & Rolling Mist (cached offscreen puff sprites)
+      const q = (v: number) => Math.round(v / 4) * 4
       const fogRgb =
         w === "rain"
           ? "128, 146, 178"
           : w === "moonlight"
             ? "166, 134, 178"
             : w === "crucible"
-              ? `${Math.round((curR + 135) / 2)}, ${Math.round((curG + 125) / 2)}, ${Math.round((curB + 160) / 2)}`
+              ? `${q((curR + 135) / 2)}, ${q((curG + 125) / 2)}, ${q((curB + 160) / 2)}`
               : w === "dragonfire"
                 ? "198, 114, 56"
                 : "184, 134, 82"
@@ -368,8 +449,17 @@ export function SanctumCanvas({
           : w === "moonlight"
             ? "116, 68, 114"
             : w === "crucible"
-              ? `${Math.round(secR)}, ${Math.round(secG)}, ${Math.round(secB)}`
+              ? `${q(secR)}, ${q(secG)}, ${q(secB)}`
               : "126, 62, 34"
+
+      if (fogRgb !== lastFogPrimaryKey) {
+        lastFogPrimaryKey = fogRgb
+        paintMistSprite(puffPrimary, fogRgb)
+      }
+      if (fogSecondaryRgb !== lastFogSecondaryKey) {
+        lastFogSecondaryKey = fogSecondaryRgb
+        paintMistSprite(puffSecondary, fogSecondaryRgb)
+      }
 
       const fogScale = isStill ? 0.42 : 1
       const px = pointerRef.current.x
@@ -399,28 +489,24 @@ export function SanctumCanvas({
             bank.pushY += (dy / dist) * proximity * 1.2
           }
         }
-        // Softly drift fog back once the lantern moves on
         bank.pushX *= 0.955
         bank.pushY *= 0.955
 
         const drawX = bank.x + bank.pushX
         const drawY = bobY + bank.pushY
         const a = bank.baseAlpha * fogScale * lanternThin * flicker
-        const rgb = bank.layer === 1 ? fogRgb : fogSecondaryRgb
+        const sprite = bank.layer === 1 ? puffPrimary : puffSecondary
 
-        ctx.save()
-        ctx.translate(drawX, drawY)
-        ctx.scale(1, bank.radiusY / bank.radiusX)
-        const fg = ctx.createRadialGradient(0, 0, 0, 0, 0, bank.radiusX)
-        fg.addColorStop(0, `rgba(${rgb}, ${a.toFixed(4)})`)
-        fg.addColorStop(0.54, `rgba(${rgb}, ${(a * 0.48).toFixed(4)})`)
-        fg.addColorStop(1, "rgba(0, 0, 0, 0)")
-        ctx.fillStyle = fg
-        ctx.beginPath()
-        ctx.arc(0, 0, bank.radiusX, 0, Math.PI * 2)
-        ctx.fill()
-        ctx.restore()
+        ctx.globalAlpha = Math.max(0, Math.min(1, a))
+        ctx.drawImage(
+          sprite,
+          drawX - bank.radiusX,
+          drawY - bank.radiusY,
+          bank.radiusX * 2,
+          bank.radiusY * 2
+        )
       }
+      ctx.globalAlpha = 1
 
       // Ground-hugging dark-fantasy mist shelf along the bottom edge
       const lowMist = ctx.createLinearGradient(0, height * 0.64, 0, height)
@@ -429,6 +515,31 @@ export function SanctumCanvas({
       lowMist.addColorStop(1, `rgba(${fogSecondaryRgb}, ${(0.14 * fogScale * flicker).toFixed(4)})`)
       ctx.fillStyle = lowMist
       ctx.fillRect(0, height * 0.64, width, height * 0.36)
+
+      // 2.5 Expanding Crucible / Burst Alchemical Shockwave Rings
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i]
+        sw.life += 1
+        const prog = sw.life / sw.maxLife
+        if (prog >= 1) {
+          shockwaves.splice(i, 1)
+          continue
+        }
+        const ease = 1 - Math.pow(1 - prog, 3)
+        const radius = sw.r + (sw.maxR - sw.r) * ease
+        const alpha = (1 - prog) * (sw.primary ? 0.42 : 0.28)
+        const rgb = sw.primary
+          ? `${Math.round(curR)}, ${Math.round(curG)}, ${Math.round(curB)}`
+          : `${Math.round(secR)}, ${Math.round(secG)}, ${Math.round(secB)}`
+
+        ctx.save()
+        ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`
+        ctx.lineWidth = Math.max(0.8, 3.2 * (1 - prog))
+        ctx.beginPath()
+        ctx.arc(sw.x, sw.y, radius, 0, Math.PI * 2)
+        ctx.stroke()
+        ctx.restore()
+      }
 
       // 3. Slow-Twinkling Silver-Gold Firefly & Starlight Motes in the Mist
       for (const f of fireflies) {
@@ -444,13 +555,11 @@ export function SanctumCanvas({
         const alpha = twinkle * (isStill ? 0.3 : 0.62)
         const rgb = f.warm ? "246, 206, 134" : "210, 208, 236"
 
-        // Soft luminous halo
         ctx.fillStyle = `rgba(${rgb}, ${(alpha * 0.26).toFixed(3)})`
         ctx.beginPath()
         ctx.arc(f.x, f.y, f.size * 3.1, 0, Math.PI * 2)
         ctx.fill()
 
-        // Crisp starlight core
         ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`
         ctx.beginPath()
         ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2)
@@ -571,11 +680,26 @@ export function SanctumCanvas({
       rafId = window.requestAnimationFrame(draw)
     }
 
-    rafId = window.requestAnimationFrame(draw)
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        paused = true
+        window.cancelAnimationFrame(rafId)
+      } else if (paused) {
+        paused = false
+        rafId = window.requestAnimationFrame(draw)
+      }
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange)
+
+    if (!paused) {
+      rafId = window.requestAnimationFrame(draw)
+    }
+
     return () => {
       window.cancelAnimationFrame(rafId)
       window.removeEventListener("resize", resize)
       window.removeEventListener("pointermove", onPointerMove)
+      document.removeEventListener("visibilitychange", onVisibilityChange)
     }
   }, [reducedMotion])
 
