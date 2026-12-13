@@ -1,0 +1,1243 @@
+/* ================================================================== *
+ * EMBERGLASS — GRIM-COZY CHIAROSCURO ARCHIVE & EVIDENCE TABLE
+ *
+ * Material palette: blackened antique oak, weathered slate, oxidized
+ * cast bronze, iron-gall ink, dried blood-crimson sealing wax, and
+ * single-source tallow/coal hearthlight. Zero neon, zero CRT lines.
+ * ================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --void: #0b0c0c;
+  --chassis: #111312;
+  --chassis-raised: #191b18;
+  --chassis-panel: rgba(17, 19, 17, 0.94);
+  --chassis-border: rgba(196, 158, 108, 0.22);
+
+  --ember: #cf7b34;
+  --solar: #d8a75c;
+  --wax: #962b33;
+  --verdigris: #4d7c76;
+  --bone: #e8dfd0;
+  --ink-muted: #9e9381;
+
+  /* Override legacy token names so zero neon cyan/magenta leaks anywhere */
+  --background: #0b0c0c;
+  --foreground: #e8dfd0;
+  --ui-background: #131513;
+  --ui-foreground: #e8dfd0;
+  --ui-muted: #1b1d1a;
+  --ui-muted-foreground: #9e9381;
+  --ui-border: rgba(196, 158, 108, 0.2);
+  --ui-input: rgba(196, 158, 108, 0.28);
+  --ui-primary: #cf7b34;
+  --ui-primary-foreground: #0e0d0b;
+  --ui-ring: rgba(207, 123, 52, 0.42);
+  --ui-ring-border: #cf7b34;
+  --ui-overlay: rgba(6, 7, 7, 0.84);
+  --ui-font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --ui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ui-radius: 3px;
+
+  --neon-cyan: #cf7b34;
+  --neon-magenta: #962b33;
+  --neon-magenta-hi: #c4545d;
+  --neon-cyan-glow: rgba(207, 123, 52, 0.35);
+  --neon-magenta-glow: rgba(150, 43, 51, 0.38);
+  --ember-glow: rgba(207, 123, 52, 0.42);
+  --insurgent: #962b33;
+  --ion: #cf7b34;
+  --cut: 0px;
+
+  --neu-light: rgba(232, 214, 184, 0.06);
+  --neu-dark: rgba(0, 0, 0, 0.88);
+  --neu-raised: -2px -2px 6px var(--neu-light), 4px 6px 16px var(--neu-dark);
+  --neu-raised-sm: -1px -1px 4px var(--neu-light), 2px 4px 10px var(--neu-dark);
+  --neu-inset: inset 3px 3px 9px rgba(0, 0, 0, 0.9), inset -1px -1px 4px rgba(232, 214, 184, 0.05);
+
+  accent-color: #cf7b34;
+}
+
+::selection {
+  background: rgba(207, 123, 52, 0.28);
+  color: #f6eedf;
+}
+
+:focus-visible {
+  outline-color: #cf7b34;
+}
+
+body {
+  background: var(--void);
+  color: var(--bone);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Replace CRT scanlines with subtle vellum/slate vignette & archival tooth */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 56%, rgba(4, 4, 4, 0.62) 100%);
+  mix-blend-mode: normal;
+  opacity: 0.92;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+}
+
+/* Strip cyberpunk chromatic split; substitute crisp tallow-lit relief */
+.glitch,
+.dossier h2,
+.dossier-countdown-value {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78);
+}
+
+/* Candle-warmed iron-gall ink reveal (replaces cyberpunk scramble) */
+.decoded-text {
+  transition: color 360ms ease, text-shadow 360ms ease, opacity 280ms ease;
+}
+.decoded-text[data-decoding="true"] {
+  color: #e4b672;
+  text-shadow: 0 0 14px rgba(207, 123, 52, 0.45);
+}
+
+/* Remove legacy sci-fi chamfer corner cuts */
+.hull {
+  border-radius: 4px !important;
+  border-color: rgba(196, 158, 108, 0.2) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(232, 214, 184, 0.08),
+    0 14px 32px -14px rgba(0, 0, 0, 0.85) !important;
+}
+.hull::before,
+.hull::after {
+  display: none !important;
+}
+
+/* ---- Hand-Burnished Brass & Crimson-Wax Buttons ------------------ */
+[data-slot="button"][data-variant="solid"] {
+  clip-path: none;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #8b2830 0%, #611920 100%);
+  border: 1px solid rgba(216, 167, 92, 0.44);
+  color: #f4ead8;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 215, 168, 0.26),
+    0 6px 18px -6px rgba(0, 0, 0, 0.85);
+}
+
+[data-slot="button"][data-variant="solid"]:hover {
+  filter: none;
+  background: linear-gradient(180deg, #9f3039 0%, #701d25 100%);
+  border-color: rgba(232, 188, 120, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 224, 182, 0.34),
+    0 8px 22px -6px rgba(150, 43, 51, 0.55);
+}
+
+[data-slot="button"][data-variant="outline"],
+[data-slot="toggle"][data-variant="outline"] {
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgba(28, 29, 26, 0.94), rgba(16, 17, 16, 0.96));
+  border-color: rgba(196, 158, 108, 0.24);
+  color: #dfd4c2;
+}
+
+[data-slot="button"][data-variant="outline"]:hover,
+[data-slot="toggle"][data-variant="outline"]:hover {
+  border-color: rgba(207, 123, 52, 0.55);
+  color: #f6eedf;
+  box-shadow:
+    inset 0 1px 0 rgba(232, 214, 184, 0.1),
+    0 4px 14px -4px rgba(0, 0, 0, 0.85);
+}
+
+[data-slot="segmented-control"] {
+  background: rgba(11, 12, 11, 0.94);
+  border: 1px solid rgba(196, 158, 108, 0.2);
+}
+
+[data-slot="segmented-control-indicator"] {
+  background: linear-gradient(180deg, rgba(42, 37, 30, 0.96), rgba(24, 22, 19, 0.98));
+  box-shadow:
+    inset 0 1px 0 rgba(232, 214, 184, 0.14),
+    inset 0 -1.5px 0 var(--ember),
+    0 4px 12px -4px rgba(0, 0, 0, 0.8);
+}
+
+/* Unified Dark-Timber & Vellum Drawers / Dialogs */
+[data-slot="drawer-content"],
+[data-slot="dialog-content"] {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(150, 43, 51, 0.08), transparent 46%),
+    radial-gradient(ellipse at 0% 100%, rgba(207, 123, 52, 0.06), transparent 46%),
+    linear-gradient(180deg, #151614 0%, #0d0e0d 100%) !important;
+  border-color: rgba(196, 158, 108, 0.26) !important;
+  color: #e8dfd0;
+  box-shadow:
+    inset 0 1px 0 rgba(232, 214, 184, 0.1),
+    -20px 0 64px rgba(0, 0, 0, 0.9);
+}
+
+/* ---- Recessed Cast-Iron Reliquary Sockets ------------------------ */
+.neuro-socket {
+  background: #000000;
+  border: 1px solid rgba(196, 158, 108, 0.28);
+  box-shadow:
+    inset 0 2px 7px rgba(0, 0, 0, 0.98),
+    inset 0 0 0 1px rgba(232, 214, 184, 0.06),
+    0 5px 14px rgba(0, 0, 0, 0.72);
+}
+
+/* ---- Wrought-Iron Filigree Corner Inlays (Nano Banana plate) ----- */
+.iron-corner {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+  z-index: 6;
+  background-size: contain;
+  background-repeat: no-repeat;
+  mix-blend-mode: lighten;
+  opacity: 0.42;
+}
+.iron-corner--tl { top: 2px; left: 2px; }
+.iron-corner--tr { top: 2px; right: 2px; transform: scaleX(-1); }
+.iron-corner--bl { bottom: 2px; left: 2px; transform: scaleY(-1); }
+.iron-corner--br { bottom: 2px; right: 2px; transform: scale(-1); }
+
+/* ---- Top Archival Header Bar ------------------------------------- */
+.bridge-topbar {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 12, 11, 0.95) 0%,
+    rgba(11, 12, 11, 0.82) 78%,
+    rgba(11, 12, 11, 0) 100%
+  );
+  backdrop-filter: blur(10px);
+}
+
+.bridge-topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(196, 158, 108, 0.25) 14%,
+    rgba(207, 123, 52, 0.48) 50%,
+    rgba(150, 43, 51, 0.35) 82%,
+    transparent
+  );
+  box-shadow: none;
+}
+
+.bridge-cluster {
+  padding: 4px;
+  border-radius: 4px;
+  border: 1px solid rgba(196, 158, 108, 0.2);
+  background: linear-gradient(180deg, rgba(24, 25, 22, 0.94), rgba(14, 15, 14, 0.96));
+  box-shadow:
+    inset 0 1px 0 rgba(232, 214, 184, 0.08),
+    0 10px 26px -10px rgba(0, 0, 0, 0.88);
+}
+
+/* ---- Sanctum 3-Mood Atmospheric Overlays ------------------------- */
+.sanctum-atmos {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 18;
+  overflow: hidden;
+}
+
+/* Mood 1: Tallow & Coal — quiet rising coal embers along bottom margin */
+.sanctum-embers {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 88%, rgba(207, 123, 52, 0.55) 50%, transparent 55%),
+    radial-gradient(1.2px 1.2px at 38% 76%, rgba(216, 167, 92, 0.4) 50%, transparent 55%),
+    radial-gradient(1.6px 1.6px at 66% 92%, rgba(184, 69, 51, 0.5) 50%, transparent 55%),
+    radial-gradient(1.2px 1.2px at 84% 80%, rgba(207, 123, 52, 0.42) 50%, transparent 55%),
+    radial-gradient(1px 1px at 51% 62%, rgba(232, 214, 184, 0.25) 50%, transparent 55%);
+  background-size: 520px 360px;
+  opacity: 0.55;
+  animation: ember-drift 18s linear infinite;
+}
+@keyframes ember-drift {
+  from { background-position: 0 0; }
+  to { background-position: 28px -360px; }
+}
+
+/* Mood 2: Storm-Lashed Glass — diagonal silver-slate rain streaks */
+.sanctum-rain {
+  position: absolute;
+  inset: -40px;
+  background-image:
+    repeating-linear-gradient(
+      106deg,
+      transparent 0 46px,
+      rgba(176, 196, 208, 0.075) 46px 47px,
+      transparent 47px 118px
+    ),
+    repeating-linear-gradient(
+      106deg,
+      transparent 0 74px,
+      rgba(205, 220, 228, 0.05) 74px 75px,
+      transparent 75px 164px
+    );
+  background-size: 240px 260px, 340px 380px;
+  animation: rain-fall 1.35s linear infinite;
+  opacity: 0.72;
+}
+@keyframes rain-fall {
+  from { transform: translate3d(0, -120px, 0); }
+  to { transform: translate3d(-34px, 140px, 0); }
+}
+
+.sanctum-storm-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 72% 12%, rgba(164, 194, 212, 0.12), transparent 58%);
+  opacity: 0;
+  animation: distant-lightning 17s ease-in-out infinite;
+}
+@keyframes distant-lightning {
+  0%, 91%, 95%, 100% { opacity: 0; }
+  92% { opacity: 0.9; }
+  93.2% { opacity: 0.2; }
+  94% { opacity: 0.65; }
+}
+
+/* Mood 3: Iron-Gall Moonlight — cold abbey moonlight & faint astrolabe halo */
+.sanctum-moonlight {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 8%, rgba(92, 128, 146, 0.14), transparent 54%),
+    radial-gradient(ellipse at 82% 88%, rgba(77, 124, 118, 0.09), transparent 52%);
+}
+
+/* ---- Surface 2: Occult Detective's Evidence Table ---------------- */
+.orbital-stage {
+  position: relative;
+  overflow: hidden;
+  background-color: #0b0d0c;
+  background-size: cover;
+  background-position: center;
+  user-select: none;
+  touch-action: none;
+}
+
+/* Faint drifting dust in lamplight (replaces neon starfields) */
+.orbital-stars-far {
+  position: absolute;
+  inset: -120px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 36px 52px, rgba(232, 214, 184, 0.24) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 142px 154px, rgba(207, 123, 52, 0.28) 50%, transparent 51%),
+    radial-gradient(1px 1px at 268px 84px, rgba(232, 214, 184, 0.18) 50%, transparent 51%),
+    radial-gradient(1px 1px at 94px 258px, rgba(150, 43, 51, 0.22) 50%, transparent 51%);
+  background-size: 380px 340px;
+  opacity: 0.55;
+}
+
+.orbital-stars-near {
+  position: absolute;
+  inset: -120px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.4px 1.4px at 78px 94px, rgba(216, 167, 92, 0.3) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 290px 190px, rgba(232, 214, 184, 0.2) 50%, transparent 51%);
+  background-size: 540px 400px;
+  opacity: 0.42;
+}
+
+/* Very slow, dim warm tallow lantern sweep (replaces cyan radar sweep) */
+.orbital-sweep {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 980px;
+  height: 980px;
+  margin-left: -490px;
+  margin-top: -490px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    rgba(207, 123, 52, 0.06) 0deg,
+    rgba(216, 167, 92, 0.025) 18deg,
+    transparent 48deg,
+    transparent 360deg
+  );
+  animation: orbital-radar-spin 34s linear infinite;
+}
+
+@keyframes orbital-radar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Low smoldering coal halo behind the central Bronze Dragon Astrolabe */
+.perihelion-core-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 240px;
+  margin-left: -120px;
+  margin-top: -120px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(207, 123, 52, 0.24) 0%,
+    rgba(150, 43, 51, 0.1) 36%,
+    transparent 70%
+  );
+  animation: core-breathe 6.5s ease-in-out infinite;
+}
+
+@keyframes core-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.78; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+
+.orbital-world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  will-change: transform;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orbital-world[data-dragging="true"] {
+  transition: none;
+}
+
+/* Pinned Archival Evidence Plate on the Detective's Table */
+.star-node-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+  will-change: transform;
+}
+
+.evidence-pin-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 5px 6px;
+  border-radius: 2px;
+  background: linear-gradient(170deg, #1f1e1a 0%, #141412 100%);
+  border: 1px solid rgba(196, 158, 108, 0.28);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(232, 214, 184, 0.1);
+  cursor: pointer;
+  outline: none;
+  transform: rotate(var(--pin-tilt, 0deg));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 220ms ease;
+}
+
+.evidence-pin-card:hover,
+.evidence-pin-card:focus-visible,
+.evidence-pin-card[data-active="true"] {
+  transform: rotate(0deg) scale(1.16) translateY(-3px);
+  border-color: var(--pin-hex, #cf7b34);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.92),
+    0 0 0 1px color-mix(in srgb, var(--pin-hex, #cf7b34) 45%, transparent),
+    0 0 22px -6px color-mix(in srgb, var(--pin-hex, #cf7b34) 55%, transparent);
+  z-index: 32;
+}
+
+.evidence-thumbtack {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #e5b776, #8f2a32 70%, #3d0f14 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(240, 212, 168, 0.35);
+}
+
+.star-imminent-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 4px;
+  border: 1px solid rgba(207, 123, 52, 0.72);
+  pointer-events: none;
+  animation: star-pulse-ring 3.2s ease-out infinite;
+}
+
+@keyframes star-pulse-ring {
+  0% { transform: scale(0.96); opacity: 0.75; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+
+/* Crimson Wax Shockwave when Sealing a book */
+.star-boost-shockwave {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border-radius: 999px;
+  pointer-events: none;
+  border: 2px solid #962b33;
+  box-shadow:
+    0 0 20px rgba(207, 123, 52, 0.65),
+    inset 0 0 12px rgba(150, 43, 51, 0.65);
+  animation: star-shockwave 960ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes star-shockwave {
+  0% { transform: scale(0.6); opacity: 1; border-width: 2.5px; }
+  45% { border-color: #cf7b34; opacity: 0.8; }
+  100% { transform: scale(5.6); opacity: 0; border-width: 0.5px; }
+}
+
+/* Animated ember pulse along crimson detective yarn */
+.yarn-ember-pulse {
+  stroke-dasharray: 4 14;
+  animation: yarn-flow 2.8s linear infinite;
+}
+@keyframes yarn-flow {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* 11 Dark-Reliquary Ward Medallions on Evidence Table Rim */
+.sector-beacon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.sector-beacon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  outline: none;
+}
+
+.sector-beacon-socket {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  padding: 2px;
+  background: #000000;
+  border: 1.5px solid rgba(196, 158, 108, 0.34);
+  box-shadow:
+    inset 0 2px 7px rgba(0, 0, 0, 0.98),
+    0 10px 24px rgba(0, 0, 0, 0.88);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.sector-beacon-btn:hover .sector-beacon-socket,
+.sector-beacon-btn:focus-visible .sector-beacon-socket,
+.sector-beacon-btn[data-selected="true"] .sector-beacon-socket {
+  transform: scale(1.14);
+  border-color: var(--sector-hex, #cf7b34);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--sector-hex, #cf7b34) 32%, transparent),
+    0 0 22px -4px color-mix(in srgb, var(--sector-hex, #cf7b34) 65%, transparent),
+    0 12px 28px rgba(0, 0, 0, 0.92);
+}
+
+/* Floating Archival Hover Slip */
+.holo-hover-card {
+  position: fixed;
+  z-index: 45;
+  pointer-events: none;
+  width: 284px;
+  border-radius: 3px;
+  clip-path: none;
+  border: 1px solid rgba(196, 158, 108, 0.34);
+  background: linear-gradient(170deg, rgba(24, 24, 21, 0.97) 0%, rgba(12, 13, 12, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 214, 184, 0.12),
+    0 20px 48px rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(12px);
+  animation: holo-pop 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes holo-pop {
+  from { opacity: 0; transform: translateY(5px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- 3D Hinged Charcoal-Leather Case Folio (Dossier) ------------- */
+.dossier-hud-shell {
+  position: fixed;
+  top: 112px;
+  right: 16px;
+  bottom: 108px;
+  z-index: 35;
+  width: min(476px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 3px 6px 6px 3px;
+  border: 1px solid rgba(196, 158, 108, 0.32);
+  border-left: 3px solid #6b2229;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(150, 43, 51, 0.09), transparent 46%),
+    radial-gradient(ellipse at 100% 100%, rgba(207, 123, 52, 0.06), transparent 48%),
+    linear-gradient(180deg, rgba(22, 22, 19, 0.97) 0%, rgba(12, 13, 12, 0.98) 100%);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    inset 12px 0 24px -14px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(232, 214, 184, 0.12),
+    -24px 0 68px rgba(0, 0, 0, 0.9);
+  transform-origin: left center;
+  animation: folio-hinge-open 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes folio-hinge-open {
+  0% {
+    opacity: 0;
+    transform: perspective(1300px) rotateY(16deg) translateX(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1300px) rotateY(0deg) translateX(0);
+  }
+}
+
+.dossier-hud-shell::before,
+.dossier-hud-shell::after,
+.calibration-popover::before,
+.calibration-popover::after,
+.command-dock::after {
+  display: none;
+}
+
+/* Editorial woodcut-style drop-cap on the Case File synopsis */
+.folio-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2.85rem;
+  line-height: 0.78;
+  font-weight: 700;
+  padding: 4px 8px 0 0;
+  color: #d8a75c;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* ---- Crimson Wax-Seal Stamp Actuator (replaces Boost Reactor) ---- */
+.boost-reactor-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+  padding: 5px 18px 5px 6px;
+  border-radius: 4px;
+  clip-path: none;
+  background: linear-gradient(160deg, #211f1b 0%, #111210 100%) !important;
+  border: 1px solid rgba(196, 158, 108, 0.32) !important;
+  color: #ece3d4 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(232, 214, 184, 0.12),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.8),
+    0 10px 24px -6px rgba(0, 0, 0, 0.88);
+  transition: transform 130ms ease, border-color 200ms ease, box-shadow 220ms ease;
+}
+
+.boost-reactor-btn:hover {
+  border-color: rgba(207, 123, 52, 0.65) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(244, 215, 168, 0.2),
+    0 0 20px -6px rgba(207, 123, 52, 0.38),
+    0 12px 26px -6px rgba(0, 0, 0, 0.92);
+}
+
+.boost-reactor-btn[aria-pressed="true"],
+.boost-reactor-btn[data-pressed] {
+  border-color: rgba(184, 62, 70, 0.85) !important;
+  background: linear-gradient(160deg, #2b1417 0%, #140e0f 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(232, 160, 148, 0.22),
+    inset 0 0 22px rgba(150, 43, 51, 0.34),
+    0 0 24px -6px rgba(150, 43, 51, 0.55);
+}
+
+.boost-reactor-btn:active {
+  transform: translateY(2px) scale(0.975);
+}
+
+/* ---- Bottom Floating Archival Desk Dock -------------------------- */
+.command-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 40;
+  max-width: calc(100vw - 24px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(196, 158, 108, 0.28);
+  background: linear-gradient(180deg, rgba(24, 24, 21, 0.95) 0%, rgba(12, 13, 12, 0.98) 100%);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 214, 184, 0.12),
+    0 18px 46px rgba(0, 0, 0, 0.94);
+}
+
+.command-dock::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(207, 123, 52, 0.6), rgba(150, 43, 51, 0.5), transparent);
+}
+
+/* Floating Parlor Tasting Deck Pop-up */
+.calibration-popover {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  z-index: 38;
+  width: min(650px, calc(100vw - 32px));
+  max-height: calc(100dvh - 164px);
+  overflow-y: auto;
+  border-radius: 4px;
+  border: 1px solid rgba(196, 158, 108, 0.34);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(207, 123, 52, 0.1), transparent 55%),
+    linear-gradient(180deg, rgba(22, 24, 20, 0.98) 0%, rgba(12, 13, 12, 0.99) 100%);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 214, 184, 0.14),
+    0 28px 72px rgba(0, 0, 0, 0.95);
+  animation: dock-pop-up 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dock-pop-up {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+/* Tarot Tasting Card subtle bronze specular shimmer (no rainbow foil) */
+.tarot-plate {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(216, 167, 92, 0.14),
+      transparent 72%
+    ),
+    linear-gradient(170deg, rgba(28, 28, 24, 0.96), rgba(14, 15, 14, 0.98));
+  border: 1px solid rgba(196, 158, 108, 0.28);
+  box-shadow:
+    inset 0 0 0 3px rgba(11, 12, 12, 0.8),
+    inset 0 0 0 4px rgba(196, 158, 108, 0.16),
+    0 12px 26px rgba(0, 0, 0, 0.8);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+.tarot-plate:hover {
+  transform: translateY(-3px);
+  border-color: rgba(207, 123, 52, 0.65);
+}
+
+/* Dossier surface polish */
+.dossier {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.dossier::before,
+.dossier::after {
+  display: none;
+}
+
+.dossier-tile {
+  background: rgba(20, 21, 18, 0.88);
+  border-color: rgba(196, 158, 108, 0.18);
+}
+
+.dossier-console {
+  background: rgba(13, 14, 13, 0.94);
+  border-color: rgba(196, 158, 108, 0.18);
+}
+
+.dossier-chip {
+  background: rgba(20, 21, 18, 0.9);
+  border-color: rgba(196, 158, 108, 0.22);
+}
+
+/* ---- Dynamic Genre & Theme Ribbon -------------------------------- */
+.theme-ribbon {
+  background: linear-gradient(180deg, rgba(13, 14, 13, 0.94) 0%, rgba(11, 12, 11, 0.84) 100%);
+  border-bottom: 1px solid rgba(196, 158, 108, 0.16);
+  backdrop-filter: blur(12px);
+}
+
+.theme-ribbon-scroll {
+  scrollbar-width: none;
+}
+.theme-ribbon-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px 0 4px;
+  border-radius: 3px;
+  border: 1px solid rgba(196, 158, 108, 0.18);
+  background: rgba(19, 20, 18, 0.88);
+  color: #bfb39f;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease, box-shadow 180ms ease;
+}
+
+.theme-pill:hover {
+  border-color: rgba(196, 158, 108, 0.48);
+  color: #f4ead8;
+  background: rgba(30, 29, 25, 0.96);
+}
+
+.theme-pill[data-active="true"] {
+  border-color: var(--pill-hex, var(--ember));
+  background: color-mix(in srgb, var(--pill-hex, var(--ember)) 20%, #141412);
+  color: #f6eedf;
+  box-shadow:
+    inset 0 1px 0 rgba(232, 214, 184, 0.14),
+    0 0 14px -6px var(--pill-hex, var(--ember));
+}
+
+/* ---- Surface 1: Dark Timber Archive Shelves ---------------------- */
+.trajectory-stage {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(207, 123, 52, 0.08) 0%, transparent 52%),
+    radial-gradient(ellipse at 18% 85%, rgba(150, 43, 51, 0.07) 0%, transparent 48%),
+    linear-gradient(180deg, #0c0d0c 0%, #111210 56%, #0a0b0a 100%);
+  user-select: none;
+}
+
+/* Physical Dark Oak Shelf Plank beneath each Tier */
+.archive-shelf-plank {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 16px;
+  pointer-events: none;
+  background-color: #1a1612;
+  background-size: 480px auto;
+  border-top: 1px solid rgba(207, 165, 108, 0.24);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.92);
+  box-shadow:
+    inset 0 2px 4px rgba(240, 214, 174, 0.07),
+    0 12px 24px rgba(0, 0, 0, 0.82);
+}
+
+.trajectory-scroller {
+  scrollbar-width: none;
+  scroll-behavior: auto;
+}
+.trajectory-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* Crimson Velvet Bookmark Ribbon & Hanging Lantern Cone for THIS MONTH */
+.perihelion-meridian-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(
+    180deg,
+    #b53742 0%,
+    #86222a 55%,
+    rgba(134, 34, 42, 0.35) 88%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(150, 43, 51, 0.5);
+  pointer-events: none;
+}
+
+.perihelion-meridian-glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  margin-left: -60px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(207, 123, 52, 0.06) 36%,
+    rgba(216, 167, 92, 0.11) 50%,
+    rgba(207, 123, 52, 0.06) 64%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Physical Book-Volume Card on the Archive Shelves */
+.beacon-card-wrap {
+  position: absolute;
+  transition:
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease,
+    filter 260ms ease;
+  will-change: transform;
+}
+
+.beacon-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 212px;
+  height: 84px;
+  padding: 7px 10px 7px 9px;
+  border-radius: 3px;
+  clip-path: none;
+  border: 1px solid rgba(196, 158, 108, 0.24);
+  background: linear-gradient(165deg, rgba(28, 27, 23, 0.96) 0%, rgba(15, 16, 14, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 214, 184, 0.09),
+    0 12px 24px -8px rgba(0, 0, 0, 0.92);
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transform-style: preserve-3d;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    box-shadow 220ms ease,
+    background 180ms ease;
+}
+
+/* Leather spine band along left edge */
+.beacon-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 2px 0 0 2px;
+  background: var(--card-hex, var(--ember));
+  opacity: 0.88;
+}
+
+/* Subtle double-rule inner edge */
+.beacon-card::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 2px;
+  border: 1px solid rgba(196, 158, 108, 0.08);
+  pointer-events: none;
+  transition: border-color 180ms ease;
+}
+
+/* Top-shelf (Vault) books rest slightly lifted with warm coal underglow */
+.beacon-card[data-band="0"] {
+  border-color: rgba(216, 167, 92, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 215, 168, 0.14),
+    0 14px 26px -8px rgba(0, 0, 0, 0.94),
+    0 4px 16px -6px rgba(207, 123, 52, 0.22);
+}
+
+/* Pull-forward 3D shelf tilt on hover */
+.beacon-card:hover,
+.beacon-card:focus-visible {
+  transform: perspective(760px) translateY(-6px) rotateY(-5deg) scale(1.03);
+  border-color: var(--card-hex, var(--ember));
+  background: linear-gradient(165deg, rgba(36, 33, 27, 0.99) 0%, rgba(18, 18, 16, 0.99) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 215, 168, 0.2),
+    0 0 0 1px color-mix(in srgb, var(--card-hex, var(--ember)) 38%, transparent),
+    0 20px 36px -10px rgba(0, 0, 0, 0.96);
+  z-index: 30;
+}
+
+.beacon-card:hover::after,
+.beacon-card[data-active="true"]::after {
+  border-color: rgba(216, 167, 92, 0.24);
+}
+
+.beacon-card[data-active="true"] {
+  transform: perspective(760px) translateY(-5px) rotateY(-3deg) scale(1.035);
+  border-color: #d8a75c;
+  box-shadow:
+    inset 0 1px 0 rgba(244, 215, 168, 0.24),
+    0 0 0 1.5px rgba(207, 123, 52, 0.55),
+    0 22px 40px -10px rgba(0, 0, 0, 0.98);
+}
+
+.beacon-card[data-boosted="true"] {
+  border-color: rgba(184, 62, 70, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 160, 148, 0.16),
+    0 0 20px -8px rgba(150, 43, 51, 0.5),
+    0 12px 26px -10px rgba(0, 0, 0, 0.92);
+}
+
+/* Peeking crimson silk bookmark tag on shelf cards */
+.shelf-bookmark-tab {
+  position: absolute;
+  top: -8px;
+  right: 12px;
+  padding: 1px 6px 2px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, #8b2830, #611920);
+  border: 1px solid rgba(216, 167, 92, 0.42);
+  border-bottom: 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  font-weight: 600;
+  color: #f3e4cb;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.65);
+}
+
+/* Embossed crimson wax seal stamp stuck permanently on boosted books */
+.wax-seal-corner {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #bd4049, #7d1e26 68%, #470f14 100%);
+  border: 1px solid rgba(232, 188, 120, 0.48);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.85),
+    inset 0 1px 2px rgba(255, 210, 190, 0.35);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display), serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: #f4d8a8;
+  pointer-events: none;
+  z-index: 8;
+}
+
+/* Hover synopsis archival slip */
+.beacon-whisper {
+  position: fixed;
+  z-index: 48;
+  pointer-events: none;
+  width: 286px;
+  border-radius: 3px;
+  border: 1px solid rgba(196, 158, 108, 0.34);
+  background: rgba(16, 17, 15, 0.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.94);
+  animation: holo-pop 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---- Smoked-Brass Scrying Loupe ("Invisible Ink" Mode) ----------- */
+.scrying-loupe {
+  position: fixed;
+  z-index: 55;
+  pointer-events: none;
+  width: 244px;
+  height: 244px;
+  margin-left: -122px;
+  margin-top: -122px;
+  border-radius: 999px;
+  border: 3px solid #7d623b;
+  box-shadow:
+    0 0 0 1px rgba(232, 200, 146, 0.45),
+    0 0 0 5px rgba(18, 16, 13, 0.92),
+    0 0 0 6px rgba(196, 158, 108, 0.3),
+    inset 0 0 28px rgba(0, 0, 0, 0.82),
+    inset 0 0 42px rgba(207, 123, 52, 0.14),
+    0 22px 54px rgba(0, 0, 0, 0.92);
+  background: radial-gradient(
+    circle at 38% 32%,
+    rgba(240, 210, 156, 0.1) 0%,
+    rgba(18, 17, 15, 0.86) 62%,
+    rgba(10, 11, 10, 0.94) 100%
+  );
+  backdrop-filter: blur(2px) contrast(1.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+/* ---- Archive Time Minimap Scrubber ------------------------------- */
+.radar-minimap {
+  position: fixed;
+  left: 50%;
+  bottom: 70px;
+  transform: translateX(-50%);
+  z-index: 32;
+  width: min(560px, calc(100vw - 32px));
+  height: 30px;
+  border-radius: 3px;
+  border: 1px solid rgba(196, 158, 108, 0.22);
+  background: rgba(15, 16, 14, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 214, 184, 0.08),
+    0 10px 24px rgba(0, 0, 0, 0.84);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.radar-minimap-bracket {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 2px;
+  border: 1px solid rgba(207, 123, 52, 0.72);
+  background: rgba(207, 123, 52, 0.13);
+  pointer-events: none;
+}
+
+/* ---- Sanctum Wyrm Corner Perch ----------------------------------- */
+.sanctum-wyrm-perch {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  z-index: 34;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.sanctum-wyrm-btn {
+  position: relative;
+  width: 92px;
+  height: 70px;
+  border-radius: 6px;
+  background: #000000;
+  border: 1px solid rgba(196, 158, 108, 0.24);
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.96),
+    0 12px 28px rgba(0, 0, 0, 0.88);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 220ms ease, box-shadow 240ms ease, transform 220ms ease;
+}
+
+.sanctum-wyrm-btn:hover,
+.sanctum-wyrm-btn[data-flaring="true"] {
+  border-color: rgba(207, 123, 52, 0.68);
+  box-shadow:
+    inset 0 0 18px rgba(207, 123, 52, 0.25),
+    0 0 24px -6px rgba(207, 123, 52, 0.55),
+    0 12px 28px rgba(0, 0, 0, 0.92);
+  transform: translateY(-2px);
+}
+
+/* Place toasts in the open bottom-left pocket above the sill controls */
+[data-slot="toast-region"] {
+  top: auto !important;
+  bottom: 132px !important;
+  left: 16px !important;
+  right: auto !important;
+  transform: none !important;
+  align-items: flex-start !important;
+  z-index: 60 !important;
+}
+
+/* Mobile ergonomics */
+@media (max-width: 767px) {
+  .sanctum-wyrm-perch {
+    display: none;
+  }
+  .dossier-hud-shell {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 76px;
+    width: auto;
+    max-height: 76dvh;
+  }
+  .command-dock {
+    bottom: 10px;
+    gap: 4px;
+    padding: 5px 6px;
+  }
+  .sector-beacon-socket {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbital-sweep,
+  .perihelion-core-halo,
+  .star-imminent-ring,
+  .star-boost-shockwave,
+  .sanctum-embers,
+  .sanctum-rain,
+  .sanctum-storm-flash,
+  .yarn-ember-pulse,
+  .dossier-hud-shell {
+    animation: none !important;
+  }
+  .orbital-world,
+  .star-node-wrap,
+  .beacon-card,
+  .evidence-pin-card {
+    transition: none !important;
+  }
+}

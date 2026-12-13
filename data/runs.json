@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "date": "2026-12-13",
+      "updates_found": 18,
+      "email_sent": false,
+      "notes": "Initial EMBERGLASS archive seed: 18 curated Fantasy & Mystery authors and 18 tracked recent & forthcoming releases across all 11 subgenres."
+    }
+  ]
+}

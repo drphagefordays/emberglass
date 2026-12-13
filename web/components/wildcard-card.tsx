@@ -1,0 +1,286 @@
+"use client"
+
+import { bookIsbns } from "@/lib/covers"
+import * as React from "react"
+import { Button } from "@ui-sdk/react/button"
+import { ShuffleIcon, ArrowRightIcon, KeyRoundIcon } from "lucide-react"
+import type { ScoredBook, TasteData } from "@/lib/types"
+import type { Model } from "@/lib/model"
+import { isoWeek } from "@/lib/similarity"
+import { pickWildcard } from "@/lib/wildcard"
+import { formatPrediction } from "@/lib/scoring"
+import { getPrimarySubgenre, getSubgenreStyle } from "@/lib/subgenres"
+import { curioEmblemPath, spritePath } from "@/lib/assets"
+import { playUnsealChime } from "@/lib/sanctum-audio"
+import { BookCover } from "./book-cover"
+import { SpriteAnimation } from "./sprite-animation"
+
+const SKIP_KEY = "emberglass_wildcard_v1"
+
+interface WildcardCardProps {
+  books: ScoredBook[]
+  /** The preference model (buildModel), built over the same books. */
+  model: Model
+  taste: TasteData
+  todayIso: string | null
+  onOpen: (book: ScoredBook) => void
+}
+
+interface WeekState {
+  week: string
+  pickId: string | null
+  skips: string[]
+  unsealedIds: string[]
+}
+
+function readWeek(week: string): WeekState {
+  try {
+    const v = JSON.parse(localStorage.getItem(SKIP_KEY) || "null")
+    if (v?.week === week) {
+      return {
+        week,
+        pickId: typeof v.pickId === "string" ? v.pickId : null,
+        skips: Array.isArray(v.skips) ? v.skips : [],
+        unsealedIds: Array.isArray(v.unsealedIds) ? v.unsealedIds : [],
+      }
+    }
+  } catch {
+    // Ignore malformed storage
+  }
+  return { week, pickId: null, skips: [], unsealedIds: [] }
+}
+
+function saveWeek(state: WeekState) {
+  try {
+    localStorage.setItem(SKIP_KEY, JSON.stringify(state))
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+/**
+ * The Unopened Parcel (Weekly Curio):
+ * Arrives bound in twine and crimson wax showing three archival clues and
+ * predicted fit before you break the seal to unveil the cover & title.
+ */
+export function WildcardCard({ books, model, taste, todayIso, onOpen }: WildcardCardProps) {
+  const week = todayIso ? isoWeek(todayIso) : null
+  const [state, setState] = React.useState<WeekState | null>(null)
+  const [breaking, setBreaking] = React.useState(false)
+  const [breakSeq, setBreakSeq] = React.useState(0)
+
+  React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (week) setState(readWeek(week))
+  }, [week])
+
+  const pick = React.useMemo(() => {
+    if (!week || state?.week !== week) return null
+    const labelOf = (t: string) => taste.tag_weights[t]?.label ?? t
+    const kept = state.pickId
+      ? pickWildcard(model, books, week, state.skips, state.pickId, labelOf)
+      : null
+    return kept ?? pickWildcard(model, books, week, state.skips, undefined, labelOf)
+  }, [week, state, books, model, taste])
+
+  const pickId = pick?.book.id ?? null
+  React.useEffect(() => {
+    if (state && pickId && state.pickId !== pickId) {
+      const next = { ...state, pickId }
+      saveWeek(next)
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setState(next)
+    }
+  }, [state, pickId])
+
+  if (!week || !pick) return null
+  const { book } = pick
+  const style = getPrimarySubgenre(book.tags).style
+  const unsealed = (state?.unsealedIds ?? []).includes(book.id)
+
+  const handleUnseal = () => {
+    if (breaking || unsealed) return
+    playUnsealChime()
+    setBreaking(true)
+    setBreakSeq((n) => n + 1)
+    window.setTimeout(() => {
+      const next: WeekState = {
+        week,
+        pickId: book.id,
+        skips: state?.skips ?? [],
+        unsealedIds: [...new Set([...(state?.unsealedIds ?? []), book.id])],
+      }
+      saveWeek(next)
+      setState(next)
+      setBreaking(false)
+    }, 760)
+  }
+
+  const skip = () => {
+    const next: WeekState = {
+      week,
+      pickId: null,
+      skips: [...(state?.skips ?? []), book.id],
+      unsealedIds: state?.unsealedIds ?? [],
+    }
+    saveWeek(next)
+    setState(next)
+    setBreaking(false)
+  }
+
+  // Three terse archival blind-date clues shown while the parcel is still sealed
+  const clues: string[] = []
+  if (book.imprint) clues.push(`Imprint: ${book.imprint}`)
+  if (book.pages) clues.push(`Length: ${book.pages} pages`)
+  if (book.release_date) clues.push(`Arrival: ${book.release_date}`)
+  if (clues.length < 3 && book.status) clues.push(`Status: ${book.status}`)
+
+  return (
+    <section
+      aria-labelledby="wildcard-heading"
+      className="wildcard hull relative overflow-hidden rounded-md border p-4"
+      style={{ "--genre": style.hex } as React.CSSProperties}
+    >
+      <div key={book.id} aria-hidden="true" className="wildcard-comet" />
+
+      {!unsealed ? (
+        <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="neuro-socket relative flex h-24 w-32 shrink-0 items-center justify-center overflow-hidden rounded">
+            <SpriteAnimation
+              src={spritePath("sealed-parcel.webp")}
+              alt="Wax-sealed archival parcel"
+              frames={8}
+              durationMs={760}
+              mode={breaking ? "once" : "static"}
+              frameIndex={0}
+              playKey={breakSeq}
+              className="h-full w-full"
+            />
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={curioEmblemPath()}
+                  alt=""
+                  aria-hidden="true"
+                  className="size-5 rounded-full object-contain"
+                />
+                <h3
+                  id="wildcard-heading"
+                  className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#cf7b34]"
+                >
+                  Unopened Parcel · Week {week.slice(-2)}
+                </h3>
+              </div>
+              <span className="font-mono text-[10.5px] text-[#a99e8c]">
+                {formatPrediction(book.prediction)} · fit {pick.alignment >= 0 ? "+" : ""}
+                {pick.alignment.toFixed(2)}
+              </span>
+            </div>
+
+            <p className="font-display text-base italic text-[#ece3d4]">
+              A volume from outside your usual shelves, bound in twine &amp; crimson wax.
+            </p>
+
+            <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-[#c7bba6]">
+              {pick.outside.slice(0, 2).map((t) => (
+                <span
+                  key={t}
+                  className="inline-flex items-center gap-1 rounded border border-[#c49e6c]/25 bg-[#121311] px-2 py-0.5"
+                >
+                  <span className="size-1.5 rounded-full" style={{ backgroundColor: getSubgenreStyle(t).hex }} />
+                  {taste.tag_weights[t]?.label ?? t}
+                </span>
+              ))}
+              {clues.slice(0, 2).map((c) => (
+                <span
+                  key={c}
+                  className="rounded border border-[#c49e6c]/18 bg-[#121311] px-2 py-0.5 text-[#a99e8c]"
+                >
+                  {c}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-1 flex flex-wrap gap-2">
+              <Button
+                data-variant="solid"
+                className="h-7 gap-1.5 px-3 text-[11px]"
+                disabled={breaking}
+                onClick={handleUnseal}
+              >
+                <KeyRoundIcon className="size-3" />
+                <span>{breaking ? "Breaking Seal..." : "Break Seal"}</span>
+              </Button>
+              <Button data-variant="ghost" className="h-7 gap-1 px-2 text-xs text-[#9e9381]" onClick={skip}>
+                <ShuffleIcon className="size-3.5" />
+                <span>Another Parcel</span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="relative flex gap-4">
+          <div className="shrink-0">
+            <BookCover
+              bookId={book.id}
+              isbns={bookIsbns(book)}
+              title={book.title}
+              author={book.author}
+              coverUrl={book.cover_url}
+              imprint={book.imprint}
+              releaseDate={book.release_date}
+              tags={book.tags}
+              honors={book.honors}
+              size="sm"
+            />
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <h3
+                id="wildcard-heading"
+                className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#cf7b34]"
+              >
+                Unsealed Curio · Week {week.slice(-2)}
+              </h3>
+              <span className="font-mono text-[10.5px] text-[#a99e8c]">
+                fit {pick.alignment >= 0 ? "+" : ""}
+                {pick.alignment.toFixed(2)}
+              </span>
+            </div>
+            <p className="font-display truncate text-base font-semibold text-[#f3e8d6]">{book.title}</p>
+            <p className="-mt-1 truncate text-xs text-[#a99e8c]">{book.author}</p>
+            {pick.outside.length > 0 && (
+              <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#b4a792]">
+                <span>Beyond your shelves:</span>
+                {pick.outside.slice(0, 2).map((t) => (
+                  <span key={t} className="inline-flex items-center gap-1 font-mono">
+                    <span className="size-1.5 rounded-full" style={{ backgroundColor: getSubgenreStyle(t).hex }} />
+                    {taste.tag_weights[t]?.label ?? t}
+                  </span>
+                ))}
+              </p>
+            )}
+            {pick.reasons.length > 0 && (
+              <p className="font-mono text-[10.5px] text-[#d8a75c]">
+                {pick.reasons.join(" · ")}
+              </p>
+            )}
+            <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
+              <Button data-variant="outline" className="h-7 gap-1 px-2.5 text-xs" onClick={() => onOpen(book)}>
+                <span>Open Case File</span>
+                <ArrowRightIcon className="size-3.5" />
+              </Button>
+              <Button data-variant="ghost" className="h-7 gap-1 px-2 text-xs text-[#9e9381]" onClick={skip}>
+                <ShuffleIcon className="size-3.5" />
+                <span>Another</span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}

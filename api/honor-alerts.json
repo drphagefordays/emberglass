@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-12-13T00:00:00+00:00",
+  "schema_version": 1,
+  "alerts": [
+    {
+      "key": "robert-jackson-bennett-a-drop-of-corruption|hugo|Best Novel|2026|won",
+      "book_id": "robert-jackson-bennett-a-drop-of-corruption",
+      "title": "A Drop of Corruption",
+      "author": "Robert Jackson Bennett",
+      "award": "hugo",
+      "award_label": "Hugo Award",
+      "category": "Best Novel",
+      "year": 2026,
+      "result": "won",
+      "stage": null,
+      "headline": "Won: A Drop of Corruption — Hugo Award · Best Novel · 2026",
+      "source": null,
+      "detected": "2026-12-10",
+      "alerted": "2026-12-13"
+    },
+    {
+      "key": "robert-jackson-bennett-a-blade-so-black-ledger|world-fantasy|Novel|2026|nominated",
+      "book_id": "robert-jackson-bennett-a-blade-so-black-ledger",
+      "title": "The Tainted Cup",
+      "author": "Robert Jackson Bennett",
+      "award": "world-fantasy",
+      "award_label": "World Fantasy Award",
+      "category": "Novel",
+      "year": 2026,
+      "result": "nominated",
+      "stage": "finalist",
+      "headline": "Finalist: The Tainted Cup — World Fantasy Award · Novel · 2026",
+      "source": null,
+      "detected": "2026-12-10",
+      "alerted": "2026-12-13"
+    },
+    {
+      "key": "katherine-addison-the-tomb-of-dragons|mythopoeic|Adult Literature|2026|nominated",
+      "book_id": "katherine-addison-the-tomb-of-dragons",
+      "title": "The Tomb of Dragons",
+      "author": "Katherine Addison",
+      "award": "mythopoeic",
+      "award_label": "Mythopoeic Fantasy Award",
+      "category": "Adult Literature",
+      "year": 2026,
+      "result": "nominated",
+      "stage": "finalist",
+      "headline": "Finalist: The Tomb of Dragons — Mythopoeic Fantasy Award · Adult Literature · 2026",
+      "source": null,
+      "detected": "2026-12-11",
+      "alerted": "2026-12-13"
+    },
+    {
+      "key": "anthony-horowitz-marble-hall-murders|cwa-dagger|Gold Dagger|2026|nominated",
+      "book_id": "anthony-horowitz-marble-hall-murders",
+      "title": "Marble Hall Murders",
+      "author": "Anthony Horowitz",
+      "award": "cwa-dagger",
+      "award_label": "CWA Dagger Award",
+      "category": "Gold Dagger",
+      "year": 2026,
+      "result": "nominated",
+      "stage": "shortlist",
+      "headline": "Shortlist: Marble Hall Murders — CWA Dagger Award · Gold Dagger · 2026",
+      "source": null,
+      "detected": "2026-12-12",
+      "alerted": "2026-12-13"
+    }
+  ]
+}

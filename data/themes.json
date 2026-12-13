@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "updated_at": "2026-12-13",
+  "themes": [
+    {
+      "key": "alchemical-forensics",
+      "label": "Alchemical Forensics",
+      "description": "Investigations solved through botanic poisons, arcane autopsies, and dangerous sensory magic.",
+      "parent": "arcane-mystery",
+      "aliases": ["Magical Forensics", "Arcane Autopsy"],
+      "status": "candidate",
+      "added": "2026-12-13",
+      "support": 3,
+      "source": "enrichment"
+    },
+    {
+      "key": "draconic-natural-history",
+      "label": "Draconic Natural History",
+      "description": "Scholarly expeditions, dragon-keepers, anatomical field notes, and fierce mythic ecology.",
+      "parent": "dragons-mythic-beasts",
+      "aliases": ["Dragon Field Guides", "Naturalist Dragons"],
+      "status": "candidate",
+      "added": "2026-12-13",
+      "support": 3,
+      "source": "enrichment"
+    },
+    {
+      "key": "cursed-bookshops",
+      "label": "Cursed & Secret Bookshops",
+      "description": "Labyrinthine libraries, forbidden grimoires, and bookish sleuths untangling lethal manuscripts.",
+      "parent": "bibliomystery",
+      "aliases": ["Haunted Libraries", "Arcane Bookshops"],
+      "status": "candidate",
+      "added": "2026-12-13",
+      "support": 4,
+      "source": "enrichment"
+    }
+  ]
+}

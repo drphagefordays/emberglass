@@ -1,0 +1,607 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-13T07:40:00+01:00",
+  "books": [
+    {
+      "id": "robert-jackson-bennett-a-drop-of-corruption",
+      "author": "Robert Jackson Bennett",
+      "author_id": "robert-jackson-bennett",
+      "title": "A Drop of Corruption",
+      "series": "Shadow of the Leviathan",
+      "series_number": 2,
+      "release_date": "2026-10-14",
+      "status": "Recently Released",
+      "tags": [
+        "arcane-mystery",
+        "elemental-spellcraft",
+        "locked-room-puzzle"
+      ],
+      "awards": [
+        "Hugo",
+        "World Fantasy"
+      ],
+      "honors": [
+        {
+          "award": "hugo",
+          "category": "Best Novel",
+          "year": 2026,
+          "result": "won",
+          "announced": "2026-08-18",
+          "detected": "2026-12-10"
+        }
+      ],
+      "imprint": "Del Rey",
+      "pages": 464,
+      "source_name": "Del Rey Catalog",
+      "synopsis": "Investigator Ana Dolabra and her engraved assistant Dinios Kol are summoned to a remote imperial tributary where a treasury officer vanishes from a locked, magically warded chamber—and every clue leads back to leviathan blood alchemy.",
+      "url": "https://www.penguinrandomhouse.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://covers.openlibrary.org/b/id/14870214-L.jpg"
+    },
+    {
+      "id": "robert-jackson-bennett-a-blade-so-black-ledger",
+      "author": "Robert Jackson Bennett",
+      "author_id": "robert-jackson-bennett",
+      "title": "The Tainted Cup",
+      "series": "Shadow of the Leviathan",
+      "series_number": 1,
+      "release_date": "2026-09-08",
+      "status": "Recently Released",
+      "reading_status": "read",
+      "rating": 5,
+      "read_date": "2026-10-02",
+      "tags": [
+        "arcane-mystery",
+        "dragons-mythic-beasts",
+        "locked-room-puzzle"
+      ],
+      "awards": [
+        "World Fantasy"
+      ],
+      "honors": [
+        {
+          "award": "world-fantasy",
+          "category": "Novel",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "finalist",
+          "announced": "2026-07-24",
+          "detected": "2026-12-10"
+        }
+      ],
+      "imprint": "Del Rey",
+      "pages": 432,
+      "source_name": "Del Rey Catalog",
+      "synopsis": "At the edge of a storm-battered empire defended against sea-beasts, an eccentric recluse detective and her memory-altered clerk investigate an impossible botanical murder inside a fortified canton.",
+      "url": "https://www.penguinrandomhouse.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/0b/25/02/0b25023d-f58c-3935-a1d8-82ba032277b2/9781984820723.d.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "katherine-addison-the-tomb-of-dragons",
+      "author": "Katherine Addison",
+      "author_id": "katherine-addison",
+      "title": "The Tomb of Dragons",
+      "series": "The Cemeteries of Amalo",
+      "series_number": 3,
+      "release_date": "2026-12-18",
+      "status": "Arriving Soon",
+      "tags": [
+        "arcane-mystery",
+        "dragons-mythic-beasts",
+        "gaslamp-manners"
+      ],
+      "awards": [
+        "Locus",
+        "World Fantasy"
+      ],
+      "honors": [
+        {
+          "award": "mythopoeic",
+          "category": "Adult Literature",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "finalist",
+          "announced": "2026-12-09",
+          "detected": "2026-12-11"
+        }
+      ],
+      "imprint": "Tor",
+      "pages": 368,
+      "source_name": "Tor Books",
+      "synopsis": "Thara Celehar, Witness for the Dead, is stripped of his voice with the departed just as a subterranean dragon-crypt is unsealed beneath Amalo and old murders demand an accounting.",
+      "url": "https://publishing.tor.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/c1/f8/d8/c1f8d8e0-0391-75c4-8dba-81f394358ed4/9781250821010.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "travis-baldree-brigands-and-breadknives",
+      "author": "Travis Baldree",
+      "author_id": "travis-baldree",
+      "title": "Brigands & Breadknives",
+      "series": "Legends & Lattes",
+      "series_number": 3,
+      "release_date": "2026-11-11",
+      "status": "Recently Released",
+      "tags": [
+        "cozy-tavern-hearth",
+        "dragons-mythic-beasts",
+        "whimsical-folklore"
+      ],
+      "awards": [
+        "Hugo",
+        "Nebula"
+      ],
+      "imprint": "Tor",
+      "pages": 320,
+      "source_name": "Tor Books",
+      "synopsis": "Bookseller Fern leaves the quiet comfort of Thune behind on an unruly cross-country quest involving a foul-mouthed bounty hunter, an enchanted prison break, and a very stubborn dragon-hoard rumor.",
+      "url": "https://publishing.tor.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://covers.openlibrary.org/b/id/15283866-L.jpg"
+    },
+    {
+      "id": "t-kingfisher-hemlock-and-silver",
+      "author": "T. Kingfisher",
+      "author_id": "t-kingfisher",
+      "title": "Hemlock & Silver",
+      "release_date": "2027-01-19",
+      "status": "New Announcement",
+      "tags": [
+        "whimsical-folklore",
+        "arcane-mystery",
+        "atmospheric-noir"
+      ],
+      "awards": [
+        "Hugo",
+        "World Fantasy"
+      ],
+      "imprint": "Tor",
+      "pages": 336,
+      "source_name": "Tor Books",
+      "synopsis": "A reluctant poison-researcher is summoned to a grim mountain palace to cure a dying princess, only to uncover mirrored magic, lethal courtly lies, and a creature watching from inside the silvered glass.",
+      "url": "https://publishing.tor.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/cf/a3/7b/cfa37b16-5c69-dd96-fc20-e129413d9725/9781250342041.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "heather-fawcett-emily-wildes-compendium-of-lost-tales",
+      "author": "Heather Fawcett",
+      "author_id": "heather-fawcett",
+      "title": "Emily Wilde's Compendium of Lost Tales",
+      "series": "Emily Wilde",
+      "series_number": 3,
+      "release_date": "2026-12-15",
+      "status": "Arriving Soon",
+      "tags": [
+        "whimsical-folklore",
+        "historical-mystery",
+        "gaslamp-manners"
+      ],
+      "awards": [
+        "Locus"
+      ],
+      "imprint": "Del Rey",
+      "pages": 352,
+      "source_name": "Del Rey Catalog",
+      "synopsis": "Dryadologist Emily Wilde accompanies Wendell Bambleby to reclaim a shadow-drenched faerie realm, where the royal court is cursed by an old murder and only meticulous field notes can keep them alive.",
+      "url": "https://www.penguinrandomhouse.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://covers.openlibrary.org/b/id/14845206-L.jpg"
+    },
+    {
+      "id": "anthony-horowitz-marble-hall-murders",
+      "author": "Anthony Horowitz",
+      "author_id": "anthony-horowitz",
+      "title": "Marble Hall Murders",
+      "series": "Susan Ryeland",
+      "series_number": 3,
+      "release_date": "2027-01-26",
+      "status": "New Announcement",
+      "tags": [
+        "bibliomystery",
+        "locked-room-puzzle",
+        "historical-mystery"
+      ],
+      "awards": [
+        "CWA Dagger",
+        "Edgar"
+      ],
+      "honors": [
+        {
+          "award": "cwa-dagger",
+          "category": "Gold Dagger",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "shortlist",
+          "announced": "2026-12-08",
+          "detected": "2026-12-12"
+        }
+      ],
+      "imprint": "Minotaur",
+      "pages": 448,
+      "source_name": "Publisher Catalog",
+      "synopsis": "Returning to London editing, Susan Ryeland takes on an Atticus Pünd continuation novel set in a 1955 French château—until the manuscript's hidden clues begin mirroring a real murder.",
+      "url": "https://www.fantasticfiction.com/h/anthony-horowitz/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/2a/2d/f6/2a2df631-3cd9-2f7d-3f2a-c62e9fb31507/9780063305717.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "benjamin-stevenson-everyone-this-christmas-has-a-secret",
+      "author": "Benjamin Stevenson",
+      "author_id": "benjamin-stevenson",
+      "title": "Everyone This Christmas Has a Secret",
+      "series": "Ernest Cunningham",
+      "series_number": 3,
+      "release_date": "2026-12-22",
+      "status": "Arriving Soon",
+      "tags": [
+        "locked-room-puzzle",
+        "cozy-whodunit"
+      ],
+      "awards": [
+        "Agatha",
+        "Edgar"
+      ],
+      "imprint": "Minotaur",
+      "pages": 288,
+      "source_name": "Publisher Catalog",
+      "synopsis": "Fair-play mystery writer Ernest Cunningham faces a snowbound Yuletide locked-room murder centered on a stage magician, an advent calendar of clues, and a murderer hiding in plain sight.",
+      "url": "https://www.fantasticfiction.com/s/benjamin-stevenson/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/87/7b/c8/877bc8b7-26f2-c0a7-95c3-7ef227917128/9780063412835.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "richard-osman-we-solve-murders",
+      "author": "Richard Osman",
+      "author_id": "richard-osman",
+      "title": "We Solve Murders",
+      "series": "We Solve Murders",
+      "series_number": 1,
+      "release_date": "2026-10-20",
+      "status": "Recently Released",
+      "tags": [
+        "cozy-whodunit",
+        "locked-room-puzzle"
+      ],
+      "awards": [
+        "Agatha",
+        "Edgar"
+      ],
+      "imprint": "Minotaur",
+      "pages": 400,
+      "source_name": "Publisher Catalog",
+      "synopsis": "Retired village detective Steve Wheeler prefers pub quizzes and his cat, until his bodyguard daughter-in-law calls from a private island with a dead body and a frame-up.",
+      "url": "https://www.penguinrandomhouse.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/5b/48/89/5b4889a8-c813-936a-59ad-147b09a345e6/9780593653234.d.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "janice-hallett-the-examiner",
+      "author": "Janice Hallett",
+      "author_id": "janice-hallett",
+      "title": "The Examiner",
+      "release_date": "2026-11-18",
+      "status": "Recently Released",
+      "tags": [
+        "bibliomystery",
+        "locked-room-puzzle",
+        "atmospheric-noir"
+      ],
+      "awards": [
+        "CWA Dagger",
+        "Anthony"
+      ],
+      "imprint": "Mysterious Press",
+      "pages": 432,
+      "source_name": "Publisher Catalog",
+      "synopsis": "An external examiner reviewing the message logs, essays, and studio notes of a fractured multimedia arts course realizes one of the six students never made it out alive.",
+      "url": "https://www.fantasticfiction.com/h/janice-hallett/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://covers.openlibrary.org/b/id/15511439-L.jpg"
+    },
+    {
+      "id": "stuart-turton-the-last-murder-at-the-end-of-the-world",
+      "author": "Stuart Turton",
+      "author_id": "stuart-turton",
+      "title": "The Last Murder at the End of the World",
+      "release_date": "2027-02-09",
+      "status": "Date Updated",
+      "tags": [
+        "locked-room-puzzle",
+        "atmospheric-noir",
+        "arcane-mystery"
+      ],
+      "awards": [
+        "CWA Dagger"
+      ],
+      "imprint": "Poisoned Pen",
+      "pages": 352,
+      "source_name": "Sourcebooks Catalog",
+      "synopsis": "On an idyllic island shielded from a lethal black fog encircling the earth, a beloved elder is murdered—shutting down the barrier and giving the villagers ninety hours to solve the crime before the dark rolls in.",
+      "url": "https://www.fantasticfiction.com/t/stuart-turton/",
+      "last_reported": "2026-12-13",
+      "release_history": [
+        {
+          "date": "2027-01-20",
+          "changed_on": "2026-12-09"
+        }
+      ],
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/eb/cb/df/ebcbdf5b-f083-a4d3-b92e-3ea476343ad7/9781728254678.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "sarah-beth-durst-the-enchanted-greenhouse",
+      "author": "Sarah Beth Durst",
+      "author_id": "sarah-beth-durst",
+      "title": "The Enchanted Greenhouse",
+      "series": "The Spellshop",
+      "series_number": 2,
+      "release_date": "2027-02-23",
+      "status": "New Announcement",
+      "tags": [
+        "cozy-tavern-hearth",
+        "elemental-spellcraft",
+        "whimsical-folklore"
+      ],
+      "awards": [
+        "Mythopoeic"
+      ],
+      "imprint": "Bramble",
+      "pages": 416,
+      "source_name": "Tor / Bramble",
+      "synopsis": "Awakened from a century-long enchantment as a wooden statue, a disgraced librarian finds refuge on a storm-girt island tending a magical greenhouse of sentient roses and brewing contraband elixirs.",
+      "url": "https://publishing.tor.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/27/f1/6b/27f16b09-682b-1dcb-e4ee-530dd37cb27d/9781250324634.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "v-e-schwab-bury-our-bones-in-the-midnight-soil",
+      "author": "V. E. Schwab",
+      "author_id": "v-e-schwab",
+      "title": "Bury Our Bones in the Midnight Soil",
+      "release_date": "2027-03-16",
+      "status": "New Announcement",
+      "tags": [
+        "elemental-spellcraft",
+        "atmospheric-noir",
+        "gaslamp-manners"
+      ],
+      "awards": [
+        "Goodreads",
+        "World Fantasy"
+      ],
+      "imprint": "Tor",
+      "pages": 544,
+      "source_name": "Tor Books",
+      "synopsis": "Across 1532 Spain, 1837 London, and modern Boston, three women bound by dark hunger and older magic collide in a lush, sharp-toothed gothic tale of vengeance and survival.",
+      "url": "https://publishing.tor.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/fa/fa/62/fafa6217-956f-365b-b408-76a930806f10/9781250320537.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "naomi-novik-the-summer-war",
+      "author": "Naomi Novik",
+      "author_id": "naomi-novik",
+      "title": "The Summer War",
+      "release_date": "2027-04-06",
+      "status": "New Announcement",
+      "tags": [
+        "dragons-mythic-beasts",
+        "elemental-spellcraft",
+        "whimsical-folklore"
+      ],
+      "awards": [
+        "Hugo",
+        "Nebula",
+        "Mythopoeic"
+      ],
+      "imprint": "Del Rey",
+      "pages": 240,
+      "source_name": "Del Rey Catalog",
+      "synopsis": "A fierce young sorceress who accidentally cursed her own brother into exile with the Winter Court must unravel a generations-old faerie blood feud before the borders burn.",
+      "url": "https://www.penguinrandomhouse.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/2f/40/ad/2f40ad07-965a-d194-2d75-282b8fb5f882/9780593984710.d.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "marie-brennan-the-night-parade-of-100-demons",
+      "author": "Marie Brennan",
+      "author_id": "marie-brennan",
+      "title": "A Natural History of Dragons: Folio Edition",
+      "series": "The Memoirs of Lady Trent",
+      "series_number": 1,
+      "release_date": "2027-03-04",
+      "status": "Collector Edition",
+      "tags": [
+        "dragons-mythic-beasts",
+        "gaslamp-manners",
+        "historical-mystery"
+      ],
+      "awards": [
+        "World Fantasy"
+      ],
+      "imprint": "Tor",
+      "pages": 352,
+      "source_name": "Tor Books",
+      "synopsis": "Isabella, Lady Trent, recounts her perilous first mountain expedition to study alpine rock-wyrms—fighting Victorian propriety, frostbite, and a shadowy conspiracy over dragon-bone trade.",
+      "url": "https://publishing.tor.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://covers.openlibrary.org/b/id/7480710-L.jpg"
+    },
+    {
+      "id": "deanna-raybourn-a-grave-robbery",
+      "author": "Deanna Raybourn",
+      "author_id": "deanna-raybourn",
+      "title": "A Grave Robbery",
+      "series": "Veronica Speedwell",
+      "series_number": 9,
+      "release_date": "2027-05-11",
+      "status": "New Announcement",
+      "tags": [
+        "historical-mystery",
+        "gaslamp-manners",
+        "cozy-whodunit"
+      ],
+      "awards": [
+        "Edgar",
+        "Agatha"
+      ],
+      "imprint": "Berkley",
+      "pages": 336,
+      "source_name": "Berkley Prime Crime",
+      "synopsis": "Lepidopterist Veronica Speedwell and natural historian Stoker investigate a sinister waxworks museum where an exhibit appears to be an all-too-real victim of Victorian murder.",
+      "url": "https://www.penguinrandomhouse.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/37/03/8c/37038cfa-702a-8d2d-3313-94ba90cee207/9780593545973.d.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "louise-penny-the-black-wolf",
+      "author": "Louise Penny",
+      "author_id": "louise-penny",
+      "title": "The Black Wolf",
+      "series": "Chief Inspector Gamache",
+      "series_number": 20,
+      "release_date": "2027-04-27",
+      "status": "New Announcement",
+      "tags": [
+        "cozy-whodunit",
+        "atmospheric-noir"
+      ],
+      "awards": [
+        "Agatha",
+        "Anthony",
+        "Barry"
+      ],
+      "imprint": "Minotaur",
+      "pages": 416,
+      "source_name": "Minotaur Books",
+      "synopsis": "In snow-cloaked Three Pines, Armand Gamache discovers that the dark conspiracy from The Grey Wolf was only the opening gambit—and a lethal predator is circling far closer to home.",
+      "url": "https://us.macmillan.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/ef/89/6c/ef896c99-50de-61e0-4891-adc8ec67c15c/9781250328182.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "freya-marske-untitled-arcane-folio",
+      "author": "Freya Marske",
+      "author_id": "freya-marske",
+      "title": "The Ash-Sealed Ledger",
+      "release_date": "",
+      "status": "Early Rumor · TBA",
+      "tags": [
+        "gaslamp-manners",
+        "arcane-mystery",
+        "bibliomystery"
+      ],
+      "awards": [
+        "Hugo",
+        "World Fantasy"
+      ],
+      "imprint": "Tor",
+      "source_name": "Author Dispatch",
+      "synopsis": "An unannounced Edwardian occult mystery set in a fog-choked archival vault where cursed ledgers rewrite the deeds of murdered magicians.",
+      "url": "https://publishing.tor.com/",
+      "last_reported": "2026-12-13"
+    },
+    {
+      "id": "mary-e-pearson-dance-of-thieves",
+      "author": "Mary E. Pearson",
+      "author_id": "mary-e-pearson",
+      "title": "Dance of Thieves",
+      "series": "Dance of Thieves",
+      "series_number": 1,
+      "release_date": "2026-12-29",
+      "status": "Collector Edition",
+      "tags": [
+        "dark-romantasy",
+        "gaslamp-manners",
+        "atmospheric-noir"
+      ],
+      "awards": [
+        "Goodreads"
+      ],
+      "imprint": "Tor",
+      "pages": 512,
+      "source_name": "Tor Collector Folio",
+      "synopsis": "A former street thief sworn to the queen's guard travels to a fortress-city ruled by a razor-sharp outlaw heir, where stolen coin-tokens, barbed vows, and a shadowed border conspiracy chain them together.",
+      "url": "https://us.macmillan.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication128/v4/72/ec/25/72ec252f-c673-9e27-eb86-6a109a07fe9e/9781250159021.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "rachel-gillig-one-dark-window",
+      "author": "Rachel Gillig",
+      "author_id": "rachel-gillig",
+      "title": "One Dark Window",
+      "series": "The Shepherd King",
+      "series_number": 1,
+      "release_date": "2027-01-12",
+      "status": "Arriving Soon",
+      "tags": [
+        "dark-romantasy",
+        "elemental-spellcraft",
+        "atmospheric-noir"
+      ],
+      "awards": [
+        "World Fantasy",
+        "Goodreads"
+      ],
+      "imprint": "Orbit",
+      "pages": 432,
+      "source_name": "Orbit Catalog",
+      "synopsis": "In a mist-choked kingdom governed by enchanted Providence Cards, a woman harboring an ancient nightmare behind her ribs allies with a brooding highwayman to break a centuries-old curse before the fog claims them.",
+      "url": "https://www.orbitbooks.net/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/09/69/f2/0969f246-c75a-5ec4-7175-1e9fa076ede7/9780316312585.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "rebecca-ross-divine-rivals",
+      "author": "Rebecca Ross",
+      "author_id": "rebecca-ross",
+      "title": "Divine Rivals",
+      "series": "Letters of Enchantment",
+      "series_number": 1,
+      "release_date": "2026-11-24",
+      "status": "Recently Released",
+      "tags": [
+        "dark-romantasy",
+        "bibliomystery",
+        "elemental-spellcraft"
+      ],
+      "awards": [
+        "Goodreads",
+        "Mythopoeic"
+      ],
+      "imprint": "Bramble",
+      "pages": 368,
+      "source_name": "Tor / Bramble",
+      "synopsis": "As ancient gods wake to wage war across rain-lashed trenches, two rival columnists forge an anonymous bond through enchanted warded typewriters whose letters slip beneath a wardrobe door.",
+      "url": "https://us.macmillan.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/36/75/3d/36753dc3-8b41-d66a-66c2-1ca94c59bece/9781250857446.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "leigh-bardugo-the-familiar",
+      "author": "Leigh Bardugo",
+      "author_id": "leigh-bardugo",
+      "title": "The Familiar",
+      "release_date": "2027-02-02",
+      "status": "New Announcement",
+      "tags": [
+        "dark-romantasy",
+        "historical-mystery",
+        "elemental-spellcraft"
+      ],
+      "awards": [
+        "World Fantasy",
+        "Locus"
+      ],
+      "imprint": "Tor",
+      "pages": 400,
+      "source_name": "Flatiron / Tor",
+      "synopsis": "In candlelit Golden Age Madrid, a scullion hiding forbidden household miracles is drawn into a lethal tournament of alchemists and immortals under the watchful gaze of a ruined familiar.",
+      "url": "https://us.macmillan.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/40/da/1d40daaf-9b0b-b90a-7700-987aaace33af/9781250884268.jpg/600x600bb.jpg"
+    }
+  ]
+}
