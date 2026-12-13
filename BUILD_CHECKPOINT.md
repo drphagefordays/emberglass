@@ -11,8 +11,8 @@
 ## Phase Progress
 - [x] **Phase 1**: 12-genre `dark-romantasy` TS/Python model, 12th bronze medallion, 4 dark romantasy books with verified covers, `build_feeds.py`, golden fixtures & `1e-12` parity. (22 authors, 22 books, 13 medallions packed, 52/53 parity tests pass — only legacy `climate-sf` literal test differs.)
 - [x] **Phase 2**: Delete `sanctum-audio.ts`, upgrade `tonal-profile.ts` (4-point compass, 4 Great Houses, Related Leads), strip Perihelion CSS from `globals.css`, author complete `emberglass.css`. (`tsc --noEmit` clean, `ZERO_AUDIO_VERIFIED`.)
-- [ ] **Phase 3**: Build `iron-bookmark-rail.tsx`, `guild-coin.tsx`, `house-alcoves-gallery.tsx` (Face-Out + Leather Spines), upgrade `scrying-loupe.tsx`.
-- [ ] **Phase 4**: Build `two-page-spread.tsx` (3D hinged two-page 221B grimoire spread with 4-point compass, series chain, wax signet, Guild Coin, marginalia, related leads).
+- [x] **Phase 3**: Build `iron-bookmark-rail.tsx`, `guild-coin.tsx`, `house-alcoves-gallery.tsx` (Fluid Releases/Genre/Author/Wall grouping + Face-Out/Leather Spines, zero cheesy Great Houses), upgrade `scrying-loupe.tsx`. (`typecheck` + `eslint` clean.)
+- [x] **Phase 4**: Build `two-page-spread.tsx` (3D hinged two-page 221B grimoire spread with 4-point compass, series chain, animated wax signet, flipping bronze coin, marginalia, related leads). (`typecheck` + `eslint` clean.)
 - [ ] **Phase 5**: Build `runic-astrolabe.tsx`, `correspondence-table.tsx`, and restyle audio-free `wildcard-card.tsx`.
 - [ ] **Phase 6**: Build `archive-ledger.tsx`, upgrade `author-onboarding.tsx`, restyle `command-palette.tsx` & `launch-sequence.tsx`, build `emberglass-sanctum.tsx`, wire `web/app/page.tsx`.
 - [ ] **Phase 7**: Final boundary audit, zero-audio audit, full pytest + typecheck + eslint + static build verification, dev server check, and `walkthrough.md`.

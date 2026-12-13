@@ -1,94 +1,42 @@
 import type { ScoredBook, TasteData } from "./types"
+import { subgenreEmblemPath } from "./assets"
+import { getSubgenreStyle } from "./subgenres"
 
-export type GreatHouseId = "wyrms" | "forensic" | "thorns" | "hearth"
 export type AtmosphereMode = "rain" | "embers" | "moonlight" | "still"
 export type SanctumChapter = "alcoves" | "astrolabe" | "correspondence" | "ledger"
+export type ShelfGrouping = "chronicle" | "genre" | "author" | "wall"
 
 export interface TonalProfile {
-  /** 1 = warm hearthlight, 5 = grim Poe & wet-stone gloom */
+  /** 1 = warm & light, 5 = grim & shadowed */
   gloom: number
-  /** 1 = mundane sleuth, 5 = high dragons & elemental spellcraft */
+  /** 1 = grounded/mundane, 5 = high magic & mythic beasts */
   magic: number
-  /** 1 = pure quest/romance, 5 = fair-play 221B forensic clue puzzle */
+  /** 1 = low mystery, 5 = fair-play puzzle & forensic deduction */
   mystery: number
-  /** 1 = quiet hearth, 5 = barbed slow-burn vows & courtly/guild intrigue */
+  /** 1 = low romance/intrigue, 5 = slow-burn romance & courtly intrigue */
   intrigue: number
-  /** Terse archival specimen verdict */
+  /** Short, grounded editorial note */
   verdict: string
 }
 
-export interface GreatHouseDef {
-  id: GreatHouseId
-  numeral: "I" | "II" | "III" | "IV"
+export interface FluidShelfGroup {
+  id: string
+  numeral: string
   title: string
-  specimenClass: string
-  tagline: string
+  subtitle: string
   accent: string
-  medallionTag: string
-  tags: string[]
+  medallionSrc: string | null
+  books: ScoredBook[]
 }
 
-export const GREAT_HOUSES: GreatHouseDef[] = [
-  {
-    id: "wyrms",
-    numeral: "I",
-    title: "House of Wyrms & High Magic",
-    specimenClass: "Specimen Class I · Draconic & Elemental Arcana",
-    tagline: "Ancient scales, perilous spellcraft, and storm-forged alchemy",
-    accent: "#b84533",
-    medallionTag: "dragons-mythic-beasts",
-    tags: ["dragons-mythic-beasts", "elemental-spellcraft"],
-  },
-  {
-    id: "forensic",
-    numeral: "II",
-    title: "221B Arcane & Forensic",
-    specimenClass: "Specimen Class II · Imperial Forensics & Deductive Noir",
-    tagline: "Botanical poisonings, rain-soaked cantons, and methodical deduction",
-    accent: "#cf7b34",
-    medallionTag: "arcane-mystery",
-    tags: ["arcane-mystery", "atmospheric-noir", "historical-mystery"],
-  },
-  {
-    id: "thorns",
-    numeral: "III",
-    title: "Thorns, Vows & Starlight",
-    specimenClass: "Specimen Class III · Dark Romantasy & Courtly Intrigue",
-    tagline: "Clandestine guilds, cursed magic cards, enchanted letters, and barbed vows",
-    accent: "#a64d68",
-    medallionTag: "dark-romantasy",
-    tags: ["dark-romantasy", "gaslamp-manners"],
-  },
-  {
-    id: "hearth",
-    numeral: "IV",
-    title: "Hearth, Folklore & Locked Rooms",
-    specimenClass: "Specimen Class IV · Sanctuary Hearth, Folklore & Closed Chambers",
-    tagline: "Candlelit bookshops, fae bargains, fair-play murders, and found family",
-    accent: "#c9964c",
-    medallionTag: "cozy-tavern-hearth",
-    tags: ["cozy-tavern-hearth", "whimsical-folklore", "cozy-whodunit", "bibliomystery", "locked-room-puzzle"],
-  },
-]
-
-export type MoodLens =
-  | "all"
-  | "upcoming"
-  | "sealed"
-  | "high-magic"
-  | "forensic-mystery"
-  | "dark-romantasy"
-  | "hearth-folklore"
-
-export const MOOD_LENSES: { id: MoodLens; label: string; blurb: string }[] = [
-  { id: "all", label: "All Volumes", blurb: "Every volume in the archive" },
-  { id: "upcoming", label: "Forthcoming", blurb: "Unreleased and TBA volumes" },
-  { id: "sealed", label: "Wax-Sealed", blurb: "Volumes stamped with your crimson signet" },
-  { id: "high-magic", label: "Wyrms & Magic", blurb: "Dragons, beasts & elemental spellcraft" },
-  { id: "forensic-mystery", label: "221B & Clues", blurb: "Arcane sleuths, locked rooms & fair-play deduction" },
-  { id: "dark-romantasy", label: "Thorns & Vows", blurb: "Dark romantasy, guild rivals & courtly intrigue" },
-  { id: "hearth-folklore", label: "Hearth & Lore", blurb: "Candlelit sanctuary, taverns & eerie folklore" },
-]
+export interface DynamicSector {
+  id: string
+  numeral: string
+  label: string
+  accent: string
+  medallionSrc: string | null
+  tagKeys: string[]
+}
 
 interface RawTagTone {
   gloom: number
@@ -112,11 +60,17 @@ const TAG_TONES: Record<string, RawTagTone> = {
   "atmospheric-noir": { gloom: 4.9, magic: 2.1, mystery: 4.3, intrigue: 3.8 },
 }
 
+const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+
+export function toRoman(index: number): string {
+  return ROMAN_NUMERALS[index] ?? String(index + 1)
+}
+
 export function computeTonalProfile(book: ScoredBook): TonalProfile {
   const tags = [...new Set([...(book.tags ?? []), ...(book.matched_tags ?? [])])]
   const hits = tags.map((t) => TAG_TONES[t]).filter((x): x is RawTagTone => Boolean(x))
   if (hits.length === 0) {
-    return { gloom: 3, magic: 3, mystery: 3, intrigue: 3, verdict: "Unclassified Folio" }
+    return { gloom: 3, magic: 3, mystery: 3, intrigue: 3, verdict: "Unclassified" }
   }
   const avg = (fn: (h: RawTagTone) => number) => {
     let num = 0
@@ -134,57 +88,216 @@ export function computeTonalProfile(book: ScoredBook): TonalProfile {
   const mystery = avg((h) => h.mystery)
   const intrigue = avg((h) => h.intrigue)
 
-  let verdict = "Candlelit Volume"
-  if (intrigue >= 4 && magic >= 4 && gloom >= 4) verdict = "Dark Romantasy & Spellcraft"
-  else if (intrigue >= 4 && mystery >= 4) verdict = "Courtly Cipher & Intrigue"
-  else if (magic >= 4 && mystery >= 4) verdict = "Imperial Arcane Forensics"
-  else if (magic >= 4 && gloom >= 4) verdict = "Grim High Sorcery"
-  else if (magic >= 4 && gloom <= 2) verdict = "Hearth & Wonder"
-  else if (magic >= 4) verdict = "Draconic & Elemental"
-  else if (mystery >= 4 && gloom >= 4) verdict = "Shadowed Murder Dossier"
-  else if (mystery >= 4 && gloom <= 2) verdict = "Parlor Whodunit"
-  else if (mystery >= 4) verdict = "Fair-Play Closed Room"
-  else if (intrigue >= 4) verdict = "Guild Vows & Intrigue"
+  let verdict = "General Fiction"
+  if (intrigue >= 4 && magic >= 4) verdict = "Dark Romantasy & Magic"
+  else if (magic >= 4 && mystery >= 4) verdict = "Arcane Forensics"
+  else if (magic >= 4 && gloom >= 4) verdict = "Dark High Magic"
+  else if (magic >= 4 && gloom <= 2) verdict = "Cozy Fantasy"
+  else if (magic >= 4) verdict = "Mythic & Elemental"
+  else if (mystery >= 4 && gloom >= 4) verdict = "Atmospheric Mystery"
+  else if (mystery >= 4 && gloom <= 2) verdict = "Cozy Whodunit"
+  else if (mystery >= 4) verdict = "Fair-Play Mystery"
+  else if (intrigue >= 4) verdict = "Courtly Intrigue"
 
   return { gloom, magic, mystery, intrigue, verdict }
 }
 
-export function houseForBook(book: ScoredBook): GreatHouseId {
-  const tags = [...(book.tags ?? []), ...(book.matched_tags ?? [])]
-  const lead = tags[0] ?? ""
-  if (lead === "dark-romantasy" || lead === "gaslamp-manners") return "thorns"
-  if (lead === "dragons-mythic-beasts" || lead === "elemental-spellcraft") return "wyrms"
-  if (lead === "arcane-mystery" || lead === "atmospheric-noir" || lead === "historical-mystery") return "forensic"
-  if (tags.includes("dark-romantasy")) return "thorns"
-  if (tags.includes("dragons-mythic-beasts")) return "wyrms"
-  if (tags.includes("arcane-mystery")) return "forensic"
-  return "hearth"
+/**
+ * Dynamically groups the reader's books according to their active view choice
+ * (Release Chronicle, Active Genres, Authors, or a Single Uninterrupted Wall).
+ * Adapts automatically to whatever authors and tags exist in the catalog.
+ */
+export function buildFluidShelves(
+  books: ScoredBook[],
+  grouping: ShelfGrouping,
+  taste: TasteData
+): FluidShelfGroup[] {
+  const rankSort = (a: ScoredBook, b: ScoredBook) => {
+    const sealedDiff = (b.user_signal === "liked" ? 1 : 0) - (a.user_signal === "liked" ? 1 : 0)
+    if (sealedDiff !== 0) return sealedDiff
+    return b.match_score - a.match_score
+  }
+
+  if (grouping === "wall") {
+    if (books.length === 0) return []
+    return [
+      {
+        id: "wall-all",
+        numeral: "",
+        title: "",
+        subtitle: "",
+        accent: "#d8863c",
+        medallionSrc: null,
+        books: [...books].sort(rankSort),
+      },
+    ]
+  }
+
+  if (grouping === "chronicle") {
+    const arrivingSoon = books
+      .filter((b) => b.days_until_release !== null && b.days_until_release >= 0 && b.days_until_release <= 45)
+      .sort((a, b) => (a.days_until_release ?? 999) - (b.days_until_release ?? 999))
+    const forthcoming = books
+      .filter((b) => b.days_until_release !== null && b.days_until_release > 45)
+      .sort((a, b) => (a.days_until_release ?? 999) - (b.days_until_release ?? 999))
+    const published = books
+      .filter((b) => b.days_until_release !== null && b.days_until_release < 0)
+      .sort((a, b) => (b.days_until_release ?? -999) - (a.days_until_release ?? -999))
+    const tba = books.filter((b) => b.days_until_release === null).sort(rankSort)
+
+    const raw: Omit<FluidShelfGroup, "numeral">[] = [
+      {
+        id: "arriving",
+        title: "Arriving Soon",
+        subtitle: "Within the next 45 days",
+        accent: "#d8863c",
+        medallionSrc: subgenreEmblemPath("arcane-mystery"),
+        books: arrivingSoon,
+      },
+      {
+        id: "forthcoming",
+        title: "Forthcoming",
+        subtitle: "Scheduled beyond 45 days",
+        accent: "#a64d68",
+        medallionSrc: subgenreEmblemPath("dark-romantasy"),
+        books: forthcoming,
+      },
+      {
+        id: "published",
+        title: "Recently Published",
+        subtitle: "Out now and ready to read",
+        accent: "#c9964c",
+        medallionSrc: subgenreEmblemPath("bibliomystery"),
+        books: published,
+      },
+      {
+        id: "tba",
+        title: "TBA & Rumored",
+        subtitle: "Awaiting confirmed release dates",
+        accent: "#61768c",
+        medallionSrc: subgenreEmblemPath("locked-room-puzzle"),
+        books: tba,
+      },
+    ]
+    return raw
+      .filter((g) => g.books.length > 0)
+      .map((g, i) => ({ ...g, numeral: toRoman(i) }))
+  }
+
+  if (grouping === "author") {
+    const map = new Map<string, ScoredBook[]>()
+    for (const b of books) {
+      const key = b.author || "Unknown Author"
+      if (!map.has(key)) map.set(key, [])
+      map.get(key)!.push(b)
+    }
+    return [...map.entries()]
+      .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+      .map(([authorName, list], i) => {
+        const sorted = [...list].sort(rankSort)
+        const leadTag = sorted[0]?.tags?.[0] ?? sorted[0]?.matched_tags?.[0]
+        const style = getSubgenreStyle(leadTag)
+        return {
+          id: `author-${i}-${authorName}`,
+          numeral: toRoman(i),
+          title: authorName,
+          subtitle: sorted[0]?.series ? `Includes ${sorted[0].series}` : `${sorted.length} tracked`,
+          accent: style.hex,
+          medallionSrc: subgenreEmblemPath(leadTag),
+          books: sorted,
+        }
+      })
+  }
+
+  // grouping === "genre": fluidly derived from each book's primary tag
+  const byTag = new Map<string, ScoredBook[]>()
+  for (const b of books) {
+    const primary = b.tags?.[0] ?? b.matched_tags?.[0] ?? "untagged"
+    if (!byTag.has(primary)) byTag.set(primary, [])
+    byTag.get(primary)!.push(b)
+  }
+
+  return [...byTag.entries()]
+    .sort((a, b) => {
+      const wa = taste.tag_weights?.[a[0]]?.weight ?? 1
+      const wb = taste.tag_weights?.[b[0]]?.weight ?? 1
+      return b[1].length - a[1].length || wb - wa || a[0].localeCompare(b[0])
+    })
+    .map(([tagKey, list], i) => {
+      const meta = taste.tag_weights?.[tagKey]
+      const style = getSubgenreStyle(tagKey)
+      return {
+        id: `genre-${tagKey}`,
+        numeral: toRoman(i),
+        title: meta?.label ?? (tagKey === "untagged" ? "Uncategorized" : tagKey.replace(/-/g, " ")),
+        subtitle: meta?.description ?? "Shelved by primary tag",
+        accent: style.hex,
+        medallionSrc: subgenreEmblemPath(tagKey),
+        books: [...list].sort(rankSort),
+      }
+    })
 }
 
-export function matchesMoodLens(book: ScoredBook, lens: MoodLens): boolean {
-  if (lens === "all") return true
-  const tone = computeTonalProfile(book)
-  const tags = new Set([...(book.tags ?? []), ...(book.matched_tags ?? [])])
-  switch (lens) {
-    case "upcoming":
-      return book.days_until_release === null || book.days_until_release >= 0
-    case "sealed":
-      return book.user_signal === "liked"
-    case "high-magic":
-      return tone.magic >= 4 || tags.has("dragons-mythic-beasts") || tags.has("elemental-spellcraft")
-    case "forensic-mystery":
-      return (
-        tone.mystery >= 4 ||
-        tags.has("arcane-mystery") ||
-        tags.has("locked-room-puzzle") ||
-        tags.has("bibliomystery") ||
-        tags.has("cozy-whodunit")
-      )
-    case "dark-romantasy":
-      return tone.intrigue >= 4 || tags.has("dark-romantasy") || tags.has("gaslamp-manners")
-    case "hearth-folklore":
-      return tags.has("cozy-tavern-hearth") || tags.has("whimsical-folklore")
+/**
+ * Dynamically derives up to 4 compass sectors for the Runic Astrolabe from
+ * whatever genres dominate the user's current library — zero hardcoded houses.
+ */
+export function buildAstrolabeSectors(books: ScoredBook[], taste: TasteData): DynamicSector[] {
+  const counts = new Map<string, number>()
+  for (const b of books) {
+    const primary = b.tags?.[0] ?? b.matched_tags?.[0]
+    if (!primary) continue
+    counts.set(primary, (counts.get(primary) ?? 0) + 1)
   }
+
+  const ranked = [...counts.entries()]
+    .sort((a, b) => {
+      const wa = taste.tag_weights?.[a[0]]?.weight ?? 1
+      const wb = taste.tag_weights?.[b[0]]?.weight ?? 1
+      return b[1] - a[1] || wb - wa
+    })
+    .map(([k]) => k)
+
+  const top = ranked.slice(0, 4)
+  if (top.length === 0) {
+    return [
+      {
+        id: "all",
+        numeral: "I",
+        label: "Archive",
+        accent: "#cfa15a",
+        medallionSrc: subgenreEmblemPath("arcane-mystery"),
+        tagKeys: [],
+      },
+    ]
+  }
+
+  return top.map((tagKey, i) => {
+    const meta = taste.tag_weights?.[tagKey]
+    const style = getSubgenreStyle(tagKey)
+    return {
+      id: tagKey,
+      numeral: toRoman(i),
+      label: meta?.label ?? tagKey.replace(/-/g, " "),
+      accent: style.hex,
+      medallionSrc: subgenreEmblemPath(tagKey),
+      tagKeys: [tagKey],
+    }
+  })
+}
+
+export function sectorIndexForBook(book: ScoredBook, sectors: DynamicSector[]): number {
+  if (sectors.length <= 1) return 0
+  const tags = [...(book.tags ?? []), ...(book.matched_tags ?? [])]
+  for (const t of tags) {
+    const idx = sectors.findIndex((s) => s.tagKeys.includes(t))
+    if (idx !== -1) return idx
+  }
+  // Fallback: map smoothly by dominant tonal axis
+  const tone = computeTonalProfile(book)
+  const axes = [tone.magic, tone.mystery, tone.intrigue, 6 - tone.gloom]
+  const best = axes.indexOf(Math.max(...axes))
+  return best % sectors.length
 }
 
 export interface RelatedLead {
@@ -220,7 +333,7 @@ export function computeRelatedLeads(
       book.author.toLowerCase() === other.author.toLowerCase()
     ) {
       score += 3.8
-      clueLabel = `Same Author`
+      clueLabel = "Same Author"
     }
 
     const otherTags = [...new Set([...(other.tags ?? []), ...(other.matched_tags ?? [])])]
