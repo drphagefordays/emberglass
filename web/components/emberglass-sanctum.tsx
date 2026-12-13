@@ -80,6 +80,7 @@ import { LaunchSequence } from "./launch-sequence"
 const STATE_KEY = "emberglass_state_v1"
 const INITIATED_KEY = "emberglass_initiated_v1"
 const MARGINALIA_KEY = "emberglass_marginalia_v1"
+const PROFILE_NAME_KEY = "emberglass_profile_name_v1"
 const ATMO_KEY = "emberglass_atmosphere_v1"
 const CATALOG_FP_KEY = "emberglass_catalog_fp_v1"
 const PROFILE_ID = "default"
@@ -125,7 +126,10 @@ export function EmberglassSanctum({
   const [shiftHeld, setShiftHeld] = React.useState(false)
   const [paletteOpen, setPaletteOpen] = React.useState(false)
   const [onboardingOpen, setOnboardingOpen] = React.useState(false)
+  const [onboardingSessionKey, setOnboardingSessionKey] = React.useState(0)
   const [isFirstLaunch, setIsFirstLaunch] = React.useState(false)
+  const [canCloseOnboarding, setCanCloseOnboarding] = React.useState(true)
+  const [profileName, setProfileName] = React.useState("")
   const [ratePromptBookId, setRatePromptBookId] = React.useState<string | null>(null)
   const [wyrmStirKey, setWyrmStirKey] = React.useState(0)
   const [fetchingStatus, setFetchingStatus] = React.useState<string | null>(null)
@@ -138,6 +142,7 @@ export function EmberglassSanctum({
   const fileHandleRef = React.useRef<LocalFileHandle | null>(null)
   const followsRef = React.useRef<FollowState>(EMPTY_FOLLOWS)
   const marginaliaRef = React.useRef<Record<string, string>>({})
+  const profileNameRef = React.useRef<string>("")
   const latestStateRef = React.useRef<SignalState>({ authorsData, booksData, tasteData })
   React.useEffect(() => {
     latestStateRef.current = { authorsData, booksData, tasteData }
@@ -148,6 +153,9 @@ export function EmberglassSanctum({
   React.useEffect(() => {
     marginaliaRef.current = marginalia
   }, [marginalia])
+  React.useEffect(() => {
+    profileNameRef.current = profileName
+  }, [profileName])
 
   const upstreamSnapshot = React.useMemo<SignalState>(
     () => ({ authorsData: initialAuthors, booksData: initialBooks, tasteData: initialTaste }),
@@ -159,23 +167,41 @@ export function EmberglassSanctum({
   )
 
   const buildEnvelope = React.useCallback(
-    (state: SignalState, nextFollows?: FollowState, nextMarg?: Record<string, string>): MemoryFileEnvelope => ({
-      app: "emberglass",
-      schema_version: 1,
-      saved_at: new Date().toISOString(),
-      catalog_fingerprint: upstreamCatalogFp,
-      state,
-      follows: nextFollows ?? followsRef.current,
-      marginalia: nextMarg ?? marginaliaRef.current,
-    }),
+    (
+      state: SignalState,
+      nextFollows?: FollowState,
+      nextMarg?: Record<string, string>,
+      nextProfileName?: string
+    ): MemoryFileEnvelope => {
+      const cleanName = (nextProfileName ?? profileNameRef.current).trim()
+      return {
+        app: "emberglass",
+        schema_version: 1,
+        saved_at: new Date().toISOString(),
+        profile_name: cleanName || undefined,
+        catalog_fingerprint: upstreamCatalogFp,
+        state,
+        follows: nextFollows ?? followsRef.current,
+        marginalia: nextMarg ?? marginaliaRef.current,
+      }
+    },
     [upstreamCatalogFp]
   )
 
   const mirrorToLinkedFile = React.useCallback(
-    (state: SignalState, nextFollows?: FollowState, nextMarg?: Record<string, string>) => {
+    (
+      state: SignalState,
+      nextFollows?: FollowState,
+      nextMarg?: Record<string, string>,
+      nextProfileName?: string
+    ) => {
       const handle = fileHandleRef.current
       if (!handle) return
-      void writeEnvelopeToHandle(handle, buildEnvelope(state, nextFollows, nextMarg), false).then((ok) => {
+      void writeEnvelopeToHandle(
+        handle,
+        buildEnvelope(state, nextFollows, nextMarg, nextProfileName),
+        false
+      ).then((ok) => {
         if (!ok) setLinkedFileNeedsReconnect(true)
       })
     },
@@ -224,10 +250,17 @@ export function EmberglassSanctum({
       }
       const rawAtmo = localStorage.getItem(ATMO_KEY) as AtmosphereMode | null
       if (rawAtmo && ATMO_ORDER.includes(rawAtmo)) setAtmosphere(rawAtmo)
+      const savedName = localStorage.getItem(PROFILE_NAME_KEY)
+      if (savedName) {
+        profileNameRef.current = savedName
+        setProfileName(savedName)
+      }
 
       const initiatedMode = localStorage.getItem(INITIATED_KEY)
       if (!initiatedMode) {
         setIsFirstLaunch(true)
+        setCanCloseOnboarding(false)
+        setOnboardingSessionKey((k) => k + 1)
         setOnboardingOpen(true)
         localStorage.setItem(CATALOG_FP_KEY, upstreamCatalogFp)
       } else if (hydratedState) {
@@ -613,10 +646,12 @@ export function EmberglassSanctum({
   }, [effectiveToday, persistState, showNotice])
 
   const handleLoadShowcase = React.useCallback(() => {
+    const latestTaste = latestStateRef.current.tasteData
+    const keepQuizTaste = (latestTaste.feedback_history?.length ?? 0) > 0
     persistState({
       authorsData: initialAuthors,
       booksData: initialBooks,
-      tasteData: initialTaste,
+      tasteData: keepQuizTaste ? latestTaste : initialTaste,
     })
     try {
       localStorage.setItem(INITIATED_KEY, "showcase")
@@ -624,23 +659,50 @@ export function EmberglassSanctum({
       // Ignore storage errors
     }
     setIsFirstLaunch(false)
-    showNotice("Loaded curated 22-volume showcase archive")
+    setBurstKey((k) => k + 1)
+    showNotice("Loaded curated 22-book showcase library")
   }, [initialAuthors, initialBooks, initialTaste, persistState, showNotice])
+
+  const handleChangeProfileName = React.useCallback(
+    (nextName: string) => {
+      profileNameRef.current = nextName
+      setProfileName(nextName)
+      try {
+        localStorage.setItem(PROFILE_NAME_KEY, nextName)
+      } catch {
+        // Ignore storage errors
+      }
+      mirrorToLinkedFile(latestStateRef.current, followsRef.current, marginaliaRef.current, nextName)
+    },
+    [mirrorToLinkedFile]
+  )
 
   const handleExportArchive = React.useCallback(() => {
     const payload = buildEnvelope(latestStateRef.current)
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" })
     const url = URL.createObjectURL(blob)
     const a = document.createElement("a")
+    const nameSlug = payload.profile_name ? slugify(payload.profile_name) : ""
     a.href = url
-    a.download = `emberglass-memory-${effectiveToday}.json`
+    a.download = nameSlug
+      ? `emberglass-${nameSlug}-profile-${effectiveToday}.json`
+      : `emberglass-profile-${effectiveToday}.json`
     a.click()
     URL.revokeObjectURL(url)
-    showNotice("Downloaded local memory file")
+    showNotice("Downloaded local profile backup")
   }, [buildEnvelope, effectiveToday, showNotice])
 
   const applyMemoryEnvelope = React.useCallback(
     (env: MemoryFileEnvelope) => {
+      if (env.profile_name !== undefined) {
+        profileNameRef.current = env.profile_name
+        setProfileName(env.profile_name)
+        try {
+          localStorage.setItem(PROFILE_NAME_KEY, env.profile_name)
+        } catch {
+          // Ignore errors
+        }
+      }
       persistState(env.state)
       if (env.follows) {
         followsRef.current = env.follows
@@ -852,6 +914,23 @@ export function EmberglassSanctum({
         onOpenSearch={() => setPaletteOpen(true)}
         savedCount={sealedCount}
         readingCount={readingCount}
+        profileName={profileName}
+        onChangeProfileName={handleChangeProfileName}
+        linkedFileName={linkedFileName}
+        linkedFileNeedsReconnect={linkedFileNeedsReconnect}
+        supportsDiskMemory={diskSupported}
+        onLinkNewMemoryFile={handleLinkNewMemoryFile}
+        onOpenMemoryFile={handleOpenMemoryFile}
+        onReconnectMemoryFile={handleReconnectMemoryFile}
+        onUnlinkMemoryFile={handleUnlinkMemoryFile}
+        onExportArchive={handleExportArchive}
+        onImportArchive={handleImportArchive}
+        onOpenWelcomeWizard={() => {
+          setIsFirstLaunch(true)
+          setCanCloseOnboarding(true)
+          setOnboardingSessionKey((k) => k + 1)
+          setOnboardingOpen(true)
+        }}
       />
 
       {/* Opt-In Catalog Update Banner */}
@@ -1014,11 +1093,23 @@ export function EmberglassSanctum({
       {/* Smoked-Brass Scrying Loupe (Shift or Rail Toggle) */}
       <ScryingLoupe active={loupeActive} book={hoveredBook} taste={tasteData} />
 
-      {/* Boot-First 20-Author Initiation Folio */}
+      {/* First-Boot 3-Step Guided Setup (Profile & Save -> Taste Quiz -> Authors) */}
       <AuthorOnboarding
+        key={onboardingSessionKey}
         open={onboardingOpen}
         isFirstLaunch={isFirstLaunch}
+        canClose={canCloseOnboarding}
         knownTagKeys={Object.keys(tasteData.tag_weights ?? {})}
+        taste={tasteData}
+        profileName={profileName}
+        linkedFileName={linkedFileName}
+        supportsDiskMemory={diskSupported}
+        onChangeProfileName={handleChangeProfileName}
+        onLinkNewMemoryFile={handleLinkNewMemoryFile}
+        onOpenMemoryFile={handleOpenMemoryFile}
+        onImportArchive={handleImportArchive}
+        onExportArchive={handleExportArchive}
+        onRecordMatchup={handleRecordMatchup}
         onOpenChange={setOnboardingOpen}
         onComplete={handleCompleteOnboarding}
         onLoadShowcase={handleLoadShowcase}
