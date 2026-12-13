@@ -1,4 +1,4 @@
-# EMBERGLASS CI: validates TypeScript, ESLint, Next.js static export, and TS/Python feeds.
+# EMBERGLASS CI: vitest, TypeScript, ESLint, Next.js static export, and the full Python test suite.
 name: ci
 
 on:
@@ -26,6 +26,7 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      - run: npx vitest run
       - run: npm run typecheck
       - run: npx eslint .
       - run: npm run build
@@ -39,4 +40,4 @@ jobs:
           python-version: "3.12"
       - run: pip install pytest numpy
       - run: python scripts/build_feeds.py
-      - run: python -m pytest scripts/tests/test_feeds_scoring.py -q
+      - run: python -m pytest scripts/tests -q

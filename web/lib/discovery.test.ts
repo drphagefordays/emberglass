@@ -95,7 +95,12 @@ describe("similarity", () => {
   }
 
   it("without embeddings or tag_probs matches the old tag cosine", () => {
-    const books = shipped.map(({ embedding: _e, tag_probs: _t, ...b }) => b as BookRecord)
+    const books = shipped.map((b) => {
+      const c = { ...b }
+      delete c.embedding
+      delete c.tag_probs
+      return c
+    })
     for (const a of books.slice(0, 8)) for (const b of books) {
       expect(bookSimilarity(a, b, authors)).toBeCloseTo(oldCos(oldVector(a), oldVector(b)), 12)
     }

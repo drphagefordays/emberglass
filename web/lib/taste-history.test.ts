@@ -54,7 +54,7 @@ function history() {
       date: "2026-11-05",
       action: "matchup",
       target: "A",
-      pair: { a: { title: "A", tags: ["hard-sf"] }, b: { title: "B", tags: ["cozy-humanist-sf"] }, winner: "a" },
+      pair: { a: { title: "A", tags: ["arcane-mystery"] }, b: { title: "B", tags: ["atmospheric-noir"] }, winner: "a" },
     },
   ]
   return { rated, feedback }
@@ -92,7 +92,7 @@ describe("driftFrames", () => {
     const frames = driftFrames(inp, TODAY)
     for (const f of frames) expectFrameEquals(f, viewOf(inp, f.date, f.date))
     // Evidence shrinks uncertainty, then time widens it again.
-    const hard = frames.map((f) => f.sd["hard-sf"])
+    const hard = frames.map((f) => f.sd["arcane-mystery"])
     const pick = frames.findIndex((f) => f.date === "2026-11-05")
     expect(hard[pick]).toBeLessThan(hard[0])
     expect(hard[hard.length - 1]).toBeGreaterThan(hard[pick])
@@ -100,46 +100,46 @@ describe("driftFrames", () => {
 
   it("tunes shift the prior at the right dates", () => {
     // Slider dragged +0.3 on Nov 20; today's weight already includes it.
-    const before = baseTaste.tag_weights["hard-sf"].weight
-    const tune: FeedbackEntry = { date: "2026-11-20", action: "tune", target: "hard-sf", deltas: { "hard-sf": 0.3 } }
+    const before = baseTaste.tag_weights["arcane-mystery"].weight
+    const tune: FeedbackEntry = { date: "2026-11-20", action: "tune", target: "arcane-mystery", deltas: { "arcane-mystery": 0.3 } }
     const { feedback } = history()
-    const taste = setWeight(withTaste({ feedback_history: [tune, ...feedback] }), "hard-sf", before + 0.3)
+    const taste = setWeight(withTaste({ feedback_history: [tune, ...feedback] }), "arcane-mystery", before + 0.3)
     const inp = inputs(books, taste) // no book-state evidence: only the A/B pick
     const frames = driftFrames(inp, TODAY, 100) // daily, unsampled
-    const old = setWeight(taste, "hard-sf", before)
+    const old = setWeight(taste, "arcane-mystery", before)
     for (const f of frames) {
       const prior = f.date < "2026-11-20" ? old : taste
       expectFrameEquals(f, viewOf({ ...inp, taste: prior }, f.date, f.date))
     }
     const at = (d: string) => frames.find((f) => f.date === d)!
-    expect(at("2026-11-19").weights["hard-sf"] - at("2026-11-05").weights["hard-sf"]).toBeCloseTo(0, 1)
+    expect(at("2026-11-19").weights["arcane-mystery"] - at("2026-11-05").weights["arcane-mystery"]).toBeCloseTo(0, 1)
     // The prior moved 0.3; the posterior moves a little less, because the A/B
     // evidence absorbs part of the shift (Σ_post·Σ₀⁻¹·δ, not δ).
-    const jump = at("2026-11-20").weights["hard-sf"] - at("2026-11-19").weights["hard-sf"]
+    const jump = at("2026-11-20").weights["arcane-mystery"] - at("2026-11-19").weights["arcane-mystery"]
     expect(jump).toBeGreaterThan(0.25)
     expect(jump).toBeLessThanOrEqual(0.3)
     expect(at("2026-11-20").events).toBe(1)
   })
 
   it("tunes alone (no catalogue) still replay, and the old TasteData call works", () => {
-    const tune: FeedbackEntry = { date: "2026-12-01", action: "tune", target: "cosmology", deltas: { cosmology: -0.2 } }
-    const taste = setWeight(withTaste({ feedback_history: [tune] }), "cosmology", 0.8)
+    const tune: FeedbackEntry = { date: "2026-12-01", action: "tune", target: "dragons-mythic-beasts", deltas: { "dragons-mythic-beasts": -0.2 } }
+    const taste = setWeight(withTaste({ feedback_history: [tune] }), "dragons-mythic-beasts", 0.8)
     const frames = driftFrames(taste, TODAY)
-    expect(frames[0].weights.cosmology).toBeCloseTo(1.0, 2)
-    expect(frames[frames.length - 1].weights.cosmology).toBeCloseTo(0.8, 2)
+    expect(frames[0].weights["dragons-mythic-beasts"]).toBeCloseTo(1.0, 2)
+    expect(frames[frames.length - 1].weights["dragons-mythic-beasts"]).toBeCloseTo(0.8, 2)
   })
 
   it("legacy deltas on non-tune entries are taken back out of the prior (no double counting)", () => {
     // Old feedback nudged the sliders and logged the nudge; the model replays
     // that feedback as observations, so sliderWeights() subtracts the nudge.
     const { rated, feedback } = history()
-    const legacy = feedback.map((e) => ({ ...e, deltas: { "hard-sf": 0.1, cosmology: -0.1 } }))
+    const legacy = feedback.map((e) => ({ ...e, deltas: { "arcane-mystery": 0.1, "dragons-mythic-beasts": -0.1 } }))
     const base = withTaste({ feedback_history: feedback })
     const nudged = withTaste({ feedback_history: legacy })
     const bump = (k: string, d: number) => ({ ...nudged.tag_weights[k], weight: nudged.tag_weights[k].weight + d })
     const baked = {
       ...nudged,
-      tag_weights: { ...nudged.tag_weights, "hard-sf": bump("hard-sf", 0.2), cosmology: bump("cosmology", -0.2) },
+      tag_weights: { ...nudged.tag_weights, "arcane-mystery": bump("arcane-mystery", 0.2), "dragons-mythic-beasts": bump("dragons-mythic-beasts", -0.2) },
     }
     const a = driftFrames(inputs(rated, base), TODAY)
     const b = driftFrames(inputs(rated, baked), TODAY)
@@ -150,7 +150,7 @@ describe("driftFrames", () => {
 
   it("keeps the frame spacing rules", () => {
     const at = (date: string): TasteData =>
-      withTaste({ feedback_history: [{ date, action: "tune", target: "cosmology", deltas: { cosmology: 0.01 } }] })
+      withTaste({ feedback_history: [{ date, action: "tune", target: "dragons-mythic-beasts", deltas: { "dragons-mythic-beasts": 0.01 } }] })
     const daily = driftFrames(at("2026-11-20"), TODAY, 100)
     expect(daily[1].date).toBe("2026-11-20")
     expect(daily.length).toBe(24) // Nov 19 … Dec 12
@@ -224,21 +224,21 @@ describe("driftFrames (H7)", () => {
     const feedback: FeedbackEntry[] = Array.from({ length: 30 }, (_, i) => ({
       date: new Date((start + i) * 86_400_000).toISOString().slice(0, 10),
       action: "tune",
-      target: "hard-sf",
-      deltas: { "hard-sf": 0.0004 },
+      target: "arcane-mystery",
+      deltas: { "arcane-mystery": 0.0004 },
     }))
-    const t0 = setWeight(withTaste({ feedback_history: feedback }), "hard-sf", 1)
+    const t0 = setWeight(withTaste({ feedback_history: feedback }), "arcane-mystery", 1)
     const frames = driftFrames(t0, "2024-11-02")
     const d = frames[0].date
     const prior = sliderTasteAt(t0, d)
-    expect(prior.tag_weights["hard-sf"].weight).toBeCloseTo(0.988, 6)
+    expect(prior.tag_weights["arcane-mystery"].weight).toBeCloseTo(0.988, 6)
     const view = tagWeightView(
       buildModel({ books: [], authors: [], taste: prior, awardBoostOf: boostOf, until: d, today: d }).post,
       prior
     )
     expectFrameEquals(frames[0], view)
-    expect(frames[0].weights["hard-sf"]).toBe(0.99)
-    expect(frames[frames.length - 1].weights["hard-sf"]).toBe(1)
+    expect(frames[0].weights["arcane-mystery"]).toBe(0.99)
+    expect(frames[frames.length - 1].weights["arcane-mystery"]).toBe(1)
   })
 
   it("carries every themeDistribution axis, child themes included", () => {
@@ -303,10 +303,10 @@ describe("biggestMovers", () => {
 describe("recordTune", () => {
   it("merges same-day drags into one tune entry", () => {
     let h: FeedbackEntry[] = []
-    h = recordTune(h, "hard-sf", "Hard SF", 0.1, TODAY)
-    h = recordTune(h, "hard-sf", "Hard SF", 0.05, TODAY)
-    h = recordTune(h, "cosmology", "Cosmology", -0.1, TODAY)
+    h = recordTune(h, "arcane-mystery", "Arcane Mystery", 0.1, TODAY)
+    h = recordTune(h, "arcane-mystery", "Arcane Mystery", 0.05, TODAY)
+    h = recordTune(h, "dragons-mythic-beasts", "Dragons", -0.1, TODAY)
     expect(h).toHaveLength(1)
-    expect(h[0].deltas).toEqual({ "hard-sf": 0.15, cosmology: -0.1 })
+    expect(h[0].deltas).toEqual({ "arcane-mystery": 0.15, "dragons-mythic-beasts": -0.1 })
   })
 })
