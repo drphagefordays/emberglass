@@ -1389,13 +1389,34 @@
   ],
   "stale": [
     {
+      "id": "travis-baldree-four-bastards-and-a-baby",
+      "title": "Four Bastards and a Baby",
+      "author": "Travis Baldree",
+      "release_date": "2027-08-12",
+      "match_score": 71,
+      "reasons": [
+        "never re-reported"
+      ]
+    },
+    {
       "id": "richard-osman-untitled-thursday-murder-club-6",
       "title": "Untitled Thursday Murder Club 6",
       "author": "Richard Osman",
       "release_date": "2027",
       "match_score": 70,
       "reasons": [
+        "never re-reported",
         "only a partial release date (2027)"
+      ]
+    },
+    {
+      "id": "t-kingfisher-a-devil-of-a-crime",
+      "title": "A Devil of a Crime",
+      "author": "T. Kingfisher",
+      "release_date": "2027-03-11",
+      "match_score": 70,
+      "reasons": [
+        "never re-reported"
       ]
     },
     {
@@ -1409,12 +1430,33 @@
       ]
     },
     {
+      "id": "heather-fawcett-emily-wildes-history-of-dark-faerie",
+      "title": "Emily Wilde's History of Dark Faerie",
+      "author": "Heather Fawcett",
+      "release_date": "2027-01-19",
+      "match_score": 69,
+      "reasons": [
+        "never re-reported"
+      ]
+    },
+    {
+      "id": "freya-marske-bodies-of-magic",
+      "title": "Bodies of Magic",
+      "author": "Freya Marske",
+      "release_date": "2027-08-19",
+      "match_score": 63,
+      "reasons": [
+        "never re-reported"
+      ]
+    },
+    {
       "id": "anthony-horowitz-the-vanishing-jury",
       "title": "The Vanishing Jury",
       "author": "Anthony Horowitz",
       "release_date": "2027-04",
       "match_score": 60,
       "reasons": [
+        "never re-reported",
         "only a partial release date (2027-04)"
       ]
     }

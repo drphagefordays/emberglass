@@ -26,25 +26,25 @@ Automatically synced from `data/books.json` and `data/runs.json`.
 | 4.8★ ± 1.0 | core | Katherine Addison | The Tomb of Dragons | 2026-12-18 | Arriving Soon | Finalist Mythopoeic Fantasy Award 2026 | 2026-12-13 | [Link](https://publishing.tor.com/) |
 | 4.5★ ± 1.1 | core | Benjamin Stevenson | Everyone This Christmas Has a Secret | 2026-12-22 | Arriving Soon | — | 2026-12-13 | [Link](https://www.fantasticfiction.com/s/benjamin-stevenson/) |
 | 4.3★ ± 1.1 | core | Mary E. Pearson | Dance of Thieves | 2026-12-29 | Collector Edition | — | 2026-12-13 | [Link](https://us.macmillan.com/) |
-| 4.3★ ± 1.0 | core | Richard Osman | Untitled Thursday Murder Club 6 | 2027 | New Announcement | — | 2026-12-13 | [Link](https://www.penguin.co.uk/books/453611/untitled-thursday-murder-club-6-by-osman-richard/9781405977265) |
+| 4.3★ ± 1.0 | core | Richard Osman | Untitled Thursday Murder Club 6 | 2027 | New Announcement | — | — | [Link](https://www.penguin.co.uk/books/453611/untitled-thursday-murder-club-6-by-osman-richard/9781405977265) |
 | 4.5★ ± 1.1 | core | Rachel Gillig | One Dark Window | 2027-01-12 | Arriving Soon | — | 2026-12-13 | [Link](https://www.orbitbooks.net/) |
 | 4.5★ ± 1.1 | core | T. Kingfisher | Hemlock & Silver | 2027-01-19 | New Announcement | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
-| 4.3★ ± 1.1 | core | Heather Fawcett | Emily Wilde's History of Dark Faerie | 2027-01-19 | New Announcement | — | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/books/770051/emily-wildes-history-of-dark-faerie-by-heather-fawcett/9780593973868) |
+| 4.3★ ± 1.1 | core | Heather Fawcett | Emily Wilde's History of Dark Faerie | 2027-01-19 | New Announcement | — | — | [Link](https://www.penguinrandomhouse.com/books/770051/emily-wildes-history-of-dark-faerie-by-heather-fawcett/9780593973868) |
 | 4.3★ ± 1.2 | watchlist | Anthony Horowitz | Marble Hall Murders | 2027-01-26 | New Announcement | Shortlist CWA Dagger Award 2026 | 2026-12-13 | [Link](https://www.fantasticfiction.com/h/anthony-horowitz/) |
 | 4.6★ ± 1.1 | core | Leigh Bardugo | The Familiar | 2027-02-02 | New Announcement | — | 2026-12-13 | [Link](https://us.macmillan.com/) |
 | 4.5★ ± 1.0 | core | Stuart Turton | The Last Murder at the End of the World | 2027-02-09 | Date Updated | — | 2026-12-13 | [Link](https://www.fantasticfiction.com/t/stuart-turton/) |
 | 4.3★ ± 1.1 | watchlist | Sarah Beth Durst | The Enchanted Greenhouse | 2027-02-23 | New Announcement | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
 | 4.5★ ± 1.1 | core | Marie Brennan | A Natural History of Dragons: Folio Edition | 2027-03-04 | Collector Edition | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
-| 4.3★ ± 1.1 | core | T. Kingfisher | A Devil of a Crime | 2027-03-11 | New Announcement | — | 2026-12-13 | [Link](https://www.panmacmillan.com/authors/t-kingfisher/a-devil-of-a-crime/9781037421563) |
+| 4.3★ ± 1.1 | core | T. Kingfisher | A Devil of a Crime | 2027-03-11 | New Announcement | — | — | [Link](https://www.panmacmillan.com/authors/t-kingfisher/a-devil-of-a-crime/9781037421563) |
 | 4.1★ ± 1.1 | watchlist | V. E. Schwab | Bury Our Bones in the Midnight Soil | 2027-03-16 | New Announcement | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
 | 3.8★ ± 0.9 | discovered | Tade Thompson | Antara | 2027-03-23 | Horizon Stretch · Forthcoming | — | 2026-12-13 | [Link](https://books.apple.com/us/book/antara/id6820317833?uo=4) |
-| 4.0★ ± 1.1 | watchlist | Anthony Horowitz | The Vanishing Jury | 2027-04 | New Announcement | — | 2026-12-13 | [Link](https://www.penguin.com.au/books/the-vanishing-jury-9781529984118) |
+| 4.0★ ± 1.1 | watchlist | Anthony Horowitz | The Vanishing Jury | 2027-04 | New Announcement | — | — | [Link](https://www.penguin.com.au/books/the-vanishing-jury-9781529984118) |
 | 4.7★ ± 1.1 | core | Naomi Novik | The Summer War | 2027-04-06 | New Announcement | — | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/) |
 | 4.1★ ± 1.1 | watchlist | Louise Penny | The Black Wolf | 2027-04-27 | New Announcement | — | 2026-12-13 | [Link](https://us.macmillan.com/) |
 | 4.0★ ± 1.1 | watchlist | Deanna Raybourn | A Grave Robbery | 2027-05-11 | New Announcement | — | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/) |
 | 3.8★ ± 0.9 | discovered | Tamsyn Muir | Floralinda | 2027-07-27 | Horizon Stretch · Forthcoming | — | 2026-12-13 | [Link](https://books.apple.com/us/book/floralinda/id6808301964?uo=4) |
-| 4.3★ ± 1.1 | core | Travis Baldree | Four Bastards and a Baby | 2027-08-12 | New Announcement | — | 2026-12-13 | [Link](https://www.panmacmillan.com/authors/travis-baldree/four-bastards-and-a-baby/9781035035991) |
-| 4.1★ ± 1.1 | watchlist | Freya Marske | Bodies of Magic | 2027-08-19 | New Announcement | — | 2026-12-13 | [Link](https://www.panmacmillan.com/authors/freya-marske/bodies-of-magic/9781035039357) |
+| 4.3★ ± 1.1 | core | Travis Baldree | Four Bastards and a Baby | 2027-08-12 | New Announcement | — | — | [Link](https://www.panmacmillan.com/authors/travis-baldree/four-bastards-and-a-baby/9781035035991) |
+| 4.1★ ± 1.1 | watchlist | Freya Marske | Bodies of Magic | 2027-08-19 | New Announcement | — | — | [Link](https://www.panmacmillan.com/authors/freya-marske/bodies-of-magic/9781035039357) |
 | 4.3★ ± 1.1 | watchlist | Freya Marske | The Ash-Sealed Ledger |  | Early Rumor · TBA | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
 
 ## Backlist for Calibration

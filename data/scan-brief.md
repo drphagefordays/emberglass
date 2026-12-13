@@ -112,9 +112,13 @@ From openlibrary (2026-12-13, 31 authors checked). Verify each and add it to dat
 
 ## Stale records
 
-- Untitled Thursday Murder Club 6 — Richard Osman (2027): only a partial release date (2027)
+- Four Bastards and a Baby — Travis Baldree (2027-08-12): never re-reported
+- Untitled Thursday Murder Club 6 — Richard Osman (2027): never re-reported; only a partial release date (2027)
+- A Devil of a Crime — T. Kingfisher (2027-03-11): never re-reported
 - The Ash-Sealed Ledger — Freya Marske (): no usable release date
-- The Vanishing Jury — Anthony Horowitz (2027-04): only a partial release date (2027-04)
+- Emily Wilde's History of Dark Faerie — Heather Fawcett (2027-01-19): never re-reported
+- Bodies of Magic — Freya Marske (2027-08-19): never re-reported
+- The Vanishing Jury — Anthony Horowitz (2027-04): never re-reported; only a partial release date (2027-04)
 
 ## Data gaps
 
