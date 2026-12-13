@@ -11,7 +11,6 @@ import {
   horizonCutoff,
   pickHorizonNudges,
   themeDistribution,
-  themeSearchQuery,
 } from "./themes"
 
 const boostOf = (k: string) => awardInfo(k).boost
@@ -95,49 +94,64 @@ describe("themeDistribution (F6 data)", () => {
   })
 })
 
-describe("Theme Horizons & <75% nudges", () => {
-  const mkScored = (id: string, author: string, tags: string[], matchScore: number, tier: "core" | "watchlist" | "discovered" = "discovered"): ScoredBook => ({
+describe("Theme Horizons & stretch nudges (plan J1/J2)", () => {
+  const authors: Author[] = [
+    { id: "core-a", name: "Core Author", tier: "core", affinity: 5, tags: ["hard-sf"] },
+    { id: "core-b", name: "Other Core", tier: "core", affinity: 5, tags: ["space-opera"] },
+  ]
+  const testTaste: TasteData = {
+    ...taste,
+    tag_weights: {
+      ...taste.tag_weights,
+      "biopunk-ecology": tw("Biopunk & Bio-Architecture", 1.0),
+      "weird-slipstream": tw("New Weird & Slipstream", 1.0),
+    },
+  }
+  const mk = (id: string, author: string, tags: string[], extra: Partial<BookRecord> = {}): BookRecord => ({
     id,
     title: id,
     author,
     release_date: "2027-01-01",
     tags,
-    tier,
-    match_score: matchScore,
-    matched_tags: tags,
-    days_until_release: 10,
-    triggers_email: false,
-    breakdown: { tierBase: 40, affinityBonus: 0, tagScore: 10, awardScore: 5, imprintScore: 0, launchBonus: 0, feedbackBonus: 0 },
+    ...extra,
+  })
+  const pool: BookRecord[] = [
+    mk("read-1", "Core Author", ["hard-sf"], { author_id: "core-a", reading_status: "read", rating: 5 }),
+    mk("read-2", "Core Author", ["hard-sf"], { author_id: "core-a", reading_status: "read", rating: 4.5 }),
+    mk("high-core", "Core Author", ["hard-sf"], { author_id: "core-a" }),
+    mk("core-2", "Other Core", ["space-opera"], { author_id: "core-b" }),
+    mk("bio-1", "Jeff VanderMeer", ["biopunk-ecology"]),
+    mk("bio-2", "Sue Burke", ["biopunk-ecology"]),
+    mk("bio-3", "Sue Burke", ["biopunk-ecology", "climate-sf"]),
+    mk("weird-1", "Vajra Chandrasekera", ["weird-slipstream"]),
+    mk("liked-1", "Liked Person", ["weird-slipstream"], { user_signal: "liked" }),
+  ]
+  const model = buildModel({ books: pool, authors, taste: testTaste, awardBoostOf: boostOf, today: "2026-12-13" })
+  const scored = scoreBooks(pool, authors, testTaste, "2026-12-13", model)
+  const ctx = { model, week: "2026-W50" }
+
+  it("classifies themes as frontier by evidence, not by a fixed list", () => {
+    const dynamic = buildDynamicThemes(testTaste, scored, authors)
+    const kind = (k: string) => dynamic.find((t) => t.key === k)!.horizonKind
+    expect(kind("biopunk-ecology")).toBe("frontier") // only untracked authors, nothing read
+    expect(kind("hard-sf")).not.toBe("frontier") // read, rated and tracked
+    const bio = dynamic.find((t) => t.key === "biopunk-ecology")!
+    expect(bio.newAuthorCount).toBe(3)
   })
 
-  it("classifies frontier genres, counts <75% stretch & new authors, and diversifies nudges", () => {
-    const authors: Author[] = [{ id: "core-a", name: "Core Author", tier: "core", affinity: 5, tags: ["arcane-mystery"] }]
-    const testTaste: TasteData = {
-      ...taste,
-      tag_weights: {
-        ...taste.tag_weights,
-        "mythic-retelling": tw("Mythic & Classical Retellings", 1.08),
-        "arcane-heist-noir": tw("Arcane Heist & Underworld", 1.06),
-      },
-    }
-    const pool: ScoredBook[] = [
-      mkScored("high-core", "Core Author", ["arcane-mystery"], 88, "core"),
-      mkScored("myth-1", "Madeline Miller", ["mythic-retelling"], 60, "discovered"),
-      mkScored("myth-2", "Natalie Haynes", ["mythic-retelling"], 54, "discovered"),
-      mkScored("heist-1", "Scott Lynch", ["arcane-heist-noir"], 60, "discovered"),
-    ]
-    const dynamic = buildDynamicThemes(testTaste, pool, authors)
-    const myth = dynamic.find((t) => t.key === "mythic-retelling")!
-    expect(myth.horizonKind).toBe("frontier")
-    expect(myth.frontierCount).toBe(2)
-    expect(myth.newAuthorCount).toBe(2)
-
-    const nudges = pickHorizonNudges(pool, authors, testTaste, 4)
-    expect(nudges.every((n) => n.book.match_score < FRONTIER_MATCH_CUTOFF)).toBe(true)
-    expect(nudges.map((n) => n.book.id)).not.toContain("high-core")
-    expect(new Set(nudges.slice(0, 2).map((n) => n.themeKey)).size).toBe(2)
-    expect(nudges[0].isNewAuthor).toBe(true)
-    expect(themeSearchQuery("arcane-heist-noir", "Arcane Heist")).toContain("heist")
+  it("builds the nudges from the stretch lane's list: one per author, never elected, all in the lane", () => {
+    const cut = horizonCutoff(scored)
+    const nudges = pickHorizonNudges(scored, authors, testTaste, 4, cut, ctx)
+    expect(nudges.length).toBeGreaterThan(0)
+    expect(nudges.every((n) => n.book.match_score < cut)).toBe(true)
+    expect(nudges.map((n) => n.book.id)).not.toContain("liked-1")
+    const authorsSeen = nudges.map((n) => n.book.author)
+    expect(new Set(authorsSeen).size).toBe(authorsSeen.length)
+    expect(nudges.every((n) => n.reason.length > 0)).toBe(true)
+    // Deterministic within a week (seeded draws).
+    expect(pickHorizonNudges(scored, authors, testTaste, 4, cut, ctx)).toEqual(nudges)
+    // No model, no nudges: there are no hand weights left to fall back on.
+    expect(pickHorizonNudges(scored, authors, testTaste, 4, cut)).toEqual([])
   })
 })
 
@@ -194,6 +208,7 @@ describe("horizonCutoff: the stretch lane never empties", () => {
     const cut = horizonCutoff(scored)
     expect(cut).toBeGreaterThan(FRONTIER_MATCH_CUTOFF)
     expect(unread.filter((x) => x.match_score < cut).length).toBeGreaterThan(0)
-    expect(pickHorizonNudges(scored, authors, taste, 6).length).toBeGreaterThan(0)
+    const model = buildModel({ books, authors, taste, awardBoostOf: boostOf, today: "2026-12-13" })
+    expect(pickHorizonNudges(scored, authors, taste, 6, cut, { model, week: "2026-W50" }).length).toBeGreaterThan(0)
   })
 })

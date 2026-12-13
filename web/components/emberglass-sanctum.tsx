@@ -56,10 +56,12 @@ import {
 import { normalize, stripSeriesSuffix } from "@/lib/covers"
 import {
   buildDynamicThemes,
+  horizonCutoff,
   pickHorizonNudges,
   slugifyTheme,
   themeSearchQuery,
 } from "@/lib/themes"
+import { isoWeek } from "@/lib/similarity"
 import {
   type BookAuthorEngagementReason,
   expandAuthorFromBook,
@@ -765,8 +767,13 @@ export function EmberglassSanctum({
     [tasteData, scoredBooks, authorsData.authors]
   )
   const horizonNudges = React.useMemo(
-    () => pickHorizonNudges(scoredBooks, authorsData.authors, tasteData, 6),
-    [scoredBooks, authorsData.authors, tasteData]
+    () =>
+      pickHorizonNudges(scoredBooks, authorsData.authors, tasteData, 6, horizonCutoff(scoredBooks), {
+        model,
+        week: isoWeek(effectiveToday),
+        themes: model.themes,
+      }),
+    [scoredBooks, authorsData.authors, tasteData, model, effectiveToday]
   )
   const themeCandidates = React.useMemo(
     () => (model.themes ?? []).filter((t) => t.status === "candidate"),
