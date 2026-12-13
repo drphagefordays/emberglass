@@ -31,6 +31,22 @@ import {
   mergeFetchedBooks,
 } from "@/lib/live-catalog"
 import {
+  type CatalogUpdateDiff,
+  type LocalFileHandle,
+  type MemoryFileEnvelope,
+  clearStoredFileHandle,
+  computeCatalogFingerprint,
+  ensureHandlePermission,
+  inspectCatalogUpdate,
+  linkNewMemoryFile,
+  loadStoredFileHandle,
+  mergeCatalogUpdateSafely,
+  openLinkedMemoryFile,
+  parseMemoryEnvelope,
+  supportsFileSystemAccess,
+  writeEnvelopeToHandle,
+} from "@/lib/local-memory"
+import {
   EMPTY_FOLLOWS,
   type FollowState,
   loadFollows,
@@ -56,6 +72,7 @@ const STATE_KEY = "emberglass_state_v1"
 const INITIATED_KEY = "emberglass_initiated_v1"
 const MARGINALIA_KEY = "emberglass_marginalia_v1"
 const ATMO_KEY = "emberglass_atmosphere_v1"
+const CATALOG_FP_KEY = "emberglass_catalog_fp_v1"
 const PROFILE_ID = "default"
 
 const ATMO_ORDER: AtmosphereMode[] = ["rain", "embers", "moonlight", "still"]
@@ -95,11 +112,57 @@ export function EmberglassSanctum({
   const [wyrmStirKey, setWyrmStirKey] = React.useState(0)
   const [fetchingStatus, setFetchingStatus] = React.useState<string | null>(null)
   const [notice, setNotice] = React.useState<string | null>(null)
+  const [pendingUpdate, setPendingUpdate] = React.useState<CatalogUpdateDiff | null>(null)
+  const [linkedFileName, setLinkedFileName] = React.useState<string | null>(null)
+  const [linkedFileNeedsReconnect, setLinkedFileNeedsReconnect] = React.useState(false)
+  const [diskSupported, setDiskSupported] = React.useState(false)
 
+  const fileHandleRef = React.useRef<LocalFileHandle | null>(null)
+  const followsRef = React.useRef<FollowState>(EMPTY_FOLLOWS)
+  const marginaliaRef = React.useRef<Record<string, string>>({})
   const latestStateRef = React.useRef<SignalState>({ authorsData, booksData, tasteData })
   React.useEffect(() => {
     latestStateRef.current = { authorsData, booksData, tasteData }
   }, [authorsData, booksData, tasteData])
+  React.useEffect(() => {
+    followsRef.current = follows
+  }, [follows])
+  React.useEffect(() => {
+    marginaliaRef.current = marginalia
+  }, [marginalia])
+
+  const upstreamSnapshot = React.useMemo<SignalState>(
+    () => ({ authorsData: initialAuthors, booksData: initialBooks, tasteData: initialTaste }),
+    [initialAuthors, initialBooks, initialTaste]
+  )
+  const upstreamCatalogFp = React.useMemo(
+    () => computeCatalogFingerprint(upstreamSnapshot),
+    [upstreamSnapshot]
+  )
+
+  const buildEnvelope = React.useCallback(
+    (state: SignalState, nextFollows?: FollowState, nextMarg?: Record<string, string>): MemoryFileEnvelope => ({
+      app: "emberglass",
+      schema_version: 1,
+      saved_at: new Date().toISOString(),
+      catalog_fingerprint: upstreamCatalogFp,
+      state,
+      follows: nextFollows ?? followsRef.current,
+      marginalia: nextMarg ?? marginaliaRef.current,
+    }),
+    [upstreamCatalogFp]
+  )
+
+  const mirrorToLinkedFile = React.useCallback(
+    (state: SignalState, nextFollows?: FollowState, nextMarg?: Record<string, string>) => {
+      const handle = fileHandleRef.current
+      if (!handle) return
+      void writeEnvelopeToHandle(handle, buildEnvelope(state, nextFollows, nextMarg), false).then((ok) => {
+        if (!ok) setLinkedFileNeedsReconnect(true)
+      })
+    },
+    [buildEnvelope]
+  )
 
   const noticeTimerRef = React.useRef<number | null>(null)
   const showNotice = React.useCallback((msg: string) => {
@@ -108,37 +171,74 @@ export function EmberglassSanctum({
     noticeTimerRef.current = window.setTimeout(() => setNotice(null), 2600)
   }, [])
 
-  // Hydrate persisted browser state and trigger boot-first 20-Author Initiation on fresh visit
+  // Hydrate persisted browser state, check linked disk memory file, and detect opt-in catalog updates
   React.useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setTodayIso(localIsoDate())
+    setDiskSupported(supportsFileSystemAccess())
     try {
+      let hydratedState: SignalState | null = null
       const rawState = localStorage.getItem(STATE_KEY)
       if (rawState) {
         const parsed = JSON.parse(rawState) as Partial<SignalState>
-        if (parsed.authorsData?.authors) setAuthorsData(parsed.authorsData)
-        if (parsed.booksData?.books) setBooksData(parsed.booksData)
-        if (parsed.tasteData?.tag_weights) setTasteData(parsed.tasteData)
+        if (parsed.authorsData?.authors && parsed.booksData?.books && parsed.tasteData?.tag_weights) {
+          hydratedState = {
+            authorsData: parsed.authorsData,
+            booksData: parsed.booksData,
+            tasteData: parsed.tasteData,
+          }
+          latestStateRef.current = hydratedState
+          setAuthorsData(parsed.authorsData)
+          setBooksData(parsed.booksData)
+          setTasteData(parsed.tasteData)
+        }
       }
-      setFollows(loadFollows(PROFILE_ID))
+      const loadedFollows = loadFollows(PROFILE_ID)
+      followsRef.current = loadedFollows
+      setFollows(loadedFollows)
       const rawMarg = localStorage.getItem(MARGINALIA_KEY)
       if (rawMarg) {
         const parsedMarg = JSON.parse(rawMarg)
         if (parsedMarg && typeof parsedMarg === "object" && !Array.isArray(parsedMarg)) {
+          marginaliaRef.current = parsedMarg as Record<string, string>
           setMarginalia(parsedMarg as Record<string, string>)
         }
       }
       const rawAtmo = localStorage.getItem(ATMO_KEY) as AtmosphereMode | null
       if (rawAtmo && ATMO_ORDER.includes(rawAtmo)) setAtmosphere(rawAtmo)
 
-      if (!localStorage.getItem(INITIATED_KEY)) {
+      const initiatedMode = localStorage.getItem(INITIATED_KEY)
+      if (!initiatedMode) {
         setIsFirstLaunch(true)
         setOnboardingOpen(true)
+        localStorage.setItem(CATALOG_FP_KEY, upstreamCatalogFp)
+      } else if (hydratedState) {
+        const seenFp = localStorage.getItem(CATALOG_FP_KEY)
+        if (!seenFp) {
+          localStorage.setItem(CATALOG_FP_KEY, upstreamCatalogFp)
+        } else if (seenFp !== upstreamCatalogFp) {
+          const includeStarter = initiatedMode !== "custom"
+          const diff = inspectCatalogUpdate(hydratedState, upstreamSnapshot, includeStarter)
+          if (diff.newBooksForUser + diff.newStarterBooks + diff.updatedMetadata > 0) {
+            setPendingUpdate(diff)
+          } else {
+            localStorage.setItem(CATALOG_FP_KEY, upstreamCatalogFp)
+          }
+        }
       }
     } catch {
       // Ignore storage failures and stay on initial static catalog
     }
-  }, [])
+
+    // Restore previously linked local disk file handle if available
+    void loadStoredFileHandle("emberglass").then(async (handle) => {
+      if (!handle) return
+      fileHandleRef.current = handle
+      setLinkedFileName(handle.name)
+      const granted = await ensureHandlePermission(handle, "readwrite", false)
+      setLinkedFileNeedsReconnect(!granted)
+    })
+  }, [upstreamCatalogFp, upstreamSnapshot])
 
   // Global keyboard shortcuts: Shift (Scrying Loupe) & Ctrl/Cmd+K (Quick Index)
   React.useEffect(() => {
@@ -170,17 +270,21 @@ export function EmberglassSanctum({
     }
   }, [])
 
-  const persistState = React.useCallback((next: SignalState) => {
-    latestStateRef.current = next
-    setAuthorsData(next.authorsData)
-    setBooksData(next.booksData)
-    setTasteData(next.tasteData)
-    try {
-      localStorage.setItem(STATE_KEY, JSON.stringify(next))
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [])
+  const persistState = React.useCallback(
+    (next: SignalState) => {
+      latestStateRef.current = next
+      setAuthorsData(next.authorsData)
+      setBooksData(next.booksData)
+      setTasteData(next.tasteData)
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify(next))
+      } catch {
+        // Ignore storage quota errors
+      }
+      mirrorToLinkedFile(next)
+    },
+    [mirrorToLinkedFile]
+  )
 
   const currentSignalState = React.useCallback(
     (): SignalState => ({ authorsData, booksData, tasteData }),
@@ -310,17 +414,22 @@ export function EmberglassSanctum({
     [currentSignalState, effectiveToday, persistState, showNotice]
   )
 
-  const handleSaveMarginalia = React.useCallback((bookId: string, text: string) => {
-    setMarginalia((prev) => {
-      const next = { ...prev, [bookId]: text }
-      try {
-        localStorage.setItem(MARGINALIA_KEY, JSON.stringify(next))
-      } catch {
-        // Ignore quota errors
-      }
-      return next
-    })
-  }, [])
+  const handleSaveMarginalia = React.useCallback(
+    (bookId: string, text: string) => {
+      setMarginalia((prev) => {
+        const next = { ...prev, [bookId]: text }
+        marginaliaRef.current = next
+        try {
+          localStorage.setItem(MARGINALIA_KEY, JSON.stringify(next))
+        } catch {
+          // Ignore quota errors
+        }
+        mirrorToLinkedFile(latestStateRef.current, followsRef.current, next)
+        return next
+      })
+    },
+    [mirrorToLinkedFile]
+  )
 
   const handleToggleFollowAuthor = React.useCallback(
     (authorId: string) => {
@@ -499,53 +608,128 @@ export function EmberglassSanctum({
   }, [initialAuthors, initialBooks, initialTaste, persistState, showNotice])
 
   const handleExportArchive = React.useCallback(() => {
-    const payload = {
-      exported_at: new Date().toISOString(),
-      state: { authorsData, booksData, tasteData },
-      follows,
-      marginalia,
-    }
+    const payload = buildEnvelope(latestStateRef.current)
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" })
     const url = URL.createObjectURL(blob)
     const a = document.createElement("a")
     a.href = url
-    a.download = `emberglass-archive-${effectiveToday}.json`
+    a.download = `emberglass-memory-${effectiveToday}.json`
     a.click()
     URL.revokeObjectURL(url)
-    showNotice("Exported local archive JSON")
-  }, [authorsData, booksData, tasteData, follows, marginalia, effectiveToday, showNotice])
+    showNotice("Downloaded local memory file")
+  }, [buildEnvelope, effectiveToday, showNotice])
+
+  const applyMemoryEnvelope = React.useCallback(
+    (env: MemoryFileEnvelope) => {
+      persistState(env.state)
+      if (env.follows) {
+        followsRef.current = env.follows
+        setFollows(env.follows)
+        saveFollows(PROFILE_ID, env.follows)
+      }
+      if (env.marginalia) {
+        marginaliaRef.current = env.marginalia
+        setMarginalia(env.marginalia)
+        try {
+          localStorage.setItem(MARGINALIA_KEY, JSON.stringify(env.marginalia))
+        } catch {
+          // Ignore errors
+        }
+      }
+      try {
+        localStorage.setItem(INITIATED_KEY, "custom")
+        if (env.catalog_fingerprint) localStorage.setItem(CATALOG_FP_KEY, env.catalog_fingerprint)
+      } catch {
+        // Ignore errors
+      }
+      setIsFirstLaunch(false)
+      setOnboardingOpen(false)
+    },
+    [persistState]
+  )
 
   const handleImportArchive = React.useCallback(
     (file: File) => {
       const reader = new FileReader()
       reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result ?? "")) as {
-            state?: SignalState
-            follows?: FollowState
-            marginalia?: Record<string, string>
-          }
-          if (parsed.state?.booksData && parsed.state?.authorsData && parsed.state?.tasteData) {
-            persistState(parsed.state)
-          }
-          if (parsed.follows) {
-            setFollows(parsed.follows)
-            saveFollows(PROFILE_ID, parsed.follows)
-          }
-          if (parsed.marginalia) {
-            setMarginalia(parsed.marginalia)
-            localStorage.setItem(MARGINALIA_KEY, JSON.stringify(parsed.marginalia))
-          }
-          localStorage.setItem(INITIATED_KEY, "custom")
-          showNotice("Restored archive backup")
-        } catch {
-          showNotice("Could not parse archive JSON")
+        const env = parseMemoryEnvelope(String(reader.result ?? ""), "emberglass")
+        if (!env) {
+          showNotice("Could not parse memory file JSON")
+          return
         }
+        applyMemoryEnvelope(env)
+        showNotice("Loaded local memory file")
       }
       reader.readAsText(file)
     },
-    [persistState, showNotice]
+    [applyMemoryEnvelope, showNotice]
   )
+
+  const handleLinkNewMemoryFile = React.useCallback(() => {
+    void linkNewMemoryFile("emberglass", buildEnvelope(latestStateRef.current)).then((handle) => {
+      if (!handle) return
+      fileHandleRef.current = handle
+      setLinkedFileName(handle.name)
+      setLinkedFileNeedsReconnect(false)
+      showNotice(`Linked auto-saving memory file: ${handle.name}`)
+    })
+  }, [buildEnvelope, showNotice])
+
+  const handleOpenMemoryFile = React.useCallback(() => {
+    void openLinkedMemoryFile("emberglass").then((res) => {
+      if (!res) return
+      fileHandleRef.current = res.handle
+      setLinkedFileName(res.handle.name)
+      setLinkedFileNeedsReconnect(false)
+      applyMemoryEnvelope(res.envelope)
+      showNotice(`Loaded & linked ${res.handle.name}`)
+    })
+  }, [applyMemoryEnvelope, showNotice])
+
+  const handleReconnectMemoryFile = React.useCallback(() => {
+    const handle = fileHandleRef.current
+    if (!handle) return
+    void writeEnvelopeToHandle(handle, buildEnvelope(latestStateRef.current), true).then((ok) => {
+      if (ok) {
+        setLinkedFileNeedsReconnect(false)
+        showNotice(`Auto-save resumed on ${handle.name}`)
+      }
+    })
+  }, [buildEnvelope, showNotice])
+
+  const handleUnlinkMemoryFile = React.useCallback(() => {
+    fileHandleRef.current = null
+    setLinkedFileName(null)
+    setLinkedFileNeedsReconnect(false)
+    void clearStoredFileHandle("emberglass")
+    showNotice("Unlinked local disk file (browser storage remains active)")
+  }, [showNotice])
+
+  const handleMergeUpstreamCatalog = React.useCallback(() => {
+    const initiatedMode = typeof window !== "undefined" ? localStorage.getItem(INITIATED_KEY) : null
+    const includeNewStarterBooks = initiatedMode !== "custom"
+    const merged = mergeCatalogUpdateSafely(latestStateRef.current, upstreamSnapshot, {
+      includeNewStarterBooks,
+    })
+    persistState(merged)
+    try {
+      localStorage.setItem(CATALOG_FP_KEY, upstreamCatalogFp)
+    } catch {
+      // Ignore storage errors
+    }
+    setPendingUpdate(null)
+    showNotice("Merged archive updates while keeping all your ratings, authors & notes")
+  }, [upstreamSnapshot, upstreamCatalogFp, persistState, showNotice])
+
+  const handleDismissUpstreamUpdate = React.useCallback(() => {
+    try {
+      localStorage.setItem(CATALOG_FP_KEY, upstreamCatalogFp)
+    } catch {
+      // Ignore storage errors
+    }
+    setPendingUpdate(null)
+    showNotice("Kept your shelves untouched")
+  }, [upstreamCatalogFp, showNotice])
 
   const loupeActive = loupePinned || shiftHeld
   const sealedCount = React.useMemo(
@@ -579,6 +763,41 @@ export function EmberglassSanctum({
         sealedCount={sealedCount}
         readingCount={readingCount}
       />
+
+      {/* Opt-In Catalog Update Banner (appears only when new upstream releases/metadata deploy) */}
+      {pendingUpdate && (
+        <div
+          role="region"
+          aria-label="Archive update available"
+          className="fixed top-4 right-5 z-50 flex max-w-md flex-col gap-2.5 rounded border border-[#cfa15a]/55 bg-[#14100f]/96 p-3.5 shadow-2xl backdrop-blur-sm"
+        >
+          <div className="font-mono text-[10px] tracking-[0.16em] text-[#d8863c] uppercase">
+            New Archive Update Available
+          </div>
+          <p className="text-xs leading-relaxed text-[#dfd4c2]">
+            {pendingUpdate.newBooksForUser + pendingUpdate.newStarterBooks > 0
+              ? `${pendingUpdate.newBooksForUser + pendingUpdate.newStarterBooks} new releases`
+              : "Updated release dates & honors"}{" "}
+            available. Merge upstream catalog updates while preserving all your ratings, wax seals, authors &amp; notes?
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={handleMergeUpstreamCatalog}
+              className="cursor-pointer rounded border border-[#d8863c]/75 bg-[#2a1a11] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#f5ebd8] uppercase hover:bg-[#382316]"
+            >
+              Merge &amp; Keep Memory
+            </button>
+            <button
+              type="button"
+              onClick={handleDismissUpstreamUpdate}
+              className="cursor-pointer rounded border border-[#b69872]/25 px-3 py-1 font-mono text-[10px] tracking-wider text-[#a69b89] uppercase hover:text-[#f3e8d6]"
+            >
+              Keep As-Is
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Main Active Chapter Canvas */}
       <main className="eg-stage-main">
@@ -627,6 +846,9 @@ export function EmberglassSanctum({
             follows={follows}
             marginalia={marginalia}
             fetchingStatus={fetchingStatus}
+            linkedFileName={linkedFileName}
+            linkedFileNeedsReconnect={linkedFileNeedsReconnect}
+            supportsDiskMemory={diskSupported}
             onOpenBook={(b) => setSpreadBookId(b.id)}
             onChangeStatus={handleChangeStatus}
             onToggleSeal={handleToggleSeal}
@@ -638,6 +860,11 @@ export function EmberglassSanctum({
               setOnboardingOpen(true)
             }}
             onResetShowcase={handleLoadShowcase}
+            onLinkNewMemoryFile={handleLinkNewMemoryFile}
+            onOpenMemoryFile={handleOpenMemoryFile}
+            onReconnectMemoryFile={handleReconnectMemoryFile}
+            onUnlinkMemoryFile={handleUnlinkMemoryFile}
+            onMergeUpstreamCatalog={handleMergeUpstreamCatalog}
             onImportArchive={handleImportArchive}
             onExportArchive={handleExportArchive}
           />

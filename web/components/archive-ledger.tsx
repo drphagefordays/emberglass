@@ -8,7 +8,10 @@ import {
   BookmarkPlusIcon,
   DownloadIcon,
   FeatherIcon,
+  FolderOpenIcon,
   GlobeIcon,
+  HardDriveIcon,
+  Link2OffIcon,
   Loader2Icon,
   PlusIcon,
   RefreshCwIcon,
@@ -35,6 +38,9 @@ export interface ArchiveLedgerProps {
   follows: FollowState
   marginalia: Record<string, string>
   fetchingStatus: string | null
+  linkedFileName: string | null
+  linkedFileNeedsReconnect: boolean
+  supportsDiskMemory: boolean
   onOpenBook: (book: ScoredBook) => void
   onChangeStatus: (bookId: string, next: ReadingStatus | undefined) => void
   onToggleSeal: (bookId: string) => void
@@ -43,6 +49,11 @@ export interface ArchiveLedgerProps {
   onRefreshCatalog: () => void
   onOpenInitiation: () => void
   onResetShowcase: () => void
+  onLinkNewMemoryFile: () => void
+  onOpenMemoryFile: () => void
+  onReconnectMemoryFile: () => void
+  onUnlinkMemoryFile: () => void
+  onMergeUpstreamCatalog: () => void
   onImportArchive: (file: File) => void
   onExportArchive: () => void
 }
@@ -57,6 +68,9 @@ export function ArchiveLedger({
   follows,
   marginalia,
   fetchingStatus,
+  linkedFileName,
+  linkedFileNeedsReconnect,
+  supportsDiskMemory,
   onOpenBook,
   onChangeStatus,
   onToggleSeal,
@@ -65,6 +79,11 @@ export function ArchiveLedger({
   onRefreshCatalog,
   onOpenInitiation,
   onResetShowcase,
+  onLinkNewMemoryFile,
+  onOpenMemoryFile,
+  onReconnectMemoryFile,
+  onUnlinkMemoryFile,
+  onMergeUpstreamCatalog,
   onImportArchive,
   onExportArchive,
 }: ArchiveLedgerProps) {
@@ -601,28 +620,109 @@ export function ArchiveLedger({
             </div>
           </div>
 
-          <div className="rounded-lg border border-[#b69872]/22 bg-[#100e0f] p-6">
-            <h2 className="font-display text-2xl font-semibold text-[#f3e8d6]">Local Archive Backup</h2>
-            <p className="mt-1 max-w-2xl text-xs text-[#9b907f]">
-              Your ratings, wax seals, reading status coins, followed authors, and marginalia stay strictly local in
-              your browser. Export a portable JSON ledger or restore one anytime.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+          <div className="space-y-4 rounded-lg border border-[#b69872]/25 bg-[#100e0f] p-6">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 className="font-display text-2xl font-semibold text-[#f3e8d6]">
+                  Local Memory File &amp; Safe Updates
+                </h2>
+                <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#9b907f]">
+                  Your ratings, wax seals, reading coins, 20 authors, and marginalia stay privately in your browser—and
+                  you can link a real <code className="font-mono text-[#cfa15a]">.json</code> memory file on your
+                  computer (or iCloud / Dropbox / OneDrive) for automatic disk saves that survive browser clears and app
+                  updates.
+                </p>
+              </div>
+              {linkedFileName && (
+                <span className="inline-flex items-center gap-1.5 rounded border border-[#cfa15a]/45 bg-[#201710] px-2.5 py-1 font-mono text-[10px] text-[#f0c784]">
+                  <HardDriveIcon className="size-3" />
+                  <span>{linkedFileName}</span>
+                </span>
+              )}
+            </div>
+
+            {supportsDiskMemory && (
+              <div className="flex flex-wrap items-center gap-2.5 rounded border border-[#b69872]/18 bg-[#0b0a0b] p-3.5">
+                {linkedFileName ? (
+                  <>
+                    {linkedFileNeedsReconnect ? (
+                      <button
+                        type="button"
+                        onClick={onReconnectMemoryFile}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#d8863c]/75 bg-[#2a1a11] px-3.5 py-2 font-mono text-[10px] font-semibold tracking-wider text-[#f5ebd8] uppercase hover:bg-[#382316]"
+                      >
+                        <HardDriveIcon className="size-3.5" />
+                        Resume Auto-Save ({linkedFileName})
+                      </button>
+                    ) : (
+                      <span className="font-mono text-[10.5px] text-[#8dc79b]">
+                        ● Auto-saving live to {linkedFileName}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={onOpenMemoryFile}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b69872]/28 bg-[#151213] px-3 py-1.5 font-mono text-[10px] tracking-wider text-[#cfc3b0] uppercase hover:border-[#cfa15a] hover:text-white"
+                    >
+                      <FolderOpenIcon className="size-3.5" />
+                      Switch File
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onUnlinkMemoryFile}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#8c1d28]/50 px-3 py-1.5 font-mono text-[10px] tracking-wider text-[#d99ca2] uppercase hover:bg-[#2a1216]"
+                    >
+                      <Link2OffIcon className="size-3.5" />
+                      Unlink
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={onLinkNewMemoryFile}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#d8863c]/70 bg-[#2a1a11] px-3.5 py-2 font-mono text-[10px] font-semibold tracking-wider text-[#f5ebd8] uppercase hover:bg-[#382316]"
+                    >
+                      <HardDriveIcon className="size-3.5" />
+                      Link Local Memory File (Auto-Save)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onOpenMemoryFile}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b69872]/28 bg-[#151213] px-3.5 py-2 font-mono text-[10px] tracking-wider text-[#cfc3b0] uppercase hover:border-[#cfa15a] hover:text-white"
+                    >
+                      <FolderOpenIcon className="size-3.5" />
+                      Open Existing Memory File
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={onMergeUpstreamCatalog}
+                className="inline-flex cursor-pointer items-center gap-2 rounded border border-[#cfa15a]/45 bg-[#1b1511] px-3.5 py-2 font-mono text-[10px] tracking-wider text-[#ebd09c] uppercase hover:border-[#d8863c]"
+              >
+                <RefreshCwIcon className="size-3.5" />
+                Merge Upstream Catalog Updates (Keeps Memory)
+              </button>
               <button
                 type="button"
                 onClick={onExportArchive}
-                className="inline-flex cursor-pointer items-center gap-2 rounded border border-[#cfa15a]/55 bg-[#241912] px-4 py-2 font-mono text-[10.5px] tracking-wider text-[#f3e8d6] uppercase hover:border-[#d8863c]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded border border-[#b69872]/28 bg-[#151213] px-3.5 py-2 font-mono text-[10px] tracking-wider text-[#cfc3b0] uppercase hover:border-[#cfa15a] hover:text-white"
               >
                 <DownloadIcon className="size-3.5" />
-                Export Archive (.json)
+                Download Memory File (.json)
               </button>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex cursor-pointer items-center gap-2 rounded border border-[#b69872]/28 bg-[#151213] px-4 py-2 font-mono text-[10.5px] tracking-wider text-[#cfc3b0] uppercase hover:border-[#cfa15a] hover:text-white"
+                className="inline-flex cursor-pointer items-center gap-2 rounded border border-[#b69872]/28 bg-[#151213] px-3.5 py-2 font-mono text-[10px] tracking-wider text-[#cfc3b0] uppercase hover:border-[#cfa15a] hover:text-white"
               >
                 <UploadIcon className="size-3.5" />
-                Import Archive (.json)
+                Load Memory File (.json)
               </button>
               <input
                 ref={fileInputRef}
