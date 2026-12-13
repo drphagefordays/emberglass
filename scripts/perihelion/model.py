@@ -262,8 +262,31 @@ def word_match(label: str, key: str) -> bool:
     return re.search(f"(^|[^a-z0-9]){esc}($|[^a-z0-9])", label.lower()) is not None
 
 
-def build_feature_space(taste: dict, books: list[dict], themes: list[dict] | None = None) -> dict:
+AUTHOR_FEATURE_MIN_BOOKS = 2
+
+
+def author_feature_key(book: dict, authors: list[dict]) -> str:
+    """Plan J7 (features.ts authorFeatureKey)."""
+    a = find_author(book, authors)
+    return a["id"] if a else (book.get("author_id") or slug(book.get("author", "") or ""))
+
+
+def author_feature_keys(books: list[dict], authors: list[dict]) -> list[str]:
+    n: dict[str, int] = {}
+    seen: set[str] = set()
+    for b in books:
+        if b["id"] in seen:
+            continue
+        seen.add(b["id"])
+        k = author_feature_key(b, authors)
+        if k:
+            n[k] = n.get(k, 0) + 1
+    return sorted(k for k, c in n.items() if c >= AUTHOR_FEATURE_MIN_BOOKS)
+
+
+def build_feature_space(taste: dict, books: list[dict], themes: list[dict] | None = None, authors: list[dict] | None = None) -> dict:
     tags = sorted((taste.get("tag_weights") or {}).keys())
+    author_keys = author_feature_keys(books, authors or [])
     theme_keys = theme_feature_keys(themes or [])
     theme_sources = {t["key"]: [t["key"], *t["merged_from"]] for t in (themes or []) if t["key"] in theme_keys}
     embedding_dims = 0
@@ -282,6 +305,7 @@ def build_feature_space(taste: dict, books: list[dict], themes: list[dict] | Non
             "imprint",
             "series:continuation",
         ]
+        + [f"author:{a}" for a in author_keys]
         + [f"emb:{i}" for i in range(embedding_dims)]
     )
     return {
@@ -405,6 +429,8 @@ def feature_vector(
         put("tier:core", 1)
     if tier == "watchlist":
         put("tier:watchlist", 1)
+    # Plan J7: author's own effect (features.ts featureVector).
+    put(f"author:{author['id'] if author else (book.get('author_id') or slug(book.get('author', '') or ''))}", 1)
 
     boosts = taste.get("award_boosts") or {}
     won = 0.0
@@ -466,7 +492,7 @@ TRIAGE_CUTS = {"pass_below": -0.25, "must_above": 0.35}
 BOOST_ABOVE = 0.2
 DISMISS_BELOW = -0.1
 DNF_DEFAULT_PROGRESS = 0.3
-PRIOR_SD = {"bias": 0.3, "tag": 0.25, "theme": 0.15, "tier": 0.3, "honor": 0.2, "pedigree": 0.15, "imprint": 0.1, "series": 0.3, "emb": 0.15}
+PRIOR_SD = {"bias": 0.3, "tag": 0.25, "theme": 0.15, "tier": 0.3, "honor": 0.2, "pedigree": 0.15, "imprint": 0.1, "series": 0.3, "emb": 0.15, "author": 0.3}
 PRIOR_MEAN = {
     "tier:core": 0.5,
     "tier:watchlist": 0.25,
@@ -578,6 +604,40 @@ def prior_for(space: dict, taste: dict) -> tuple[Vec, Vec]:
         else:
             mean[i] = PRIOR_MEAN.get(name, 0.0)
     return mean, variance
+
+
+# Plan J14: correlated tag prior (posterior.ts priorCovariance; see the comment there).
+TAG_KERNEL_WEIGHT = 0.5
+TAG_KERNEL_PSEUDO = 2
+
+
+def prior_covariance(space: dict, variance: Vec, vectors) -> list[list[float]]:
+    n = len(variance)
+    cov = [[variance[i] if i == j else 0.0 for j in range(n)] for i in range(n)]
+    tag_idx = [i for i, name in enumerate(space["names"]) if group_of(name) == "tag"]
+    if len(tag_idx) < 2 or TAG_KERNEL_WEIGHT <= 0:
+        return cov
+    k = len(tag_idx)
+    cross = [[0.0] * k for _ in range(k)]
+    for x in vectors:
+        for a in range(k):
+            xa = x[tag_idx[a]]
+            if xa == 0:
+                continue
+            for b in range(a, k):
+                xb = x[tag_idx[b]]
+                if xb != 0:
+                    cross[a][b] += xa * xb
+    for a in range(k):
+        for b in range(a + 1, k):
+            if cross[a][b] == 0:
+                continue
+            o = cross[a][b] / math.sqrt((cross[a][a] + TAG_KERNEL_PSEUDO) * (cross[b][b] + TAG_KERNEL_PSEUDO))
+            i, j = tag_idx[a], tag_idx[b]
+            c = TAG_KERNEL_WEIGHT * o * math.sqrt(variance[i] * variance[j])
+            cov[i][j] = c
+            cov[j][i] = c
+    return cov
 
 
 def _day(iso: str | None) -> str | None:
@@ -904,7 +964,7 @@ def replay_model(
     themes: dict | None = None,
 ) -> Model:
     resolved = resolve_themes(themes, taste, books, authors)
-    space = build_feature_space(taste, books, resolved)
+    space = build_feature_space(taste, books, resolved, authors)
     read_series = finished_series(books)
 
     def features_of(b: dict) -> Vec:
@@ -929,7 +989,7 @@ def replay_model(
     all_obs = derive_observations(books, taste, legacy_pairs)
     observations = [o for o in all_obs if o["date"] <= until] if until else all_obs
     mean, variance = prior_for(space, taste)
-    post = Posterior(space, mean[:], [[x if i == j else 0.0 for j in range(len(variance))] for i, x in enumerate(variance)], variance)
+    post = Posterior(space, mean[:], prior_covariance(space, variance, vectors.values()), variance)
     for k, o in enumerate(observations):
         drift(post, o["date"])
         if visit:

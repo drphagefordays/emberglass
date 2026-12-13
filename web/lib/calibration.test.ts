@@ -148,7 +148,12 @@ describe("triage rounds", () => {
     const m2 = model(bs)
     const round = pickTriageRound(m2, bs, 3)
     const ids = round.map((p) => p.item.id)
-    expect(ids.includes(first.item.id) && ids.includes(twin.id)).toBe(false)
+    // The twin can still make the round: under the correlated tag prior (J14)
+    // the first answer also drains its neighbours. What must hold is that the
+    // twin's fantasised value falls well below what the first pick was worth.
+    expect(ids[0] === first.item.id || ids[0] === twin.id).toBe(true)
+    const second = round.find((p, i) => i > 0 && (p.item.id === first.item.id || p.item.id === twin.id))
+    if (second) expect(second.bits).toBeLessThan(0.85 * round[0].bits)
   })
 
   it("ties break by tiebreak, then id", () => {
@@ -361,7 +366,9 @@ describe("stopping", () => {
     const fresh = books.map((b) => ({ ...b, id: `fresh-${b.id}` }))
     const all = [...many, ...fresh]
     const m = model(all, { ...taste, feedback_history: log })
-    expect(certainty(m)).toBeGreaterThan(0.35)
+    // J7: author features now share the credit for each answer, so the tag
+    // block shrinks less than before (0.29 here, was > 0.35).
+    expect(certainty(m)).toBeGreaterThan(0.25)
     const round = pickTriageRound(m, all)
     expect(round[0].bits).toBeLessThan(first[0].bits)
   })

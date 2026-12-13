@@ -19,11 +19,12 @@
  * is the weekly scan's job (weekly-enrichment), not this file's.
  */
 import type { Author, BookRecord, TasteData } from "./types"
-import { type Model, type Prediction, contributions, groupOf, predict } from "./model/posterior"
-import { type Vec, cholesky, dot, fnv1a, gaussian, matVec, mulberry32 } from "./model/math"
+import { type Model, type Prediction, LIKE_THRESHOLD, NOISE, contributions, groupOf, predict } from "./model/posterior"
+import { type Vec, cholesky, dot, fnv1a, gaussian, matVec, mulberry32, normCdf, quad } from "./model/math"
+import { fantasize } from "./model/active"
 import { awardInfo, sortHonors } from "./honors"
 import { findAuthor, profileSimilarity, similarityProfile, type SimilarityProfile } from "./similarity"
-import { compareByHints, type DiscoveryHints } from "./discovery-hints"
+import { compareByHints, type DiscoveryHints, forStretch } from "./discovery-hints"
 import type { ResolvedTheme } from "./model/themes"
 
 /** Below this many rated books an author or theme is "frontier" (little evidence; plan F5). */
@@ -117,6 +118,9 @@ function reasonText(
   if (feature.startsWith("tag:")) {
     const label = tagLabel(feature.slice(4), taste)
     return up ? `${label} you rate highly` : `${label}, which you rate lower`
+  }
+  if (feature.startsWith("author:")) {
+    return up ? "an author whose books you rate highly" : "an author whose books you've rated lower"
   }
   const honors = sortHonors(book.honors)
   switch (feature) {
@@ -338,6 +342,7 @@ function uncertaintyText(model: DiscoveryModel, x: Vec, taste?: TasteData): stri
   if (f === "emb") return `${head}: a synopsis unlike what you've rated`
   if (f.startsWith("honor") || f === "pedigree") return `${head}: unsure how much awards matter to you`
   if (f.startsWith("tier")) return `${head}: unsure how much this author tier matters to you`
+  if (f.startsWith("author:")) return `${head}: few of this author's books rated yet`
   return head
 }
 
@@ -414,6 +419,92 @@ export function exploreSlots<B extends BookRecord>(
   return out
 }
 
+// ---- Explore: information-directed sampling (plan J6) -------------------------------
+
+/** Posterior draws per week for IDS's expected-regret estimate. */
+export const IDS_SAMPLES = 64
+
+/**
+ * k exploration picks by deterministic information-directed sampling
+ * (Russo & Van Roy 2018, "Learning to Optimize via Information-Directed
+ * Sampling", Oper. Res.; with information about the parameters, as in
+ * Kirschner & Krause 2018, "Information Directed Sampling and Bandits with
+ * Heteroscedastic Noise", COLT):
+ *
+ *   x* = argmin_x Δ(x)² / g(x)
+ *   Δ(x) = E[max_x' w̃ᵀx'] − μᵀx        expected regret in stars (S draws w̃)
+ *   g(x) = ½ log(1 + xᵀΣx / σ_r²)      nats learned about w from its rating
+ *
+ * Thompson sampling shows a book with the probability that it is the best;
+ * IDS instead asks what a rating of it would teach per star of expected
+ * regret, so it prefers books whose rating resolves an uncertain direction
+ * (an unexplored but adjacent genre under the J14 prior) over books that are
+ * merely uncertain and probably poor. After each pick, Σ is updated as if
+ * the book had been rated (active.fantasize), so a batch spreads over
+ * different directions instead of repeating one.
+ *
+ * Deterministic: draws from mulberry32(fnv1a("ids:" + week)) over a pool
+ * sorted by id.
+ */
+export function idsSlots<B extends BookRecord>(
+  model: DiscoveryModel,
+  books: B[],
+  week: string,
+  k: number,
+  opts: ExploreOptions = {}
+): ExploreItem<B>[] {
+  const authors = opts.authors ?? []
+  const excluded = new Set(opts.exclude ?? [])
+  const pool = books
+    .filter((b) => !excluded.has(b.id) && isCandidate(b, authors) && (!opts.eligible || opts.eligible(b)))
+    .sort((a, b) => a.id.localeCompare(b.id))
+  if (k <= 0 || pool.length === 0) return []
+  const xs = pool.map((b) => vectorOf(model, b))
+  const { mean } = model.post
+  const L = cholesky(model.post.cov)
+  const rand = mulberry32(fnv1a(`ids:${week}`))
+  let best = 0
+  for (let s = 0; s < IDS_SAMPLES; s++) {
+    const z = Array.from({ length: mean.length }, () => gaussian(rand))
+    const w = mean.map((m, i) => {
+      let acc = m
+      for (let j = 0; j <= i; j++) acc += L[i][j] * z[j]
+      return acc
+    })
+    let top = -Infinity
+    for (const x of xs) top = Math.max(top, dot(w, x))
+    best += top / IDS_SAMPLES
+  }
+  const regret = xs.map((x) => Math.max(0, best - dot(mean, x)))
+  const s2 = NOISE.rating * NOISE.rating
+  let cov = model.post.cov
+  const taken = new Set<number>()
+  const out: ExploreItem<B>[] = []
+  for (let slot = 0; slot < Math.min(k, pool.length); slot++) {
+    let pick = -1
+    let bestRatio = Infinity
+    xs.forEach((x, i) => {
+      if (taken.has(i)) return
+      const g = 0.5 * Math.log(1 + Math.max(0, quad(cov, x)) / s2)
+      if (g <= 0) return
+      const ratio = (regret[i] * regret[i]) / g
+      if (ratio < bestRatio - 1e-12) {
+        bestRatio = ratio
+        pick = i
+      }
+    })
+    if (pick < 0) break
+    taken.add(pick)
+    out.push({
+      ...ranked(model, pool[pick], opts.taste, opts.themes),
+      sampledUtility: dot(mean, xs[pick]),
+      uncertainty: uncertaintyText(model, xs[pick], opts.taste),
+    })
+    cov = fantasize(cov, xs[pick], NOISE.rating)
+  }
+  return out
+}
+
 // ---- A list: MMR + explore slots ------------------------------------------------------
 
 export interface ListItem<B extends BookRecord = BookRecord> extends RankedBook<B> {
@@ -443,6 +534,8 @@ export interface ListOptions {
   eligible?: (book: BookRecord) => boolean
   /** Frontier slots also count base subgenres (tags) with little evidence (see FrontierOptions.genres). */
   frontierGenres?: boolean
+  /** How explore slots choose: "thompson" (default) or "ids" (information-directed sampling, J6). */
+  explore?: "thompson" | "ids"
   /**
    * Weekly-enrichment tie-breakers, passed to rankForYou. MMR keeps the
    * earlier-ranked book on an exact score tie, so hints order model ties in
@@ -576,7 +669,7 @@ export function buildList<B extends BookRecord>(
   const exploit = mmrExtend(cands, profiles, rel, lambda, k - exploreK - frontierK, [], new Set())
   const explore =
     exploreK > 0
-      ? exploreSlots(model, books, opts.week, exploreK, {
+      ? (opts.explore === "ids" ? idsSlots : exploreSlots)(model, books, opts.week, exploreK, {
           authors: opts.authors,
           taste: opts.taste,
           themes: opts.themes,
@@ -826,6 +919,28 @@ export function frontierSlots<B extends BookRecord>(
 
 // ---- The stretch lane: nudges toward new genres and authors (plan J1) ----------------
 
+/**
+ * Plan J15 (David: "everything below might be themes or genres that are
+ * similar but not yet rated"). A book is low for one of two reasons: the
+ * model is confident you'd dislike it, or it simply doesn't know. Only the
+ * second belongs in a stretch lane. Rule: confident dislike when even the
+ * optimistic estimate, the 84th percentile of expected stars
+ * r̄ + u + DISLIKE_Z·√Var(u) (model uncertainty only, no rating noise), is
+ * below the like line. With the J14 correlated prior, a genre adjacent to
+ * ones you rated keeps a wide Var(u) and stays in; a genre you rated down
+ * three times does not.
+ */
+export const DISLIKE_Z = 1
+
+export function isConfidentDislike(p: Pick<Prediction, "rating" | "utilityVar">): boolean {
+  return p.rating + DISLIKE_Z * Math.sqrt(Math.max(0, p.utilityVar)) < LIKE_THRESHOLD
+}
+
+/** The same test from a stored BookPrediction (sd includes rating noise: Var(u) = sd² − NOISE.rating²). */
+export function isConfidentDislikeStored(p: { rating: number; sd: number }): boolean {
+  return isConfidentDislike({ rating: p.rating, utilityVar: p.sd * p.sd - NOISE.rating * NOISE.rating })
+}
+
 export interface StretchOptions extends Omit<ListOptions, "eligible" | "frontierGenres"> {
   /**
    * The lane's match_score cut-off (lib/themes horizonCutoff): a book is in
@@ -861,8 +976,25 @@ export function stretchList<B extends BookRecord>(
 ): ListItem<B>[] {
   const k = Math.max(0, Math.floor(opts.k ?? 10))
   const cap = Math.max(1, Math.floor(opts.maxPerAuthor ?? 1))
-  const inLane = (b: BookRecord) =>
-    b.user_signal !== "liked" && Math.round(100 * predict(model.post, vectorOf(model, b)).pLike) < opts.cutoff
+  const retired = retiredGenres(model, books)
+  const leadGenre = (b: BookRecord) => {
+    const x = vectorOf(model, b)
+    let best: string | null = null
+    let v = 0
+    for (const n of model.post.space.names)
+      if (n.startsWith("tag:") && (x[model.post.space.index[n]] ?? 0) > v) {
+        v = x[model.post.space.index[n]]
+        best = n.slice(4)
+      }
+    return best
+  }
+  const inLane = (b: BookRecord) => {
+    if (b.user_signal === "liked") return false
+    const lead = leadGenre(b)
+    if (lead && retired.has(lead)) return false
+    const p = predict(model.post, vectorOf(model, b))
+    return Math.round(100 * p.pLike) < opts.cutoff && !isConfidentDislike(p)
+  }
   const k2 = 2 * k
   const list = buildList(model, books, {
     ...opts,
@@ -871,10 +1003,15 @@ export function stretchList<B extends BookRecord>(
     frontierK: opts.frontierK ?? (k >= 3 ? 2 * FRONTIER_SLOTS : 0),
     eligible: inLane,
     frontierGenres: true,
+    explore: opts.explore ?? "ids",
+    hints: opts.hints ? forStretch(opts.hints) : undefined,
   })
+  // J8: order the lane by the calibrated rerank toward a one-step-out genre mix.
+  const target = stretchTarget(model, books)
+  const ordered = target ? calibratedOrder(model, list, target) : list
   const perAuthor = new Map<string, number>()
   const out: ListItem<B>[] = []
-  for (const item of list) {
+  for (const item of ordered) {
     if (out.length >= k) break
     const a = authorKey(item.book, opts.authors)
     const n = perAuthor.get(a) ?? 0
@@ -954,4 +1091,213 @@ export function listCalibration(
     kl += pg * Math.log(pg / qt)
   }
   return { kl, history: p, list: q }
+}
+
+// ---- Calibrated stretch (plan J8) -----------------------------------------------------
+
+/** Share of the target mix moved one step out from your history (same budget as EXPLORE_SHARE). */
+export const STRETCH_BETA = 0.2
+/**
+ * Stars per nat of KL(p* ‖ q̃) in the calibrated rerank: a list whose genre
+ * mix is one nat further from the target must be half a star better in
+ * expected rating, the smallest step a reader expresses.
+ */
+export const STRETCH_KL_STARS = 0.5
+
+/**
+ * Target genre mix one step out (plan J8):
+ *   p*(g) = (1 − β) p_hist(g) + β · Σ_h p_hist(h) A_hg / Σ_{h,g'} p_hist(h) A_hg'
+ * A_hg = co-occurrence cosine between genres h ≠ g over the catalogue (the
+ * same O as the J14 prior kernel, without pseudo-counts' diagonal). So the
+ * stretch share goes to genres that sit next to what you read, in
+ * proportion to how much you read their neighbours: adjacent, not random
+ * (serendipity is found near the profile: Kotkov, Wang & Veijalainen 2016).
+ * Null when there is no history.
+ */
+export function stretchTarget(model: DiscoveryModel, books: BookRecord[], beta = STRETCH_BETA): Record<string, number> | null {
+  const p = tagMix(model, historyBooks(books))
+  const keys = Object.keys(p)
+  if (keys.length === 0) return null
+  const names = model.post.space.names
+  const tagIdx = names.map((n, i) => (n.startsWith("tag:") ? i : -1)).filter((i) => i >= 0)
+  const tags = tagIdx.map((i) => names[i].slice(4))
+  const cross = tagIdx.map(() => new Array<number>(tagIdx.length).fill(0))
+  for (const x of model.vectors.values()) {
+    tagIdx.forEach((ia, a) => {
+      const xa = x[ia] ?? 0
+      if (xa === 0) return
+      tagIdx.forEach((ib, b) => {
+        const xb = x[ib] ?? 0
+        if (xb !== 0) cross[a][b] += xa * xb
+      })
+    })
+  }
+  const spill: Record<string, number> = {}
+  let total = 0
+  tags.forEach((h, a) => {
+    const ph = p[h] ?? 0
+    if (ph <= 0) return
+    tags.forEach((g, b) => {
+      if (a === b || cross[a][b] === 0) return
+      const o = cross[a][b] / Math.sqrt(cross[a][a] * cross[b][b])
+      spill[g] = (spill[g] ?? 0) + ph * o
+      total += ph * o
+    })
+  })
+  const out: Record<string, number> = {}
+  for (const g of new Set([...keys, ...Object.keys(spill)])) {
+    const v = (1 - beta) * (p[g] ?? 0) + (total > 0 ? (beta * (spill[g] ?? 0)) / total : beta * (p[g] ?? 0))
+    if (v > 0) out[g] = v
+  }
+  return out
+}
+
+function klTo(target: Record<string, number>, q: Record<string, number>): number {
+  let kl = 0
+  for (const [g, pg] of Object.entries(target)) {
+    if (pg <= 0) continue
+    const qt = (1 - CALIBRATION_ALPHA) * (q[g] ?? 0) + CALIBRATION_ALPHA * pg
+    kl += pg * Math.log(pg / qt)
+  }
+  return kl
+}
+
+/**
+ * Greedy calibrated rerank (Steck 2018, RecSys, eq. 4 with relevance in
+ * stars): repeatedly add the item maximising
+ *   Σ_{i∈S} E[stars_i] − STRETCH_KL_STARS · KL(p* ‖ q̃(S)).
+ * Keeps the first item (the lane's best) in place; returns items reordered.
+ */
+export function calibratedOrder<B extends BookRecord, T extends RankedBook<B>>(
+  model: DiscoveryModel,
+  items: T[],
+  target: Record<string, number>
+): T[] {
+  if (items.length <= 2) return items
+  const rel = items.map((r) => model.post.ratingMean + r.prediction.utility)
+  const mixes = items.map((r) => tagMix(model, [r.book]))
+  const chosen: number[] = [0]
+  const sum: Record<string, number> = { ...mixes[0] }
+  let relSum = rel[0]
+  while (chosen.length < items.length) {
+    let best = -1
+    let bestScore = -Infinity
+    for (let i = 0; i < items.length; i++) {
+      if (chosen.includes(i)) continue
+      const n = chosen.length + 1
+      const q: Record<string, number> = {}
+      for (const g of new Set([...Object.keys(sum), ...Object.keys(mixes[i])])) q[g] = ((sum[g] ?? 0) + (mixes[i][g] ?? 0)) / n
+      const score = relSum + rel[i] - STRETCH_KL_STARS * klTo(target, q)
+      if (score > bestScore + 1e-12) {
+        bestScore = score
+        best = i
+      }
+    }
+    chosen.push(best)
+    relSum += rel[best]
+    for (const [g, v] of Object.entries(mixes[best])) sum[g] = (sum[g] ?? 0) + v
+  }
+  return chosen.map((i) => items[i])
+}
+
+// ---- Stop rule (plan J13) and list metrics (plan J12) ------------------------------------
+
+/** Below this posterior P(genre weight > 0), after FRONTIER_MAX_RATED rated books, a genre is retired from stretch nudges. */
+export const RETIRE_P = 0.2
+
+/**
+ * Genres to stop nudging (J13): at least FRONTIER_MAX_RATED rated books carry
+ * the tag, and the posterior says P(w_g > 0) = Φ(μ_g/σ_g) < RETIRE_P. Three
+ * ratings is when the frontier element ends (frontierElements); this is the
+ * matching exit for a genre you tried and didn't take to. It is a posterior
+ * statement, so a later 5★ book in the genre can bring it back.
+ */
+export function retiredGenres(model: DiscoveryModel, books: BookRecord[]): Set<string> {
+  const out = new Set<string>()
+  const rated = books.filter((b) => (b.rating ?? 0) > 0)
+  const { names, index } = model.post.space
+  for (const name of names) {
+    if (!name.startsWith("tag:")) continue
+    const i = index[name]
+    const n = rated.filter((b) => (vectorOf(model, b)[i] ?? 0) >= FRONTIER_PRESENT).length
+    if (n < FRONTIER_MAX_RATED) continue
+    const sd = Math.sqrt(Math.max(1e-12, model.post.cov[i][i]))
+    if (normCdf(model.post.mean[i] / sd) < RETIRE_P) out.add(name.slice(4))
+  }
+  return out
+}
+
+export interface ListMetrics {
+  /** Distinct base genres carried (feature ≥ FRONTIER_PRESENT) across the list. */
+  coverage: number
+  /** 1 − mean pairwise similarity (Vargas & Castells 2011's intra-list diversity), 0 for < 2 items. */
+  diversity: number
+  /** KL(target ‖ list mix) when a target is given (Steck 2018), else null. */
+  kl: number | null
+}
+
+/** Beyond-accuracy metrics of a list (plan J12), for replay reports and tests. */
+export function listMetrics(
+  model: DiscoveryModel,
+  list: (BookRecord | { book: BookRecord })[],
+  authors: Author[],
+  target?: Record<string, number> | null
+): ListMetrics {
+  const bs = list.map((x) => ("book" in x ? x.book : x))
+  const { names, index } = model.post.space
+  const genres = new Set<string>()
+  for (const b of bs) {
+    const x = vectorOf(model, b)
+    for (const n of names) if (n.startsWith("tag:") && (x[index[n]] ?? 0) >= FRONTIER_PRESENT) genres.add(n)
+  }
+  const profiles = bs.map((b) => similarityProfile(b, authors))
+  let sum = 0
+  let pairs = 0
+  for (let i = 0; i < profiles.length; i++)
+    for (let j = i + 1; j < profiles.length; j++) {
+      sum += profileSimilarity(profiles[i], profiles[j])
+      pairs++
+    }
+  return {
+    coverage: genres.size,
+    diversity: pairs ? 1 - sum / pairs : 0,
+    kl: target ? klTo(target, tagMix(model, bs)) : null,
+  }
+}
+
+// ---- J11: live scouting --------------------------------------------------------
+
+/** Upper quantile for ordering scouted books (z = 1, as author suggestions' Bayes-UCB, expansion.UCB_Z). */
+export const SCOUT_UCB_Z = 1
+
+/**
+ * Screens books from a live theme search before they join the catalogue
+ * (plan J11). The search engine returns whatever matches the query text, so:
+ *   1. a book whose tags are only the query's fallback tags carries no
+ *      evidence beyond the search hit: its subjects mapped to none of the
+ *      reader's genres, so the model would score it from the query alone.
+ *      It is dropped;
+ *   2. a confident dislike (84th percentile of stars below the like line,
+ *      J15) is dropped: showing it teaches nothing the model doesn't know;
+ *   3. the rest are ordered by Bayes-UCB, μ + z·σ of utility (Kaufmann,
+ *      Cappé & Garivier 2012): scouting is exploration, so plausible upside
+ *      counts, and the reader sees the most promising `limit`.
+ * Dedupe against the catalogue stays in live-catalog.mergeFetchedBooks.
+ */
+export function screenScouted(
+  model: DiscoveryModel,
+  found: BookRecord[],
+  opts: { fallbackTags?: string[]; limit?: number } = {}
+): BookRecord[] {
+  const fb = new Set(opts.fallbackTags ?? [])
+  const scored: { book: BookRecord; ucb: number }[] = []
+  for (const b of found) {
+    const tags = b.tags ?? []
+    if (fb.size > 0 && tags.every((t) => fb.has(t))) continue
+    const p = predict(model.post, model.featuresOf(b))
+    if (isConfidentDislike(p)) continue
+    scored.push({ book: b, ucb: p.utility + SCOUT_UCB_Z * Math.sqrt(Math.max(0, p.utilityVar)) })
+  }
+  scored.sort((a, b) => b.ucb - a.ucb || (a.book.id < b.book.id ? -1 : a.book.id > b.book.id ? 1 : 0))
+  return scored.slice(0, opts.limit ?? scored.length).map((s) => s.book)
 }
