@@ -292,7 +292,7 @@ export function FloatingTopbar({
                 title={`${progression.rank.title} · ${progression.points.toLocaleString()} Ember Renown${progression.nextRank ? ` (${progression.pointsToNextRank.toLocaleString()} ER to ${progression.nextRank.title})` : ""}`}
                 aria-label={`Rank ${progression.rank.index + 1}: ${progression.rank.title}, ${progression.points} Ember Renown`}
                 className={`relative inline-flex cursor-pointer items-center gap-1.5 overflow-hidden rounded-full border px-2.5 py-1.5 font-mono text-[10px] transition-all hover:brightness-125 ${
-                  progression.rank.index >= 6 ? "eg-sovereign-aura" : ""
+                  progression.rank.index >= 9 ? "eg-sovereign-aura" : ""
                 }`}
                 style={{
                   borderColor: `${progression.rank.accentHex}60`,

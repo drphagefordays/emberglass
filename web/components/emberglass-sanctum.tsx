@@ -837,7 +837,7 @@ export function EmberglassSanctum({
       const seq = ++celebrationSeqRef.current
       setStandingDrawerOpen(false)
       setBurstKey((k) => k + 1)
-      if (rank.index >= 4) {
+      if (rank.index >= 7) {
         setWyrmStirKey((k) => k + 1)
       }
       setActiveCelebration({

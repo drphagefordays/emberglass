@@ -73,10 +73,11 @@ function makeEnvelope(overrides: Partial<MemoryFileEnvelope> = {}): MemoryFileEn
     custom_brews: [{ id: "brew-1", label: "Candlelit Intrigue", items: [{ kind: "mood", id: "political-intrigue" }] }],
     seen_honors: ["book-1:world-fantasy:2025:finalist"],
     progression: {
+      scale_version: 2,
       points: 410,
       rank_index: 2,
-      rank_id: "marginalia-scribe",
-      rank_title: "Ink & Marginalia Scribe",
+      rank_id: "lantern-keeper",
+      rank_title: "Lantern Keeper",
       highest_rank_celebrated: 2,
       highest_points_celebrated: 400,
       celebrated_milestones: ["crest-patch-2"],
@@ -115,7 +116,7 @@ describe("cloud-sync E2E encryption & conflict resolution (Emberglass)", () => {
     expect(decrypted.marginalia?.["book-1"]).toBe("Unforgettable prose.")
     expect(decrypted.custom_brews?.[0]?.label).toBe("Candlelit Intrigue")
     expect(decrypted.progression?.points).toBe(410)
-    expect(decrypted.progression?.rank_id).toBe("marginalia-scribe")
+    expect(decrypted.progression?.rank_id).toBe("lantern-keeper")
     expect(decrypted.state.booksData.books[0].embedding).toBeUndefined()
 
     await expect(decryptEnvelope(otherKey, encrypted, "emberglass")).rejects.toThrow(/decrypt/i)
@@ -127,10 +128,11 @@ describe("cloud-sync E2E encryption & conflict resolution (Emberglass)", () => {
       marginalia: { "book-2": "Saved from tablet" },
       custom_brews: [{ id: "brew-2", label: "Misty Moors", items: [{ kind: "mood", id: "gothic-fantasy" }] }],
       progression: {
+        scale_version: 2,
         points: 780,
         rank_index: 3,
-        rank_id: "crucible-apprentice",
-        rank_title: "Crucible Apprentice",
+        rank_id: "marginalia-scribe",
+        rank_title: "Ink & Marginalia Scribe",
         highest_rank_celebrated: 3,
         highest_points_celebrated: 700,
         celebrated_milestones: ["crest-patch-2", "crest-patch-4"],
@@ -139,10 +141,11 @@ describe("cloud-sync E2E encryption & conflict resolution (Emberglass)", () => {
     })
     const localEnv = makeEnvelope({
       progression: {
+        scale_version: 2,
         points: 510,
         rank_index: 2,
-        rank_id: "marginalia-scribe",
-        rank_title: "Ink & Marginalia Scribe",
+        rank_id: "lantern-keeper",
+        rank_title: "Lantern Keeper",
         highest_rank_celebrated: 2,
         highest_points_celebrated: 500,
         celebrated_milestones: ["crest-patch-1", "crest-patch-2"],

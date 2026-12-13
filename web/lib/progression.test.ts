@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest"
 import {
   ARCHIVIST_RANKS,
+  PROGRESSION_SCALE_VERSION,
+  buildArchivistLadder,
   computeEmberglassProgression,
   createBaselineProgressionRecord,
   detectProgressionEvents,
+  getArchivistRankByIndex,
   mergeProgressionRecords,
   normalizeProgressionRecord,
+  resolveArchivistRank,
   syncProgressionRecord,
 } from "./progression"
 import type { Author, BookRecord, TasteData } from "./types"
@@ -67,24 +71,37 @@ function makeBook(overrides: Partial<BookRecord> = {}): BookRecord {
   }
 }
 
-describe("Emberglass Ember Renown progression engine", () => {
-  it("starts an empty sanctum at 0 ER / Rank 1 (Candlelight Novice)", () => {
-    const summary = computeEmberglassProgression({
+describe("Emberglass expansive Ember Renown engine (v2)", () => {
+  it("starts an empty sanctum at 0 ER / Rank 1 and prevents starter rosters from overshooting early ranks", () => {
+    const empty = computeEmberglassProgression({
       authors: makeAuthors(0, 2),
       books: [],
       taste: makeTaste(),
       marginalia: {},
       customBrews: [],
     })
-    expect(summary.points).toBe(0)
-    expect(summary.rank.id).toBe("candlelight-novice")
-    expect(summary.nextRank?.id).toBe("lantern-keeper")
-    expect(summary.pointsToNextRank).toBe(150)
+    expect(empty.points).toBe(0)
+    expect(empty.rank.id).toBe("candlelight-novice")
+    expect(empty.nextRank.id).toBe("tallow-apprentice")
+    expect(empty.pointsToNextRank).toBe(175)
+
+    // 22 starter authors with 0 books read: 22*4 + 25 (20+ bonus) + 40 (Circle of Twenty) = 153 ER -> Rank 1!
+    const starter = computeEmberglassProgression({
+      authors: makeAuthors(22),
+      books: [],
+      taste: makeTaste(),
+    })
+    expect(starter.points).toBe(153)
+    expect(starter.rank.id).toBe("candlelight-novice")
+    expect(starter.pointsToNextRank).toBe(22)
   })
 
-  it("computes Renown across authors, 20+ bonus, ratings, marginalia depth, Crucible brews, houses, and all 6 Ex Libris crests", () => {
+  it("computes balanced Renown across authors, ratings, 3-tier marginalia, Crucible brews, houses, follows, and wax crests", () => {
     const deepMarginalia =
-      "A moody candlelit triumph of locked-room alchemy and bittersweet character loyalties that lingers in the mind long after the final page."
+      "A moody candlelit triumph of locked-room alchemy and bittersweet character loyalties that lingers in the mind long after the final page has been turned in the hearthlight."
+    expect(deepMarginalia.length).toBeGreaterThanOrEqual(140)
+    expect(deepMarginalia.length).toBeLessThan(350)
+
     const books: BookRecord[] = [
       makeBook({
         id: "b1",
@@ -99,10 +116,7 @@ describe("Emberglass Ember Renown progression engine", () => {
         reading_status: "read",
         tags: ["cozy-whodunit"],
       }),
-      makeBook({
-        id: "b3",
-        reading_status: "reading",
-      }),
+      makeBook({ id: "b3", reading_status: "reading" }),
     ]
     const summary = computeEmberglassProgression({
       authors: makeAuthors(20),
@@ -117,64 +131,109 @@ describe("Emberglass Ember Renown progression engine", () => {
       },
       marginalia: {
         b1: deepMarginalia,
-        b2: "Wonderful cozy pacing and clever clues.",
+        b2: "Wonderful cozy pacing and clever clues throughout.",
       },
       customBrews: [
         { id: "brew-1", label: "Rain & Dragons", items: [{ kind: "mood", id: "dragons-mythic-beasts" }] },
       ],
     })
 
-    // Breakdown:
-    // Authors: 20*15 + 75 = 375
-    // Ratings: 2*30 = 60
-    // Marginalia: 2*35 + 1*15 = 85
-    // Reading: 2*40 + 1*10 + 0 saved-non-read = 90
-    // Duels: 2*15 = 30
-    // Brews: 1*25 = 25
-    // Houses: 3*25 = 75
-    // Ex Libris Crests: all 6 unlocked * 50 = 300
-    // Total = 1040 ER -> Rank 4 (Crucible Apprentice, >= 650, < 1100)
-    expect(summary.points).toBe(1040)
-    expect(summary.rank.id).toBe("crucible-apprentice")
-    expect(summary.crests.every((c) => c.unlocked)).toBe(true)
+    // Breakdown verification:
+    // Reading: 2*35 + 1*8 = 78
+    // Marginalia: 2*30 + 1*20 = 80
+    // Ratings: 2*20 = 40
+    // Authors: 20*4 + 25 = 105
+    // Houses: 3*15 = 45
+    // Duels: 2*8 = 16
+    // Brews: 1*20 = 20
+    // Follows: 3*2 = 6
+    // Crests: patch-1(25)+patch-2(25)+patch-3(25)+patch-4(25)+patch-5(30)+patch-6(35)+circle-20(40) = 205
+    // Total = 595 ER -> Rank 3 (Lantern Keeper, >= 400, < 750)
+    expect(summary.points).toBe(595)
+    expect(summary.rank.id).toBe("lantern-keeper")
+    expect(summary.nextRank.id).toBe("marginalia-scribe")
   })
 
-  it("fires rank-up and wyrm-stir signals once and merges monotonically across devices", () => {
+  it("expands infinitely beyond Rank 12 into Sovereign Ascension tiers (II, III, IV...) and endless milestones", () => {
+    expect(getArchivistRankByIndex(11).id).toBe("sovereign-of-emberglass")
+    expect(getArchivistRankByIndex(12).title).toBe("Sovereign of the Emberglass II")
+    expect(getArchivistRankByIndex(12).minPoints).toBe(13800)
+    expect(getArchivistRankByIndex(13).title).toBe("Sovereign of the Emberglass III")
+    expect(getArchivistRankByIndex(13).minPoints).toBe(17000)
+
+    expect(resolveArchivistRank(17200).title).toBe("Sovereign of the Emberglass III")
+    const ladder = buildArchivistLadder(12)
+    expect(ladder[ladder.length - 1].title).toBe("Sovereign of the Emberglass IV")
+
+    const veteranBooks = Array.from({ length: 52 }, (_, i) =>
+      makeBook({
+        id: `vb-${i}`,
+        rating: 5,
+        reading_status: "read",
+        tags: ["arcane-mystery"],
+      })
+    )
+    const veteran = computeEmberglassProgression({
+      authors: makeAuthors(30),
+      books: veteranBooks,
+      taste: makeTaste(),
+    })
+    expect(veteran.crests.some((c) => c.id === "crest-endless-read-50" && c.unlocked)).toBe(true)
+    expect(veteran.crests.some((c) => c.id === "crest-endless-read-75" && !c.unlocked)).toBe(true)
+  })
+
+  it("fires rank-up signals once, migrates legacy v1 vaults safely, and merges v2 monotonically", () => {
     const start = computeEmberglassProgression({
-      authors: makeAuthors(9), // 135 ER
+      authors: makeAuthors(22), // 153 ER (Rank 0, 22 ER to Rank 1)
       books: [],
       taste: makeTaste(),
     })
     const base = createBaselineProgressionRecord(start)
+    expect(base.scale_version).toBe(PROGRESSION_SCALE_VERSION)
     expect(detectProgressionEvents(start.points, start, base)).toBeNull()
 
-    // Rate a book -> +30 + 25 house + 50 Cinder Drake crest = +105 -> 240 ER (Rank 2 Lantern Keeper)
+    // Rate 1 book -> +20 rating + 15 house + 25 Cinder Drake = +60 -> 213 ER (Rank 1 Tallow Apprentice!)
     const next = computeEmberglassProgression({
-      authors: makeAuthors(9),
+      authors: makeAuthors(22),
       books: [makeBook({ rating: 5, tags: ["arcane-mystery"] })],
       taste: makeTaste(),
     })
     const ev = detectProgressionEvents(start.points, next, base)
-    expect(ev?.rankUp?.id).toBe("lantern-keeper")
+    expect(ev?.rankUp?.id).toBe("tallow-apprentice")
     expect(ev?.newCrests.map((c) => c.patchId)).toContain("patch-2")
     expect(ev?.stirWyrm).toBe(false)
 
     const synced = syncProgressionRecord(base, next)
     expect(detectProgressionEvents(next.points, next, synced)).toBeNull()
 
-    const remote = normalizeProgressionRecord({
-      points: 1820,
-      rank_index: 5,
-      rank_id: "lore-master-of-embers",
-      rank_title: "Lore-Master of Embers",
-      highest_rank_celebrated: 5,
-      highest_points_celebrated: 1800,
+    const legacyV1 = normalizeProgressionRecord({
+      points: 2400,
+      rank_index: 6,
+      rank_id: "arch-curator",
+      rank_title: "Arch-Curator of the Sanctum",
+      highest_rank_celebrated: 6,
+      highest_points_celebrated: 2400,
+      celebrated_milestones: ["crest-patch-2"],
+      updated_at: "2026-12-13T10:00:00.000Z",
+    })!
+    expect(mergeProgressionRecords(synced, legacyV1)!.scale_version).toBe(PROGRESSION_SCALE_VERSION)
+    expect(mergeProgressionRecords(synced, legacyV1)!.points).toBe(213)
+
+    const remoteV2 = normalizeProgressionRecord({
+      scale_version: PROGRESSION_SCALE_VERSION,
+      points: 13900,
+      rank_index: 12,
+      rank_id: "sovereign-of-emberglass-2",
+      rank_title: "Sovereign of the Emberglass II",
+      highest_rank_celebrated: 12,
+      highest_points_celebrated: 13500,
       celebrated_milestones: ["crest-patch-6"],
       updated_at: "2026-12-13T16:00:00.000Z",
     })!
-    const merged = mergeProgressionRecords(synced, remote)!
-    expect(merged.points).toBe(1820)
-    expect(merged.rank_index).toBe(5)
+    const merged = mergeProgressionRecords(synced, remoteV2)!
+    expect(merged.points).toBe(13900)
+    expect(merged.rank_index).toBe(12)
+    expect(merged.rank_title).toBe("Sovereign of the Emberglass II")
     expect(merged.celebrated_milestones).toEqual(
       expect.arrayContaining(["crest-patch-2", "crest-patch-6"])
     )

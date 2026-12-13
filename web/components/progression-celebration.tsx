@@ -13,7 +13,6 @@ import {
   XIcon,
 } from "lucide-react"
 import {
-  ARCHIVIST_RANKS,
   type ArchivistRank,
   type EmberglassAnimationKind,
   type ProgressionCelebrationEvent,
@@ -379,16 +378,10 @@ export function SanctumStandingDrawer({
                 </div>
                 <div className="font-display mt-0.5 text-xl font-semibold text-[#f8ecd6]">{summary.rank.title}</div>
                 <p className="mt-0.5 text-xs text-[#cfc3b0]">{summary.rank.motto}</p>
-                {summary.nextRank ? (
-                  <p className="mt-2 font-mono text-[10.5px] text-[#9b907f]">
-                    <span className="font-semibold text-[#f0c784]">{summary.pointsToNextRank.toLocaleString()} ER</span>{" "}
-                    to <span className="text-[#f8ecd6]">{summary.nextRank.title}</span> ({summary.progressPct}%)
-                  </p>
-                ) : (
-                  <p className="mt-2 font-mono text-[10.5px] text-[#f6d08a]">
-                    Highest Illuminated Order rank attained
-                  </p>
-                )}
+                <p className="mt-2 font-mono text-[10.5px] text-[#9b907f]">
+                  <span className="font-semibold text-[#f0c784]">{summary.pointsToNextRank.toLocaleString()} ER</span>{" "}
+                  to <span className="text-[#f8ecd6]">{summary.nextRank.title}</span> ({summary.progressPct}%)
+                </p>
               </div>
             </div>
           </div>
@@ -439,12 +432,12 @@ export function SanctumStandingDrawer({
             </div>
           </section>
 
-          {/* 6 Ex Libris Wax Crests (+50 ER each) */}
+          {/* Progressive & Endless Wax Crests & Sanctum Accolades */}
           <section className="space-y-2">
             <h3 className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#9b907f] uppercase">
               <SparklesIcon className="size-3.5 text-[#cfa15a]" />
               <span>
-                Ex Libris Wax Crests ({summary.crests.filter((c) => c.unlocked).length}/{summary.crests.length})
+                Wax Crests &amp; Accolades ({summary.crests.filter((c) => c.unlocked).length}/{summary.crests.length})
               </span>
             </h3>
             <div className="grid grid-cols-1 gap-2">
@@ -467,8 +460,13 @@ export function SanctumStandingDrawer({
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-[#f8ecd6]">
-                      <span>{c.label}</span>
-                      {c.unlocked && <CheckCircle2Icon className="size-3.5 text-[#6ec482]" />}
+                      <span className="truncate">{c.label}</span>
+                      {c.unlocked && <CheckCircle2Icon className="size-3.5 shrink-0 text-[#6ec482]" />}
+                      {c.tier === "endless" && (
+                        <span className="shrink-0 rounded bg-[#cfa15a]/20 px-1 py-0.5 font-mono text-[8.5px] text-[#f6d08a] uppercase">
+                          Endless
+                        </span>
+                      )}
                     </div>
                     <p className="text-[11px] text-[#9b907f]">{c.criteria}</p>
                   </div>
@@ -480,14 +478,17 @@ export function SanctumStandingDrawer({
             </div>
           </section>
 
-          {/* 8-Tier Illuminated Order of Archivists Ladder */}
+          {/* 12 Named Archivist Ranks + Boundless Sovereign Ascension Ladder */}
           <section className="space-y-2">
-            <h3 className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#9b907f] uppercase">
-              <TrophyIcon className="size-3.5 text-[#cfa15a]" />
-              <span>Illuminated Order of Archivists</span>
-            </h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#9b907f] uppercase">
+                <TrophyIcon className="size-3.5 text-[#cfa15a]" />
+                <span>Illuminated Order of Archivists</span>
+              </h3>
+              <span className="font-mono text-[9.5px] text-[#f0c784]/85">Expands infinitely</span>
+            </div>
             <div className="space-y-1.5">
-              {ARCHIVIST_RANKS.map((r) => {
+              {summary.ladder.map((r) => {
                 const earned = summary.points >= r.minPoints
                 const current = summary.rank.index === r.index
                 return (
@@ -504,14 +505,19 @@ export function SanctumStandingDrawer({
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 text-xs font-semibold text-[#f5ebd8]">
                         <span
-                          className="inline-block size-2 rounded-full"
+                          className="inline-block size-2 shrink-0 rounded-full"
                           style={{ backgroundColor: earned ? r.accentHex : "#5c5347" }}
                         />
-                        <span>
+                        <span className="truncate">
                           {r.index + 1}. {r.title}
                         </span>
+                        {r.ascensionLevel > 0 && (
+                          <span className="shrink-0 rounded bg-[#cfa15a]/25 px-1.5 py-0.5 font-mono text-[8.5px] text-[#f6d08a] uppercase">
+                            Ascension
+                          </span>
+                        )}
                         {current && (
-                          <span className="rounded bg-[#cfa15a]/25 px-1.5 py-0.5 font-mono text-[9px] text-[#f6d08a] uppercase">
+                          <span className="shrink-0 rounded bg-[#d8863c]/25 px-1.5 py-0.5 font-mono text-[9px] text-[#f6d08a] uppercase">
                             Current
                           </span>
                         )}
@@ -537,6 +543,10 @@ export function SanctumStandingDrawer({
                 )
               })}
             </div>
+            <p className="font-mono text-[10px] text-[#8c8172]">
+              Beyond Rank 12, Sovereign of the Emberglass II, III, IV… continue expanding indefinitely with fresh
+              Sanctum Illuminations and endless 25-tome &amp; 15-note streaks.
+            </p>
           </section>
         </div>
       </aside>

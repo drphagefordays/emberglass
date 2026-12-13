@@ -1013,7 +1013,7 @@ export function ArchiveLedger({
                 >
                   <CrownIcon className="size-3.5" />
                   <span>
-                    Archivist Standing · Rank {progression.rank.index + 1} of 8 ·{" "}
+                    Archivist Standing · Rank {progression.rank.index + 1} ·{" "}
                     {progression.points.toLocaleString()} ER
                   </span>
                 </div>
@@ -1022,13 +1022,9 @@ export function ArchiveLedger({
                 </h2>
                 <p className="text-xs text-[#cfc3b0]">
                   {progression.rank.motto}{" "}
-                  {progression.nextRank ? (
-                    <span className="font-mono text-[#f0c784]">
-                      ({progression.pointsToNextRank.toLocaleString()} ER to {progression.nextRank.title})
-                    </span>
-                  ) : (
-                    <span className="font-mono text-[#f6d08a]">(Highest Illuminated Order rank attained)</span>
-                  )}
+                  <span className="font-mono text-[#f0c784]">
+                    ({progression.pointsToNextRank.toLocaleString()} ER to {progression.nextRank.title})
+                  </span>
                 </p>
                 <div className="mt-2 h-1.5 max-w-md overflow-hidden rounded-full bg-white/10">
                   <div
@@ -1056,11 +1052,13 @@ export function ArchiveLedger({
           <div>
             <h2 className="font-display text-2xl font-semibold text-[#f3e8d6]">Ex Libris Wax Crests</h2>
             <p className="mt-1 text-xs text-[#9b907f]">
-              Forged dark-wax crests earned naturally as you curate your archive (+50 ER each).
+              Forged dark-wax crests earned naturally as you curate your archive (+25–35 ER each, plus veteran &amp;
+              endless milestones in the Standing Ledger).
             </p>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {EX_LIBRIS_CRESTS.map((crest) => {
                 const status = crestUnlocks.find((u) => u.id === crest.id)
+                const crestBonus = progression?.crests.find((c) => c.id === `crest-${crest.id}`)?.bonusPoints ?? 25
                 const unlocked = Boolean(status?.unlocked)
                 return (
                   <div
@@ -1082,7 +1080,7 @@ export function ArchiveLedger({
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 font-mono text-[9px] tracking-[0.16em] text-[#cfa15a] uppercase">
                         <span>{unlocked ? "Earned Seal" : "Unclaimed"}</span>
-                        <span className="text-[#f0c784]">· +50 ER</span>
+                        <span className="text-[#f0c784]">· +{crestBonus} ER</span>
                       </div>
                       <h3 className="font-display text-xl font-semibold text-[#f3e8d6]">{crest.label}</h3>
                       <p className="mt-0.5 text-xs text-[#9b907f]">{status?.criteria}</p>
