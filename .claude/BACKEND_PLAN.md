@@ -169,6 +169,7 @@ fixed, and there are many closely related but distinct themes. Design:
 | H11 | Clustering thresholds for candidate themes (link 0.60 / distinct 0.75; hashed fallback 0.35 / 0.50) are unvalidated: tune after David's first accept/reject decisions. | weekly-enrichment | todo |
 
 ## Log
+- 2026-12-13: enrichment moved off David's machine to GitHub Actions (`.github/workflows/enrich.yml`, Wednesdays 03:40 UTC: enrich.py --only-new, fetch_covers, fetch_awards, build_feeds, schema check, commit to main; secret ANTHROPIC_API_KEY), so other users of the app never need a local step (mirror of perihelion). Items above that say "run on David's machine" now run there.
 - 2026-12-13: B7 (backlist books from the last year as calibration material) done (pending merge); live fetch pending on David's machine.
 - 2026-12-13: scanner-feeds: H4 (series watch mirrors series.ts detection + status, release-tracking tests) and I9 (stamps from `--today`) done (pending merge).
 - 2026-12-12: UI batch: G1 (stars ± sd everywhere a score shows, app + feeds, shared format fixture) and I10 (theme radar from `themeDistribution`, candidate-theme panel with Undo) done (pending merge).
