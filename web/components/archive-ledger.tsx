@@ -87,7 +87,7 @@ export function ArchiveLedger({
   onImportArchive,
   onExportArchive,
 }: ArchiveLedgerProps) {
-  const [tab, setTab] = React.useState<LedgerTab>("queue")
+  const [tab, setTab] = React.useState<LedgerTab>("authors")
   const [queueFilter, setQueueFilter] = React.useState<QueueFilter>("active")
   const [authorQuery, setAuthorQuery] = React.useState("")
   const [authorTier, setAuthorTier] = React.useState<AuthorTier>("core")
@@ -164,39 +164,39 @@ export function ArchiveLedger({
   }, [books, taste.feedback_history, marginalia, follows.authors])
 
   const crestUnlocks: { id: string; unlocked: boolean; criteria: string }[] = [
-    { id: "patch-1", unlocked: stats.sealed >= 1, criteria: "Stamp your first Crimson Wax Seal" },
-    { id: "patch-2", unlocked: stats.rated >= 1, criteria: "Record a star rating on any volume" },
-    { id: "patch-3", unlocked: stats.duels >= 1, criteria: "Seal a preference in Correspondence" },
-    { id: "patch-4", unlocked: stats.notes >= 1, criteria: "Inscribe marginalia on a dossier" },
+    { id: "patch-1", unlocked: stats.sealed >= 1, criteria: "Save your first book to your reading list" },
+    { id: "patch-2", unlocked: stats.rated >= 1, criteria: "Rate any book 1–5 stars" },
+    { id: "patch-3", unlocked: stats.duels >= 1, criteria: "Complete a pick in the Taste Quiz" },
+    { id: "patch-4", unlocked: stats.notes >= 1, criteria: "Write personal reading notes on a book" },
     { id: "patch-5", unlocked: stats.followedAuthors >= 3, criteria: "Follow at least 3 authors" },
-    { id: "patch-6", unlocked: stats.read >= 2, criteria: "Mark 2 volumes as Read" },
+    { id: "patch-6", unlocked: stats.read >= 2, criteria: "Mark 2 books as Read" },
   ]
 
   return (
-    <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-8 px-6 pt-10 pb-24 sm:px-10 lg:px-14">
+    <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-8 px-5 pt-2 pb-24 sm:px-9 lg:px-12">
       {/* Header */}
-      <header className="flex flex-col gap-4 border-b border-[#b69872]/20 pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <header className="flex flex-col gap-4 border-b border-[#b69872]/20 pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="font-mono text-[10px] tracking-[0.26em] text-[#cfa15a] uppercase">
-            Chapter IV · Personal Records
+          <p className="font-mono text-[10px] tracking-[0.22em] text-[#cfa15a] uppercase">
+            Authors, Reading List &amp; Local Backup
           </p>
           <h1 className="font-display mt-1 text-4xl font-semibold text-[#f3e9d6]">
-            The Archive Ledger
+            Authors &amp; Library Settings
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-[#a69b89]">
-            Track your reading queue, literary honors, followed author roster, Ex Libris crests, and local archive
-            backups.
+            Add any author worldwide, check for new releases, manage your reading list, and link a local auto-saving
+            memory file on your device.
           </p>
         </div>
 
-        {/* Riveted Brass Chapter Tabs */}
+        {/* Plain-English Sub-Tabs */}
         <div className="flex flex-wrap gap-1.5">
           {(
             [
-              { id: "queue", label: "Reading Queue", icon: StampIcon },
-              { id: "honors", label: "Literary Honors", icon: AwardIcon },
               { id: "authors", label: `Authors (${authors.length})`, icon: UsersIcon },
-              { id: "exlibris", label: "Ex Libris & Backup", icon: ShieldIcon },
+              { id: "queue", label: "Reading List", icon: StampIcon },
+              { id: "exlibris", label: "Local Backup & Badges", icon: ShieldIcon },
+              { id: "honors", label: "Awards", icon: AwardIcon },
             ] as const
           ).map((t) => {
             const Icon = t.icon
@@ -229,10 +229,10 @@ export function ArchiveLedger({
             {(
               [
                 { id: "active", label: "All Active" },
-                { id: "sealed", label: "Wax-Sealed" },
+                { id: "sealed", label: "Saved to Read" },
                 { id: "reading", label: "Reading" },
                 { id: "want", label: "Want" },
-                { id: "read", label: "Read" },
+                { id: "read", label: "Finished" },
                 { id: "dnf", label: "DNF" },
               ] as const
             ).map((f) => (

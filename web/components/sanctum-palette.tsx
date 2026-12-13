@@ -3,12 +3,12 @@
 import * as React from "react"
 import {
   BookOpenIcon,
-  CompassIcon,
   EyeIcon,
-  MailIcon,
-  ScrollTextIcon,
+  FlaskConicalIcon,
+  ScaleIcon,
   SearchIcon,
   SparklesIcon,
+  UsersIcon,
   XIcon,
 } from "lucide-react"
 import type { ScoredBook } from "@/lib/types"
@@ -75,7 +75,7 @@ export function SanctumPalette({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Quick Index"
+      aria-label="Quick Search"
       className="fixed inset-0 z-80 flex items-start justify-center bg-black/78 px-4 pt-[12dvh] backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) onOpenChange(false)
@@ -89,13 +89,13 @@ export function SanctumPalette({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to a title, author, series, or archive room..."
+            placeholder="Search by title, author, series, or genre..."
             className="w-full bg-transparent text-sm text-[#f3e8d6] outline-none placeholder:text-[#786f62]"
           />
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            aria-label="Close quick index"
+            aria-label="Close search"
             className="cursor-pointer rounded p-1 text-[#8f8575] hover:text-[#f3e8d6]"
           >
             <XIcon className="size-4" />
@@ -103,18 +103,17 @@ export function SanctumPalette({
         </div>
 
         <div className="max-h-[62dvh] overflow-y-auto p-2">
-          {/* Quick Room & Tool Jumps */}
           <div className="px-2 py-1 font-mono text-[9.5px] tracking-[0.18em] text-[#8d8374] uppercase">
-            Sanctum Actions
+            Quick Jump
           </div>
           <div className="mb-2 grid grid-cols-2 gap-1 sm:grid-cols-3">
             {[
-              { label: "I · Shelves", icon: BookOpenIcon, run: () => onSelectChapter("alcoves") },
-              { label: "II · Astrolabe", icon: CompassIcon, run: () => onSelectChapter("astrolabe") },
-              { label: "III · Letters", icon: MailIcon, run: () => onSelectChapter("correspondence") },
-              { label: "IV · Ledger", icon: ScrollTextIcon, run: () => onSelectChapter("ledger") },
-              { label: "Scrying Glass", icon: EyeIcon, run: onToggleLoupe },
-              { label: "20-Author Setup", icon: SparklesIcon, run: onOpenInitiation },
+              { label: "Library (3D Stage)", icon: BookOpenIcon, run: () => onSelectChapter("library") },
+              { label: "Crucible (Discover)", icon: FlaskConicalIcon, run: () => onSelectChapter("crucible") },
+              { label: "Taste Quiz", icon: ScaleIcon, run: () => onSelectChapter("quiz") },
+              { label: "Authors & Backup", icon: UsersIcon, run: () => onSelectChapter("authors") },
+              { label: "Hover Preview Glass", icon: EyeIcon, run: onToggleLoupe },
+              { label: "Pick 20 Authors", icon: SparklesIcon, run: onOpenInitiation },
             ].map((act) => {
               const Icon = act.icon
               return (
@@ -134,11 +133,11 @@ export function SanctumPalette({
           <div className="my-1 border-t border-[#b69872]/15" />
 
           <div className="px-2 py-1 font-mono text-[9.5px] tracking-[0.18em] text-[#8d8374] uppercase">
-            Volumes ({matches.length})
+            Books ({matches.length})
           </div>
 
           {matches.length === 0 ? (
-            <p className="px-3 py-6 text-center text-xs text-[#8d8374]">No matching volumes found.</p>
+            <p className="px-3 py-6 text-center text-xs text-[#8d8374]">No matching books found.</p>
           ) : (
             <div className="space-y-0.5">
               {matches.map((book) => (

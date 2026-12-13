@@ -2,9 +2,31 @@ import type { ScoredBook, TasteData } from "./types"
 import { subgenreEmblemPath } from "./assets"
 import { getSubgenreStyle } from "./subgenres"
 
-export type AtmosphereMode = "rain" | "embers" | "moonlight" | "still"
-export type SanctumChapter = "alcoves" | "astrolabe" | "correspondence" | "ledger"
+export type AtmosphereMode = "auto" | "rain" | "embers" | "moonlight" | "still"
+export type WeatherPreset = "dragonfire" | "rain" | "hearth" | "moonlight" | "crucible"
+export type SanctumChapter = "library" | "crucible" | "quiz" | "authors"
 export type ShelfGrouping = "chronicle" | "genre" | "author" | "wall"
+
+/**
+ * Derive the live atmospheric weather preset from the currently spotlighted book
+ * when weather is in Dynamic ("auto") mode.
+ */
+export function deriveWeatherForBook(book: ScoredBook | null): WeatherPreset {
+  if (!book) return "hearth"
+  const tags = new Set([...(book.tags ?? []), ...(book.matched_tags ?? [])])
+  const tone = computeTonalProfile(book)
+
+  if (tags.has("dark-romantasy") || tags.has("whimsical-folklore") || tone.intrigue >= 4) {
+    return "moonlight"
+  }
+  if (tags.has("dragons-mythic-beasts") || tags.has("elemental-spellcraft") || (tone.magic >= 4 && tone.gloom >= 3)) {
+    return "dragonfire"
+  }
+  if (tags.has("cozy-tavern-hearth") || tone.gloom <= 2) {
+    return "hearth"
+  }
+  return "rain"
+}
 
 export interface TonalProfile {
   /** 1 = warm & light, 5 = grim & shadowed */

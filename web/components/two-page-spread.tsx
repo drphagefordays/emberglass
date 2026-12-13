@@ -10,6 +10,7 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   FeatherIcon,
+  FlaskConicalIcon,
   Link2Icon,
   StampIcon,
   StarIcon,
@@ -46,6 +47,7 @@ export interface TwoPageSpreadProps {
   onSaveMarginalia: (bookId: string, text: string) => void
   onToggleFollowAuthor: (authorId: string) => void
   onToggleFollowSeries: (seriesName: string) => void
+  onMixInCrucible?: (book: ScoredBook) => void
 }
 
 function FourPointCompass({
@@ -75,7 +77,7 @@ function FourPointCompass({
     <div className="rounded border border-[#b69872]/20 bg-[#0d0b0c]/90 p-3.5">
       <div className="mb-2 flex items-center justify-between">
         <span className="font-mono text-[9.5px] tracking-[0.18em] text-[#cfa15a] uppercase">
-          Tonal &amp; Chemistry Compass
+          Mood &amp; Tone Breakdown
         </span>
         <span className="font-mono text-[9px] text-[#8d8374]">Scale 1–5</span>
       </div>
@@ -118,7 +120,7 @@ function FourPointCompass({
 
           {/* Axis Labels */}
           <text x={cx} y="14" textAnchor="middle" fill="#b5ab99" fontSize="8.5" fontFamily="monospace">
-            GLOOM
+            DARK
           </text>
           <text x={cx} y="149" textAnchor="middle" fill="#cfa15a" fontSize="8.5" fontFamily="monospace">
             MYSTERY
@@ -127,16 +129,16 @@ function FourPointCompass({
             MAGIC
           </text>
           <text x="6" y={cy + 3} textAnchor="start" fill="#c596b3" fontSize="8.5" fontFamily="monospace">
-            VOWS
+            ROMANCE
           </text>
         </svg>
 
         <div className="grid w-full flex-1 grid-cols-2 gap-2 font-mono text-[10.5px]">
           {[
-            { label: "Gloom", val: gloom, color: "#ece3d2" },
-            { label: "High Magic", val: magic, color: "#d8863c" },
+            { label: "Darkness", val: gloom, color: "#ece3d2" },
+            { label: "Magic", val: magic, color: "#d8863c" },
             { label: "Mystery", val: mystery, color: "#cfa15a" },
-            { label: "Intrigue & Vows", val: intrigue, color: "#c596b3" },
+            { label: "Romance & Intrigue", val: intrigue, color: "#c596b3" },
           ].map((axis) => (
             <div key={axis.label} className="rounded border border-[#b69872]/15 bg-[#120f10] px-2.5 py-2">
               <div className="text-[9px] tracking-wider text-[#8e8476] uppercase">{axis.label}</div>
@@ -179,6 +181,7 @@ export function TwoPageSpread({
   onSaveMarginalia,
   onToggleFollowAuthor,
   onToggleFollowSeries,
+  onMixInCrucible,
 }: TwoPageSpreadProps) {
   const [stampAnimKey, setStampAnimKey] = React.useState(0)
   const [stampingBookId, setStampingBookId] = React.useState<string | null>(null)
@@ -285,7 +288,7 @@ export function TwoPageSpread({
         <div className="eg-codex-page eg-codex-page--left flex flex-col gap-5">
           {/* Top quiet foliation */}
           <div className="flex items-center justify-between font-mono text-[9.5px] tracking-[0.18em] text-[#8d8374] uppercase">
-            <span>Frontispiece · {tone.verdict}</span>
+            <span>Book Details · {tone.verdict}</span>
             <span>{book.imprint || "Independent Edition"}</span>
           </div>
 
@@ -490,7 +493,7 @@ export function TwoPageSpread({
               id="spread-book-title"
               className="font-display text-3xl leading-[1.1] font-semibold text-[#f5ebd8] sm:text-4xl"
             >
-              <DecodedText text={book.title} triggerKey={book.id} />
+              <DecodedText text={book.title} triggerKey={book.id} durationMs={680} />
             </h2>
             <div className="mt-2 flex flex-wrap items-center gap-3">
               <span className="text-sm font-medium text-[#c5b9a6]">{book.author}</span>
@@ -512,13 +515,13 @@ export function TwoPageSpread({
           {/* Poe Drop-Cap Synopsis */}
           {book.synopsis && (
             <p className="eg-dropcap text-[14.5px] leading-[1.72] text-[#d6cbb7]">
-              <DecodedText text={book.synopsis} triggerKey={book.id} durationMs={380} />
+              <DecodedText text={book.synopsis} triggerKey={book.id} durationMs={860} />
             </p>
           )}
 
-          {/* Tactile Action Strip: Crimson Wax Signet · Bronze Coin · Star Rating */}
+          {/* Tactile Action Strip: Save to Read · Mix in Crucible · Status · Star Rating */}
           <div className="flex flex-wrap items-center justify-between gap-4 rounded border border-[#b69872]/22 bg-[#0e0c0d]/95 p-4">
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={handleWaxSealClick}
@@ -529,8 +532,22 @@ export function TwoPageSpread({
                 }`}
               >
                 <StampIcon className="size-3.5" />
-                <span>{sealed ? "Wax-Sealed" : "Stamp Wax Seal"}</span>
+                <span>{sealed ? "Saved" : "Save to Read"}</span>
               </button>
+
+              {onMixInCrucible && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose()
+                    onMixInCrucible(book)
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b9a4bc]/40 bg-[#1a131c] px-3 py-2 font-mono text-[10.5px] font-semibold tracking-[0.1em] text-[#ebdced] uppercase transition-colors hover:border-[#d8863c]"
+                >
+                  <FlaskConicalIcon className="size-3.5 text-[#d8863c]" />
+                  <span>Mix in Crucible</span>
+                </button>
+              )}
 
               <GuildCoin
                 status={book.reading_status}
@@ -574,7 +591,7 @@ export function TwoPageSpread({
           <div className="rounded border border-[#b69872]/20 bg-[#0e0c0d]/85 p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-mono text-[9.5px] tracking-[0.18em] text-[#cfa15a] uppercase">
-                221B Bayesian Deduction
+                Why This Book Matches You
               </span>
               <div className="flex items-center gap-2 font-mono text-xs">
                 <span className="font-semibold text-[#f0c784]">
@@ -623,14 +640,14 @@ export function TwoPageSpread({
               className="flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.18em] text-[#9c7a4c] uppercase"
             >
               <FeatherIcon className="size-3" />
-              Marginalia &amp; Reader Notes
+              Personal Reading Notes
             </label>
             <textarea
               id="spread-marginalia"
               rows={3}
               value={noteText}
               onChange={(e) => onSaveMarginalia(book.id, e.target.value)}
-              placeholder="Inscribe a note, quote, theory, or why this volume caught your eye..."
+              placeholder="Write a personal note, quote, theory, or why you want to read this book..."
               className="w-full resize-none rounded border border-[#b69872]/22 bg-[#0b0a0b] px-3 py-2.5 text-[13px] leading-relaxed text-[#e6dac4] outline-none placeholder:text-[#6f675b] focus:border-[#cfa15a]/60"
             />
           </div>
@@ -639,7 +656,7 @@ export function TwoPageSpread({
           {relatedLeads.length > 0 && (
             <div className="space-y-2.5 pt-1">
               <div className="font-mono text-[9.5px] tracking-[0.18em] text-[#b9a4bc] uppercase">
-                Connected Volumes
+                Similar Books in Your Library
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {relatedLeads.map((lead) => (

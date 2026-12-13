@@ -8,6 +8,7 @@ import {
   LayersIcon,
   LayoutGridIcon,
   LibraryIcon,
+  SparklesIcon,
   StampIcon,
   UserIcon,
   UsersIcon,
@@ -36,6 +37,7 @@ export interface HouseAlcovesGalleryProps {
   onToggleSeal: (bookId: string) => void
   onChangeStatus: (bookId: string, next: ReadingStatus | undefined) => void
   onOpenInitiation: () => void
+  onSwitchToStage?: () => void
 }
 
 type ShelfMode = "covers" | "spines"
@@ -69,6 +71,7 @@ export function HouseAlcovesGallery({
   onToggleSeal,
   onChangeStatus,
   onOpenInitiation,
+  onSwitchToStage,
 }: HouseAlcovesGalleryProps) {
   const [shelfMode, setShelfMode] = React.useState<ShelfMode>("covers")
   const [grouping, setGrouping] = React.useState<ShelfGrouping>("chronicle")
@@ -131,29 +134,39 @@ export function HouseAlcovesGallery({
     <div
       ref={stageRef}
       onPointerMove={handlePointerMove}
-      className="eg-gallery-stage relative mx-auto w-full max-w-[1380px] px-6 pt-10 pb-24 sm:px-10 lg:px-14"
+      className="eg-gallery-stage relative mx-auto w-full max-w-[1440px] px-5 pt-2 pb-24 sm:px-9 lg:px-12"
     >
       {/* Chiaroscuro Hearthlight Cursor Spotlight */}
       <div aria-hidden="true" className="eg-gallery-hearthlight" />
 
-      {/* Quiet Editorial Header Strip (Zero Fixed Navbar) */}
-      <header className="relative z-10 mb-12 border-b border-[#b69872]/20 pb-7">
+      {/* Header Strip */}
+      <header className="relative z-10 mb-10 border-b border-[#b69872]/20 pb-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono text-[10px] tracking-[0.26em] text-[#d8863c] uppercase">
-              Reading Archive · Hold Shift for Scrying Glass
+            <p className="font-mono text-[10px] tracking-[0.22em] text-[#d8863c] uppercase">
+              Full Bookshelf View · Hold Shift for Hover Preview Glass
             </p>
-            <h1 className="font-display mt-1.5 text-4xl font-semibold tracking-[0.04em] text-[#f3e9d6] sm:text-5xl">
-              EMBERGLASS
+            <h1 className="font-display mt-1 text-3xl font-semibold text-[#f3e9d6] sm:text-4xl">
+              All Books &amp; Spines
             </h1>
-            <p className="mt-1.5 max-w-2xl text-sm text-[#a69b89]">
-              {visibleBooks.length} {visibleBooks.length === 1 ? "volume" : "volumes"} on the shelves. Open any cover
-              for its two-page dossier, deduction notes, and reading log.
+            <p className="mt-1 max-w-2xl text-sm text-[#a69b89]">
+              {visibleBooks.length} {visibleBooks.length === 1 ? "book" : "books"} matching your filters. Click any
+              cover to open full details, ratings, and notes.
             </p>
           </div>
 
           {/* Fluid Organization & Presentation Controls */}
           <div className="flex flex-wrap items-center gap-2">
+            {onSwitchToStage && (
+              <button
+                type="button"
+                onClick={onSwitchToStage}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#d8863c]/70 bg-[#271811] px-3 py-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#f8ead2] uppercase transition-colors hover:border-[#f0c784]"
+              >
+                <SparklesIcon className="size-3.5 text-[#f0c784]" />
+                <span>Back to 3D Stage</span>
+              </button>
+            )}
             <div className="inline-flex rounded border border-[#b69872]/25 bg-[#100e0f] p-0.5">
               <button
                 type="button"

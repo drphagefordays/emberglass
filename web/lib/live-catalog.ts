@@ -511,3 +511,206 @@ export async function fetchBooksForRoster(
   await Promise.all(Array.from({ length: Math.min(concurrency, total) }, () => worker()))
   return results
 }
+
+/**
+ * Free, zero-API-key live book discovery by free-text theme/mood query (used by
+ * the Alchemist's Scrying Crucible to summon fresh external reads beyond the
+ * reader's current library).
+ */
+export async function searchBooksLiveByQuery(
+  query: string,
+  opts: {
+    knownTagKeys: string[]
+    fallbackTags?: string[]
+    excludeIds?: Set<string>
+    excludeNormTitles?: Set<string>
+    limit?: number
+    todayIso?: string
+    signal?: AbortSignal
+  }
+): Promise<BookRecord[]> {
+  const cleanQuery = query.trim()
+  if (cleanQuery.length < 2) return []
+  const todayIso = opts.todayIso ?? localIsoDate()
+  const limit = opts.limit ?? 8
+  const currentYear = Number(todayIso.slice(0, 4))
+
+  const fetchApple = async (): Promise<RawCandidate[]> => {
+    try {
+      const url = `https://itunes.apple.com/search?media=ebook&entity=ebook&limit=18&term=${encodeURIComponent(cleanQuery)}`
+      const res = await fetch(url, { signal: opts.signal })
+      if (!res.ok) return []
+      const json = (await res.json()) as {
+        results?: {
+          trackName?: string
+          artistName?: string
+          releaseDate?: string
+          genres?: string[]
+          artworkUrl100?: string
+          description?: string
+          trackViewUrl?: string
+        }[]
+      }
+      const out: RawCandidate[] = []
+      for (const r of json.results ?? []) {
+        const title = r.trackName?.trim()
+        const artist = r.artistName?.trim()
+        if (!title || !artist) continue
+        if (JUNK_TITLE_RE.test(title)) continue
+        const cleanTitle = stripSeriesSuffix(title)
+        const isoDate = r.releaseDate && r.releaseDate.length >= 10 ? r.releaseDate.slice(0, 10) : ""
+        const year = isoDate ? Number(isoDate.slice(0, 4)) : null
+        const coverUrl = r.artworkUrl100
+          ? r.artworkUrl100.replace(/100x100bb/i, "600x600bb")
+          : undefined
+        out.push({
+          title: cleanTitle,
+          cleanTitle,
+          normTitle: normalize(cleanTitle),
+          author: artist,
+          releaseDate: isoDate,
+          releaseYear: Number.isFinite(year) ? year : null,
+          coverUrl,
+          synopsis: cleanSynopsis(r.description),
+          url: r.trackViewUrl,
+          subjects: (r.genres ?? []).filter((g) => g && g.toLowerCase() !== "books"),
+          source: "apple",
+        })
+      }
+      return out
+    } catch {
+      return []
+    }
+  }
+
+  const fetchOl = async (): Promise<RawCandidate[]> => {
+    try {
+      const fields =
+        "key,title,author_name,first_publish_year,cover_i,isbn,subject,number_of_pages_median,publisher"
+      const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(cleanQuery)}&limit=14&fields=${fields}`
+      const res = await fetch(url, { signal: opts.signal })
+      if (!res.ok) return []
+      const json = (await res.json()) as {
+        docs?: {
+          key?: string
+          title?: string
+          author_name?: string[]
+          first_publish_year?: number
+          cover_i?: number
+          isbn?: string[]
+          subject?: string[]
+          number_of_pages_median?: number
+          publisher?: string[]
+        }[]
+      }
+      const out: RawCandidate[] = []
+      for (const d of json.docs ?? []) {
+        const title = d.title?.trim()
+        const author = d.author_name?.[0]?.trim()
+        if (!title || !author) continue
+        if (JUNK_TITLE_RE.test(title)) continue
+        const cleanTitle = stripSeriesSuffix(title)
+        const year = typeof d.first_publish_year === "number" ? d.first_publish_year : null
+        const isbn13 = (d.isbn ?? []).map((x) => toIsbn13(x)).find((x): x is string => Boolean(x))
+        const coverUrl = d.cover_i
+          ? `https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`
+          : undefined
+        out.push({
+          title: cleanTitle,
+          cleanTitle,
+          normTitle: normalize(cleanTitle),
+          author,
+          releaseDate: year ? `${year}` : "",
+          releaseYear: year,
+          coverUrl,
+          pages: typeof d.number_of_pages_median === "number" ? d.number_of_pages_median : undefined,
+          isbn13,
+          imprint: d.publisher?.[0]?.trim(),
+          olWork: d.key?.replace(/^\/works\//, ""),
+          url: d.key ? `https://openlibrary.org${d.key}` : undefined,
+          subjects: (d.subject ?? []).slice(0, 10),
+          source: "openlibrary",
+        })
+      }
+      return out
+    } catch {
+      return []
+    }
+  }
+
+  const [appleHits, olHits] = await Promise.all([fetchApple(), fetchOl()])
+  const merged = new Map<string, RawCandidate>()
+  for (const hit of [...appleHits, ...olHits]) {
+    if (!hit.normTitle || hit.normTitle.length < 2) continue
+    if (opts.excludeNormTitles?.has(hit.normTitle)) continue
+    const key = `${normalize(hit.author)}::${hit.normTitle}`
+    const cur = merged.get(key)
+    if (!cur) {
+      merged.set(key, { ...hit, subjects: [...hit.subjects] })
+    } else {
+      merged.set(key, {
+        ...cur,
+        releaseDate:
+          hit.releaseDate.length > cur.releaseDate.length ? hit.releaseDate : cur.releaseDate,
+        releaseYear: cur.releaseYear ?? hit.releaseYear,
+        coverUrl: cur.source === "apple" && cur.coverUrl ? cur.coverUrl : hit.coverUrl ?? cur.coverUrl,
+        synopsis: cur.synopsis ?? hit.synopsis,
+        pages: cur.pages ?? hit.pages,
+        isbn13: cur.isbn13 ?? hit.isbn13,
+        imprint: cur.imprint ?? hit.imprint,
+        olWork: cur.olWork ?? hit.olWork,
+        url: cur.url ?? hit.url,
+        subjects: [...new Set([...cur.subjects, ...hit.subjects])],
+      })
+    }
+  }
+
+  const ranked = [...merged.values()]
+    .map((c) => {
+      let score = 0
+      if (c.coverUrl) score += 26
+      if (c.synopsis) score += 18
+      if (c.releaseYear && c.releaseYear >= currentYear - 4) score += 16
+      else if (c.releaseYear && c.releaseYear >= 2015) score += 8
+      if (c.source === "apple") score += 6
+      return { c, score }
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+
+  const out: BookRecord[] = []
+  for (const { c } of ranked) {
+    const authorId = slugify(c.author)
+    const id = `${authorId}-${slugify(c.cleanTitle)}`
+    if (opts.excludeIds?.has(id)) continue
+    const mappedTags = mapSubjectsToTags(c.subjects, opts.knownTagKeys)
+    const tags = mappedTags.length > 0 ? mappedTags : (opts.fallbackTags ?? []).slice(0, 2)
+    const isUpcoming = Boolean(c.releaseDate && c.releaseDate.length >= 10 && c.releaseDate >= todayIso)
+    out.push({
+      id,
+      author: c.author,
+      author_id: authorId,
+      title: c.cleanTitle,
+      release_date: c.releaseDate,
+      status: isUpcoming
+        ? "Upcoming Release"
+        : c.releaseYear && c.releaseYear >= currentYear - 1
+          ? "Recent Release"
+          : "Discovered Online",
+      tags,
+      imprint: c.imprint,
+      pages: c.pages,
+      isbn13: c.isbn13,
+      ol_work: c.olWork,
+      synopsis:
+        c.synopsis ??
+        `Discovered via live search for "${cleanQuery}" by ${c.author}${c.releaseYear ? ` (${c.releaseYear})` : ""}.`,
+      url: c.url,
+      cover_url: c.coverUrl,
+      tier: "watchlist",
+      source_name: c.source === "apple" ? "Apple Books · Live" : "Open Library · Live",
+      last_reported: todayIso,
+    })
+  }
+  return out
+}

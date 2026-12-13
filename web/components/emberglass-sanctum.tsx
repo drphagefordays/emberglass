@@ -5,6 +5,7 @@ import type {
   Author,
   AuthorTier,
   AuthorsData,
+  BookRecord,
   BooksData,
   PairSide,
   ReadingStatus,
@@ -55,11 +56,19 @@ import {
   toggleAuthor,
   toggleSeries,
 } from "@/lib/follows"
-import type { AtmosphereMode, SanctumChapter } from "@/lib/tonal-profile"
-import { IronBookmarkRail } from "./iron-bookmark-rail"
+import {
+  type AtmosphereMode,
+  type SanctumChapter,
+  type WeatherPreset,
+  deriveWeatherForBook,
+} from "@/lib/tonal-profile"
+import { getPrimarySubgenre } from "@/lib/subgenres"
+import { SanctumCanvas } from "./sanctum-canvas"
+import { FloatingTopbar } from "./floating-topbar"
+import { CinematicStage } from "./cinematic-stage"
 import { HouseAlcovesGallery } from "./house-alcoves-gallery"
 import { TwoPageSpread } from "./two-page-spread"
-import { RunicAstrolabe } from "./runic-astrolabe"
+import { ScryingCrucible } from "./scrying-crucible"
 import { CorrespondenceTable } from "./correspondence-table"
 import { ArchiveLedger } from "./archive-ledger"
 import { ScryingLoupe } from "./scrying-loupe"
@@ -75,7 +84,7 @@ const ATMO_KEY = "emberglass_atmosphere_v1"
 const CATALOG_FP_KEY = "emberglass_catalog_fp_v1"
 const PROFILE_ID = "default"
 
-const ATMO_ORDER: AtmosphereMode[] = ["rain", "embers", "moonlight", "still"]
+const ATMO_ORDER: AtmosphereMode[] = ["auto", "rain", "embers", "moonlight", "still"]
 
 export interface EmberglassSanctumProps {
   initialAuthors: AuthorsData
@@ -97,10 +106,19 @@ export function EmberglassSanctum({
   const [booksData, setBooksData] = React.useState<BooksData>(initialBooks)
   const [follows, setFollows] = React.useState<FollowState>(EMPTY_FOLLOWS)
   const [marginalia, setMarginalia] = React.useState<Record<string, string>>({})
-  const [atmosphere, setAtmosphere] = React.useState<AtmosphereMode>("rain")
+  const [atmosphere, setAtmosphere] = React.useState<AtmosphereMode>("auto")
   const [todayIso, setTodayIso] = React.useState<string | null>(null)
 
-  const [activeChapter, setActiveChapter] = React.useState<SanctumChapter>("alcoves")
+  const [activeChapter, setActiveChapter] = React.useState<SanctumChapter>("library")
+  const [libraryView, setLibraryView] = React.useState<"stage" | "grid">("stage")
+  const [spotlightBook, setSpotlightBook] = React.useState<ScoredBook | null>(null)
+  const [crucibleSeedBookId, setCrucibleSeedBookId] = React.useState<string | null>(null)
+  const [crucibleSessionKey, setCrucibleSessionKey] = React.useState(0)
+  const [crucibleColors, setCrucibleColors] = React.useState<{ primary: string; secondary: string }>({
+    primary: "#d8863c",
+    secondary: "#8c1d28",
+  })
+  const [burstKey, setBurstKey] = React.useState(0)
   const [spreadBookId, setSpreadBookId] = React.useState<string | null>(null)
   const [hoveredBookId, setHoveredBookId] = React.useState<string | null>(null)
   const [loupePinned, setLoupePinned] = React.useState(false)
@@ -343,9 +361,10 @@ export function EmberglassSanctum({
       persistState(res.state)
       if (turningOn) {
         setWyrmStirKey((k) => k + 1)
-        showNotice(`Wax-sealed "${target.title}"`)
+        setBurstKey((k) => k + 1)
+        showNotice(`Saved "${target.title}" to your reading list`)
       } else {
-        showNotice(`Removed wax seal from "${target.title}"`)
+        showNotice(`Removed "${target.title}" from Saved`)
       }
     },
     [booksData.books, currentSignalState, effectiveToday, persistState, showNotice]
@@ -409,7 +428,8 @@ export function EmberglassSanctum({
       if (!res.entry) return
       persistState(res.state)
       const winnerTitle = pair.winner === "a" ? pair.a.title : pair.b.title
-      showNotice(`Sealed preference: ${winnerTitle}`)
+      setBurstKey((k) => k + 1)
+      showNotice(`Taste updated — favored "${winnerTitle}"`)
     },
     [currentSignalState, effectiveToday, persistState, showNotice]
   )
@@ -728,8 +748,47 @@ export function EmberglassSanctum({
       // Ignore storage errors
     }
     setPendingUpdate(null)
-    showNotice("Kept your shelves untouched")
+    showNotice("Kept your library untouched")
   }, [upstreamCatalogFp, showNotice])
+
+  const handleTriggerBurst = React.useCallback(() => {
+    setBurstKey((k) => k + 1)
+  }, [])
+
+  const handleMixInCrucible = React.useCallback((book: ScoredBook) => {
+    setCrucibleSeedBookId(book.id)
+    setCrucibleSessionKey((k) => k + 1)
+    setActiveChapter("crucible")
+    setBurstKey((k) => k + 1)
+  }, [])
+
+  const handleConsumeCrucibleSeed = React.useCallback(() => {
+    setCrucibleSeedBookId(null)
+  }, [])
+
+  const handleBrewThemeChange = React.useCallback((primary: string, secondary: string) => {
+    setCrucibleColors((prev) =>
+      prev.primary === primary && prev.secondary === secondary ? prev : { primary, secondary }
+    )
+  }, [])
+
+  const handleAddDiscoveredBook = React.useCallback(
+    (rec: BookRecord) => {
+      const latest = latestStateRef.current
+      const { books: merged, addedCount } = mergeFetchedBooks(latest.booksData.books, [rec])
+      if (addedCount > 0) {
+        persistState({
+          ...latest,
+          booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
+        })
+        setBurstKey((k) => k + 1)
+        showNotice(`Added "${rec.title}" to your library`)
+      } else {
+        showNotice(`"${rec.title}" is already in your library`)
+      }
+    },
+    [persistState, showNotice]
+  )
 
   const loupeActive = loupePinned || shiftHeld
   const sealedCount = React.useMemo(
@@ -741,44 +800,75 @@ export function EmberglassSanctum({
     [scoredBooks]
   )
 
+  // Compute live dynamic weather & dual hearth colors from the active book or Crucible brew
+  const effectiveWeather = React.useMemo<WeatherPreset>(() => {
+    if (atmosphere === "rain") return "rain"
+    if (atmosphere === "embers") return "dragonfire"
+    if (atmosphere === "moonlight") return "moonlight"
+    if (activeChapter === "crucible") return "crucible"
+    if (activeChapter === "quiz") return "hearth"
+    return deriveWeatherForBook(spotlightBook ?? scoredBooks[0] ?? null)
+  }, [atmosphere, activeChapter, spotlightBook, scoredBooks])
+
+  const canvasColors = React.useMemo(() => {
+    if (activeChapter === "crucible") {
+      return crucibleColors
+    }
+    const leadBook = spotlightBook ?? scoredBooks[0] ?? null
+    const primary = getPrimarySubgenre(leadBook?.tags).style.hex
+    const secondary =
+      effectiveWeather === "moonlight"
+        ? "#8a3c64"
+        : effectiveWeather === "rain"
+          ? "#3b4e68"
+          : "#8c1d28"
+    return { primary, secondary }
+  }, [activeChapter, crucibleColors, spotlightBook, scoredBooks, effectiveWeather])
+
   return (
     <div className="eg-shell">
-      {/* Silent Chiaroscuro Atmospheric Layer */}
-      <div aria-hidden="true" className="eg-atmosphere">
-        {atmosphere === "rain" && <div className="eg-atmo-rain" />}
-        {atmosphere === "embers" && <div className="eg-atmo-embers" />}
-        {atmosphere === "moonlight" && <div className="eg-atmo-moonlight" />}
-      </div>
+      {/* Silent 60fps Dynamic Reactive Weather, Rolling Mist & Lantern Canvas */}
+      <SanctumCanvas
+        weather={effectiveWeather}
+        still={atmosphere === "still"}
+        accentHex={canvasColors.primary}
+        secondaryHex={canvasColors.secondary}
+        burstKey={burstKey}
+        vortexActive={activeChapter === "crucible"}
+      />
 
-      {/* Narrow Left Wrought-Iron Bookmark Rail */}
-      <IronBookmarkRail
+      {/* Deep Mystical Shadow Vignette & Soft Ground-Fog Veil */}
+      <div aria-hidden="true" className="eg-mist-vignette" />
+
+      {/* Full-Bleed Floating Dark-Brass Top Bar */}
+      <FloatingTopbar
         activeChapter={activeChapter}
         onSelectChapter={setActiveChapter}
+        atmosphere={atmosphere}
+        effectiveWeather={effectiveWeather}
+        onCycleAtmosphere={handleCycleAtmosphere}
         loupeActive={loupeActive}
         onToggleLoupe={() => setLoupePinned((v) => !v)}
-        atmosphere={atmosphere}
-        onCycleAtmosphere={handleCycleAtmosphere}
         onOpenSearch={() => setPaletteOpen(true)}
-        wyrmStirKey={wyrmStirKey}
-        sealedCount={sealedCount}
+        savedCount={sealedCount}
         readingCount={readingCount}
       />
 
-      {/* Opt-In Catalog Update Banner (appears only when new upstream releases/metadata deploy) */}
+      {/* Opt-In Catalog Update Banner */}
       {pendingUpdate && (
         <div
           role="region"
-          aria-label="Archive update available"
-          className="fixed top-4 right-5 z-50 flex max-w-md flex-col gap-2.5 rounded border border-[#cfa15a]/55 bg-[#14100f]/96 p-3.5 shadow-2xl backdrop-blur-sm"
+          aria-label="Catalog update available"
+          className="fixed top-20 right-5 z-50 flex max-w-md flex-col gap-2.5 rounded border border-[#cfa15a]/55 bg-[#14100f]/96 p-3.5 shadow-2xl backdrop-blur-sm"
         >
           <div className="font-mono text-[10px] tracking-[0.16em] text-[#d8863c] uppercase">
-            New Archive Update Available
+            New Catalog Update Available
           </div>
           <p className="text-xs leading-relaxed text-[#dfd4c2]">
             {pendingUpdate.newBooksForUser + pendingUpdate.newStarterBooks > 0
               ? `${pendingUpdate.newBooksForUser + pendingUpdate.newStarterBooks} new releases`
-              : "Updated release dates & honors"}{" "}
-            available. Merge upstream catalog updates while preserving all your ratings, wax seals, authors &amp; notes?
+              : "Updated release dates & awards"}{" "}
+            available. Merge catalog updates while preserving all your ratings, saved books, authors &amp; notes?
           </p>
           <div className="flex flex-wrap gap-2">
             <button
@@ -799,35 +889,66 @@ export function EmberglassSanctum({
         </div>
       )}
 
-      {/* Main Active Chapter Canvas */}
+      {/* Main Active Full-Bleed View */}
       <main className="eg-stage-main">
-        {activeChapter === "alcoves" && (
-          <HouseAlcovesGallery
+        {activeChapter === "library" &&
+          (libraryView === "stage" ? (
+            <CinematicStage
+              books={scoredBooks}
+              taste={tasteData}
+              follows={follows}
+              authorResolver={authorResolver}
+              wyrmStirKey={wyrmStirKey}
+              onSpotlightChange={setSpotlightBook}
+              onOpenBook={(b) => setSpreadBookId(b.id)}
+              onHoverBookId={setHoveredBookId}
+              onToggleSeal={handleToggleSeal}
+              onChangeStatus={handleChangeStatus}
+              onRate={handleRate}
+              onMixInCrucible={handleMixInCrucible}
+              onTriggerBurst={handleTriggerBurst}
+              onSwitchToGrid={() => setLibraryView("grid")}
+              onOpenInitiation={() => {
+                setIsFirstLaunch(false)
+                setOnboardingOpen(true)
+              }}
+            />
+          ) : (
+            <HouseAlcovesGallery
+              books={scoredBooks}
+              taste={tasteData}
+              follows={follows}
+              authorResolver={authorResolver}
+              onOpenBook={(b) => setSpreadBookId(b.id)}
+              onHoverBookId={setHoveredBookId}
+              onToggleSeal={handleToggleSeal}
+              onChangeStatus={handleChangeStatus}
+              onSwitchToStage={() => setLibraryView("stage")}
+              onOpenInitiation={() => {
+                setIsFirstLaunch(false)
+                setOnboardingOpen(true)
+              }}
+            />
+          ))}
+
+        {activeChapter === "crucible" && (
+          <ScryingCrucible
+            key={crucibleSessionKey}
             books={scoredBooks}
             taste={tasteData}
-            follows={follows}
-            authorResolver={authorResolver}
+            todayIso={todayIso}
+            seedBookId={crucibleSeedBookId}
+            onConsumeSeedBook={handleConsumeCrucibleSeed}
             onOpenBook={(b) => setSpreadBookId(b.id)}
             onHoverBookId={setHoveredBookId}
             onToggleSeal={handleToggleSeal}
-            onChangeStatus={handleChangeStatus}
-            onOpenInitiation={() => {
-              setIsFirstLaunch(false)
-              setOnboardingOpen(true)
-            }}
+            onAddDiscoveredBook={handleAddDiscoveredBook}
+            onBrewThemeChange={handleBrewThemeChange}
+            onTriggerBurst={handleTriggerBurst}
           />
         )}
 
-        {activeChapter === "astrolabe" && (
-          <RunicAstrolabe
-            books={scoredBooks}
-            taste={tasteData}
-            onOpenBook={(b) => setSpreadBookId(b.id)}
-            onHoverBookId={setHoveredBookId}
-          />
-        )}
-
-        {activeChapter === "correspondence" && (
+        {activeChapter === "quiz" && (
           <CorrespondenceTable
             books={scoredBooks}
             model={model}
@@ -838,7 +959,7 @@ export function EmberglassSanctum({
           />
         )}
 
-        {activeChapter === "ledger" && (
+        {activeChapter === "authors" && (
           <ArchiveLedger
             books={scoredBooks}
             authors={authorsData.authors}
@@ -871,7 +992,7 @@ export function EmberglassSanctum({
         )}
       </main>
 
-      {/* Full-Screen 3D Hinged Two-Page 221B Grimoire Spread */}
+      {/* Full-Screen Hinged Two-Page Book Reader */}
       <TwoPageSpread
         book={spreadBook}
         allBooks={scoredBooks}
@@ -887,6 +1008,7 @@ export function EmberglassSanctum({
         onSaveMarginalia={handleSaveMarginalia}
         onToggleFollowAuthor={handleToggleFollowAuthor}
         onToggleFollowSeries={handleToggleFollowSeries}
+        onMixInCrucible={handleMixInCrucible}
       />
 
       {/* Smoked-Brass Scrying Loupe (Shift or Rail Toggle) */}

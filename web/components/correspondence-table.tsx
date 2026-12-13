@@ -63,24 +63,24 @@ export function CorrespondenceTable({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-10 px-6 pt-10 pb-24 sm:px-10 lg:px-14">
+    <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-9 px-5 pt-2 pb-24 sm:px-9 lg:px-12">
       {/* Header */}
-      <header className="border-b border-[#b69872]/20 pb-6">
-        <p className="font-mono text-[10px] tracking-[0.26em] text-[#d8863c] uppercase">
-          Chapter III · Tasting &amp; Correspondence
+      <header className="border-b border-[#b69872]/20 pb-5">
+        <p className="font-mono text-[10px] tracking-[0.22em] text-[#d8863c] uppercase">
+          Taste Quiz · Train Your Recommendations
         </p>
         <h1 className="font-display mt-1 text-4xl font-semibold text-[#f3e9d6]">
-          Wax-Sealed Correspondence
+          Pick Your Favorite Reading Direction
         </h1>
         <p className="mt-1 max-w-2xl text-sm text-[#a69b89]">
-          Hover either wax-sealed letter to lift the flap and weigh two literary directions against each other.
-          Every seal updates your Bayesian genre posterior below in real time.
+          Hover either wax-sealed card and click the kind of story you&apos;d rather read. Every choice teaches
+          Emberglass your taste and updates your genre scores below in real time.
         </p>
       </header>
 
-      {/* Blackened Oak Desk: Side-by-Side Wax-Sealed Letter Duels */}
+      {/* Blackened Oak Desk: Side-by-Side Wax-Sealed Taste Duels */}
       <section
-        aria-label="Wax-Sealed Letter Duels"
+        aria-label="Taste Quiz Head-to-Head"
         className="relative overflow-hidden rounded-lg border border-[#b69872]/25 p-6 shadow-2xl sm:p-8"
         style={{
           backgroundImage: `linear-gradient(180deg, rgba(11,10,11,0.72), rgba(8,7,8,0.88)), ${oakUrl}`,
@@ -92,7 +92,7 @@ export function CorrespondenceTable({
           <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-[#cfa15a] uppercase">
             <MailOpenIcon className="size-3.5" />
             <span>
-              Dispatch {ROMAN[duelIndex % ARCHETYPES.length]} of {ROMAN[ARCHETYPES.length - 1]}
+              Round {(duelIndex % ARCHETYPES.length) + 1} of {ARCHETYPES.length}
             </span>
           </div>
 
@@ -159,7 +159,7 @@ export function CorrespondenceTable({
                     )}
                     <div>
                       <span className="font-mono text-[9.5px] tracking-[0.2em] text-[#cfa15a] uppercase">
-                        Letter {sideKey.toUpperCase()}
+                        Option {sideKey.toUpperCase()}
                       </span>
                       <h2 className="font-display mt-0.5 text-2xl leading-tight font-semibold text-[#f4ead7] group-hover:text-[#ecc483]">
                         {side.title}
@@ -198,7 +198,7 @@ export function CorrespondenceTable({
 
                 <div className="relative z-10 mt-6 flex items-center justify-between border-t border-[#b69872]/15 pt-3 font-mono text-[10px] tracking-[0.14em] uppercase">
                   <span className={isPicked ? "text-[#e9a3a8]" : "text-[#9c7a4c] group-hover:text-[#e8be7d]"}>
-                    {isPicked ? "Crimson Seal Stamped" : "Press Seal to Favor This Direction"}
+                    {isPicked ? "Chosen · Taste Updated" : "Choose This Direction"}
                   </span>
                   <span className="text-[#7f7668]">→</span>
                 </div>
@@ -222,11 +222,11 @@ export function CorrespondenceTable({
         <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#b69872]/15 pb-3">
           <div>
             <h2 className="font-display text-2xl font-semibold text-[#f3e8d6]">
-              Live Genre Posterior
+              Your Live Genre Preferences
             </h2>
             <p className="text-xs text-[#9b907f]">
-              Updated automatically from your ratings, wax seals, and sealed correspondence ({model.post.events} logged{" "}
-              {model.post.events === 1 ? "event" : "events"}).
+              Updates automatically from your star ratings, saved books, and quiz picks ({model.post.events} logged{" "}
+              {model.post.events === 1 ? "signal" : "signals"}).
             </p>
           </div>
           <span className="font-mono text-[10px] tracking-[0.14em] text-[#cfa15a] uppercase">

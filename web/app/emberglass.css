@@ -46,7 +46,8 @@
 }
 
 .eg-stage-main {
-  padding-left: var(--eg-rail-w);
+  padding-left: 0;
+  padding-top: 76px;
   min-height: 100dvh;
   position: relative;
   z-index: 2;
@@ -54,9 +55,77 @@
 
 @media (max-width: 767px) {
   .eg-stage-main {
-    padding-left: 0;
-    padding-bottom: 68px;
+    padding-top: 72px;
+    padding-bottom: 24px;
   }
+}
+
+/* Deep Mystical Edge Shadow Vignette & Soft Ground Mist Veil */
+.eg-mist-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 76% 68% at 50% 44%, transparent 40%, rgba(4, 4, 7, 0.72) 100%),
+    linear-gradient(180deg, rgba(4, 4, 7, 0.42) 0%, transparent 18%, transparent 72%, rgba(9, 10, 16, 0.56) 100%);
+}
+
+/* Floating Dark-Brass Top Bar (Full-Bleed Shell) */
+.eg-floating-topbar-wrap {
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  padding-inline: 14px;
+  pointer-events: none;
+}
+
+.eg-floating-topbar {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 1380px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(207, 161, 90, 0.34);
+  background:
+    linear-gradient(180deg, rgba(22, 18, 18, 0.88) 0%, rgba(11, 9, 11, 0.92) 100%);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.78),
+    0 0 24px -10px rgba(216, 134, 60, 0.25),
+    inset 0 1px 0 rgba(255, 224, 178, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+/* Luminous Elven Language Translation Modulation */
+.decoded-text[data-decoding="true"] {
+  text-shadow: 0 0 18px rgba(216, 167, 92, 0.22);
+}
+
+.eg-elven-edge {
+  font-family: var(--font-elven), var(--font-display), Georgia, serif;
+  font-style: italic;
+  color: #f7deb0;
+  text-shadow:
+    0 0 10px rgba(236, 174, 92, 0.88),
+    0 0 22px rgba(185, 164, 188, 0.55);
+  letter-spacing: 0.04em;
+}
+
+.eg-elven-tail {
+  font-family: var(--font-elven), var(--font-display), Georgia, serif;
+  font-style: italic;
+  color: rgba(214, 198, 224, 0.78);
+  text-shadow: 0 0 12px rgba(168, 146, 188, 0.45);
+  filter: blur(0.45px);
+  letter-spacing: 0.03em;
 }
 
 /* Silent atmospheric overlays */
@@ -867,13 +936,469 @@
   color: var(--eg-ember);
 }
 
+/* ============================================================================
+ * 9. CINEMATIC 3D SPOTLIGHT STAGE & CURVED RIFFLING DECK
+ * ============================================================================ */
+
+.eg-stage-viewport {
+  position: relative;
+  min-height: calc(100dvh - 76px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-x: hidden;
+}
+
+/* Engraved rotating brass astrolabe halo behind the spotlight 3D book */
+.eg-spotlight-halo {
+  position: absolute;
+  width: 470px;
+  height: 470px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+}
+
+.eg-halo-spin-slow {
+  transform-origin: center;
+  animation: eg-slow-orbit 68s linear infinite;
+}
+
+.eg-halo-spin-rev {
+  transform-origin: center;
+  animation: eg-slow-orbit-rev 92s linear infinite;
+}
+
+@keyframes eg-slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eg-slow-orbit-rev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* Massive 6-face interactive 3D hardcover centerpiece */
+.eg-hero-book3d {
+  --bw: 248px;
+  --bh: 372px;
+  --bd: 34px;
+  position: relative;
+  width: var(--bw);
+  height: var(--bh);
+  perspective: 1400px;
+  user-select: none;
+  touch-action: none;
+}
+
+@media (max-width: 640px) {
+  .eg-hero-book3d {
+    --bw: 196px;
+    --bh: 294px;
+    --bd: 26px;
+  }
+}
+
+.eg-hero-book3d-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 3deg)) rotateY(var(--ry, -18deg)) translateZ(0px);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: eg-book-breathe 6.2s ease-in-out infinite;
+}
+
+.eg-hero-book3d-body[data-dragging="true"],
+.eg-hero-book3d-body[data-tracking="true"] {
+  transition: transform 95ms ease-out;
+  animation-play-state: paused;
+}
+
+@keyframes eg-book-breathe {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+.eg-hero-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 8px 8px 3px;
+  backface-visibility: hidden;
+}
+
+.eg-hero-front {
+  transform: translateZ(calc(var(--bd) / 2));
+  overflow: hidden;
+  background: #0a090b;
+  border: 1px solid rgba(207, 161, 90, 0.42);
+  box-shadow:
+    inset 7px 0 12px -4px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(255, 224, 175, 0.08);
+}
+
+.eg-hero-back {
+  transform: rotateY(180deg) translateZ(calc(var(--bd) / 2));
+  background:
+    radial-gradient(circle at 50% 42%, rgba(207, 161, 90, 0.14), transparent 64%),
+    color-mix(in srgb, var(--book-accent, #8c1d28) 28%, #100d0e);
+  border: 1px solid rgba(207, 161, 90, 0.34);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 26px;
+  text-align: center;
+}
+
+.eg-hero-spine {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--bd) / 2);
+  width: var(--bd);
+  height: 100%;
+  transform: rotateY(-90deg) translateZ(calc(var(--bw) / 2));
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 48px,
+      rgba(216, 167, 92, 0.28) 48px 50px,
+      rgba(0, 0, 0, 0.55) 50px 53px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.62) 0%,
+      rgba(255, 224, 176, 0.14) 24%,
+      transparent 55%,
+      rgba(0, 0, 0, 0.64) 100%
+    ),
+    color-mix(in srgb, var(--book-accent, #7c2d26) 44%, #161111);
+  border-inline: 1px solid rgba(207, 161, 90, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.eg-hero-pages {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: calc(50% - var(--bd) / 2);
+  width: calc(var(--bd) - 3px);
+  transform: rotateY(90deg) translateZ(calc(var(--bw) / 2 - 4px));
+  background:
+    repeating-linear-gradient(90deg, #dfd4be 0 1.5px, #b9aa8f 1.5px 3px),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.22), transparent 14%, transparent 86%, rgba(0, 0, 0, 0.32));
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.45);
+}
+
+.eg-hero-top-pages {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: calc(50% - var(--bd) / 2);
+  height: calc(var(--bd) - 3px);
+  transform: rotateX(90deg) translateZ(calc(var(--bh) / 2 - 4px));
+  background: repeating-linear-gradient(0deg, #d7cab2 0 1.5px, #b5a68c 1.5px 3px);
+}
+
+.eg-hero-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--gx, 32%) var(--gy, 22%),
+    rgba(255, 224, 172, 0.32),
+    rgba(216, 134, 60, 0.08) 38%,
+    transparent 64%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.eg-hero-floor-shadow {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: -28px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(0, 0, 0, 0.88),
+    color-mix(in srgb, var(--book-accent, #d8863c) 24%, rgba(0, 0, 0, 0.5)) 55%,
+    transparent 100%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+/* Full-size perched Brooding Library Wyrm hearth alcove */
+.eg-stage-wyrm-perch {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(182, 152, 114, 0.28);
+  background:
+    radial-gradient(circle at 50% 65%, rgba(216, 134, 60, 0.14), transparent 72%),
+    #000000;
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.96),
+    0 12px 30px rgba(0, 0, 0, 0.85);
+  transition: border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.eg-stage-wyrm-perch[data-flaring="true"] {
+  border-color: rgba(232, 154, 76, 0.78);
+  box-shadow:
+    inset 0 0 22px rgba(216, 134, 60, 0.38),
+    0 0 32px rgba(184, 50, 64, 0.52);
+}
+
+/* Curved 3D Riffling Book Deck */
+.eg-riffle-stage {
+  position: relative;
+  height: 224px;
+  width: 100%;
+  perspective: 1400px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.eg-riffle-stage:active {
+  cursor: grabbing;
+}
+
+.eg-riffle-card {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 112px;
+  height: 168px;
+  margin-left: -56px;
+  margin-top: -84px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(182, 152, 114, 0.26);
+  background: #0b0a0c;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.9);
+  transform-style: preserve-3d;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    filter 280ms ease;
+}
+
+.eg-riffle-card[data-active="true"] {
+  border-color: rgba(232, 184, 108, 0.82);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.96),
+    0 0 28px -6px color-mix(in srgb, var(--card-accent, #d8863c) 72%, transparent);
+}
+
+.eg-riffle-card:not([data-active="true"]):hover {
+  border-color: rgba(216, 167, 92, 0.62);
+  filter: brightness(1.12);
+}
+
+/* ============================================================================
+ * 10. ALCHEMIST'S SCRYING CRUCIBLE (Interactive Discovery & Mixing)
+ * ============================================================================ */
+
+.eg-crucible-stage {
+  background:
+    radial-gradient(ellipse 75% 58% at 50% 42%, color-mix(in srgb, var(--brew-a, #d8863c) 16%, transparent), transparent 72%),
+    linear-gradient(180deg, rgba(16, 13, 15, 0.92) 0%, rgba(9, 8, 10, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 178, 0.09),
+    0 24px 64px rgba(0, 0, 0, 0.88);
+}
+
+.eg-crucible-aura {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  filter: blur(26px);
+  opacity: 0.82;
+  animation: eg-crucible-breathe 4.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.eg-crucible-vessel {
+  animation: eg-crucible-splash 460ms cubic-bezier(0.22, 1.24, 0.45, 1);
+}
+
+@keyframes eg-crucible-splash {
+  0% {
+    transform: scale(0.95);
+  }
+  45% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes eg-crucible-breathe {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.04);
+  }
+}
+
+.eg-crucible-wave {
+  animation: eg-wave-shift 5.2s linear infinite;
+}
+
+.eg-crucible-wave-slow {
+  animation: eg-wave-shift-rev 7.4s linear infinite;
+}
+
+@keyframes eg-wave-shift {
+  from {
+    transform: translateX(0px);
+  }
+  to {
+    transform: translateX(-110px);
+  }
+}
+
+@keyframes eg-wave-shift-rev {
+  from {
+    transform: translateX(-120px);
+  }
+  to {
+    transform: translateX(0px);
+  }
+}
+
+.eg-crucible-bubble {
+  animation: eg-bubble-rise 2.8s ease-in infinite;
+}
+
+@keyframes eg-bubble-rise {
+  0% {
+    transform: translateY(0px) scale(0.55);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-92px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.eg-crucible-vapor {
+  animation: eg-vapor-drift 4.6s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes eg-vapor-drift {
+  0%,
+  100% {
+    transform: translateY(2px) scaleX(0.96);
+    opacity: 0.52;
+  }
+  50% {
+    transform: translateY(-9px) scaleX(1.05);
+    opacity: 0.9;
+  }
+}
+
+.eg-crucible-flames {
+  transform-origin: 150px 268px;
+  animation: eg-flame-lick 1.7s ease-in-out infinite;
+}
+
+@keyframes eg-flame-lick {
+  0%,
+  100% {
+    transform: scaleY(0.92) scaleX(1);
+    opacity: 0.84;
+  }
+  50% {
+    transform: scaleY(1.12) scaleX(0.94);
+    opacity: 1;
+  }
+}
+
+.eg-crucible-hearth-pulse {
+  animation: eg-hearth-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes eg-hearth-pulse {
+  0%,
+  100% {
+    opacity: 0.34;
+  }
+  50% {
+    opacity: 0.64;
+  }
+}
+
+.eg-vial-pill:hover {
+  border-color: var(--vial-color, #cfa15a) !important;
+  box-shadow: 0 0 18px -6px color-mix(in srgb, var(--vial-color, #cfa15a) 72%, transparent);
+  transform: translateY(-1px);
+}
+
+.eg-vial-pill[data-active="true"] {
+  box-shadow:
+    inset 0 0 16px color-mix(in srgb, var(--vial-color, #cfa15a) 22%, transparent),
+    0 0 20px -6px color-mix(in srgb, var(--vial-color, #cfa15a) 72%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .eg-atmo-rain,
   .eg-atmo-embers,
   .eg-atmo-moonlight,
   .eg-codex-spread,
   .eg-coin-disc[data-flipping="true"],
-  .ink-warming {
+  .ink-warming,
+  .eg-halo-spin-slow,
+  .eg-halo-spin-rev,
+  .eg-hero-book3d-body,
+  .eg-crucible-aura,
+  .eg-crucible-vessel,
+  .eg-crucible-wave,
+  .eg-crucible-wave-slow,
+  .eg-crucible-bubble,
+  .eg-crucible-vapor,
+  .eg-crucible-flames,
+  .eg-crucible-hearth-pulse {
     animation: none !important;
     transition: none !important;
   }

@@ -12,6 +12,7 @@ import { getPrimarySubgenre, getSubgenreStyle } from "@/lib/subgenres"
 import { curioEmblemPath, spritePath } from "@/lib/assets"
 import { BookCover } from "./book-cover"
 import { SpriteAnimation } from "./sprite-animation"
+import { DecodedText } from "./decoded-text"
 
 const SKIP_KEY = "emberglass_wildcard_v1"
 
@@ -164,7 +165,7 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
                   id="wildcard-heading"
                   className="font-mono text-[10.5px] tracking-[0.18em] text-[#d8863c] uppercase"
                 >
-                  Unopened Parcel · Week {week.slice(-2)}
+                  Weekly Mystery Blind Pick · Week {week.slice(-2)}
                 </h3>
               </div>
               <span className="font-mono text-[10.5px] text-[#a99e8c]">
@@ -174,7 +175,7 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
             </div>
 
             <p className="font-display text-xl italic text-[#f1e7d5]">
-              A surprise volume from outside your usual shelves, bound in twine &amp; crimson wax.
+              A surprise book outside your usual genres—peek at the clues below, then reveal it.
             </p>
 
             <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-[#c7bba6]">
@@ -205,7 +206,7 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b83240]/75 bg-gradient-to-b from-[#8c1d28] to-[#5e1119] px-3.5 py-1.5 font-mono text-[10.5px] font-semibold tracking-wider text-[#f8eae4] uppercase transition-colors hover:from-[#a02330] disabled:opacity-60"
               >
                 <KeyRoundIcon className="size-3.5" />
-                <span>{breaking ? "Breaking Seal..." : "Break Crimson Seal"}</span>
+                <span>{breaking ? "Revealing..." : "Reveal Mystery Book"}</span>
               </button>
               <button
                 type="button"
@@ -213,7 +214,7 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b69872]/25 bg-[#120f10] px-3 py-1.5 font-mono text-[10.5px] tracking-wider text-[#a69b89] uppercase transition-colors hover:text-[#f3e8d6]"
               >
                 <ShuffleIcon className="size-3.5" />
-                <span>Draw Another</span>
+                <span>Pick Another</span>
               </button>
             </div>
           </div>
@@ -240,14 +241,16 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
                 id="wildcard-heading"
                 className="font-mono text-[10.5px] tracking-[0.18em] text-[#d8863c] uppercase"
               >
-                Unsealed Parcel · Week {week.slice(-2)}
+                Mystery Book Revealed · Week {week.slice(-2)}
               </h3>
               <span className="font-mono text-[10.5px] text-[#a99e8c]">
                 {formatPrediction(book.prediction)} · fit {pick.alignment >= 0 ? "+" : ""}
                 {pick.alignment.toFixed(2)}
               </span>
             </div>
-            <p className="font-display text-2xl font-semibold text-[#f3e8d6]">{book.title}</p>
+            <p className="font-display text-2xl font-semibold text-[#f3e8d6]">
+              <DecodedText text={book.title} triggerKey={`${book.id}-${unsealed}`} durationMs={760} />
+            </p>
             <p className="-mt-1 text-xs text-[#a99e8c]">{book.author}</p>
             {pick.outside.length > 0 && (
               <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#b4a792]">
@@ -269,7 +272,7 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
                 onClick={() => onOpen(book)}
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#cfa15a]/55 bg-[#251a12] px-3.5 py-1.5 font-mono text-[10.5px] tracking-wider text-[#f3e8d6] uppercase transition-colors hover:border-[#d8863c]"
               >
-                <span>Open Two-Page Spread</span>
+                <span>Open Book Details</span>
                 <ArrowRightIcon className="size-3.5" />
               </button>
               <button
@@ -278,7 +281,7 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b69872]/22 px-3 py-1.5 font-mono text-[10.5px] tracking-wider text-[#9e9381] uppercase transition-colors hover:text-[#f3e8d6]"
               >
                 <ShuffleIcon className="size-3.5" />
-                <span>Another Parcel</span>
+                <span>Try Another Pick</span>
               </button>
             </div>
           </div>
