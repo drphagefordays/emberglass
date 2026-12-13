@@ -24,7 +24,7 @@ import type { AuthorResolver, FollowState } from "@/lib/follows"
 import { isFollowed } from "@/lib/follows"
 import { formatPrediction, formatRelativeDate } from "@/lib/scoring"
 import { getPrimarySubgenre } from "@/lib/subgenres"
-import { FRONTIER_MATCH_CUTOFF, type DynamicTheme } from "@/lib/themes"
+import { horizonCutoff, type DynamicTheme } from "@/lib/themes"
 import { spritePath, subgenreEmblemPath } from "@/lib/assets"
 import { computeRelatedLeads, computeTonalProfile } from "@/lib/tonal-profile"
 import { DecodedText } from "./decoded-text"
@@ -97,9 +97,12 @@ export function CinematicStage({
   }, [combinedWyrmKey])
 
   // Fluid genre pills derived from dynamicThemes (separating core vs <75% frontier themes)
+  // Stretch-lane cut-off (lib/themes.ts horizonCutoff): 75, raised only when
+  // fewer than a fifth of the unread books sit under 75%.
+  const horizonCut = React.useMemo(() => horizonCutoff(books), [books])
   const horizonCount = React.useMemo(
-    () => books.filter((b) => b.user_signal !== "dismissed" && b.match_score < FRONTIER_MATCH_CUTOFF).length,
-    [books]
+    () => books.filter((b) => b.user_signal !== "dismissed" && b.match_score < horizonCut).length,
+    [books, horizonCut]
   )
   const catalogTags = React.useMemo(() => {
     if (dynamicThemes.length > 0) {
@@ -134,7 +137,7 @@ export function CinematicStage({
         if (b.user_signal === "dismissed") return false
         if (scope === "upcoming" && b.days_until_release !== null && b.days_until_release < 0) return false
         if (scope === "saved" && b.user_signal !== "liked") return false
-        if (scope === "horizons" && b.match_score >= FRONTIER_MATCH_CUTOFF) return false
+        if (scope === "horizons" && b.match_score >= horizonCut) return false
         if (activeTag) {
           const set = new Set([...(b.tags ?? []), ...(b.matched_tags ?? [])])
           if (!set.has(activeTag)) return false
@@ -152,7 +155,7 @@ export function CinematicStage({
         if (savedDiff !== 0) return savedDiff
         return b.match_score - a.match_score
       })
-  }, [books, scope, activeTag, followedOnly, follows, authorResolver])
+  }, [books, scope, activeTag, followedOnly, follows, authorResolver, horizonCut])
 
   const pinnedIdx = pinnedBookId ? deck.findIndex((b) => b.id === pinnedBookId) : -1
   const clampedIndex =
@@ -426,7 +429,7 @@ export function CinematicStage({
                 { id: "all", label: "All Books" },
                 { id: "upcoming", label: "Upcoming" },
                 { id: "saved", label: "Saved to Read" },
-                { id: "horizons", label: `<75% Horizons (${horizonCount})` },
+                { id: "horizons", label: `<${horizonCut}% Horizons (${horizonCount})` },
               ] as const
             ).map((s) => (
               <button
@@ -768,9 +771,9 @@ export function CinematicStage({
                   <span className="text-[#cfa15a]">{formatPrediction(spotlight.prediction)} predicted</span>
                   <span className="text-[#786f62]">·</span>
                   <span className="text-[#a69b89]">{spotlight.match_score}% match</span>
-                  {spotlight.match_score < FRONTIER_MATCH_CUTOFF && (
+                  {spotlight.match_score < horizonCut && (
                     <span className="rounded border border-[#b982d8]/45 bg-[#201326] px-1.5 py-0.5 text-[9px] font-semibold text-[#e6c4fa]">
-                      {spotlight.tier === "discovered" ? "New Voice · <75% Horizon" : "<75% Horizon Stretch"}
+                      {spotlight.tier === "discovered" ? `New Voice · <${horizonCut}% Horizon` : `<${horizonCut}% Horizon Stretch`}
                     </span>
                   )}
                 </div>
