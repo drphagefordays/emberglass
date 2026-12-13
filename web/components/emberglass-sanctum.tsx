@@ -14,7 +14,8 @@ import type {
   TasteData,
   ThemesData,
 } from "@/lib/types"
-import type { DiscoveryHints } from "@/lib/discovery-hints"
+import { NO_HINTS, type DiscoveryHints } from "@/lib/discovery-hints"
+import { screenScouted } from "@/lib/discovery"
 import {
   awardInfo,
   collectHonorAlerts,
@@ -182,6 +183,7 @@ export function EmberglassSanctum({
   initialAuthors,
   initialTaste,
   initialBooks,
+  discoveryHints = NO_HINTS,
   themesData,
 }: EmberglassSanctumProps) {
   const [authorsData, setAuthorsData] = React.useState<AuthorsData>(initialAuthors)
@@ -772,8 +774,9 @@ export function EmberglassSanctum({
         model,
         week: isoWeek(effectiveToday),
         themes: model.themes,
+        hints: discoveryHints,
       }),
-    [scoredBooks, authorsData.authors, tasteData, model, effectiveToday]
+    [scoredBooks, authorsData.authors, tasteData, model, effectiveToday, discoveryHints]
   )
   const themeCandidates = React.useMemo(
     () => (model.themes ?? []).filter((t) => t.status === "candidate"),
@@ -1997,15 +2000,17 @@ export function EmberglassSanctum({
           latest.booksData.books.map((b) => normalize(stripSeriesSuffix(b.title)))
         )
         const query = themeSearchQuery(themeKey, label)
-        const found = await searchBooksLiveByQuery(query, {
+        const raw = await searchBooksLiveByQuery(query, {
           knownTagKeys: Object.keys(latest.tasteData.tag_weights ?? {}),
           fallbackTags: [themeKey],
           excludeIds,
           excludeNormTitles,
-          limit: 5,
+          limit: 12,
           todayIso: effectiveToday,
           language: preferredLanguageRef.current,
         })
+        // J11: drop query-only matches and confident dislikes, keep the 5 with the most upside.
+        const found = screenScouted(model, raw, { fallbackTags: [themeKey], limit: 5 })
         if (found.length === 0) {
           showNotice(`No fresh volumes returned right now for ${label}`)
           return
@@ -2028,7 +2033,7 @@ export function EmberglassSanctum({
         setScoutingThemeKey(null)
       }
     },
-    [scoutingThemeKey, effectiveToday, persistState, showNotice]
+    [scoutingThemeKey, effectiveToday, persistState, showNotice, model]
   )
 
   const handleSaveCustomBrew = React.useCallback(

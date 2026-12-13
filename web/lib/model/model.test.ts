@@ -198,3 +198,80 @@ describe("observation rules", () => {
     expect(sliderWeights(t)["hard-sf"]).toBeCloseTo(1.5, 9)
   })
 })
+
+describe("J14: correlated tag prior (co-occurrence kernel)", () => {
+  const T = Object.keys(taste.tag_weights)
+  const [a, b, c] = [T[0], T[1], T[2]]
+  const mk = (id: string, tags: string[], extra: Partial<BookRecord> = {}): BookRecord => ({
+    id,
+    title: id,
+    author: `Author ${id}`,
+    release_date: "2027-01-01",
+    tags,
+    ...extra,
+  })
+  // a and b often together; c always alone.
+  const base: BookRecord[] = [
+    mk("ab1", [a, b]),
+    mk("ab2", [b, a]),
+    mk("ab3", [a, b]),
+    mk("c1", [c]),
+    mk("c2", [c]),
+    mk("b-only", [b]),
+    mk("c-only", [c]),
+    mk("a-only", [a]),
+  ]
+  const build = (bs: BookRecord[]) => buildModel({ books: bs, authors: [], taste, awardBoostOf: boostOf, today: "2026-12-13" })
+
+  it("keeps each tag's prior variance, links co-occurring tags, leaves others independent, and is PSD", () => {
+    const m = build(base)
+    const i = (t: string) => m.post.space.index[`tag:${t}`]
+    expect(m.post.cov[i(a)][i(a)]).toBeCloseTo(m.post.priorVariance[i(a)], 12)
+    expect(m.post.cov[i(a)][i(b)]).toBeGreaterThan(0)
+    expect(m.post.cov[i(a)][i(c)]).toBe(0)
+    expect(() => cholesky(m.post.cov)).not.toThrow()
+    expect(Number.isFinite(m.post.priorTagLogDet!)).toBe(true)
+  })
+
+  it("a rating on a book tagged only a lifts the unrated b-only book (borrowed strength), not c-only", () => {
+    const before = build(base)
+    const after = build(base.map((x) => (x.id === "a-only" ? { ...x, reading_status: "read" as const, rating: 5 } : x)))
+    // Expected stars, so the shared bias/r̄ shift cancels in the comparison.
+    const stars = (m: typeof before, id: string) => predict(m.post, m.vectors.get(id)!).rating
+    const dB = stars(after, "b-only") - stars(before, "b-only")
+    const dC = stars(after, "c-only") - stars(before, "c-only")
+    expect(dB - dC).toBeGreaterThan(0.01)
+  })
+})
+
+describe("J7: per-author feature", () => {
+  const T = Object.keys(taste.tag_weights)
+  const mk = (id: string, author: string, extra: Partial<BookRecord> = {}): BookRecord => ({
+    id,
+    title: id,
+    author,
+    release_date: "2027-01-01",
+    tags: [T[0]],
+    ...extra,
+  })
+  const bs = [
+    mk("a1", "Ann Able", { reading_status: "read", rating: 5 }),
+    mk("a2", "Ann Able", { reading_status: "read", rating: 5 }),
+    mk("a3", "Ann Able"),
+    mk("b1", "Bo Bland", { reading_status: "read", rating: 2.5 }),
+    mk("b2", "Bo Bland", { reading_status: "read", rating: 2.5 }),
+    mk("b3", "Bo Bland"),
+    mk("solo", "Cy Solo"),
+  ]
+  const m = buildModel({ books: bs, authors: [], taste, awardBoostOf: boostOf, today: "2026-12-13" })
+
+  it("gives authors with ≥ 2 books a feature, not single-book authors", () => {
+    expect(m.post.space.index["author:ann-able"]).toBeDefined()
+    expect(m.post.space.index["author:cy-solo"]).toBeUndefined()
+  })
+
+  it("separates two authors in the same genre by their own ratings", () => {
+    const r = (id: string) => predict(m.post, m.vectors.get(id)!).rating
+    expect(r("a3") - r("b3")).toBeGreaterThan(0.5)
+  })
+})

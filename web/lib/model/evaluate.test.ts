@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import type { BookRecord, TasteData } from "../types"
 import { fnv1a, gaussian, mulberry32 } from "./math"
 import { buildModel, predict, replayModel } from "./posterior"
-import { bootstrap, constantBaseline, ndcgAt, prequential } from "./evaluate"
+import { bootstrap, constantBaseline, frontierOutcome, ndcgAt, prequential } from "./evaluate"
 
 const TAGS = ["hard-sf", "space-opera", "first-contact", "cozy-humanist-sf", "climate-sf", "post-human-ai"]
 /** The planted taste, in stars per unit tag value. */
@@ -127,5 +127,32 @@ describe("metric helpers", () => {
     const seen: number[] = []
     replayModel(inputs(syntheticBooks(5, "v")), (_o, _p, k) => seen.push(k))
     expect(seen).toEqual([0, 1, 2, 3, 4])
+  })
+})
+
+describe("frontier outcome (J12)", () => {
+  const step = (tags: string[], rating: number) =>
+    ({ bookId: tags.join("+") + rating, date: "2026-01-01", rating, model: {} as never, modelStars: 0, tags }) as never
+  it("counts ratings whose genre had < 3 earlier ratings, Beta(1,1) hit rate, serendipity share", () => {
+    const steps = [
+      step(["tag:a"], 5),
+      step(["tag:a"], 4),
+      step(["tag:a"], 2),
+      step(["tag:a"], 5), // a now has 3 earlier ratings: familiar
+      step(["tag:a", "tag:b"], 4), // b is new: frontier
+    ]
+    const f = frontierOutcome(steps)
+    expect(f.n).toBe(4)
+    expect(f.hits).toBe(3)
+    expect(f.hitRate).toBeCloseTo(4 / 6, 10)
+    expect(f.likes).toBe(4)
+    expect(f.serendipity).toBeCloseTo(3 / 4, 10)
+    expect(f.hitInterval.lo).toBeLessThan(0.75)
+    expect(f.hitInterval.hi).toBeGreaterThan(0.75)
+  })
+  it("empty replay is the uniform prior", () => {
+    const f = frontierOutcome([])
+    expect(f.hitRate).toBe(0.5)
+    expect(f.serendipity).toBe(0)
   })
 })

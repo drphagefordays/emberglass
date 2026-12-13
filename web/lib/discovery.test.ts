@@ -6,14 +6,21 @@ import { awardInfo } from "./honors"
 import { buildModel, predict, type Model, type Posterior } from "./model"
 import {
   buildList,
+  calibratedOrder,
   explorePositions,
   exploreSlots,
   frontierElements,
   frontierSlots,
+  idsSlots,
   isCandidate,
+  isConfidentDislike,
+  screenScouted,
   listCalibration,
+  listMetrics,
+  retiredGenres,
   rankForYou,
   stretchList,
+  stretchTarget,
   type DiscoveryModel,
 } from "./discovery"
 import { bookSimilarity, nearestNeighbours } from "./similarity"
@@ -435,5 +442,142 @@ describe("stretchList (plan J1/J2)", () => {
     const without = frontierElements(model, books, b, { authors, taste })
     expect(withGenres.some((e) => e.kind === "genre")).toBe(true)
     expect(without.some((e) => e.kind === "genre")).toBe(false)
+  })
+})
+
+describe("J15: the stretch lane keeps 'unexplored', drops 'confident dislike'", () => {
+  const T = Object.keys(taste.tag_weights)
+  const [liked, disliked, unknown] = [T[0], T[1], T[2]]
+  const mk = (id: string, tags: string[], extra: Partial<BookRecord> = {}): BookRecord => ({
+    id,
+    title: id,
+    author: `Author ${id}`,
+    release_date: "2027-01-01",
+    tags,
+    ...extra,
+  })
+  const read = (id: string, tag: string, rating: number) => mk(id, [tag], { reading_status: "read", rating })
+  const bs: BookRecord[] = [
+    ...[1, 2, 3, 4, 5, 6].map((i) => read(`l${i}`, liked, i % 2 ? 5 : 4.5)),
+    ...[1, 2, 3, 4].map((i) => read(`d${i}`, disliked, 1.5)),
+    mk("cand-disliked", [disliked]),
+    mk("cand-unknown", [unknown]),
+  ]
+  const m = buildModel({ books: bs, authors: [], taste, awardBoostOf: boostOf, today: TODAY })
+
+  it("flags the repeatedly-rated-down genre, not the unrated one", () => {
+    const p = (id: string) => predict(m.post, m.vectors.get(id)!)
+    expect(isConfidentDislike(p("cand-disliked"))).toBe(true)
+    expect(isConfidentDislike(p("cand-unknown"))).toBe(false)
+    const ids = stretchList(m, bs, { authors: [], taste, week: "2026-W50", k: 5, cutoff: 101 }).map((i) => i.book.id)
+    expect(ids).toContain("cand-unknown")
+    expect(ids).not.toContain("cand-disliked")
+  })
+
+  it("J11: live scouting drops query-only matches and confident dislikes, orders by upside", () => {
+    const theme = T[3]
+    const scouted = [
+      mk("s-query-only", [theme]),
+      mk("s-disliked", [theme, disliked]),
+      mk("s-unknown", [theme, unknown]),
+      mk("s-liked", [theme, liked]),
+    ]
+    const ids = screenScouted(m, scouted, { fallbackTags: [theme] }).map((b) => b.id)
+    expect(ids).toEqual(["s-liked", "s-unknown"])
+    expect(screenScouted(m, scouted, { fallbackTags: [theme], limit: 1 }).map((b) => b.id)).toEqual(["s-liked"])
+  })
+})
+
+describe("J6: information-directed exploration", () => {
+  // Features: bias, a, b. Book "safe" is well known (low variance) and decent;
+  // "probe" is a bit worse in expectation but carries the uncertain direction b;
+  // "poor" is uncertain only along b too but much worse.
+  const names = ["bias", "tag:a", "tag:b"]
+  const m = syntheticModel(names, [0, 0.4, 0], [0.01, 0.01, 0.25], {
+    safe: [1, 1, 0],
+    probe: [1, 0.6, 1],
+    poor: [1, -2, 1],
+  })
+  const bs = ["safe", "probe", "poor"].map((id) => book(id))
+
+  it("prefers the book whose rating teaches most per star of expected regret, deterministically", () => {
+    const one = idsSlots(m, bs, "2026-W50", 1)
+    expect(one[0].book.id).toBe("probe")
+    expect(idsSlots(m, bs, "2026-W50", 2)).toEqual(idsSlots(m, bs, "2026-W50", 2))
+    expect(idsSlots(m, bs, "2026-W50", 3).map((x) => x.book.id)).not.toContain(undefined)
+  })
+})
+
+describe("J8: calibrated stretch toward adjacent genres", () => {
+  const T = Object.keys(taste.tag_weights)
+  const [a, b, c] = [T[0], T[1], T[2]]
+  const mk = (id: string, tags: string[], extra: Partial<BookRecord> = {}): BookRecord => ({
+    id,
+    title: id,
+    author: `Author ${id}`,
+    release_date: "2027-01-01",
+    tags,
+    ...extra,
+  })
+  const bs: BookRecord[] = [
+    mk("h1", [a], { reading_status: "read", rating: 4.5 }),
+    mk("h2", [a], { reading_status: "read", rating: 4.5 }),
+    mk("ab1", [a, b]),
+    mk("ab2", [b, a]),
+    mk("only-b", [b]),
+    mk("only-c", [c]),
+    mk("only-a", [a]),
+  ]
+  const m = buildModel({ books: bs, authors: [], taste, awardBoostOf: boostOf, today: TODAY })
+
+  it("moves β of the target mix to genres adjacent to your history, none to unrelated ones", () => {
+    const t = stretchTarget(m, bs)!
+    expect(t[a]).toBeCloseTo(0.8, 6)
+    expect(t[b]).toBeCloseTo(0.2, 6)
+    expect(t[c] ?? 0).toBe(0)
+  })
+
+  it("puts the adjacent-genre book ahead of the unrelated one when ratings tie", () => {
+    const items = rankForYou(m, bs, { authors: [], taste }).filter((r) => ["only-a", "only-b", "only-c"].includes(r.book.id))
+    const ordered = calibratedOrder(m, items, stretchTarget(m, bs)!).map((r) => r.book.id)
+    expect(ordered.indexOf("only-b")).toBeLessThan(ordered.indexOf("only-c"))
+  })
+})
+
+describe("J13 stop rule and J12 list metrics", () => {
+  const T = Object.keys(taste.tag_weights)
+  const [good, bad] = [T[0], T[1]]
+  const mk = (id: string, tags: string[], extra: Partial<BookRecord> = {}): BookRecord => ({
+    id,
+    title: id,
+    author: `Author ${id}`,
+    release_date: "2027-01-01",
+    tags,
+    ...extra,
+  })
+  const read = (id: string, tag: string, r: number) => mk(id, [tag], { reading_status: "read", rating: r })
+  const bs = [
+    ...[1, 2, 3, 4].map((i) => read(`g${i}`, good, 5)),
+    ...[1, 2, 3].map((i) => read(`b${i}`, bad, 1)),
+    mk("cand-bad", [bad]),
+    mk("cand-good", [good]),
+  ]
+  const m = buildModel({ books: bs, authors: [], taste, awardBoostOf: boostOf, today: TODAY })
+
+  it("retires a genre rated down three times, keeps the liked one", () => {
+    const r = retiredGenres(m, bs)
+    expect(r.has(bad)).toBe(true)
+    expect(r.has(good)).toBe(false)
+    const ids = stretchList(m, bs, { authors: [], taste, week: "2026-W50", k: 5, cutoff: 101 }).map((i) => i.book.id)
+    expect(ids).not.toContain("cand-bad")
+  })
+
+  it("reports coverage and intra-list diversity", () => {
+    const same = listMetrics(m, [mk("x1", [good]), mk("x2", [good])], [])
+    const mixed = listMetrics(m, [mk("y1", [good]), mk("y2", [bad])], [])
+    expect(mixed.coverage).toBe(2)
+    expect(same.coverage).toBe(1)
+    expect(mixed.diversity).toBeGreaterThan(same.diversity)
+    expect(same.kl).toBeNull()
   })
 })

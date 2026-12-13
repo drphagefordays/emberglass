@@ -535,7 +535,7 @@
    "scored": [
     {
      "id": "orbit-down",
-     "match_score": 80,
+     "match_score": 79,
      "tier": "core",
      "days_until_release": -345,
      "triggers_email": true,
@@ -544,34 +544,35 @@
       "space-opera"
      ],
      "breakdown": {
-      "tierBase": 64,
+      "tierBase": 65,
       "affinityBonus": 0,
-      "tagScore": 14,
+      "tagScore": 12,
       "awardScore": 0,
       "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.596,
-      "sd": 0.991,
-      "pLike": 0.803,
-      "utility": 0.916,
+      "rating": 4.583,
+      "sd": 1.021,
+      "pLike": 0.793,
+      "utility": 0.903,
       "contributions": {
-       "bias": -0.06,
-       "tag": 0.413,
-       "tier": 0.494,
+       "bias": -0.039,
+       "tag": 0.379,
+       "tier": 0.496,
        "honor": 0,
        "pedigree": 0,
-       "imprint": 0.069,
+       "imprint": 0.07,
        "series": 0,
+       "author": -0.004,
        "emb": 0
       }
      }
     },
     {
      "id": "orbit-rising",
-     "match_score": 76,
+     "match_score": 75,
      "tier": "core",
      "days_until_release": -345,
      "triggers_email": true,
@@ -582,7 +583,7 @@
      ],
      "breakdown": {
       "tierBase": 64,
-      "affinityBonus": 6,
+      "affinityBonus": 5,
       "tagScore": 6,
       "awardScore": 0,
       "imprintScore": 0,
@@ -590,25 +591,26 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.473,
-      "sd": 1.028,
-      "pLike": 0.759,
-      "utility": 0.793,
+      "rating": 4.478,
+      "sd": 1.057,
+      "pLike": 0.754,
+      "utility": 0.798,
       "contributions": {
-       "bias": -0.06,
-       "tag": 0.17,
-       "tier": 0.494,
+       "bias": -0.039,
+       "tag": 0.156,
+       "tier": 0.496,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
-       "series": 0.189,
+       "series": 0.188,
+       "author": -0.004,
        "emb": 0
       }
      }
     },
     {
      "id": "low-tide",
-     "match_score": 26,
+     "match_score": 24,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -618,34 +620,35 @@
       "first-contact"
      ],
      "breakdown": {
-      "tierBase": 46,
-      "affinityBonus": 0,
-      "tagScore": -20,
+      "tierBase": 47,
+      "affinityBonus": -4,
+      "tagScore": -19,
       "awardScore": 0,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.124,
-      "sd": 0.961,
-      "pLike": 0.257,
-      "utility": -0.556,
+      "rating": 3.057,
+      "sd": 0.997,
+      "pLike": 0.243,
+      "utility": -0.623,
       "contributions": {
-       "bias": -0.06,
-       "tag": -0.518,
-       "tier": 0.022,
+       "bias": -0.039,
+       "tag": -0.505,
+       "tier": 0.044,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.124,
        "emb": 0
       }
      }
     },
     {
      "id": "deep-lattice",
-     "match_score": 88,
+     "match_score": 87,
      "tier": "core",
      "days_until_release": -345,
      "triggers_email": true,
@@ -657,32 +660,33 @@
      "breakdown": {
       "tierBase": 64,
       "affinityBonus": 0,
-      "tagScore": 12,
+      "tagScore": 11,
       "awardScore": 12,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.932,
-      "sd": 1.021,
-      "pLike": 0.877,
-      "utility": 1.252,
+      "rating": 4.928,
+      "sd": 1.05,
+      "pLike": 0.869,
+      "utility": 1.248,
       "contributions": {
-       "bias": -0.06,
-       "tag": 0.357,
-       "tier": 0.494,
-       "honor": 0.461,
+       "bias": -0.039,
+       "tag": 0.333,
+       "tier": 0.496,
+       "honor": 0.462,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.004,
        "emb": 0
       }
      }
     },
     {
      "id": "signal-fires",
-     "match_score": 51,
+     "match_score": 47,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -691,8 +695,8 @@
       "climate-sf"
      ],
      "breakdown": {
-      "tierBase": 46,
-      "affinityBonus": 0,
+      "tierBase": 47,
+      "affinityBonus": -5,
       "tagScore": 2,
       "awardScore": 3,
       "imprintScore": 0,
@@ -700,18 +704,19 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.782,
-      "sd": 0.971,
-      "pLike": 0.513,
-      "utility": 0.102,
+      "rating": 3.681,
+      "sd": 1.006,
+      "pLike": 0.473,
+      "utility": 0.001,
       "contributions": {
-       "bias": -0.06,
-       "tag": 0.067,
-       "tier": 0.022,
-       "honor": 0.073,
+       "bias": -0.039,
+       "tag": 0.045,
+       "tier": 0.044,
+       "honor": 0.074,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.124,
        "emb": 0
       }
      }
@@ -726,34 +731,35 @@
       "cozy-humanist-sf"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
-      "tagScore": -17,
+      "tierBase": 47,
+      "affinityBonus": -3,
+      "tagScore": -16,
       "awardScore": 0,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.206,
-      "sd": 0.951,
-      "pLike": 0.284,
-      "utility": -0.474,
+      "rating": 3.183,
+      "sd": 0.989,
+      "pLike": 0.283,
+      "utility": -0.497,
       "contributions": {
-       "bias": -0.06,
-       "tag": -0.437,
-       "tier": 0.022,
+       "bias": -0.039,
+       "tag": -0.421,
+       "tier": 0.044,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.082,
        "emb": 0
       }
      }
     },
     {
      "id": "grey-machines",
-     "match_score": 48,
+     "match_score": 49,
      "tier": "muted",
      "days_until_release": -345,
      "triggers_email": false,
@@ -762,34 +768,35 @@
       "hard-sf"
      ],
      "breakdown": {
-      "tierBase": 45,
+      "tierBase": 46,
       "affinityBonus": 0,
-      "tagScore": -2,
-      "awardScore": 5,
+      "tagScore": -3,
+      "awardScore": 6,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.706,
-      "sd": 0.968,
-      "pLike": 0.482,
-      "utility": 0.026,
+      "rating": 3.72,
+      "sd": 0.975,
+      "pLike": 0.488,
+      "utility": 0.04,
       "contributions": {
-       "bias": -0.06,
-       "tag": -0.047,
+       "bias": -0.039,
+       "tag": -0.053,
        "tier": 0,
        "honor": 0,
        "pedigree": 0.133,
        "imprint": 0,
        "series": 0,
+       "author": 0,
        "emb": 0
       }
      }
     },
     {
      "id": "middle-ground",
-     "match_score": 40,
+     "match_score": 39,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -798,34 +805,35 @@
       "cozy-humanist-sf"
      ],
      "breakdown": {
-      "tierBase": 46,
-      "affinityBonus": 0,
+      "tierBase": 47,
+      "affinityBonus": -3,
       "tagScore": -8,
       "awardScore": 0,
-      "imprintScore": 2,
+      "imprintScore": 3,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.516,
-      "sd": 0.968,
-      "pLike": 0.404,
-      "utility": -0.164,
+      "rating": 3.462,
+      "sd": 1.008,
+      "pLike": 0.388,
+      "utility": -0.218,
       "contributions": {
-       "bias": -0.06,
-       "tag": -0.196,
-       "tier": 0.022,
+       "bias": -0.039,
+       "tag": -0.212,
+       "tier": 0.044,
        "honor": 0,
        "pedigree": 0,
-       "imprint": 0.069,
+       "imprint": 0.07,
        "series": 0,
+       "author": -0.082,
        "emb": 0
       }
      }
     },
     {
      "id": "unlogged-radar",
-     "match_score": 36,
+     "match_score": 37,
      "tier": "discovered",
      "days_until_release": -345,
      "triggers_email": false,
@@ -833,7 +841,7 @@
       "climate-sf"
      ],
      "breakdown": {
-      "tierBase": 44,
+      "tierBase": 45,
       "affinityBonus": 0,
       "tagScore": -8,
       "awardScore": 0,
@@ -842,25 +850,26 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.434,
-      "sd": 0.888,
-      "pLike": 0.361,
-      "utility": -0.246,
+      "rating": 3.458,
+      "sd": 0.889,
+      "pLike": 0.371,
+      "utility": -0.222,
       "contributions": {
-       "bias": -0.06,
-       "tag": -0.187,
+       "bias": -0.039,
+       "tag": -0.184,
        "tier": 0,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": 0,
        "emb": 0.001
       }
      }
     },
     {
      "id": "slow-drift",
-     "match_score": 34,
+     "match_score": 33,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -869,34 +878,35 @@
       "space-opera"
      ],
      "breakdown": {
-      "tierBase": 46,
-      "affinityBonus": 0,
-      "tagScore": -12,
+      "tierBase": 47,
+      "affinityBonus": -3,
+      "tagScore": -11,
       "awardScore": 0,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.347,
-      "sd": 0.967,
-      "pLike": 0.338,
-      "utility": -0.333,
+      "rating": 3.3,
+      "sd": 1.007,
+      "pLike": 0.328,
+      "utility": -0.38,
       "contributions": {
-       "bias": -0.06,
-       "tag": -0.296,
-       "tier": 0.022,
+       "bias": -0.039,
+       "tag": -0.303,
+       "tier": 0.044,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.082,
        "emb": 0
       }
      }
     },
     {
      "id": "half-gone",
-     "match_score": 35,
+     "match_score": 33,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -905,28 +915,29 @@
       "first-contact"
      ],
      "breakdown": {
-      "tierBase": 46,
-      "affinityBonus": 0,
-      "tagScore": -11,
+      "tierBase": 47,
+      "affinityBonus": -4,
+      "tagScore": -10,
       "awardScore": 0,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.38,
-      "sd": 0.958,
-      "pLike": 0.349,
-      "utility": -0.3,
+      "rating": 3.303,
+      "sd": 0.992,
+      "pLike": 0.326,
+      "utility": -0.377,
       "contributions": {
-       "bias": -0.06,
-       "tag": -0.259,
-       "tier": 0.022,
+       "bias": -0.039,
+       "tag": -0.256,
+       "tier": 0.044,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
-       "emb": -0.004
+       "author": -0.124,
+       "emb": -0.003
       }
      }
     },
@@ -941,27 +952,28 @@
       "space-opera"
      ],
      "breakdown": {
-      "tierBase": 44,
+      "tierBase": 45,
       "affinityBonus": 0,
-      "tagScore": 7,
+      "tagScore": 5,
       "awardScore": 0,
-      "imprintScore": 2,
+      "imprintScore": 3,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.814,
-      "sd": 0.877,
-      "pLike": 0.529,
-      "utility": 0.134,
+      "rating": 3.812,
+      "sd": 0.876,
+      "pLike": 0.528,
+      "utility": 0.132,
       "contributions": {
-       "bias": -0.06,
-       "tag": 0.141,
+       "bias": -0.039,
+       "tag": 0.118,
        "tier": 0,
        "honor": 0,
        "pedigree": 0,
-       "imprint": 0.052,
+       "imprint": 0.053,
        "series": 0,
+       "author": 0,
        "emb": 0
       }
      }
@@ -1457,7 +1469,7 @@
    "scored": [
     {
      "id": "orbit-down",
-     "match_score": 80,
+     "match_score": 79,
      "tier": "core",
      "days_until_release": -345,
      "triggers_email": true,
@@ -1466,27 +1478,28 @@
       "space-opera"
      ],
      "breakdown": {
-      "tierBase": 64,
+      "tierBase": 65,
       "affinityBonus": 0,
-      "tagScore": 14,
+      "tagScore": 12,
       "awardScore": 0,
       "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.6,
-      "sd": 0.991,
-      "pLike": 0.805,
-      "utility": 0.92,
+      "rating": 4.591,
+      "sd": 1.021,
+      "pLike": 0.795,
+      "utility": 0.911,
       "contributions": {
-       "bias": -0.066,
-       "tag": 0.417,
-       "tier": 0.501,
+       "bias": -0.046,
+       "tag": 0.382,
+       "tier": 0.503,
        "honor": 0,
        "pedigree": 0,
-       "imprint": 0.069,
+       "imprint": 0.07,
        "series": 0,
+       "author": 0.003,
        "emb": 0
       }
      }
@@ -1512,25 +1525,26 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.486,
-      "sd": 1.028,
-      "pLike": 0.763,
-      "utility": 0.806,
+      "rating": 4.495,
+      "sd": 1.058,
+      "pLike": 0.759,
+      "utility": 0.815,
       "contributions": {
-       "bias": -0.066,
-       "tag": 0.175,
-       "tier": 0.501,
+       "bias": -0.046,
+       "tag": 0.159,
+       "tier": 0.503,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
-       "series": 0.197,
+       "series": 0.196,
+       "author": 0.003,
        "emb": 0
       }
      }
     },
     {
      "id": "low-tide",
-     "match_score": 25,
+     "match_score": 24,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -1540,34 +1554,35 @@
       "first-contact"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
-      "tagScore": -20,
+      "tierBase": 47,
+      "affinityBonus": -4,
+      "tagScore": -19,
       "awardScore": 0,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.113,
-      "sd": 0.961,
-      "pLike": 0.254,
-      "utility": -0.567,
+      "rating": 3.043,
+      "sd": 0.996,
+      "pLike": 0.239,
+      "utility": -0.637,
       "contributions": {
-       "bias": -0.066,
-       "tag": -0.521,
-       "tier": 0.02,
+       "bias": -0.046,
+       "tag": -0.508,
+       "tier": 0.043,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.126,
        "emb": 0
       }
      }
     },
     {
      "id": "deep-lattice",
-     "match_score": 88,
+     "match_score": 87,
      "tier": "core",
      "days_until_release": -345,
      "triggers_email": true,
@@ -1579,32 +1594,33 @@
      "breakdown": {
       "tierBase": 64,
       "affinityBonus": 0,
-      "tagScore": 12,
+      "tagScore": 11,
       "awardScore": 12,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.934,
-      "sd": 1.021,
-      "pLike": 0.877,
-      "utility": 1.254,
+      "rating": 4.935,
+      "sd": 1.051,
+      "pLike": 0.87,
+      "utility": 1.255,
       "contributions": {
-       "bias": -0.066,
-       "tag": 0.359,
-       "tier": 0.501,
-       "honor": 0.46,
+       "bias": -0.046,
+       "tag": 0.334,
+       "tier": 0.503,
+       "honor": 0.462,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": 0.003,
        "emb": 0
       }
      }
     },
     {
      "id": "signal-fires",
-     "match_score": 51,
+     "match_score": 47,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -1613,27 +1629,28 @@
       "climate-sf"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
-      "tagScore": 3,
+      "tierBase": 47,
+      "affinityBonus": -5,
+      "tagScore": 2,
       "awardScore": 3,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.775,
-      "sd": 0.97,
-      "pLike": 0.51,
-      "utility": 0.095,
+      "rating": 3.672,
+      "sd": 1.005,
+      "pLike": 0.469,
+      "utility": -0.008,
       "contributions": {
-       "bias": -0.066,
-       "tag": 0.061,
-       "tier": 0.02,
+       "bias": -0.046,
+       "tag": 0.041,
+       "tier": 0.043,
        "honor": 0.08,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.126,
        "emb": 0
       }
      }
@@ -1648,34 +1665,35 @@
       "cozy-humanist-sf"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
-      "tagScore": -17,
+      "tierBase": 47,
+      "affinityBonus": -3,
+      "tagScore": -16,
       "awardScore": 0,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.199,
-      "sd": 0.951,
+      "rating": 3.177,
+      "sd": 0.989,
       "pLike": 0.281,
-      "utility": -0.481,
+      "utility": -0.503,
       "contributions": {
-       "bias": -0.066,
-       "tag": -0.434,
-       "tier": 0.02,
+       "bias": -0.046,
+       "tag": -0.419,
+       "tier": 0.043,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.081,
        "emb": 0
       }
      }
     },
     {
      "id": "grey-machines",
-     "match_score": 53,
+     "match_score": 54,
      "tier": "muted",
      "days_until_release": -345,
      "triggers_email": false,
@@ -1684,34 +1702,35 @@
       "hard-sf"
      ],
      "breakdown": {
-      "tierBase": 44,
+      "tierBase": 45,
       "affinityBonus": 0,
-      "tagScore": -1,
-      "awardScore": 10,
+      "tagScore": -2,
+      "awardScore": 11,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.826,
-      "sd": 0.972,
-      "pLike": 0.531,
-      "utility": 0.146,
+      "rating": 3.839,
+      "sd": 0.979,
+      "pLike": 0.536,
+      "utility": 0.159,
       "contributions": {
-       "bias": -0.066,
-       "tag": -0.044,
+       "bias": -0.046,
+       "tag": -0.051,
        "tier": 0,
        "honor": 0.125,
        "pedigree": 0.131,
        "imprint": 0,
        "series": 0,
+       "author": 0,
        "emb": 0
       }
      }
     },
     {
      "id": "middle-ground",
-     "match_score": 40,
+     "match_score": 38,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -1720,8 +1739,8 @@
       "cozy-humanist-sf"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
+      "tierBase": 47,
+      "affinityBonus": -4,
       "tagScore": -8,
       "awardScore": 0,
       "imprintScore": 3,
@@ -1729,25 +1748,26 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.508,
-      "sd": 0.968,
-      "pLike": 0.401,
-      "utility": -0.172,
+      "rating": 3.455,
+      "sd": 1.008,
+      "pLike": 0.385,
+      "utility": -0.225,
       "contributions": {
-       "bias": -0.066,
-       "tag": -0.194,
-       "tier": 0.02,
+       "bias": -0.046,
+       "tag": -0.21,
+       "tier": 0.043,
        "honor": 0,
        "pedigree": 0,
-       "imprint": 0.069,
+       "imprint": 0.07,
        "series": 0,
+       "author": -0.081,
        "emb": 0
       }
      }
     },
     {
      "id": "unlogged-radar",
-     "match_score": 36,
+     "match_score": 37,
      "tier": "discovered",
      "days_until_release": -345,
      "triggers_email": false,
@@ -1755,7 +1775,7 @@
       "climate-sf"
      ],
      "breakdown": {
-      "tierBase": 44,
+      "tierBase": 45,
       "affinityBonus": 0,
       "tagScore": -8,
       "awardScore": 0,
@@ -1764,25 +1784,26 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.425,
-      "sd": 0.888,
-      "pLike": 0.357,
-      "utility": -0.255,
+      "rating": 3.448,
+      "sd": 0.889,
+      "pLike": 0.367,
+      "utility": -0.232,
       "contributions": {
-       "bias": -0.066,
-       "tag": -0.19,
+       "bias": -0.046,
+       "tag": -0.187,
        "tier": 0,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": 0,
        "emb": 0.001
       }
      }
     },
     {
      "id": "slow-drift",
-     "match_score": 34,
+     "match_score": 33,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -1791,34 +1812,35 @@
       "space-opera"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
-      "tagScore": -11,
+      "tierBase": 47,
+      "affinityBonus": -2,
+      "tagScore": -12,
       "awardScore": 0,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.34,
-      "sd": 0.967,
-      "pLike": 0.336,
-      "utility": -0.34,
+      "rating": 3.294,
+      "sd": 1.007,
+      "pLike": 0.325,
+      "utility": -0.386,
       "contributions": {
-       "bias": -0.066,
-       "tag": -0.294,
-       "tier": 0.02,
+       "bias": -0.046,
+       "tag": -0.302,
+       "tier": 0.043,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.081,
        "emb": 0
       }
      }
     },
     {
      "id": "half-gone",
-     "match_score": 42,
+     "match_score": 40,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": true,
@@ -1827,8 +1849,8 @@
       "first-contact"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
+      "tierBase": 47,
+      "affinityBonus": -4,
       "tagScore": -10,
       "awardScore": 7,
       "imprintScore": 0,
@@ -1836,18 +1858,19 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.557,
-      "sd": 0.981,
-      "pLike": 0.422,
-      "utility": -0.123,
+      "rating": 3.48,
+      "sd": 1.014,
+      "pLike": 0.395,
+      "utility": -0.2,
       "contributions": {
-       "bias": -0.066,
-       "tag": -0.263,
-       "tier": 0.02,
-       "honor": 0.191,
+       "bias": -0.046,
+       "tag": -0.26,
+       "tier": 0.043,
+       "honor": 0.193,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.126,
        "emb": -0.004
       }
      }
@@ -1863,9 +1886,9 @@
       "space-opera"
      ],
      "breakdown": {
-      "tierBase": 44,
+      "tierBase": 45,
       "affinityBonus": 0,
-      "tagScore": 6,
+      "tagScore": 5,
       "awardScore": 7,
       "imprintScore": 2,
       "launchBonus": 0,
@@ -1877,13 +1900,14 @@
       "pLike": 0.594,
       "utility": 0.283,
       "contributions": {
-       "bias": -0.066,
-       "tag": 0.139,
+       "bias": -0.046,
+       "tag": 0.116,
        "tier": 0,
-       "honor": 0.159,
+       "honor": 0.161,
        "pedigree": 0,
        "imprint": 0.052,
        "series": 0,
+       "author": 0,
        "emb": 0
       }
      }
@@ -2494,6 +2518,328 @@
      "url": "https://us.macmillan.com/",
      "last_reported": "2026-12-13",
      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/40/da/1d40daaf-9b0b-b90a-7700-987aaace33af/9781250884268.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "madeline-miller-mestra",
+     "author": "Madeline Miller",
+     "author_id": "madeline-miller",
+     "title": "Mestra",
+     "tier": "discovered",
+     "release_date": "2026-09-29",
+     "status": "Horizon Stretch · New Release",
+     "tags": [
+      "mythic-retelling",
+      "whimsical-folklore"
+     ],
+     "theme_probs": {
+      "oracle-retellings": 0.95
+     },
+     "awards": [
+      "Women's Prize"
+     ],
+     "imprint": "Ecco",
+     "pages": 128,
+     "source_name": "Ecco / Apple Books",
+     "synopsis": "Madeline Miller returns to ancient Greece to reimagine the forgotten myth of Mestra—a shapeshifting daughter caught between a cursed father's insatiable hunger and divine cruelty.",
+     "url": "https://books.apple.com/us/book/mestra/id6758157173?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/a2/28/b0/a228b025-31c2-ced1-cf9b-6c01b9ceb28c/9780063566293.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "natalie-haynes-no-friend-to-this-house",
+     "author": "Natalie Haynes",
+     "author_id": "natalie-haynes",
+     "title": "No Friend to This House",
+     "tier": "discovered",
+     "release_date": "2026-03-10",
+     "status": "Horizon Stretch · 2026",
+     "tags": [
+      "mythic-retelling",
+      "historical-speculative"
+     ],
+     "theme_probs": {
+      "oracle-retellings": 0.95
+     },
+     "awards": [],
+     "imprint": "Harper",
+     "pages": 368,
+     "source_name": "Harper / Apple Books",
+     "synopsis": "A fierce, luminous reimagining of Medea and the voyage of the Argonauts that strips away heroic propaganda to reveal the witch-princess who paid the real price for the Golden Fleece.",
+     "url": "https://books.apple.com/us/book/no-friend-to-this-house/id6745016122?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/6c/b5/51/6cb55183-d103-4a60-2eec-182303871100/9780063258464.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "alix-e-harrow-the-slantwise-histories",
+     "author": "Alix E. Harrow",
+     "author_id": "alix-e-harrow",
+     "title": "The Slantwise Histories",
+     "tier": "discovered",
+     "release_date": "2026-10-20",
+     "status": "Horizon Stretch · New Release",
+     "tags": [
+      "weird-surreal",
+      "historical-speculative"
+     ],
+     "theme_probs": {
+      "labyrinthine-architecture": 0.85
+     },
+     "awards": [
+      "Hugo"
+     ],
+     "imprint": "Tor",
+     "pages": 352,
+     "source_name": "Tor / Apple Books",
+     "synopsis": "Secret doorways, bruised fairy tales, and slantwise secret histories—Alix E. Harrow gathers uncanny tales of the past as it almost was, and the haunted doors that still open onto it.",
+     "url": "https://books.apple.com/us/book/the-slantwise-histories/id6761375589?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/8c/3e/8f/8c3e8f23-73f2-c686-5562-fa408cbf28cb/9781250345370.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "r-f-kuang-katabasis",
+     "author": "R. F. Kuang",
+     "author_id": "r-f-kuang",
+     "title": "Katabasis",
+     "tier": "discovered",
+     "release_date": "2025-08-26",
+     "status": "Horizon Stretch · Acclaimed",
+     "tags": [
+      "weird-surreal",
+      "historical-speculative"
+     ],
+     "theme_probs": {
+      "labyrinthine-architecture": 0.95,
+      "cursed-bookshops": 0.72
+     },
+     "awards": [
+      "Nebula",
+      "Locus"
+     ],
+     "imprint": "Harper Voyager",
+     "pages": 544,
+     "source_name": "Harper Voyager / Apple Books",
+     "synopsis": "Dante's Inferno meets Piranesi in dark-academia Cambridge as two fiercely rivalrous magick graduate students descend into the bureaucratic circles of Hell to retrieve their dead advisor's soul.",
+     "url": "https://books.apple.com/us/book/katabasis/id6479694621?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/f4/bb/20/f4bb2040-2d7a-4a9e-321d-9b346a3dd812/9780063021495.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "shannon-chakraborty-the-tapestry-of-fate",
+     "author": "Shannon Chakraborty",
+     "author_id": "shannon-chakraborty",
+     "title": "The Tapestry of Fate",
+     "series": "Amina al-Sirafi",
+     "series_number": 2,
+     "tier": "discovered",
+     "release_date": "2026-05-12",
+     "status": "Horizon Stretch · 2026",
+     "tags": [
+      "epic-political-fantasy",
+      "arcane-heist-noir"
+     ],
+     "theme_probs": {
+      "dynastic-alchemy": 0.92,
+      "obsidian-heists": 0.75
+     },
+     "awards": [
+      "Hugo"
+     ],
+     "imprint": "Harper Voyager",
+     "pages": 496,
+     "source_name": "Harper Voyager / Apple Books",
+     "synopsis": "Notorious Indian Ocean pirate captain Amina al-Sirafi sets sail in pursuit of stolen magical artifacts, steering straight into a sorceress's enchanted island labyrinth.",
+     "url": "https://books.apple.com/us/book/the-tapestry-of-fate/id6752489505?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/e5/55/9a/e5559a0b-5326-2a87-c840-80995a4a54fb/9780062963567.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "tade-thompson-antara",
+     "author": "Tade Thompson",
+     "author_id": "tade-thompson",
+     "title": "Antara",
+     "tier": "discovered",
+     "release_date": "2027-03-23",
+     "status": "Horizon Stretch · Forthcoming",
+     "tags": [
+      "epic-political-fantasy",
+      "mythic-retelling"
+     ],
+     "theme_probs": {
+      "dynastic-alchemy": 0.88,
+      "oracle-retellings": 0.75
+     },
+     "awards": [],
+     "imprint": "Orbit",
+     "pages": 448,
+     "source_name": "Orbit / Apple Books",
+     "synopsis": "In the shifting deserts of pre-Islamic Arabia, legend and brutal history collide around the warrior-poet Antara ibn Shaddad in an incandescent mythic epic.",
+     "url": "https://books.apple.com/us/book/antara/id6820317833?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/aa/0c/71/aa0c7105-0b00-984d-4c7c-74596255a2c6/9781915556844.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "fonda-lee-jade-city",
+     "author": "Fonda Lee",
+     "author_id": "fonda-lee",
+     "title": "Jade City",
+     "series": "The Green Bone Saga",
+     "series_number": 1,
+     "tier": "discovered",
+     "release_date": "2017-11-07",
+     "status": "Horizon Stretch · World Fantasy Winner",
+     "tags": [
+      "epic-political-fantasy",
+      "arcane-heist-noir"
+     ],
+     "theme_probs": {
+      "dynastic-alchemy": 0.96,
+      "obsidian-heists": 0.78
+     },
+     "awards": [
+      "World Fantasy"
+     ],
+     "imprint": "Orbit",
+     "pages": 560,
+     "source_name": "Orbit / Apple Books",
+     "synopsis": "On the island metropolis of Kekon, rival syndicate clans wield bio-energetic jade in a ferocious generational war over honor, commerce, and political power.",
+     "url": "https://books.apple.com/us/book/jade-city/id1217356239?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/c5/34/f0/c534f0a2-ad66-ef99-6212-962d6746b68c/9780316440899.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "c-l-polk-the-feywild-job",
+     "author": "C. L. Polk",
+     "author_id": "c-l-polk",
+     "title": "The Feywild Job",
+     "tier": "discovered",
+     "release_date": "2026-06-30",
+     "status": "Horizon Stretch · 2026",
+     "tags": [
+      "arcane-heist-noir",
+      "whimsical-folklore"
+     ],
+     "theme_probs": {
+      "obsidian-heists": 0.95
+     },
+     "awards": [
+      "World Fantasy"
+     ],
+     "imprint": "Del Rey",
+     "pages": 336,
+     "source_name": "Del Rey / Apple Books",
+     "synopsis": "Bitter ex-partners are forced to reunite for an impossible Feywild vault heist packed with shifting bargains, glittering traps, and razor-edged banter.",
+     "url": "https://books.apple.com/us/book/the-feywild-job/id6756904577?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/0b/18/ec/0b18ec15-27d9-963c-0654-e75a870e75a9/9780593599808.d.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "scott-lynch-the-lies-of-locke-lamora",
+     "author": "Scott Lynch",
+     "author_id": "scott-lynch",
+     "title": "The Lies of Locke Lamora",
+     "series": "Gentleman Bastard",
+     "series_number": 1,
+     "tier": "discovered",
+     "release_date": "2006-06-27",
+     "status": "Horizon Stretch · Heist Classic",
+     "tags": [
+      "arcane-heist-noir",
+      "gaslamp-manners"
+     ],
+     "theme_probs": {
+      "obsidian-heists": 0.98
+     },
+     "awards": [
+      "British Fantasy"
+     ],
+     "imprint": "Del Rey",
+     "pages": 722,
+     "source_name": "Del Rey / Apple Books",
+     "synopsis": "In the canal-laced city of Camorr, orphan con-artist Locke Lamora and his Gentleman Bastards orchestrate dazzling schemes against the decadent nobility—until a shadowy killer disrupts the underworld.",
+     "url": "https://books.apple.com/us/book/the-lies-of-locke-lamora/id419968238?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/6f/1b/40/6f1b40a1-92f4-d8dd-134e-d53a4ce2a8a1/9780553902716.d.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "lavie-tidhar-the-three-coffin-problem",
+     "author": "Lavie Tidhar",
+     "author_id": "lavie-tidhar",
+     "title": "The Three Coffin Problem",
+     "tier": "discovered",
+     "release_date": "2026-06-16",
+     "status": "Horizon Stretch · 2026",
+     "tags": [
+      "folk-horror-haunting",
+      "locked-room-puzzle"
+     ],
+     "theme_probs": {
+      "haunted-manors": 0.92,
+      "alchemical-forensics": 0.72
+     },
+     "awards": [
+      "World Fantasy"
+     ],
+     "imprint": "Solaris",
+     "pages": 320,
+     "source_name": "Solaris / Apple Books",
+     "synopsis": "Across shadowed medieval castles and isolated monasteries, an ancient taboo is broken when one vampire murders another inside an impossible sealed crypt.",
+     "url": "https://books.apple.com/us/book/the-three-coffin-problem/id6749695731?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/22/54/ae/2254ae02-bed1-aa2e-4eac-c43f7187303a/08bbd14b-2441-444c-8f5f-4514e50c9443_cover_image.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "silvia-moreno-garcia-mexican-gothic",
+     "author": "Silvia Moreno-Garcia",
+     "author_id": "silvia-moreno-garcia",
+     "title": "Mexican Gothic",
+     "tier": "discovered",
+     "release_date": "2020-06-30",
+     "status": "Horizon Stretch · Gothic Landmark",
+     "tags": [
+      "folk-horror-haunting",
+      "atmospheric-noir"
+     ],
+     "theme_probs": {
+      "haunted-manors": 0.98
+     },
+     "awards": [
+      "British Fantasy",
+      "Locus"
+     ],
+     "imprint": "Del Rey",
+     "pages": 320,
+     "source_name": "Del Rey / Apple Books",
+     "synopsis": "Summoned by a frantic letter to a decaying fog-shrouded mansion in 1950s Mexico, glamorous debutante Noemí Taboada confronts an eerie aristocratic family whose walls breathe fungal nightmares.",
+     "url": "https://books.apple.com/us/book/mexican-gothic/id1481770953?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication115/v4/7c/b9/4f/7cb94f7d-aa00-ea9b-6cff-121b9ab66ab1/9780525620792.d.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "tamsyn-muir-floralinda",
+     "author": "Tamsyn Muir",
+     "author_id": "tamsyn-muir",
+     "title": "Floralinda",
+     "tier": "discovered",
+     "release_date": "2027-07-27",
+     "status": "Horizon Stretch · Forthcoming",
+     "tags": [
+      "weird-surreal",
+      "folk-horror-haunting"
+     ],
+     "theme_probs": {
+      "labyrinthine-architecture": 0.88,
+      "haunted-manors": 0.72
+     },
+     "awards": [
+      "Locus"
+     ],
+     "imprint": "Tordotcom",
+     "pages": 288,
+     "source_name": "Tor / Apple Books",
+     "synopsis": "Trapped atop a forty-flight cursed tower packed with bizarre monsters and fairy-tale horrors, an exasperated princess realizes no rescue is coming and begins fighting her own way down.",
+     "url": "https://books.apple.com/us/book/floralinda/id6808301964?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/8d/ec/1d8dec63-78d0-dc33-c33a-4caee30f9c8a/9781250479648.jpg/600x600bb.jpg"
     }
    ],
    "authors": [
@@ -3023,6 +3369,36 @@
       "label": "Atmospheric & Gothic Mystery",
       "weight": 0.95,
       "description": "Rain-slicked cobblestones, brooding estates, psychological tension, and shadow"
+     },
+     "mythic-retelling": {
+      "label": "Mythic & Classical Retellings",
+      "weight": 1.08,
+      "description": "Ancient deities, reimagined legends, cursed lineages, and tragic prophecies"
+     },
+     "epic-political-fantasy": {
+      "label": "Silk-Road & Political Epic",
+      "weight": 1.08,
+      "description": "Rival dynasties, maritime legends, clan warfare, and sweeping imperial statecraft"
+     },
+     "arcane-heist-noir": {
+      "label": "Arcane Heist & Underworld",
+      "weight": 1.06,
+      "description": "Clever thieves, alchemical cons, shadowed guilds, and razor-edged capers"
+     },
+     "historical-speculative": {
+      "label": "Historical Speculative & Time-Slip",
+      "weight": 1.06,
+      "description": "Secret histories, occult translation, archival time-slips, and vanished eras"
+     },
+     "weird-surreal": {
+      "label": "Weird & Labyrinthine Speculative",
+      "weight": 1.05,
+      "description": "Impossible architecture, dreamlike corridors, surreal scholarship, and uncanny riddles"
+     },
+     "folk-horror-haunting": {
+      "label": "Folk Horror & Haunted Estates",
+      "weight": 1.04,
+      "description": "Ancestral manors, creeping folklore dread, gothic hauntings, and eldritch bargains"
      }
     },
     "award_boosts": {
@@ -3091,25 +3467,26 @@
      "breakdown": {
       "tierBase": 70,
       "affinityBonus": 5,
-      "tagScore": 8,
-      "awardScore": 9,
+      "tagScore": 7,
+      "awardScore": 10,
       "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
       "rating": 5,
-      "sd": 1.054,
-      "pLike": 0.931,
-      "utility": 1.212,
+      "sd": 1.08,
+      "pLike": 0.927,
+      "utility": 1.218,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.248,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.25,
+       "tier": 0.505,
        "honor": 0.25,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0.3
+       "series": 0.3,
+       "author": 0.005
       }
      }
     },
@@ -3126,8 +3503,8 @@
       "elemental-spellcraft"
      ],
      "breakdown": {
-      "tierBase": 72,
-      "affinityBonus": 0,
+      "tierBase": 71,
+      "affinityBonus": 1,
       "tagScore": 9,
       "awardScore": 7,
       "imprintScore": 1,
@@ -3135,18 +3512,19 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.957,
-      "sd": 0.981,
-      "pLike": 0.891,
-      "utility": 0.857,
+      "rating": 4.962,
+      "sd": 1.008,
+      "pLike": 0.886,
+      "utility": 0.862,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.29,
-       "tier": 0.506,
-       "honor": 0.153,
-       "pedigree": 0.152,
+       "bias": -0.295,
+       "tag": 0.292,
+       "tier": 0.505,
+       "honor": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0.005
       }
      }
     },
@@ -3172,18 +3550,19 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.794,
-      "sd": 0.997,
-      "pLike": 0.853,
-      "utility": 0.694,
+      "rating": 4.795,
+      "sd": 1.014,
+      "pLike": 0.848,
+      "utility": 0.695,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.153,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.155,
+       "tier": 0.505,
        "honor": 0.127,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -3200,33 +3579,34 @@
       "elemental-spellcraft"
      ],
      "breakdown": {
-      "tierBase": 71,
+      "tierBase": 70,
       "affinityBonus": 0,
-      "tagScore": 3,
-      "awardScore": 4,
-      "imprintScore": 1,
+      "tagScore": 4,
+      "awardScore": 3,
+      "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.585,
-      "sd": 1.019,
-      "pLike": 0.794,
-      "utility": 0.485,
+      "rating": 4.586,
+      "sd": 1.045,
+      "pLike": 0.788,
+      "utility": 0.486,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.096,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.099,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.126,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
     {
      "id": "t-kingfisher-hemlock-and-silver",
-     "match_score": 77,
+     "match_score": 76,
      "tier": "core",
      "days_until_release": 38,
      "triggers_email": true,
@@ -3241,23 +3621,24 @@
       "affinityBonus": 0,
       "tagScore": -1,
       "awardScore": 5,
-      "imprintScore": 2,
+      "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.495,
-      "sd": 1.024,
-      "pLike": 0.767,
-      "utility": 0.395,
+      "rating": 4.496,
+      "sd": 1.036,
+      "pLike": 0.764,
+      "utility": 0.396,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.019,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": -0.016,
+       "tier": 0.505,
        "honor": 0,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -3274,33 +3655,34 @@
       "cozy-tavern-hearth"
      ],
      "breakdown": {
-      "tierBase": 71,
+      "tierBase": 70,
       "affinityBonus": 0,
       "tagScore": -5,
-      "awardScore": 3,
+      "awardScore": 4,
       "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.321,
-      "sd": 1.036,
-      "pLike": 0.709,
-      "utility": 0.221,
+      "rating": 4.322,
+      "sd": 1.055,
+      "pLike": 0.706,
+      "utility": 0.222,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.143,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": -0.14,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.101,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
     {
      "id": "anthony-horowitz-marble-hall-murders",
-     "match_score": 69,
+     "match_score": 68,
      "tier": "watchlist",
      "days_until_release": 45,
      "triggers_email": true,
@@ -3314,23 +3696,24 @@
       "affinityBonus": 0,
       "tagScore": -4,
       "awardScore": 10,
-      "imprintScore": 2,
+      "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.267,
-      "sd": 1.071,
-      "pLike": 0.685,
-      "utility": 0.167,
+      "rating": 4.268,
+      "sd": 1.094,
+      "pLike": 0.682,
+      "utility": 0.168,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.106,
+       "bias": -0.295,
+       "tag": -0.103,
        "tier": 0.25,
        "honor": 0.127,
        "pedigree": 0.139,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -3348,31 +3731,32 @@
      "breakdown": {
       "tierBase": 71,
       "affinityBonus": 0,
-      "tagScore": 1,
-      "awardScore": 4,
+      "tagScore": 0,
+      "awardScore": 5,
       "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
       "rating": 4.516,
-      "sd": 1.015,
-      "pLike": 0.775,
+      "sd": 1.036,
+      "pLike": 0.77,
       "utility": 0.416,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.015,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.016,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.139,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
     {
      "id": "richard-osman-we-solve-murders",
-     "match_score": 78,
+     "match_score": 77,
      "tier": "core",
      "days_until_release": -53,
      "triggers_email": true,
@@ -3383,25 +3767,26 @@
      "breakdown": {
       "tierBase": 71,
       "affinityBonus": 0,
-      "tagScore": 1,
-      "awardScore": 4,
-      "imprintScore": 2,
+      "tagScore": 0,
+      "awardScore": 5,
+      "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
       "rating": 4.52,
-      "sd": 1.013,
-      "pLike": 0.777,
+      "sd": 1.028,
+      "pLike": 0.773,
       "utility": 0.42,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.019,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.02,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.139,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -3418,27 +3803,28 @@
       "cozy-whodunit"
      ],
      "breakdown": {
-      "tierBase": 71,
+      "tierBase": 70,
       "affinityBonus": 0,
       "tagScore": -3,
       "awardScore": 4,
-      "imprintScore": 1,
+      "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.381,
-      "sd": 1.028,
-      "pLike": 0.73,
-      "utility": 0.281,
+      "rating": 4.382,
+      "sd": 1.054,
+      "pLike": 0.726,
+      "utility": 0.282,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.095,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": -0.093,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.126,
        "imprint": 0.038,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -3464,17 +3850,18 @@
      },
      "prediction": {
       "rating": 4.504,
-      "sd": 1.019,
-      "pLike": 0.77,
+      "sd": 1.037,
+      "pLike": 0.766,
       "utility": 0.404,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.027,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.03,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.126,
        "imprint": 0.038,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -3493,24 +3880,25 @@
       "tierBase": 61,
       "affinityBonus": 0,
       "tagScore": 1,
-      "awardScore": 5,
-      "imprintScore": 1,
+      "awardScore": 4,
+      "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.259,
-      "sd": 1.063,
-      "pLike": 0.684,
-      "utility": 0.159,
+      "rating": 4.261,
+      "sd": 1.092,
+      "pLike": 0.68,
+      "utility": 0.161,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.026,
+       "bias": -0.295,
+       "tag": 0.029,
        "tier": 0.25,
        "honor": 0,
        "pedigree": 0.126,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -3535,18 +3923,19 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.105,
-      "sd": 1.066,
-      "pLike": 0.63,
-      "utility": 0.005,
+      "rating": 4.108,
+      "sd": 1.083,
+      "pLike": 0.629,
+      "utility": 0.008,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.153,
+       "bias": -0.295,
+       "tag": -0.15,
        "tier": 0.25,
        "honor": 0,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -3562,33 +3951,34 @@
       "whimsical-folklore"
      ],
      "breakdown": {
-      "tierBase": 71,
+      "tierBase": 70,
       "affinityBonus": 0,
-      "tagScore": 5,
-      "awardScore": 4,
-      "imprintScore": 1,
+      "tagScore": 6,
+      "awardScore": 3,
+      "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.656,
-      "sd": 1.025,
-      "pLike": 0.812,
-      "utility": 0.556,
+      "rating": 4.657,
+      "sd": 1.043,
+      "pLike": 0.808,
+      "utility": 0.557,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.167,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.17,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.126,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
     {
      "id": "marie-brennan-the-night-parade-of-100-demons",
-     "match_score": 76,
+     "match_score": 75,
      "tier": "core",
      "days_until_release": 82,
      "triggers_email": true,
@@ -3598,27 +3988,28 @@
       "historical-mystery"
      ],
      "breakdown": {
-      "tierBase": 71,
+      "tierBase": 70,
       "affinityBonus": 0,
-      "tagScore": -2,
+      "tagScore": -1,
       "awardScore": 5,
-      "imprintScore": 2,
+      "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.466,
-      "sd": 1.035,
-      "pLike": 0.755,
-      "utility": 0.366,
+      "rating": 4.467,
+      "sd": 1.054,
+      "pLike": 0.752,
+      "utility": 0.367,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.048,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": -0.046,
+       "tier": 0.505,
        "honor": 0,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -3643,18 +4034,19 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.016,
-      "sd": 1.065,
-      "pLike": 0.599,
-      "utility": -0.084,
+      "rating": 4.018,
+      "sd": 1.088,
+      "pLike": 0.597,
+      "utility": -0.082,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.217,
+       "bias": -0.295,
+       "tag": -0.214,
        "tier": 0.25,
        "honor": 0,
        "pedigree": 0.139,
        "imprint": 0.038,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -3678,18 +4070,19 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.089,
-      "sd": 1.035,
+      "rating": 4.09,
+      "sd": 1.043,
       "pLike": 0.628,
-      "utility": -0.011,
+      "utility": -0.01,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.157,
+       "bias": -0.295,
+       "tag": -0.155,
        "tier": 0.25,
        "honor": 0,
        "pedigree": 0.139,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -3706,27 +4099,28 @@
       "elemental-spellcraft"
      ],
      "breakdown": {
-      "tierBase": 62,
+      "tierBase": 61,
       "affinityBonus": 0,
       "tagScore": 1,
-      "awardScore": 5,
+      "awardScore": 6,
       "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.285,
-      "sd": 1.039,
-      "pLike": 0.697,
-      "utility": 0.185,
+      "rating": 4.287,
+      "sd": 1.051,
+      "pLike": 0.695,
+      "utility": 0.187,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.027,
+       "bias": -0.295,
+       "tag": 0.03,
        "tier": 0.25,
        "honor": 0,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -3744,25 +4138,26 @@
      "breakdown": {
       "tierBase": 70,
       "affinityBonus": 0,
-      "tagScore": -2,
+      "tagScore": -3,
       "awardScore": 0,
-      "imprintScore": 1,
+      "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.283,
-      "sd": 1.048,
-      "pLike": 0.694,
-      "utility": 0.183,
+      "rating": 4.284,
+      "sd": 1.068,
+      "pLike": 0.691,
+      "utility": 0.184,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.08,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": -0.077,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -3780,31 +4175,32 @@
      "breakdown": {
       "tierBase": 70,
       "affinityBonus": 0,
-      "tagScore": 2,
-      "awardScore": 4,
+      "tagScore": 1,
+      "awardScore": 5,
       "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
       "rating": 4.539,
-      "sd": 1.05,
-      "pLike": 0.774,
+      "sd": 1.082,
+      "pLike": 0.767,
       "utility": 0.439,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.037,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.039,
+       "tier": 0.505,
        "honor": 0,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.038,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
     {
      "id": "rebecca-ross-divine-rivals",
-     "match_score": 79,
+     "match_score": 78,
      "tier": "core",
      "days_until_release": -18,
      "triggers_email": true,
@@ -3816,31 +4212,32 @@
      "breakdown": {
       "tierBase": 70,
       "affinityBonus": 0,
-      "tagScore": 4,
-      "awardScore": 3,
-      "imprintScore": 2,
+      "tagScore": 3,
+      "awardScore": 4,
+      "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.588,
-      "sd": 1.049,
-      "pLike": 0.788,
-      "utility": 0.488,
+      "rating": 4.589,
+      "sd": 1.074,
+      "pLike": 0.783,
+      "utility": 0.489,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.099,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.101,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.126,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
     {
      "id": "leigh-bardugo-the-familiar",
-     "match_score": 78,
+     "match_score": 77,
      "tier": "core",
      "days_until_release": 52,
      "triggers_email": true,
@@ -3852,25 +4249,458 @@
      "breakdown": {
       "tierBase": 70,
       "affinityBonus": 0,
-      "tagScore": 2,
-      "awardScore": 4,
-      "imprintScore": 2,
+      "tagScore": 1,
+      "awardScore": 5,
+      "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
       "rating": 4.556,
-      "sd": 1.052,
-      "pLike": 0.778,
+      "sd": 1.076,
+      "pLike": 0.773,
       "utility": 0.456,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.042,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.044,
+       "tier": 0.505,
        "honor": 0,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "madeline-miller-mestra",
+     "match_score": 54,
+     "tier": "discovered",
+     "days_until_release": -74,
+     "triggers_email": false,
+     "matched_tags": [
+      "mythic-retelling",
+      "whimsical-folklore"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -2,
+      "awardScore": 4,
+      "imprintScore": 0,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.837,
+      "sd": 0.924,
+      "pLike": 0.537,
+      "utility": -0.263,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.044,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.076,
+       "imprint": 0,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "natalie-haynes-no-friend-to-this-house",
+     "match_score": 48,
+     "tier": "discovered",
+     "days_until_release": -277,
+     "triggers_email": false,
+     "matched_tags": [
+      "mythic-retelling",
+      "historical-speculative"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -4,
+      "awardScore": 0,
+      "imprintScore": 0,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.704,
+      "sd": 0.924,
+      "pLike": 0.48,
+      "utility": -0.396,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.101,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0,
+       "imprint": 0,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "alix-e-harrow-the-slantwise-histories",
+     "match_score": 55,
+     "tier": "discovered",
+     "days_until_release": -53,
+     "triggers_email": false,
+     "matched_tags": [
+      "weird-surreal",
+      "historical-speculative"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -5,
+      "awardScore": 6,
+      "imprintScore": 2,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.866,
+      "sd": 0.941,
+      "pLike": 0.549,
+      "utility": -0.234,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.116,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.126,
+       "imprint": 0.051,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "r-f-kuang-katabasis",
+     "match_score": 52,
+     "tier": "discovered",
+     "days_until_release": -473,
+     "triggers_email": false,
+     "matched_tags": [
+      "weird-surreal",
+      "historical-speculative"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -5,
+      "awardScore": 5,
+      "imprintScore": 0,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.803,
+      "sd": 0.935,
+      "pLike": 0.523,
+      "utility": -0.297,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.116,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.113,
+       "imprint": 0,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "shannon-chakraborty-the-tapestry-of-fate",
+     "match_score": 53,
+     "tier": "discovered",
+     "days_until_release": -214,
+     "triggers_email": false,
+     "matched_tags": [
+      "epic-political-fantasy",
+      "arcane-heist-noir"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -4,
+      "awardScore": 5,
+      "imprintScore": 0,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.83,
+      "sd": 0.935,
+      "pLike": 0.534,
+      "utility": -0.27,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.101,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.126,
+       "imprint": 0,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "tade-thompson-antara",
+     "match_score": 50,
+     "tier": "discovered",
+     "days_until_release": 101,
+     "triggers_email": false,
+     "matched_tags": [
+      "epic-political-fantasy",
+      "mythic-retelling"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -4,
+      "awardScore": 0,
+      "imprintScore": 2,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.75,
+      "sd": 0.926,
+      "pLike": 0.5,
+      "utility": -0.35,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.093,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0,
+       "imprint": 0.038,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "fonda-lee-jade-city",
+     "match_score": 56,
+     "tier": "discovered",
+     "days_until_release": -3322,
+     "triggers_email": false,
+     "matched_tags": [
+      "epic-political-fantasy",
+      "arcane-heist-noir"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -4,
+      "awardScore": 6,
+      "imprintScore": 2,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.894,
+      "sd": 0.941,
+      "pLike": 0.561,
+      "utility": -0.206,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.101,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.151,
+       "imprint": 0.038,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "c-l-polk-the-feywild-job",
+     "match_score": 59,
+     "tier": "discovered",
+     "days_until_release": -165,
+     "triggers_email": false,
+     "matched_tags": [
+      "arcane-heist-noir",
+      "whimsical-folklore"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -2,
+      "awardScore": 6,
+      "imprintScore": 3,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.953,
+      "sd": 0.937,
+      "pLike": 0.586,
+      "utility": -0.147,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.054,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.151,
+       "imprint": 0.051,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "scott-lynch-the-lies-of-locke-lamora",
+     "match_score": 54,
+     "tier": "discovered",
+     "days_until_release": -7473,
+     "triggers_email": false,
+     "matched_tags": [
+      "arcane-heist-noir",
+      "gaslamp-manners"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -5,
+      "awardScore": 5,
+      "imprintScore": 2,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.843,
+      "sd": 0.93,
+      "pLike": 0.54,
+      "utility": -0.257,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.114,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.101,
+       "imprint": 0.051,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "lavie-tidhar-the-three-coffin-problem",
+     "match_score": 57,
+     "tier": "discovered",
+     "days_until_release": -179,
+     "triggers_email": false,
+     "matched_tags": [
+      "folk-horror-haunting",
+      "locked-room-puzzle"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -1,
+      "awardScore": 6,
+      "imprintScore": 0,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.914,
+      "sd": 0.928,
+      "pLike": 0.57,
+      "utility": -0.186,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.042,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.151,
+       "imprint": 0,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "silvia-moreno-garcia-mexican-gothic",
+     "match_score": 52,
+     "tier": "discovered",
+     "days_until_release": -2356,
+     "triggers_email": false,
+     "matched_tags": [
+      "folk-horror-haunting",
+      "atmospheric-noir"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -7,
+      "awardScore": 5,
+      "imprintScore": 2,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.793,
+      "sd": 0.931,
+      "pLike": 0.518,
+      "utility": -0.307,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.164,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.101,
+       "imprint": 0.051,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "tamsyn-muir-floralinda",
+     "match_score": 51,
+     "tier": "discovered",
+     "days_until_release": 227,
+     "triggers_email": false,
+     "matched_tags": [
+      "weird-surreal",
+      "folk-horror-haunting"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -5,
+      "awardScore": 4,
+      "imprintScore": 0,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.782,
+      "sd": 0.928,
+      "pLike": 0.514,
+      "utility": -0.318,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.124,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.101,
+       "imprint": 0,
+       "series": 0,
+       "author": 0
       }
      }
     }
@@ -4480,6 +5310,328 @@
      "url": "https://us.macmillan.com/",
      "last_reported": "2026-12-13",
      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/40/da/1d40daaf-9b0b-b90a-7700-987aaace33af/9781250884268.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "madeline-miller-mestra",
+     "author": "Madeline Miller",
+     "author_id": "madeline-miller",
+     "title": "Mestra",
+     "tier": "discovered",
+     "release_date": "2026-09-29",
+     "status": "Horizon Stretch · New Release",
+     "tags": [
+      "mythic-retelling",
+      "whimsical-folklore"
+     ],
+     "theme_probs": {
+      "oracle-retellings": 0.95
+     },
+     "awards": [
+      "Women's Prize"
+     ],
+     "imprint": "Ecco",
+     "pages": 128,
+     "source_name": "Ecco / Apple Books",
+     "synopsis": "Madeline Miller returns to ancient Greece to reimagine the forgotten myth of Mestra—a shapeshifting daughter caught between a cursed father's insatiable hunger and divine cruelty.",
+     "url": "https://books.apple.com/us/book/mestra/id6758157173?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/a2/28/b0/a228b025-31c2-ced1-cf9b-6c01b9ceb28c/9780063566293.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "natalie-haynes-no-friend-to-this-house",
+     "author": "Natalie Haynes",
+     "author_id": "natalie-haynes",
+     "title": "No Friend to This House",
+     "tier": "discovered",
+     "release_date": "2026-03-10",
+     "status": "Horizon Stretch · 2026",
+     "tags": [
+      "mythic-retelling",
+      "historical-speculative"
+     ],
+     "theme_probs": {
+      "oracle-retellings": 0.95
+     },
+     "awards": [],
+     "imprint": "Harper",
+     "pages": 368,
+     "source_name": "Harper / Apple Books",
+     "synopsis": "A fierce, luminous reimagining of Medea and the voyage of the Argonauts that strips away heroic propaganda to reveal the witch-princess who paid the real price for the Golden Fleece.",
+     "url": "https://books.apple.com/us/book/no-friend-to-this-house/id6745016122?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/6c/b5/51/6cb55183-d103-4a60-2eec-182303871100/9780063258464.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "alix-e-harrow-the-slantwise-histories",
+     "author": "Alix E. Harrow",
+     "author_id": "alix-e-harrow",
+     "title": "The Slantwise Histories",
+     "tier": "discovered",
+     "release_date": "2026-10-20",
+     "status": "Horizon Stretch · New Release",
+     "tags": [
+      "weird-surreal",
+      "historical-speculative"
+     ],
+     "theme_probs": {
+      "labyrinthine-architecture": 0.85
+     },
+     "awards": [
+      "Hugo"
+     ],
+     "imprint": "Tor",
+     "pages": 352,
+     "source_name": "Tor / Apple Books",
+     "synopsis": "Secret doorways, bruised fairy tales, and slantwise secret histories—Alix E. Harrow gathers uncanny tales of the past as it almost was, and the haunted doors that still open onto it.",
+     "url": "https://books.apple.com/us/book/the-slantwise-histories/id6761375589?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/8c/3e/8f/8c3e8f23-73f2-c686-5562-fa408cbf28cb/9781250345370.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "r-f-kuang-katabasis",
+     "author": "R. F. Kuang",
+     "author_id": "r-f-kuang",
+     "title": "Katabasis",
+     "tier": "discovered",
+     "release_date": "2025-08-26",
+     "status": "Horizon Stretch · Acclaimed",
+     "tags": [
+      "weird-surreal",
+      "historical-speculative"
+     ],
+     "theme_probs": {
+      "labyrinthine-architecture": 0.95,
+      "cursed-bookshops": 0.72
+     },
+     "awards": [
+      "Nebula",
+      "Locus"
+     ],
+     "imprint": "Harper Voyager",
+     "pages": 544,
+     "source_name": "Harper Voyager / Apple Books",
+     "synopsis": "Dante's Inferno meets Piranesi in dark-academia Cambridge as two fiercely rivalrous magick graduate students descend into the bureaucratic circles of Hell to retrieve their dead advisor's soul.",
+     "url": "https://books.apple.com/us/book/katabasis/id6479694621?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/f4/bb/20/f4bb2040-2d7a-4a9e-321d-9b346a3dd812/9780063021495.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "shannon-chakraborty-the-tapestry-of-fate",
+     "author": "Shannon Chakraborty",
+     "author_id": "shannon-chakraborty",
+     "title": "The Tapestry of Fate",
+     "series": "Amina al-Sirafi",
+     "series_number": 2,
+     "tier": "discovered",
+     "release_date": "2026-05-12",
+     "status": "Horizon Stretch · 2026",
+     "tags": [
+      "epic-political-fantasy",
+      "arcane-heist-noir"
+     ],
+     "theme_probs": {
+      "dynastic-alchemy": 0.92,
+      "obsidian-heists": 0.75
+     },
+     "awards": [
+      "Hugo"
+     ],
+     "imprint": "Harper Voyager",
+     "pages": 496,
+     "source_name": "Harper Voyager / Apple Books",
+     "synopsis": "Notorious Indian Ocean pirate captain Amina al-Sirafi sets sail in pursuit of stolen magical artifacts, steering straight into a sorceress's enchanted island labyrinth.",
+     "url": "https://books.apple.com/us/book/the-tapestry-of-fate/id6752489505?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/e5/55/9a/e5559a0b-5326-2a87-c840-80995a4a54fb/9780062963567.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "tade-thompson-antara",
+     "author": "Tade Thompson",
+     "author_id": "tade-thompson",
+     "title": "Antara",
+     "tier": "discovered",
+     "release_date": "2027-03-23",
+     "status": "Horizon Stretch · Forthcoming",
+     "tags": [
+      "epic-political-fantasy",
+      "mythic-retelling"
+     ],
+     "theme_probs": {
+      "dynastic-alchemy": 0.88,
+      "oracle-retellings": 0.75
+     },
+     "awards": [],
+     "imprint": "Orbit",
+     "pages": 448,
+     "source_name": "Orbit / Apple Books",
+     "synopsis": "In the shifting deserts of pre-Islamic Arabia, legend and brutal history collide around the warrior-poet Antara ibn Shaddad in an incandescent mythic epic.",
+     "url": "https://books.apple.com/us/book/antara/id6820317833?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/aa/0c/71/aa0c7105-0b00-984d-4c7c-74596255a2c6/9781915556844.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "fonda-lee-jade-city",
+     "author": "Fonda Lee",
+     "author_id": "fonda-lee",
+     "title": "Jade City",
+     "series": "The Green Bone Saga",
+     "series_number": 1,
+     "tier": "discovered",
+     "release_date": "2017-11-07",
+     "status": "Horizon Stretch · World Fantasy Winner",
+     "tags": [
+      "epic-political-fantasy",
+      "arcane-heist-noir"
+     ],
+     "theme_probs": {
+      "dynastic-alchemy": 0.96,
+      "obsidian-heists": 0.78
+     },
+     "awards": [
+      "World Fantasy"
+     ],
+     "imprint": "Orbit",
+     "pages": 560,
+     "source_name": "Orbit / Apple Books",
+     "synopsis": "On the island metropolis of Kekon, rival syndicate clans wield bio-energetic jade in a ferocious generational war over honor, commerce, and political power.",
+     "url": "https://books.apple.com/us/book/jade-city/id1217356239?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/c5/34/f0/c534f0a2-ad66-ef99-6212-962d6746b68c/9780316440899.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "c-l-polk-the-feywild-job",
+     "author": "C. L. Polk",
+     "author_id": "c-l-polk",
+     "title": "The Feywild Job",
+     "tier": "discovered",
+     "release_date": "2026-06-30",
+     "status": "Horizon Stretch · 2026",
+     "tags": [
+      "arcane-heist-noir",
+      "whimsical-folklore"
+     ],
+     "theme_probs": {
+      "obsidian-heists": 0.95
+     },
+     "awards": [
+      "World Fantasy"
+     ],
+     "imprint": "Del Rey",
+     "pages": 336,
+     "source_name": "Del Rey / Apple Books",
+     "synopsis": "Bitter ex-partners are forced to reunite for an impossible Feywild vault heist packed with shifting bargains, glittering traps, and razor-edged banter.",
+     "url": "https://books.apple.com/us/book/the-feywild-job/id6756904577?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/0b/18/ec/0b18ec15-27d9-963c-0654-e75a870e75a9/9780593599808.d.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "scott-lynch-the-lies-of-locke-lamora",
+     "author": "Scott Lynch",
+     "author_id": "scott-lynch",
+     "title": "The Lies of Locke Lamora",
+     "series": "Gentleman Bastard",
+     "series_number": 1,
+     "tier": "discovered",
+     "release_date": "2006-06-27",
+     "status": "Horizon Stretch · Heist Classic",
+     "tags": [
+      "arcane-heist-noir",
+      "gaslamp-manners"
+     ],
+     "theme_probs": {
+      "obsidian-heists": 0.98
+     },
+     "awards": [
+      "British Fantasy"
+     ],
+     "imprint": "Del Rey",
+     "pages": 722,
+     "source_name": "Del Rey / Apple Books",
+     "synopsis": "In the canal-laced city of Camorr, orphan con-artist Locke Lamora and his Gentleman Bastards orchestrate dazzling schemes against the decadent nobility—until a shadowy killer disrupts the underworld.",
+     "url": "https://books.apple.com/us/book/the-lies-of-locke-lamora/id419968238?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/6f/1b/40/6f1b40a1-92f4-d8dd-134e-d53a4ce2a8a1/9780553902716.d.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "lavie-tidhar-the-three-coffin-problem",
+     "author": "Lavie Tidhar",
+     "author_id": "lavie-tidhar",
+     "title": "The Three Coffin Problem",
+     "tier": "discovered",
+     "release_date": "2026-06-16",
+     "status": "Horizon Stretch · 2026",
+     "tags": [
+      "folk-horror-haunting",
+      "locked-room-puzzle"
+     ],
+     "theme_probs": {
+      "haunted-manors": 0.92,
+      "alchemical-forensics": 0.72
+     },
+     "awards": [
+      "World Fantasy"
+     ],
+     "imprint": "Solaris",
+     "pages": 320,
+     "source_name": "Solaris / Apple Books",
+     "synopsis": "Across shadowed medieval castles and isolated monasteries, an ancient taboo is broken when one vampire murders another inside an impossible sealed crypt.",
+     "url": "https://books.apple.com/us/book/the-three-coffin-problem/id6749695731?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/22/54/ae/2254ae02-bed1-aa2e-4eac-c43f7187303a/08bbd14b-2441-444c-8f5f-4514e50c9443_cover_image.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "silvia-moreno-garcia-mexican-gothic",
+     "author": "Silvia Moreno-Garcia",
+     "author_id": "silvia-moreno-garcia",
+     "title": "Mexican Gothic",
+     "tier": "discovered",
+     "release_date": "2020-06-30",
+     "status": "Horizon Stretch · Gothic Landmark",
+     "tags": [
+      "folk-horror-haunting",
+      "atmospheric-noir"
+     ],
+     "theme_probs": {
+      "haunted-manors": 0.98
+     },
+     "awards": [
+      "British Fantasy",
+      "Locus"
+     ],
+     "imprint": "Del Rey",
+     "pages": 320,
+     "source_name": "Del Rey / Apple Books",
+     "synopsis": "Summoned by a frantic letter to a decaying fog-shrouded mansion in 1950s Mexico, glamorous debutante Noemí Taboada confronts an eerie aristocratic family whose walls breathe fungal nightmares.",
+     "url": "https://books.apple.com/us/book/mexican-gothic/id1481770953?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication115/v4/7c/b9/4f/7cb94f7d-aa00-ea9b-6cff-121b9ab66ab1/9780525620792.d.jpg/600x600bb.jpg"
+    },
+    {
+     "id": "tamsyn-muir-floralinda",
+     "author": "Tamsyn Muir",
+     "author_id": "tamsyn-muir",
+     "title": "Floralinda",
+     "tier": "discovered",
+     "release_date": "2027-07-27",
+     "status": "Horizon Stretch · Forthcoming",
+     "tags": [
+      "weird-surreal",
+      "folk-horror-haunting"
+     ],
+     "theme_probs": {
+      "labyrinthine-architecture": 0.88,
+      "haunted-manors": 0.72
+     },
+     "awards": [
+      "Locus"
+     ],
+     "imprint": "Tordotcom",
+     "pages": 288,
+     "source_name": "Tor / Apple Books",
+     "synopsis": "Trapped atop a forty-flight cursed tower packed with bizarre monsters and fairy-tale horrors, an exasperated princess realizes no rescue is coming and begins fighting her own way down.",
+     "url": "https://books.apple.com/us/book/floralinda/id6808301964?uo=4",
+     "last_reported": "2026-12-13",
+     "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/8d/ec/1d8dec63-78d0-dc33-c33a-4caee30f9c8a/9781250479648.jpg/600x600bb.jpg"
     }
    ],
    "authors": [
@@ -5008,6 +6160,36 @@
       "label": "Atmospheric & Gothic Mystery",
       "weight": 0.95,
       "description": "Rain-slicked cobblestones, brooding estates, psychological tension, and shadow"
+     },
+     "mythic-retelling": {
+      "label": "Mythic & Classical Retellings",
+      "weight": 1.08,
+      "description": "Ancient deities, reimagined legends, cursed lineages, and tragic prophecies"
+     },
+     "epic-political-fantasy": {
+      "label": "Silk-Road & Political Epic",
+      "weight": 1.08,
+      "description": "Rival dynasties, maritime legends, clan warfare, and sweeping imperial statecraft"
+     },
+     "arcane-heist-noir": {
+      "label": "Arcane Heist & Underworld",
+      "weight": 1.06,
+      "description": "Clever thieves, alchemical cons, shadowed guilds, and razor-edged capers"
+     },
+     "historical-speculative": {
+      "label": "Historical Speculative & Time-Slip",
+      "weight": 1.06,
+      "description": "Secret histories, occult translation, archival time-slips, and vanished eras"
+     },
+     "weird-surreal": {
+      "label": "Weird & Labyrinthine Speculative",
+      "weight": 1.05,
+      "description": "Impossible architecture, dreamlike corridors, surreal scholarship, and uncanny riddles"
+     },
+     "folk-horror-haunting": {
+      "label": "Folk Horror & Haunted Estates",
+      "weight": 1.04,
+      "description": "Ancestral manors, creeping folklore dread, gothic hauntings, and eldritch bargains"
      }
     },
     "award_boosts": {
@@ -5076,25 +6258,26 @@
      "breakdown": {
       "tierBase": 70,
       "affinityBonus": 5,
-      "tagScore": 8,
-      "awardScore": 9,
+      "tagScore": 7,
+      "awardScore": 10,
       "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
       "rating": 5,
-      "sd": 1.054,
-      "pLike": 0.931,
-      "utility": 1.212,
+      "sd": 1.08,
+      "pLike": 0.927,
+      "utility": 1.218,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.248,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.25,
+       "tier": 0.505,
        "honor": 0.25,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0.3
+       "series": 0.3,
+       "author": 0.005
       }
      }
     },
@@ -5111,8 +6294,8 @@
       "elemental-spellcraft"
      ],
      "breakdown": {
-      "tierBase": 72,
-      "affinityBonus": 0,
+      "tierBase": 71,
+      "affinityBonus": 1,
       "tagScore": 9,
       "awardScore": 7,
       "imprintScore": 1,
@@ -5120,18 +6303,19 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.957,
-      "sd": 0.981,
-      "pLike": 0.891,
-      "utility": 0.857,
+      "rating": 4.962,
+      "sd": 1.008,
+      "pLike": 0.886,
+      "utility": 0.862,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.29,
-       "tier": 0.506,
-       "honor": 0.153,
-       "pedigree": 0.152,
+       "bias": -0.295,
+       "tag": 0.292,
+       "tier": 0.505,
+       "honor": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0.005
       }
      }
     },
@@ -5157,18 +6341,19 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.794,
-      "sd": 0.997,
-      "pLike": 0.853,
-      "utility": 0.694,
+      "rating": 4.795,
+      "sd": 1.014,
+      "pLike": 0.848,
+      "utility": 0.695,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.153,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.155,
+       "tier": 0.505,
        "honor": 0.127,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -5185,33 +6370,34 @@
       "elemental-spellcraft"
      ],
      "breakdown": {
-      "tierBase": 71,
+      "tierBase": 70,
       "affinityBonus": 0,
-      "tagScore": 3,
-      "awardScore": 4,
-      "imprintScore": 1,
+      "tagScore": 4,
+      "awardScore": 3,
+      "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.585,
-      "sd": 1.019,
-      "pLike": 0.794,
-      "utility": 0.485,
+      "rating": 4.586,
+      "sd": 1.045,
+      "pLike": 0.788,
+      "utility": 0.486,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.096,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.099,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.126,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
     {
      "id": "t-kingfisher-hemlock-and-silver",
-     "match_score": 77,
+     "match_score": 76,
      "tier": "core",
      "days_until_release": 38,
      "triggers_email": true,
@@ -5226,23 +6412,24 @@
       "affinityBonus": 0,
       "tagScore": -1,
       "awardScore": 5,
-      "imprintScore": 2,
+      "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.495,
-      "sd": 1.024,
-      "pLike": 0.767,
-      "utility": 0.395,
+      "rating": 4.496,
+      "sd": 1.036,
+      "pLike": 0.764,
+      "utility": 0.396,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.019,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": -0.016,
+       "tier": 0.505,
        "honor": 0,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -5259,33 +6446,34 @@
       "cozy-tavern-hearth"
      ],
      "breakdown": {
-      "tierBase": 71,
+      "tierBase": 70,
       "affinityBonus": 0,
       "tagScore": -5,
-      "awardScore": 3,
+      "awardScore": 4,
       "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.321,
-      "sd": 1.036,
-      "pLike": 0.709,
-      "utility": 0.221,
+      "rating": 4.322,
+      "sd": 1.055,
+      "pLike": 0.706,
+      "utility": 0.222,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.143,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": -0.14,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.101,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
     {
      "id": "anthony-horowitz-marble-hall-murders",
-     "match_score": 69,
+     "match_score": 68,
      "tier": "watchlist",
      "days_until_release": 45,
      "triggers_email": true,
@@ -5299,23 +6487,24 @@
       "affinityBonus": 0,
       "tagScore": -4,
       "awardScore": 10,
-      "imprintScore": 2,
+      "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.267,
-      "sd": 1.071,
-      "pLike": 0.685,
-      "utility": 0.167,
+      "rating": 4.268,
+      "sd": 1.094,
+      "pLike": 0.682,
+      "utility": 0.168,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.106,
+       "bias": -0.295,
+       "tag": -0.103,
        "tier": 0.25,
        "honor": 0.127,
        "pedigree": 0.139,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -5333,31 +6522,32 @@
      "breakdown": {
       "tierBase": 71,
       "affinityBonus": 0,
-      "tagScore": 1,
-      "awardScore": 4,
+      "tagScore": 0,
+      "awardScore": 5,
       "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
       "rating": 4.516,
-      "sd": 1.015,
-      "pLike": 0.775,
+      "sd": 1.036,
+      "pLike": 0.77,
       "utility": 0.416,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.015,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.016,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.139,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
     {
      "id": "richard-osman-we-solve-murders",
-     "match_score": 78,
+     "match_score": 77,
      "tier": "core",
      "days_until_release": -53,
      "triggers_email": true,
@@ -5368,25 +6558,26 @@
      "breakdown": {
       "tierBase": 71,
       "affinityBonus": 0,
-      "tagScore": 1,
-      "awardScore": 4,
-      "imprintScore": 2,
+      "tagScore": 0,
+      "awardScore": 5,
+      "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
       "rating": 4.52,
-      "sd": 1.013,
-      "pLike": 0.777,
+      "sd": 1.028,
+      "pLike": 0.773,
       "utility": 0.42,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.019,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.02,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.139,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -5403,27 +6594,28 @@
       "cozy-whodunit"
      ],
      "breakdown": {
-      "tierBase": 71,
+      "tierBase": 70,
       "affinityBonus": 0,
       "tagScore": -3,
       "awardScore": 4,
-      "imprintScore": 1,
+      "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.381,
-      "sd": 1.028,
-      "pLike": 0.73,
-      "utility": 0.281,
+      "rating": 4.382,
+      "sd": 1.054,
+      "pLike": 0.726,
+      "utility": 0.282,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.095,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": -0.093,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.126,
        "imprint": 0.038,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -5449,17 +6641,18 @@
      },
      "prediction": {
       "rating": 4.504,
-      "sd": 1.019,
-      "pLike": 0.77,
+      "sd": 1.037,
+      "pLike": 0.766,
       "utility": 0.404,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.027,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.03,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.126,
        "imprint": 0.038,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -5478,24 +6671,25 @@
       "tierBase": 61,
       "affinityBonus": 0,
       "tagScore": 1,
-      "awardScore": 5,
-      "imprintScore": 1,
+      "awardScore": 4,
+      "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.259,
-      "sd": 1.063,
-      "pLike": 0.684,
-      "utility": 0.159,
+      "rating": 4.261,
+      "sd": 1.092,
+      "pLike": 0.68,
+      "utility": 0.161,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.026,
+       "bias": -0.295,
+       "tag": 0.029,
        "tier": 0.25,
        "honor": 0,
        "pedigree": 0.126,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -5520,18 +6714,19 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.105,
-      "sd": 1.066,
-      "pLike": 0.63,
-      "utility": 0.005,
+      "rating": 4.108,
+      "sd": 1.083,
+      "pLike": 0.629,
+      "utility": 0.008,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.153,
+       "bias": -0.295,
+       "tag": -0.15,
        "tier": 0.25,
        "honor": 0,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -5547,33 +6742,34 @@
       "whimsical-folklore"
      ],
      "breakdown": {
-      "tierBase": 71,
+      "tierBase": 70,
       "affinityBonus": 0,
-      "tagScore": 5,
-      "awardScore": 4,
-      "imprintScore": 1,
+      "tagScore": 6,
+      "awardScore": 3,
+      "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.656,
-      "sd": 1.025,
-      "pLike": 0.812,
-      "utility": 0.556,
+      "rating": 4.657,
+      "sd": 1.043,
+      "pLike": 0.808,
+      "utility": 0.557,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.167,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.17,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.126,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
     {
      "id": "marie-brennan-the-night-parade-of-100-demons",
-     "match_score": 76,
+     "match_score": 75,
      "tier": "core",
      "days_until_release": 82,
      "triggers_email": true,
@@ -5583,27 +6779,28 @@
       "historical-mystery"
      ],
      "breakdown": {
-      "tierBase": 71,
+      "tierBase": 70,
       "affinityBonus": 0,
-      "tagScore": -2,
+      "tagScore": -1,
       "awardScore": 5,
-      "imprintScore": 2,
+      "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.466,
-      "sd": 1.035,
-      "pLike": 0.755,
-      "utility": 0.366,
+      "rating": 4.467,
+      "sd": 1.054,
+      "pLike": 0.752,
+      "utility": 0.367,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.048,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": -0.046,
+       "tier": 0.505,
        "honor": 0,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -5628,18 +6825,19 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.016,
-      "sd": 1.065,
-      "pLike": 0.599,
-      "utility": -0.084,
+      "rating": 4.018,
+      "sd": 1.088,
+      "pLike": 0.597,
+      "utility": -0.082,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.217,
+       "bias": -0.295,
+       "tag": -0.214,
        "tier": 0.25,
        "honor": 0,
        "pedigree": 0.139,
        "imprint": 0.038,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -5663,18 +6861,19 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.089,
-      "sd": 1.035,
+      "rating": 4.09,
+      "sd": 1.043,
       "pLike": 0.628,
-      "utility": -0.011,
+      "utility": -0.01,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.157,
+       "bias": -0.295,
+       "tag": -0.155,
        "tier": 0.25,
        "honor": 0,
        "pedigree": 0.139,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -5691,27 +6890,28 @@
       "elemental-spellcraft"
      ],
      "breakdown": {
-      "tierBase": 62,
+      "tierBase": 61,
       "affinityBonus": 0,
       "tagScore": 1,
-      "awardScore": 5,
+      "awardScore": 6,
       "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.285,
-      "sd": 1.039,
-      "pLike": 0.697,
-      "utility": 0.185,
+      "rating": 4.287,
+      "sd": 1.051,
+      "pLike": 0.695,
+      "utility": 0.187,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.027,
+       "bias": -0.295,
+       "tag": 0.03,
        "tier": 0.25,
        "honor": 0,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -5729,25 +6929,26 @@
      "breakdown": {
       "tierBase": 70,
       "affinityBonus": 0,
-      "tagScore": -2,
+      "tagScore": -3,
       "awardScore": 0,
-      "imprintScore": 1,
+      "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.283,
-      "sd": 1.048,
-      "pLike": 0.694,
-      "utility": 0.183,
+      "rating": 4.284,
+      "sd": 1.068,
+      "pLike": 0.691,
+      "utility": 0.184,
       "contributions": {
-       "bias": -0.294,
-       "tag": -0.08,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": -0.077,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
@@ -5765,31 +6966,32 @@
      "breakdown": {
       "tierBase": 70,
       "affinityBonus": 0,
-      "tagScore": 2,
-      "awardScore": 4,
+      "tagScore": 1,
+      "awardScore": 5,
       "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
       "rating": 4.539,
-      "sd": 1.05,
-      "pLike": 0.774,
+      "sd": 1.082,
+      "pLike": 0.767,
       "utility": 0.439,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.037,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.039,
+       "tier": 0.505,
        "honor": 0,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.038,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
     {
      "id": "rebecca-ross-divine-rivals",
-     "match_score": 79,
+     "match_score": 78,
      "tier": "core",
      "days_until_release": -18,
      "triggers_email": true,
@@ -5801,31 +7003,32 @@
      "breakdown": {
       "tierBase": 70,
       "affinityBonus": 0,
-      "tagScore": 4,
-      "awardScore": 3,
-      "imprintScore": 2,
+      "tagScore": 3,
+      "awardScore": 4,
+      "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.588,
-      "sd": 1.049,
-      "pLike": 0.788,
-      "utility": 0.488,
+      "rating": 4.589,
+      "sd": 1.074,
+      "pLike": 0.783,
+      "utility": 0.489,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.099,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.101,
+       "tier": 0.505,
        "honor": 0,
        "pedigree": 0.126,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
       }
      }
     },
     {
      "id": "leigh-bardugo-the-familiar",
-     "match_score": 78,
+     "match_score": 77,
      "tier": "core",
      "days_until_release": 52,
      "triggers_email": true,
@@ -5837,25 +7040,458 @@
      "breakdown": {
       "tierBase": 70,
       "affinityBonus": 0,
-      "tagScore": 2,
-      "awardScore": 4,
-      "imprintScore": 2,
+      "tagScore": 1,
+      "awardScore": 5,
+      "imprintScore": 1,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
       "rating": 4.556,
-      "sd": 1.052,
-      "pLike": 0.778,
+      "sd": 1.076,
+      "pLike": 0.773,
       "utility": 0.456,
       "contributions": {
-       "bias": -0.294,
-       "tag": 0.042,
-       "tier": 0.506,
+       "bias": -0.295,
+       "tag": 0.044,
+       "tier": 0.505,
        "honor": 0,
-       "pedigree": 0.152,
+       "pedigree": 0.151,
        "imprint": 0.051,
-       "series": 0
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "madeline-miller-mestra",
+     "match_score": 54,
+     "tier": "discovered",
+     "days_until_release": -74,
+     "triggers_email": false,
+     "matched_tags": [
+      "mythic-retelling",
+      "whimsical-folklore"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -2,
+      "awardScore": 4,
+      "imprintScore": 0,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.837,
+      "sd": 0.924,
+      "pLike": 0.537,
+      "utility": -0.263,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.044,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.076,
+       "imprint": 0,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "natalie-haynes-no-friend-to-this-house",
+     "match_score": 48,
+     "tier": "discovered",
+     "days_until_release": -277,
+     "triggers_email": false,
+     "matched_tags": [
+      "mythic-retelling",
+      "historical-speculative"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -4,
+      "awardScore": 0,
+      "imprintScore": 0,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.704,
+      "sd": 0.924,
+      "pLike": 0.48,
+      "utility": -0.396,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.101,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0,
+       "imprint": 0,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "alix-e-harrow-the-slantwise-histories",
+     "match_score": 55,
+     "tier": "discovered",
+     "days_until_release": -53,
+     "triggers_email": false,
+     "matched_tags": [
+      "weird-surreal",
+      "historical-speculative"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -5,
+      "awardScore": 6,
+      "imprintScore": 2,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.866,
+      "sd": 0.941,
+      "pLike": 0.549,
+      "utility": -0.234,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.116,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.126,
+       "imprint": 0.051,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "r-f-kuang-katabasis",
+     "match_score": 52,
+     "tier": "discovered",
+     "days_until_release": -473,
+     "triggers_email": false,
+     "matched_tags": [
+      "weird-surreal",
+      "historical-speculative"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -5,
+      "awardScore": 5,
+      "imprintScore": 0,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.803,
+      "sd": 0.935,
+      "pLike": 0.523,
+      "utility": -0.297,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.116,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.113,
+       "imprint": 0,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "shannon-chakraborty-the-tapestry-of-fate",
+     "match_score": 53,
+     "tier": "discovered",
+     "days_until_release": -214,
+     "triggers_email": false,
+     "matched_tags": [
+      "epic-political-fantasy",
+      "arcane-heist-noir"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -4,
+      "awardScore": 5,
+      "imprintScore": 0,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.83,
+      "sd": 0.935,
+      "pLike": 0.534,
+      "utility": -0.27,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.101,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.126,
+       "imprint": 0,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "tade-thompson-antara",
+     "match_score": 50,
+     "tier": "discovered",
+     "days_until_release": 101,
+     "triggers_email": false,
+     "matched_tags": [
+      "epic-political-fantasy",
+      "mythic-retelling"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -4,
+      "awardScore": 0,
+      "imprintScore": 2,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.75,
+      "sd": 0.926,
+      "pLike": 0.5,
+      "utility": -0.35,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.093,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0,
+       "imprint": 0.038,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "fonda-lee-jade-city",
+     "match_score": 56,
+     "tier": "discovered",
+     "days_until_release": -3322,
+     "triggers_email": false,
+     "matched_tags": [
+      "epic-political-fantasy",
+      "arcane-heist-noir"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -4,
+      "awardScore": 6,
+      "imprintScore": 2,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.894,
+      "sd": 0.941,
+      "pLike": 0.561,
+      "utility": -0.206,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.101,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.151,
+       "imprint": 0.038,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "c-l-polk-the-feywild-job",
+     "match_score": 59,
+     "tier": "discovered",
+     "days_until_release": -165,
+     "triggers_email": false,
+     "matched_tags": [
+      "arcane-heist-noir",
+      "whimsical-folklore"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -2,
+      "awardScore": 6,
+      "imprintScore": 3,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.953,
+      "sd": 0.937,
+      "pLike": 0.586,
+      "utility": -0.147,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.054,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.151,
+       "imprint": 0.051,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "scott-lynch-the-lies-of-locke-lamora",
+     "match_score": 54,
+     "tier": "discovered",
+     "days_until_release": -7473,
+     "triggers_email": false,
+     "matched_tags": [
+      "arcane-heist-noir",
+      "gaslamp-manners"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -5,
+      "awardScore": 5,
+      "imprintScore": 2,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.843,
+      "sd": 0.93,
+      "pLike": 0.54,
+      "utility": -0.257,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.114,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.101,
+       "imprint": 0.051,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "lavie-tidhar-the-three-coffin-problem",
+     "match_score": 57,
+     "tier": "discovered",
+     "days_until_release": -179,
+     "triggers_email": false,
+     "matched_tags": [
+      "folk-horror-haunting",
+      "locked-room-puzzle"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -1,
+      "awardScore": 6,
+      "imprintScore": 0,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.914,
+      "sd": 0.928,
+      "pLike": 0.57,
+      "utility": -0.186,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.042,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.151,
+       "imprint": 0,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "silvia-moreno-garcia-mexican-gothic",
+     "match_score": 52,
+     "tier": "discovered",
+     "days_until_release": -2356,
+     "triggers_email": false,
+     "matched_tags": [
+      "folk-horror-haunting",
+      "atmospheric-noir"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -7,
+      "awardScore": 5,
+      "imprintScore": 2,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.793,
+      "sd": 0.931,
+      "pLike": 0.518,
+      "utility": -0.307,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.164,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.101,
+       "imprint": 0.051,
+       "series": 0,
+       "author": 0
+      }
+     }
+    },
+    {
+     "id": "tamsyn-muir-floralinda",
+     "match_score": 51,
+     "tier": "discovered",
+     "days_until_release": 227,
+     "triggers_email": false,
+     "matched_tags": [
+      "weird-surreal",
+      "folk-horror-haunting"
+     ],
+     "breakdown": {
+      "tierBase": 52,
+      "affinityBonus": 0,
+      "tagScore": -5,
+      "awardScore": 4,
+      "imprintScore": 0,
+      "launchBonus": 0,
+      "feedbackBonus": 0
+     },
+     "prediction": {
+      "rating": 3.782,
+      "sd": 0.928,
+      "pLike": 0.514,
+      "utility": -0.318,
+      "contributions": {
+       "bias": -0.295,
+       "tag": -0.124,
+       "tier": 0,
+       "honor": 0,
+       "pedigree": 0.101,
+       "imprint": 0,
+       "series": 0,
+       "author": 0
       }
      }
     }
@@ -6447,7 +8083,7 @@
    "scored": [
     {
      "id": "orbit-down",
-     "match_score": 85,
+     "match_score": 84,
      "tier": "core",
      "days_until_release": -345,
      "triggers_email": true,
@@ -6456,35 +8092,36 @@
       "space-opera"
      ],
      "breakdown": {
-      "tierBase": 63,
-      "affinityBonus": 7,
-      "tagScore": 13,
+      "tierBase": 64,
+      "affinityBonus": 6,
+      "tagScore": 12,
       "awardScore": 0,
       "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.76,
-      "sd": 0.99,
-      "pLike": 0.846,
-      "utility": 0.944,
+      "rating": 4.74,
+      "sd": 1.009,
+      "pLike": 0.837,
+      "utility": 0.923,
       "contributions": {
-       "bias": -0.206,
-       "tag": 0.369,
+       "bias": -0.183,
+       "tag": 0.335,
        "theme": 0,
-       "tier": 0.475,
+       "tier": 0.48,
        "honor": 0,
        "pedigree": 0,
-       "imprint": 0.067,
-       "series": 0.239,
+       "imprint": 0.068,
+       "series": 0.243,
+       "author": -0.02,
        "emb": 0
       }
      }
     },
     {
      "id": "orbit-rising",
-     "match_score": 77,
+     "match_score": 76,
      "tier": "core",
      "days_until_release": -345,
      "triggers_email": true,
@@ -6495,7 +8132,7 @@
      ],
      "breakdown": {
       "tierBase": 64,
-      "affinityBonus": 8,
+      "affinityBonus": 7,
       "tagScore": 5,
       "awardScore": 0,
       "imprintScore": 0,
@@ -6503,26 +8140,27 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.461,
-      "sd": 0.972,
-      "pLike": 0.768,
-      "utility": 0.644,
+      "rating": 4.458,
+      "sd": 0.991,
+      "pLike": 0.763,
+      "utility": 0.641,
       "contributions": {
-       "bias": -0.206,
-       "tag": 0.144,
-       "theme": -0.008,
-       "tier": 0.475,
+       "bias": -0.183,
+       "tag": 0.128,
+       "theme": -0.007,
+       "tier": 0.48,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
-       "series": 0.239,
+       "series": 0.243,
+       "author": -0.02,
        "emb": 0
       }
      }
     },
     {
      "id": "low-tide",
-     "match_score": 25,
+     "match_score": 24,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -6532,35 +8170,36 @@
       "first-contact"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
-      "tagScore": -20,
+      "tierBase": 47,
+      "affinityBonus": -4,
+      "tagScore": -19,
       "awardScore": 0,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.099,
-      "sd": 0.967,
-      "pLike": 0.25,
-      "utility": -0.717,
+      "rating": 3.032,
+      "sd": 1.002,
+      "pLike": 0.237,
+      "utility": -0.784,
       "contributions": {
-       "bias": -0.206,
-       "tag": -0.507,
-       "theme": -0.031,
-       "tier": 0.026,
+       "bias": -0.183,
+       "tag": -0.5,
+       "theme": -0.03,
+       "tier": 0.049,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.121,
        "emb": 0
       }
      }
     },
     {
      "id": "deep-lattice",
-     "match_score": 87,
+     "match_score": 86,
      "tier": "core",
      "days_until_release": -345,
      "triggers_email": true,
@@ -6570,35 +8209,36 @@
       "space-opera"
      ],
      "breakdown": {
-      "tierBase": 63,
+      "tierBase": 64,
       "affinityBonus": 0,
-      "tagScore": 12,
+      "tagScore": 10,
       "awardScore": 12,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.878,
-      "sd": 1.008,
-      "pLike": 0.868,
-      "utility": 1.061,
+      "rating": 4.861,
+      "sd": 1.033,
+      "pLike": 0.859,
+      "utility": 1.045,
       "contributions": {
-       "bias": -0.206,
-       "tag": 0.329,
+       "bias": -0.183,
+       "tag": 0.303,
        "theme": 0,
-       "tier": 0.475,
-       "honor": 0.463,
+       "tier": 0.48,
+       "honor": 0.464,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.02,
        "emb": 0
       }
      }
     },
     {
      "id": "signal-fires",
-     "match_score": 51,
+     "match_score": 47,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -6607,28 +8247,29 @@
       "climate-sf"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
-      "tagScore": 3,
+      "tierBase": 47,
+      "affinityBonus": -5,
+      "tagScore": 2,
       "awardScore": 3,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.782,
-      "sd": 0.97,
-      "pLike": 0.513,
-      "utility": -0.035,
+      "rating": 3.681,
+      "sd": 1.006,
+      "pLike": 0.473,
+      "utility": -0.135,
       "contributions": {
-       "bias": -0.206,
-       "tag": 0.071,
+       "bias": -0.183,
+       "tag": 0.046,
        "theme": 0,
-       "tier": 0.026,
-       "honor": 0.073,
+       "tier": 0.049,
+       "honor": 0.074,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.121,
        "emb": 0
       }
      }
@@ -6643,35 +8284,36 @@
       "cozy-humanist-sf"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
-      "tagScore": -17,
+      "tierBase": 47,
+      "affinityBonus": -3,
+      "tagScore": -16,
       "awardScore": 0,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.209,
-      "sd": 0.951,
+      "rating": 3.187,
+      "sd": 0.989,
       "pLike": 0.285,
-      "utility": -0.608,
+      "utility": -0.63,
       "contributions": {
-       "bias": -0.206,
-       "tag": -0.428,
+       "bias": -0.183,
+       "tag": -0.416,
        "theme": 0,
-       "tier": 0.026,
+       "tier": 0.049,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.08,
        "emb": 0
       }
      }
     },
     {
      "id": "grey-machines",
-     "match_score": 47,
+     "match_score": 48,
      "tier": "muted",
      "days_until_release": -345,
      "triggers_email": false,
@@ -6680,7 +8322,7 @@
       "hard-sf"
      ],
      "breakdown": {
-      "tierBase": 44,
+      "tierBase": 45,
       "affinityBonus": 0,
       "tagScore": -2,
       "awardScore": 5,
@@ -6689,26 +8331,27 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.689,
-      "sd": 0.956,
-      "pLike": 0.474,
-      "utility": -0.128,
+      "rating": 3.702,
+      "sd": 0.964,
+      "pLike": 0.48,
+      "utility": -0.115,
       "contributions": {
-       "bias": -0.206,
-       "tag": -0.055,
+       "bias": -0.183,
+       "tag": -0.065,
        "theme": 0,
        "tier": 0,
        "honor": 0,
        "pedigree": 0.133,
        "imprint": 0,
        "series": 0,
+       "author": 0,
        "emb": 0
       }
      }
     },
     {
      "id": "middle-ground",
-     "match_score": 40,
+     "match_score": 38,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -6717,35 +8360,36 @@
       "cozy-humanist-sf"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
-      "tagScore": -8,
+      "tierBase": 47,
+      "affinityBonus": -3,
+      "tagScore": -9,
       "awardScore": 0,
       "imprintScore": 3,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.491,
-      "sd": 0.973,
-      "pLike": 0.395,
-      "utility": -0.325,
+      "rating": 3.439,
+      "sd": 1.013,
+      "pLike": 0.379,
+      "utility": -0.378,
       "contributions": {
-       "bias": -0.206,
-       "tag": -0.206,
-       "theme": -0.006,
-       "tier": 0.026,
+       "bias": -0.183,
+       "tag": -0.226,
+       "theme": -0.005,
+       "tier": 0.049,
        "honor": 0,
        "pedigree": 0,
-       "imprint": 0.067,
+       "imprint": 0.068,
        "series": 0,
+       "author": -0.08,
        "emb": 0
       }
      }
     },
     {
      "id": "unlogged-radar",
-     "match_score": 36,
+     "match_score": 37,
      "tier": "discovered",
      "days_until_release": -345,
      "triggers_email": false,
@@ -6753,7 +8397,7 @@
       "climate-sf"
      ],
      "breakdown": {
-      "tierBase": 44,
+      "tierBase": 45,
       "affinityBonus": 0,
       "tagScore": -8,
       "awardScore": 0,
@@ -6762,26 +8406,27 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.429,
-      "sd": 0.886,
-      "pLike": 0.359,
-      "utility": -0.388,
+      "rating": 3.453,
+      "sd": 0.888,
+      "pLike": 0.369,
+      "utility": -0.364,
       "contributions": {
-       "bias": -0.206,
-       "tag": -0.183,
+       "bias": -0.183,
+       "tag": -0.182,
        "theme": 0,
        "tier": 0,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": 0,
        "emb": 0.001
       }
      }
     },
     {
      "id": "slow-drift",
-     "match_score": 33,
+     "match_score": 32,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -6790,8 +8435,8 @@
       "space-opera"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
+      "tierBase": 47,
+      "affinityBonus": -3,
       "tagScore": -12,
       "awardScore": 0,
       "imprintScore": 0,
@@ -6799,26 +8444,27 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.336,
-      "sd": 0.967,
-      "pLike": 0.334,
-      "utility": -0.481,
+      "rating": 3.29,
+      "sd": 1.007,
+      "pLike": 0.324,
+      "utility": -0.527,
       "contributions": {
-       "bias": -0.206,
-       "tag": -0.301,
+       "bias": -0.183,
+       "tag": -0.313,
        "theme": 0,
-       "tier": 0.026,
+       "tier": 0.049,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.08,
        "emb": 0
       }
      }
     },
     {
      "id": "half-gone",
-     "match_score": 38,
+     "match_score": 35,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -6828,28 +8474,29 @@
       "first-contact"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
-      "tagScore": -7,
+      "tierBase": 47,
+      "affinityBonus": -4,
+      "tagScore": -8,
       "awardScore": 0,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.436,
-      "sd": 0.986,
-      "pLike": 0.375,
-      "utility": -0.381,
+      "rating": 3.349,
+      "sd": 1.023,
+      "pLike": 0.348,
+      "utility": -0.467,
       "contributions": {
-       "bias": -0.206,
-       "tag": -0.174,
-       "theme": -0.023,
-       "tier": 0.026,
+       "bias": -0.183,
+       "tag": -0.186,
+       "theme": -0.022,
+       "tier": 0.049,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.121,
        "emb": -0.004
       }
      }
@@ -6865,28 +8512,29 @@
       "space-opera"
      ],
      "breakdown": {
-      "tierBase": 44,
+      "tierBase": 45,
       "affinityBonus": 0,
-      "tagScore": 6,
+      "tagScore": 5,
       "awardScore": 0,
       "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.791,
+      "rating": 3.79,
       "sd": 0.877,
-      "pLike": 0.519,
-      "utility": -0.026,
+      "pLike": 0.518,
+      "utility": -0.027,
       "contributions": {
-       "bias": -0.206,
-       "tag": 0.133,
+       "bias": -0.183,
+       "tag": 0.109,
        "theme": -0.003,
        "tier": 0,
        "honor": 0,
        "pedigree": 0,
-       "imprint": 0.05,
+       "imprint": 0.051,
        "series": 0,
+       "author": 0,
        "emb": 0
       }
      }
@@ -7369,7 +9017,7 @@
    "scored": [
     {
      "id": "orbit-down",
-     "match_score": 81,
+     "match_score": 80,
      "tier": "core",
      "days_until_release": -345,
      "triggers_email": false,
@@ -7378,27 +9026,28 @@
       "space-opera"
      ],
      "breakdown": {
-      "tierBase": 64,
+      "tierBase": 65,
       "affinityBonus": 0,
-      "tagScore": 15,
+      "tagScore": 13,
       "awardScore": 0,
       "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.603,
-      "sd": 0.991,
-      "pLike": 0.806,
-      "utility": 0.923,
+      "rating": 4.593,
+      "sd": 1.021,
+      "pLike": 0.796,
+      "utility": 0.913,
       "contributions": {
-       "bias": -0.061,
-       "tag": 0.417,
-       "tier": 0.499,
+       "bias": -0.041,
+       "tag": 0.383,
+       "tier": 0.501,
        "honor": 0,
        "pedigree": 0,
-       "imprint": 0.069,
+       "imprint": 0.07,
        "series": 0,
+       "author": 0.001,
        "emb": 0
       }
      }
@@ -7424,25 +9073,26 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.492,
-      "sd": 1.028,
-      "pLike": 0.765,
-      "utility": 0.812,
+      "rating": 4.5,
+      "sd": 1.058,
+      "pLike": 0.761,
+      "utility": 0.82,
       "contributions": {
-       "bias": -0.061,
-       "tag": 0.179,
-       "tier": 0.499,
+       "bias": -0.041,
+       "tag": 0.164,
+       "tier": 0.501,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
-       "series": 0.196,
+       "series": 0.195,
+       "author": 0.001,
        "emb": 0
       }
      }
     },
     {
      "id": "low-tide",
-     "match_score": 26,
+     "match_score": 24,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -7452,34 +9102,35 @@
       "first-contact"
      ],
      "breakdown": {
-      "tierBase": 46,
-      "affinityBonus": 0,
-      "tagScore": -20,
+      "tierBase": 47,
+      "affinityBonus": -4,
+      "tagScore": -19,
       "awardScore": 0,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.124,
-      "sd": 0.961,
-      "pLike": 0.257,
-      "utility": -0.556,
+      "rating": 3.056,
+      "sd": 0.997,
+      "pLike": 0.243,
+      "utility": -0.624,
       "contributions": {
-       "bias": -0.061,
-       "tag": -0.518,
-       "tier": 0.023,
+       "bias": -0.041,
+       "tag": -0.506,
+       "tier": 0.045,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.123,
        "emb": 0
       }
      }
     },
     {
      "id": "deep-lattice",
-     "match_score": 88,
+     "match_score": 87,
      "tier": "core",
      "days_until_release": -345,
      "triggers_email": true,
@@ -7492,31 +9143,32 @@
       "tierBase": 64,
       "affinityBonus": 0,
       "tagScore": 12,
-      "awardScore": 12,
+      "awardScore": 11,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 4.958,
-      "sd": 1.022,
-      "pLike": 0.881,
-      "utility": 1.278,
+      "rating": 4.957,
+      "sd": 1.051,
+      "pLike": 0.875,
+      "utility": 1.277,
       "contributions": {
-       "bias": -0.061,
-       "tag": 0.36,
-       "tier": 0.499,
-       "honor": 0.48,
+       "bias": -0.041,
+       "tag": 0.336,
+       "tier": 0.501,
+       "honor": 0.481,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": 0.001,
        "emb": 0
       }
      }
     },
     {
      "id": "signal-fires",
-     "match_score": 51,
+     "match_score": 47,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -7525,8 +9177,8 @@
       "climate-sf"
      ],
      "breakdown": {
-      "tierBase": 46,
-      "affinityBonus": 0,
+      "tierBase": 47,
+      "affinityBonus": -5,
       "tagScore": 2,
       "awardScore": 3,
       "imprintScore": 0,
@@ -7534,18 +9186,19 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.778,
-      "sd": 0.971,
-      "pLike": 0.511,
-      "utility": 0.098,
+      "rating": 3.677,
+      "sd": 1.006,
+      "pLike": 0.471,
+      "utility": -0.003,
       "contributions": {
-       "bias": -0.061,
-       "tag": 0.063,
-       "tier": 0.023,
+       "bias": -0.041,
+       "tag": 0.042,
+       "tier": 0.045,
        "honor": 0.073,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.123,
        "emb": 0
       }
      }
@@ -7560,34 +9213,35 @@
       "cozy-humanist-sf"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
-      "tagScore": -17,
+      "tierBase": 47,
+      "affinityBonus": -3,
+      "tagScore": -16,
       "awardScore": 0,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.205,
-      "sd": 0.951,
-      "pLike": 0.284,
-      "utility": -0.475,
+      "rating": 3.182,
+      "sd": 0.989,
+      "pLike": 0.283,
+      "utility": -0.498,
       "contributions": {
-       "bias": -0.061,
-       "tag": -0.436,
-       "tier": 0.023,
+       "bias": -0.041,
+       "tag": -0.421,
+       "tier": 0.045,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.082,
        "emb": 0
       }
      }
     },
     {
      "id": "grey-machines",
-     "match_score": 48,
+     "match_score": 49,
      "tier": "muted",
      "days_until_release": -345,
      "triggers_email": false,
@@ -7598,32 +9252,33 @@
      "breakdown": {
       "tierBase": 45,
       "affinityBonus": 0,
-      "tagScore": -2,
+      "tagScore": -1,
       "awardScore": 5,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.713,
-      "sd": 0.968,
-      "pLike": 0.485,
-      "utility": 0.033,
+      "rating": 3.727,
+      "sd": 0.975,
+      "pLike": 0.491,
+      "utility": 0.047,
       "contributions": {
-       "bias": -0.061,
-       "tag": -0.038,
+       "bias": -0.041,
+       "tag": -0.045,
        "tier": 0,
        "honor": 0,
-       "pedigree": 0.133,
+       "pedigree": 0.132,
        "imprint": 0,
        "series": 0,
+       "author": 0,
        "emb": 0
       }
      }
     },
     {
      "id": "middle-ground",
-     "match_score": 40,
+     "match_score": 39,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -7632,34 +9287,35 @@
       "cozy-humanist-sf"
      ],
      "breakdown": {
-      "tierBase": 46,
-      "affinityBonus": 0,
+      "tierBase": 47,
+      "affinityBonus": -3,
       "tagScore": -8,
       "awardScore": 0,
-      "imprintScore": 2,
+      "imprintScore": 3,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.513,
-      "sd": 0.968,
-      "pLike": 0.403,
-      "utility": -0.167,
+      "rating": 3.46,
+      "sd": 1.008,
+      "pLike": 0.387,
+      "utility": -0.22,
       "contributions": {
-       "bias": -0.061,
-       "tag": -0.197,
-       "tier": 0.023,
+       "bias": -0.041,
+       "tag": -0.213,
+       "tier": 0.045,
        "honor": 0,
        "pedigree": 0,
-       "imprint": 0.069,
+       "imprint": 0.07,
        "series": 0,
+       "author": -0.082,
        "emb": 0
       }
      }
     },
     {
      "id": "unlogged-radar",
-     "match_score": 36,
+     "match_score": 37,
      "tier": "discovered",
      "days_until_release": -345,
      "triggers_email": false,
@@ -7667,7 +9323,7 @@
       "climate-sf"
      ],
      "breakdown": {
-      "tierBase": 44,
+      "tierBase": 45,
       "affinityBonus": 0,
       "tagScore": -8,
       "awardScore": 0,
@@ -7676,25 +9332,26 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.433,
-      "sd": 0.888,
-      "pLike": 0.36,
-      "utility": -0.247,
+      "rating": 3.456,
+      "sd": 0.889,
+      "pLike": 0.37,
+      "utility": -0.224,
       "contributions": {
-       "bias": -0.061,
-       "tag": -0.187,
+       "bias": -0.041,
+       "tag": -0.184,
        "tier": 0,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": 0,
        "emb": 0.001
       }
      }
     },
     {
      "id": "slow-drift",
-     "match_score": 34,
+     "match_score": 33,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -7703,34 +9360,35 @@
       "space-opera"
      ],
      "breakdown": {
-      "tierBase": 46,
-      "affinityBonus": 0,
-      "tagScore": -12,
+      "tierBase": 47,
+      "affinityBonus": -3,
+      "tagScore": -11,
       "awardScore": 0,
       "imprintScore": 0,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.345,
-      "sd": 0.967,
-      "pLike": 0.338,
-      "utility": -0.335,
+      "rating": 3.299,
+      "sd": 1.007,
+      "pLike": 0.327,
+      "utility": -0.381,
       "contributions": {
-       "bias": -0.061,
-       "tag": -0.296,
-       "tier": 0.023,
+       "bias": -0.041,
+       "tag": -0.304,
+       "tier": 0.045,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
+       "author": -0.082,
        "emb": 0
       }
      }
     },
     {
      "id": "half-gone",
-     "match_score": 35,
+     "match_score": 33,
      "tier": "watchlist",
      "days_until_release": -345,
      "triggers_email": false,
@@ -7739,8 +9397,8 @@
       "first-contact"
      ],
      "breakdown": {
-      "tierBase": 45,
-      "affinityBonus": 0,
+      "tierBase": 47,
+      "affinityBonus": -4,
       "tagScore": -10,
       "awardScore": 0,
       "imprintScore": 0,
@@ -7748,19 +9406,20 @@
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.378,
-      "sd": 0.958,
-      "pLike": 0.349,
-      "utility": -0.302,
+      "rating": 3.301,
+      "sd": 0.992,
+      "pLike": 0.326,
+      "utility": -0.379,
       "contributions": {
-       "bias": -0.061,
-       "tag": -0.259,
-       "tier": 0.023,
+       "bias": -0.041,
+       "tag": -0.256,
+       "tier": 0.045,
        "honor": 0,
        "pedigree": 0,
        "imprint": 0,
        "series": 0,
-       "emb": -0.004
+       "author": -0.123,
+       "emb": -0.003
       }
      }
     },
@@ -7775,27 +9434,28 @@
       "space-opera"
      ],
      "breakdown": {
-      "tierBase": 44,
+      "tierBase": 45,
       "affinityBonus": 0,
-      "tagScore": 6,
+      "tagScore": 5,
       "awardScore": 7,
       "imprintScore": 2,
       "launchBonus": 0,
       "feedbackBonus": 0
      },
      "prediction": {
-      "rating": 3.949,
+      "rating": 3.947,
       "sd": 0.881,
-      "pLike": 0.589,
-      "utility": 0.269,
+      "pLike": 0.588,
+      "utility": 0.267,
       "contributions": {
-       "bias": -0.061,
-       "tag": 0.139,
+       "bias": -0.041,
+       "tag": 0.116,
        "tier": 0,
        "honor": 0.139,
        "pedigree": 0,
        "imprint": 0.052,
        "series": 0,
+       "author": 0,
        "emb": 0
       }
      }
