@@ -8,18 +8,24 @@ import {
   BookmarkPlusIcon,
   DownloadIcon,
   FeatherIcon,
+  GlobeIcon,
+  Loader2Icon,
+  PlusIcon,
+  RefreshCwIcon,
   RotateCcwIcon,
+  SearchIcon,
   ShieldIcon,
   SparklesIcon,
   StampIcon,
   UploadIcon,
   UsersIcon,
 } from "lucide-react"
-import type { Author, ReadingStatus, ScoredBook, TasteData } from "@/lib/types"
+import type { Author, AuthorTier, ReadingStatus, ScoredBook, TasteData } from "@/lib/types"
 import type { FollowState } from "@/lib/follows"
 import { AWARD_CATALOG, awardInfo, honorStageLabel, sortHonors } from "@/lib/honors"
 import { EX_LIBRIS_CRESTS } from "@/lib/assets"
 import { formatPrediction } from "@/lib/scoring"
+import { type LiveAuthorHit, mapSubjectsToTags, searchAuthorsLive } from "@/lib/live-catalog"
 import { GuildCoin } from "./guild-coin"
 
 export interface ArchiveLedgerProps {
@@ -28,10 +34,13 @@ export interface ArchiveLedgerProps {
   taste: TasteData
   follows: FollowState
   marginalia: Record<string, string>
+  fetchingStatus: string | null
   onOpenBook: (book: ScoredBook) => void
   onChangeStatus: (bookId: string, next: ReadingStatus | undefined) => void
   onToggleSeal: (bookId: string) => void
   onToggleFollowAuthor: (authorId: string) => void
+  onAddAuthor: (name: string, tier: AuthorTier, tags?: string[]) => void
+  onRefreshCatalog: () => void
   onOpenInitiation: () => void
   onResetShowcase: () => void
   onImportArchive: (file: File) => void
@@ -47,10 +56,13 @@ export function ArchiveLedger({
   taste,
   follows,
   marginalia,
+  fetchingStatus,
   onOpenBook,
   onChangeStatus,
   onToggleSeal,
   onToggleFollowAuthor,
+  onAddAuthor,
+  onRefreshCatalog,
   onOpenInitiation,
   onResetShowcase,
   onImportArchive,
@@ -58,7 +70,39 @@ export function ArchiveLedger({
 }: ArchiveLedgerProps) {
   const [tab, setTab] = React.useState<LedgerTab>("queue")
   const [queueFilter, setQueueFilter] = React.useState<QueueFilter>("active")
+  const [authorQuery, setAuthorQuery] = React.useState("")
+  const [authorTier, setAuthorTier] = React.useState<AuthorTier>("core")
+  const [liveHits, setLiveHits] = React.useState<LiveAuthorHit[]>([])
+  const [searching, setSearching] = React.useState(false)
   const fileInputRef = React.useRef<HTMLInputElement>(null)
+
+  const trimmedAuthorQuery = authorQuery.trim()
+  React.useEffect(() => {
+    if (tab !== "authors" || trimmedAuthorQuery.length < 2) return
+    const controller = new AbortController()
+    const timer = window.setTimeout(() => {
+      setSearching(true)
+      searchAuthorsLive(trimmedAuthorQuery, controller.signal)
+        .then((hits) => {
+          if (!controller.signal.aborted) {
+            setLiveHits(hits)
+            setSearching(false)
+          }
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setSearching(false)
+        })
+    }, 240)
+    return () => {
+      window.clearTimeout(timer)
+      controller.abort()
+    }
+  }, [trimmedAuthorQuery, tab])
+
+  const shownLiveHits = tab === "authors" && trimmedAuthorQuery.length >= 2 ? liveHits : []
+  const showSpinner = tab === "authors" && trimmedAuthorQuery.length >= 2 && searching
+
+  const knownTagKeys = React.useMemo(() => Object.keys(taste.tag_weights ?? {}), [taste.tag_weights])
 
   const queueBooks = React.useMemo(() => {
     return books.filter((b) => {
@@ -347,20 +391,29 @@ export function ArchiveLedger({
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#b69872]/25 bg-[#120f10] p-4">
             <div>
               <h2 className="font-display text-xl font-semibold text-[#f3e8d6]">
-                Curated Author Roster
+                Global Author Roster &amp; Live Fetch
               </h2>
               <p className="text-xs text-[#9b907f]">
-                Inscribe up to 20 voices to reshape your shelves, or restore the full 22-volume showcase at any time.
+                Add any author in the world to immediately pull their covers and releases, or refresh your entire roster.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={Boolean(fetchingStatus)}
+                onClick={onRefreshCatalog}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#cfa15a]/55 bg-[#221912] px-3.5 py-2 font-mono text-[10px] font-semibold tracking-wider text-[#f3e8d6] uppercase hover:border-[#d8863c] disabled:opacity-55"
+              >
+                <RefreshCwIcon className={`size-3.5 ${fetchingStatus ? "animate-spin" : ""}`} />
+                {fetchingStatus ? "Fetching..." : "Refresh Releases (Live)"}
+              </button>
               <button
                 type="button"
                 onClick={onOpenInitiation}
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#d8863c]/70 bg-[#2a1a11] px-3.5 py-2 font-mono text-[10px] font-semibold tracking-wider text-[#f5ebd8] uppercase hover:bg-[#382316]"
               >
                 <SparklesIcon className="size-3.5" />
-                Open 20-Author Initiation
+                20-Author Wizard
               </button>
               <button
                 type="button"
@@ -368,9 +421,86 @@ export function ArchiveLedger({
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#b69872]/28 bg-[#171314] px-3 py-2 font-mono text-[10px] tracking-wider text-[#cfc3b0] uppercase hover:border-[#cfa15a] hover:text-white"
               >
                 <RotateCcwIcon className="size-3.5" />
-                Load 22-Book Showcase
+                Load Showcase
               </button>
             </div>
+          </div>
+
+          {/* Live Global Author Search & Instant Fetch Bar */}
+          <div className="rounded-lg border border-[#b69872]/22 bg-[#0e0c0d] p-4">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                const clean = authorQuery.trim()
+                if (!clean) return
+                onAddAuthor(clean, authorTier)
+                setAuthorQuery("")
+                setLiveHits([])
+              }}
+              className="flex flex-col gap-2 sm:flex-row"
+            >
+              <div className="relative flex-1">
+                <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-[#9c7a4c]" />
+                <input
+                  type="text"
+                  value={authorQuery}
+                  onChange={(e) => setAuthorQuery(e.target.value)}
+                  placeholder="Search any author worldwide to add & fetch their books live..."
+                  className="h-9 w-full rounded border border-[#b69872]/28 bg-[#090809] pr-9 pl-9 text-sm text-[#f3e8d6] outline-none placeholder:text-[#756c60] focus:border-[#d8863c]"
+                />
+                {showSpinner && (
+                  <Loader2Icon className="absolute top-1/2 right-3 size-3.5 -translate-y-1/2 animate-spin text-[#cfa15a]" />
+                )}
+              </div>
+              <select
+                value={authorTier}
+                onChange={(e) => setAuthorTier(e.target.value as AuthorTier)}
+                aria-label="Author Tier"
+                className="h-9 rounded border border-[#b69872]/28 bg-[#141112] px-2.5 font-mono text-[10.5px] text-[#e5dac6] uppercase"
+              >
+                <option value="core">Core</option>
+                <option value="watchlist">Watchlist</option>
+              </select>
+              <button
+                type="submit"
+                disabled={!authorQuery.trim()}
+                className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded border border-[#b83240]/70 bg-[#5c141c] px-3.5 font-mono text-[10px] font-semibold tracking-wider text-[#f8eae4] uppercase hover:bg-[#751a24] disabled:opacity-40"
+              >
+                <PlusIcon className="size-3.5" />
+                Add &amp; Fetch
+              </button>
+            </form>
+
+            {shownLiveHits.length > 0 && (
+              <div className="mt-2 max-h-56 overflow-y-auto rounded border border-[#cfa15a]/30 bg-[#0b0a0b] p-1.5">
+                <div className="flex items-center gap-1.5 px-2 py-1 font-mono text-[9px] tracking-[0.16em] text-[#cfa15a] uppercase">
+                  <GlobeIcon className="size-3" />
+                  <span>Select to add &amp; fetch books live</span>
+                </div>
+                {shownLiveHits.map((hit) => (
+                  <button
+                    key={hit.key}
+                    type="button"
+                    onClick={() => {
+                      const tags = mapSubjectsToTags(hit.subjects, knownTagKeys)
+                      onAddAuthor(hit.name, authorTier, tags)
+                      setAuthorQuery("")
+                      setLiveHits([])
+                    }}
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 rounded px-2.5 py-2 text-left transition-colors hover:bg-[#1b1516]"
+                  >
+                    <div className="min-w-0">
+                      <div className="truncate text-xs font-semibold text-[#f3e8d6]">{hit.name}</div>
+                      <div className="truncate font-mono text-[10px] text-[#9b907f]">
+                        {hit.topWork ? `Known for: ${hit.topWork}` : "Published author"}
+                        {hit.workCount > 0 ? ` · ${hit.workCount} works` : ""}
+                      </div>
+                    </div>
+                    <PlusIcon className="size-3.5 shrink-0 text-[#cfa15a]" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">

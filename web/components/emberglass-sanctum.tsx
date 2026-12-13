@@ -3,6 +3,7 @@
 import * as React from "react"
 import type {
   Author,
+  AuthorTier,
   AuthorsData,
   BooksData,
   PairSide,
@@ -15,14 +16,20 @@ import type {
 import type { DiscoveryHints } from "@/lib/discovery-hints"
 import { awardInfo } from "@/lib/honors"
 import { buildModel } from "@/lib/model"
-import { localIsoDate, scoreBooks } from "@/lib/scoring"
+import { localIsoDate, scoreBooks, slugify } from "@/lib/scoring"
 import {
   type SignalState,
+  recordAddAuthor,
   recordBoost,
   recordDnf,
   recordMatchup,
   recordRating,
 } from "@/lib/signals"
+import {
+  fetchBooksForAuthor,
+  fetchBooksForRoster,
+  mergeFetchedBooks,
+} from "@/lib/live-catalog"
 import {
   EMPTY_FOLLOWS,
   type FollowState,
@@ -86,7 +93,13 @@ export function EmberglassSanctum({
   const [isFirstLaunch, setIsFirstLaunch] = React.useState(false)
   const [ratePromptBookId, setRatePromptBookId] = React.useState<string | null>(null)
   const [wyrmStirKey, setWyrmStirKey] = React.useState(0)
+  const [fetchingStatus, setFetchingStatus] = React.useState<string | null>(null)
   const [notice, setNotice] = React.useState<string | null>(null)
+
+  const latestStateRef = React.useRef<SignalState>({ authorsData, booksData, tasteData })
+  React.useEffect(() => {
+    latestStateRef.current = { authorsData, booksData, tasteData }
+  }, [authorsData, booksData, tasteData])
 
   const noticeTimerRef = React.useRef<number | null>(null)
   const showNotice = React.useCallback((msg: string) => {
@@ -158,6 +171,7 @@ export function EmberglassSanctum({
   }, [])
 
   const persistState = React.useCallback((next: SignalState) => {
+    latestStateRef.current = next
     setAuthorsData(next.authorsData)
     setBooksData(next.booksData)
     setTasteData(next.tasteData)
@@ -359,7 +373,6 @@ export function EmberglassSanctum({
         : booksData
 
       persistState({ authorsData: nextAuthors, booksData: nextBooks, tasteData })
-      // Automatically follow the reader's inscribed authors
       let nextFollows = EMPTY_FOLLOWS
       for (const a of picked) {
         nextFollows = toggleAuthor(nextFollows, a.id, nextBooks.books, effectiveToday, picked)
@@ -373,10 +386,102 @@ export function EmberglassSanctum({
         // Ignore storage errors
       }
       setIsFirstLaunch(false)
-      showNotice(`Inscribed ${picked.length} authors into your archive`)
+      showNotice(`Inscribed ${picked.length} authors — fetching live catalog...`)
+
+      // Immediately fetch real books & covers for all newly inscribed authors
+      const knownTags = Object.keys(tasteData.tag_weights ?? {})
+      setFetchingStatus(`Fetching books for ${picked.length} authors…`)
+      void fetchBooksForRoster(picked, knownTags, {
+        maxPerAuthor: 3,
+        todayIso: effectiveToday,
+        onProgress: (done, total, name) => {
+          setFetchingStatus(`Scouring Open Library & Apple Books · ${name} (${done}/${total})`)
+        },
+      }).then((fetched) => {
+        setFetchingStatus(null)
+        const latest = latestStateRef.current
+        const { books: merged, addedCount } = mergeFetchedBooks(latest.booksData.books, fetched)
+        if (addedCount > 0) {
+          persistState({
+            ...latest,
+            booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
+          })
+          showNotice(`Shelved ${addedCount} live ${addedCount === 1 ? "volume" : "volumes"} for your roster`)
+        } else {
+          showNotice(`Roster ready (${latest.booksData.books.length} volumes on shelves)`)
+        }
+      })
     },
     [authorsData, booksData, initialBooks.books, tasteData, effectiveToday, persistState, showNotice]
   )
+
+  const handleAddAuthorLive = React.useCallback(
+    (name: string, tier: AuthorTier, tags?: string[]) => {
+      const clean = name.trim()
+      if (!clean) return
+      const res = recordAddAuthor(latestStateRef.current, { name: clean, tier, tags }, effectiveToday)
+      const aid = slugify(clean)
+      if (res.entry) {
+        persistState(res.state)
+        setFollows((prev) => {
+          const next = toggleAuthor(prev, aid, res.state.booksData.books, effectiveToday, res.state.authorsData.authors)
+          saveFollows(PROFILE_ID, next)
+          return next
+        })
+      }
+      const knownTags = Object.keys(latestStateRef.current.tasteData.tag_weights ?? {})
+      setFetchingStatus(`Fetching books for ${clean}…`)
+      void fetchBooksForAuthor(clean, {
+        knownTagKeys: knownTags,
+        authorId: aid,
+        tier,
+        fallbackTags: tags,
+        maxBooks: 4,
+        todayIso: effectiveToday,
+      }).then((fetched) => {
+        setFetchingStatus(null)
+        const latest = latestStateRef.current
+        const { books: merged, addedCount } = mergeFetchedBooks(latest.booksData.books, fetched)
+        if (addedCount > 0) {
+          persistState({
+            ...latest,
+            booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
+          })
+          showNotice(`Added ${clean} · fetched ${addedCount} ${addedCount === 1 ? "volume" : "volumes"}`)
+        } else {
+          showNotice(res.entry ? `Added ${clean} to roster` : `${clean} is already up to date`)
+        }
+      })
+    },
+    [effectiveToday, persistState, showNotice]
+  )
+
+  const handleRefreshCatalog = React.useCallback(() => {
+    const active = latestStateRef.current.authorsData.authors.filter((a) => a.tier !== "muted")
+    if (active.length === 0) return
+    const knownTags = Object.keys(latestStateRef.current.tasteData.tag_weights ?? {})
+    setFetchingStatus(`Refreshing ${active.length} authors…`)
+    void fetchBooksForRoster(active, knownTags, {
+      maxPerAuthor: 3,
+      todayIso: effectiveToday,
+      onProgress: (done, total, name) => {
+        setFetchingStatus(`Checking releases · ${name} (${done}/${total})`)
+      },
+    }).then((fetched) => {
+      setFetchingStatus(null)
+      const latest = latestStateRef.current
+      const { books: merged, addedCount } = mergeFetchedBooks(latest.booksData.books, fetched)
+      if (addedCount > 0) {
+        persistState({
+          ...latest,
+          booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
+        })
+        showNotice(`Discovered ${addedCount} new ${addedCount === 1 ? "volume" : "volumes"}`)
+      } else {
+        showNotice("All followed authors are up to date")
+      }
+    })
+  }, [effectiveToday, persistState, showNotice])
 
   const handleLoadShowcase = React.useCallback(() => {
     persistState({
@@ -521,10 +626,13 @@ export function EmberglassSanctum({
             taste={tasteData}
             follows={follows}
             marginalia={marginalia}
+            fetchingStatus={fetchingStatus}
             onOpenBook={(b) => setSpreadBookId(b.id)}
             onChangeStatus={handleChangeStatus}
             onToggleSeal={handleToggleSeal}
             onToggleFollowAuthor={handleToggleFollowAuthor}
+            onAddAuthor={handleAddAuthorLive}
+            onRefreshCatalog={handleRefreshCatalog}
             onOpenInitiation={() => {
               setIsFirstLaunch(false)
               setOnboardingOpen(true)
@@ -561,6 +669,7 @@ export function EmberglassSanctum({
       <AuthorOnboarding
         open={onboardingOpen}
         isFirstLaunch={isFirstLaunch}
+        knownTagKeys={Object.keys(tasteData.tag_weights ?? {})}
         onOpenChange={setOnboardingOpen}
         onComplete={handleCompleteOnboarding}
         onLoadShowcase={handleLoadShowcase}
@@ -597,8 +706,20 @@ export function EmberglassSanctum({
         onWantToRead={(b) => handleChangeStatus(b.id, "want")}
       />
 
+      {/* Live Fetch Progress Whisper */}
+      {fetchingStatus && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed right-5 bottom-20 z-90 flex items-center gap-2.5 rounded border border-[#d8863c]/55 bg-[#15100e]/95 px-4 py-2 font-mono text-[11px] text-[#f3d39b] shadow-2xl md:bottom-5"
+        >
+          <span className="size-2 animate-pulse rounded-full bg-[#d8863c]" />
+          <span>{fetchingStatus}</span>
+        </div>
+      )}
+
       {/* Quiet Dark-Vellum Status Whisper */}
-      {notice && (
+      {notice && !fetchingStatus && (
         <div
           role="status"
           aria-live="polite"
