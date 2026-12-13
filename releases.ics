@@ -6,6 +6,78 @@ METHOD:PUBLISH
 X-WR-CALNAME:EMBERGLASS — Upcoming Fantasy & Mystery Releases
 X-WR-TIMEZONE:Europe/Berlin
 BEGIN:VEVENT
+UID:scott-lynch-the-lies-of-locke-lamora@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20060627
+DTEND;VALUE=DATE:20060628
+SUMMARY:Book Release: The Lies of Locke Lamora — Scott Lynch
+DESCRIPTION:Predicted: 3.8★ ± 0.9 (DISCOVERED)\nIn the canal-laced city of Camorr\, orphan con-artist Locke Lamora and his Gentleman Bastards orchestrate dazzling schemes against the decadent nobility—until a shadowy killer disrupts the underworld.\nMore info: https://books.apple.com/us/book/the-lies-of-locke-lamora/id419968238?uo=4
+URL:https://books.apple.com/us/book/the-lies-of-locke-lamora/id419968238?uo=4
+END:VEVENT
+BEGIN:VEVENT
+UID:fonda-lee-jade-city@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20171107
+DTEND;VALUE=DATE:20171108
+SUMMARY:Book Release: Jade City — Fonda Lee
+DESCRIPTION:Predicted: 3.9★ ± 1.0 (DISCOVERED)\nOn the island metropolis of Kekon\, rival syndicate clans wield bio-energetic jade in a ferocious generational war over honor\, commerce\, and political power.\nMore info: https://books.apple.com/us/book/jade-city/id1217356239?uo=4
+URL:https://books.apple.com/us/book/jade-city/id1217356239?uo=4
+END:VEVENT
+BEGIN:VEVENT
+UID:silvia-moreno-garcia-mexican-gothic@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20200630
+DTEND;VALUE=DATE:20200701
+SUMMARY:Book Release: Mexican Gothic — Silvia Moreno-Garcia
+DESCRIPTION:Predicted: 3.8★ ± 0.9 (DISCOVERED)\nSummoned by a frantic letter to a decaying fog-shrouded mansion in 1950s Mexico\, glamorous debutante Noemí Taboada confronts an eerie aristocratic family whose walls breathe fungal nightmares.\nMore info: https://books.apple.com/us/book/mexican-gothic/id1481770953?uo=4
+URL:https://books.apple.com/us/book/mexican-gothic/id1481770953?uo=4
+END:VEVENT
+BEGIN:VEVENT
+UID:r-f-kuang-katabasis@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20250826
+DTEND;VALUE=DATE:20250827
+SUMMARY:Book Release: Katabasis — R. F. Kuang
+DESCRIPTION:Predicted: 3.8★ ± 0.9 (DISCOVERED)\nDante's Inferno meets Piranesi in dark-academia Cambridge as two fiercely rivalrous magick graduate students descend into the bureaucratic circles of Hell to retrieve their dead advisor's soul.\nMore info: https://books.apple.com/us/book/katabasis/id6479694621?uo=4
+URL:https://books.apple.com/us/book/katabasis/id6479694621?uo=4
+END:VEVENT
+BEGIN:VEVENT
+UID:natalie-haynes-no-friend-to-this-house@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20260310
+DTEND;VALUE=DATE:20260311
+SUMMARY:Book Release: No Friend to This House — Natalie Haynes
+DESCRIPTION:Predicted: 3.7★ ± 0.9 (DISCOVERED)\nA fierce\, luminous reimagining of Medea and the voyage of the Argonauts that strips away heroic propaganda to reveal the witch-princess who paid the real price for the Golden Fleece.\nMore info: https://books.apple.com/us/book/no-friend-to-this-house/id6745016122?uo=4
+URL:https://books.apple.com/us/book/no-friend-to-this-house/id6745016122?uo=4
+END:VEVENT
+BEGIN:VEVENT
+UID:shannon-chakraborty-the-tapestry-of-fate@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20260512
+DTEND;VALUE=DATE:20260513
+SUMMARY:Book Release: The Tapestry of Fate — Shannon Chakraborty
+DESCRIPTION:Predicted: 3.8★ ± 0.9 (DISCOVERED)\nNotorious Indian Ocean pirate captain Amina al-Sirafi sets sail in pursuit of stolen magical artifacts\, steering straight into a sorceress's enchanted island labyrinth.\nMore info: https://books.apple.com/us/book/the-tapestry-of-fate/id6752489505?uo=4
+URL:https://books.apple.com/us/book/the-tapestry-of-fate/id6752489505?uo=4
+END:VEVENT
+BEGIN:VEVENT
+UID:lavie-tidhar-the-three-coffin-problem@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20260616
+DTEND;VALUE=DATE:20260617
+SUMMARY:Book Release: The Three Coffin Problem — Lavie Tidhar
+DESCRIPTION:Predicted: 3.9★ ± 0.9 (DISCOVERED)\nAcross shadowed medieval castles and isolated monasteries\, an ancient taboo is broken when one vampire murders another inside an impossible sealed crypt.\nMore info: https://books.apple.com/us/book/the-three-coffin-problem/id6749695731?uo=4
+URL:https://books.apple.com/us/book/the-three-coffin-problem/id6749695731?uo=4
+END:VEVENT
+BEGIN:VEVENT
+UID:c-l-polk-the-feywild-job@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20260630
+DTEND;VALUE=DATE:20260701
+SUMMARY:Book Release: The Feywild Job — C. L. Polk
+DESCRIPTION:Predicted: 4.0★ ± 1.0 (DISCOVERED)\nBitter ex-partners are forced to reunite for an impossible Feywild vault heist packed with shifting bargains\, glittering traps\, and razor-edged banter.\nMore info: https://books.apple.com/us/book/the-feywild-job/id6756904577?uo=4
+URL:https://books.apple.com/us/book/the-feywild-job/id6756904577?uo=4
+END:VEVENT
+BEGIN:VEVENT
 UID:robert-jackson-bennett-the-tainted-cup@emberglass.local
 DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20260908
@@ -13,6 +85,15 @@ DTEND;VALUE=DATE:20260909
 SUMMARY:Book Release: The Tainted Cup — Robert Jackson Bennett
 DESCRIPTION:Predicted: 5.0★ ± 1.0 (CORE)\nAt the edge of a storm-battered empire defended against sea-beasts\, an eccentric recluse detective and her memory-altered clerk investigate an impossible botanical murder inside a fortified canton.\nMore info: https://www.penguinrandomhouse.com/
 URL:https://www.penguinrandomhouse.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:madeline-miller-mestra@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20260929
+DTEND;VALUE=DATE:20260930
+SUMMARY:Book Release: Mestra — Madeline Miller
+DESCRIPTION:Predicted: 3.8★ ± 0.9 (DISCOVERED)\nMadeline Miller returns to ancient Greece to reimagine the forgotten myth of Mestra—a shapeshifting daughter caught between a cursed father's insatiable hunger and divine cruelty.\nMore info: https://books.apple.com/us/book/mestra/id6758157173?uo=4
+URL:https://books.apple.com/us/book/mestra/id6758157173?uo=4
 END:VEVENT
 BEGIN:VEVENT
 UID:robert-jackson-bennett-a-drop-of-corruption@emberglass.local
@@ -29,8 +110,17 @@ DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20261020
 DTEND;VALUE=DATE:20261021
 SUMMARY:Book Release: We Solve Murders — Richard Osman
-DESCRIPTION:Predicted: 4.5★ ± 1.0 (CORE)\nRetired village detective Steve Wheeler prefers pub quizzes and his cat\, until his bodyguard daughter-in-law calls from a private island with a dead body and a frame-up.\nMore info: https://www.penguinrandomhouse.com/
+DESCRIPTION:Predicted: 4.5★ ± 1.1 (CORE)\nRetired village detective Steve Wheeler prefers pub quizzes and his cat\, until his bodyguard daughter-in-law calls from a private island with a dead body and a frame-up.\nMore info: https://www.penguinrandomhouse.com/
 URL:https://www.penguinrandomhouse.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:alix-e-harrow-the-slantwise-histories@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261020
+DTEND;VALUE=DATE:20261021
+SUMMARY:Book Release: The Slantwise Histories — Alix E. Harrow
+DESCRIPTION:Predicted: 3.9★ ± 1.0 (DISCOVERED)\nSecret doorways\, bruised fairy tales\, and slantwise secret histories—Alix E. Harrow gathers uncanny tales of the past as it almost was\, and the haunted doors that still open onto it.\nMore info: https://books.apple.com/us/book/the-slantwise-histories/id6761375589?uo=4
+URL:https://books.apple.com/us/book/the-slantwise-histories/id6761375589?uo=4
 END:VEVENT
 BEGIN:VEVENT
 UID:travis-baldree-brigands-breadknives@emberglass.local
@@ -38,7 +128,7 @@ DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261112
 SUMMARY:Book Release: Brigands & Breadknives — Travis Baldree
-DESCRIPTION:Predicted: 4.6★ ± 1.0 (CORE)\nBookseller Fern leaves the quiet comfort of Thune behind on an unruly cross-country quest involving a foul-mouthed bounty hunter\, an enchanted prison break\, and a very stubborn dragon-hoard rumor.\nMore info: https://publishing.tor.com/
+DESCRIPTION:Predicted: 4.6★ ± 1.1 (CORE)\nBookseller Fern leaves the quiet comfort of Thune behind on an unruly cross-country quest involving a foul-mouthed bounty hunter\, an enchanted prison break\, and a very stubborn dragon-hoard rumor.\nMore info: https://publishing.tor.com/
 URL:https://publishing.tor.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -47,7 +137,7 @@ DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20261118
 DTEND;VALUE=DATE:20261119
 SUMMARY:Book Release: The Examiner — Janice Hallett
-DESCRIPTION:Predicted: 4.4★ ± 1.0 (CORE)\nAn external examiner reviewing the message logs\, essays\, and studio notes of a fractured multimedia arts course realizes one of the six students never made it out alive.\nMore info: https://www.fantasticfiction.com/h/janice-hallett/
+DESCRIPTION:Predicted: 4.4★ ± 1.1 (CORE)\nAn external examiner reviewing the message logs\, essays\, and studio notes of a fractured multimedia arts course realizes one of the six students never made it out alive.\nMore info: https://www.fantasticfiction.com/h/janice-hallett/
 URL:https://www.fantasticfiction.com/h/janice-hallett/
 END:VEVENT
 BEGIN:VEVENT
@@ -65,7 +155,7 @@ DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Book Release: Emily Wilde's Compendium of Lost Tales — Heather Fawcett
-DESCRIPTION:Predicted: 4.3★ ± 1.0 (CORE)\nDryadologist Emily Wilde accompanies Wendell Bambleby to reclaim a shadow-drenched faerie realm\, where the royal court is cursed by an old murder and only meticulous field notes can keep them alive.\nMore info: https://www.penguinrandomhouse.com/
+DESCRIPTION:Predicted: 4.3★ ± 1.1 (CORE)\nDryadologist Emily Wilde accompanies Wendell Bambleby to reclaim a shadow-drenched faerie realm\, where the royal court is cursed by an old murder and only meticulous field notes can keep them alive.\nMore info: https://www.penguinrandomhouse.com/
 URL:https://www.penguinrandomhouse.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -83,7 +173,7 @@ DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Book Release: Everyone This Christmas Has a Secret — Benjamin Stevenson
-DESCRIPTION:Predicted: 4.5★ ± 1.0 (CORE)\nFair-play mystery writer Ernest Cunningham faces a snowbound Yuletide locked-room murder centered on a stage magician\, an advent calendar of clues\, and a murderer hiding in plain sight.\nMore info: https://www.fantasticfiction.com/s/benjamin-stevenson/
+DESCRIPTION:Predicted: 4.5★ ± 1.1 (CORE)\nFair-play mystery writer Ernest Cunningham faces a snowbound Yuletide locked-room murder centered on a stage magician\, an advent calendar of clues\, and a murderer hiding in plain sight.\nMore info: https://www.fantasticfiction.com/s/benjamin-stevenson/
 URL:https://www.fantasticfiction.com/s/benjamin-stevenson/
 END:VEVENT
 BEGIN:VEVENT
@@ -92,7 +182,7 @@ DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Book Release: Dance of Thieves — Mary E. Pearson
-DESCRIPTION:Predicted: 4.3★ ± 1.0 (CORE)\nA former street thief sworn to the queen's guard travels to a fortress-city ruled by a razor-sharp outlaw heir\, where stolen coin-tokens\, barbed vows\, and a shadowed border conspiracy chain them together.\nMore info: https://us.macmillan.com/
+DESCRIPTION:Predicted: 4.3★ ± 1.1 (CORE)\nA former street thief sworn to the queen's guard travels to a fortress-city ruled by a razor-sharp outlaw heir\, where stolen coin-tokens\, barbed vows\, and a shadowed border conspiracy chain them together.\nMore info: https://us.macmillan.com/
 URL:https://us.macmillan.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -110,8 +200,17 @@ DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Book Release: Hemlock & Silver — T. Kingfisher
-DESCRIPTION:Predicted: 4.5★ ± 1.0 (CORE)\nA reluctant poison-researcher is summoned to a grim mountain palace to cure a dying princess\, only to uncover mirrored magic\, lethal courtly lies\, and a creature watching from inside the silvered glass.\nMore info: https://publishing.tor.com/
+DESCRIPTION:Predicted: 4.5★ ± 1.1 (CORE)\nA reluctant poison-researcher is summoned to a grim mountain palace to cure a dying princess\, only to uncover mirrored magic\, lethal courtly lies\, and a creature watching from inside the silvered glass.\nMore info: https://publishing.tor.com/
 URL:https://publishing.tor.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:heather-fawcett-emily-wilde-s-history-of-dark-faerie@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Book Release: Emily Wilde's History of Dark Faerie — Heather Fawcett
+DESCRIPTION:Predicted: 4.3★ ± 1.1 (CORE)\nEmily Wilde braves the haunted Black Forest to open a portal to a long-lost eldritch realm the Folk dread\; told by Emily\, Wendell and Ariadne.\nMore info: https://www.penguinrandomhouse.com/books/770051/emily-wildes-history-of-dark-faerie-by-heather-fawcett/9780593973868
+URL:https://www.penguinrandomhouse.com/books/770051/emily-wildes-history-of-dark-faerie-by-heather-fawcett/9780593973868
 END:VEVENT
 BEGIN:VEVENT
 UID:anthony-horowitz-marble-hall-murders@emberglass.local
@@ -119,7 +218,7 @@ DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 SUMMARY:Book Release: Marble Hall Murders — Anthony Horowitz
-DESCRIPTION:Predicted: 4.3★ ± 1.1 (WATCHLIST)\nReturning to London editing\, Susan Ryeland takes on an Atticus Pünd continuation novel set in a 1955 French château—until the manuscript's hidden clues begin mirroring a real murder.\nMore info: https://www.fantasticfiction.com/h/anthony-horowitz/
+DESCRIPTION:Predicted: 4.3★ ± 1.2 (WATCHLIST)\nReturning to London editing\, Susan Ryeland takes on an Atticus Pünd continuation novel set in a 1955 French château—until the manuscript's hidden clues begin mirroring a real murder.\nMore info: https://www.fantasticfiction.com/h/anthony-horowitz/
 URL:https://www.fantasticfiction.com/h/anthony-horowitz/
 END:VEVENT
 BEGIN:VEVENT
@@ -155,8 +254,17 @@ DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 SUMMARY:Book Release: A Natural History of Dragons: Folio Edition — Marie Brennan
-DESCRIPTION:Predicted: 4.5★ ± 1.0 (CORE)\nIsabella\, Lady Trent\, recounts her perilous first mountain expedition to study alpine rock-wyrms—fighting Victorian propriety\, frostbite\, and a shadowy conspiracy over dragon-bone trade.\nMore info: https://publishing.tor.com/
+DESCRIPTION:Predicted: 4.5★ ± 1.1 (CORE)\nIsabella\, Lady Trent\, recounts her perilous first mountain expedition to study alpine rock-wyrms—fighting Victorian propriety\, frostbite\, and a shadowy conspiracy over dragon-bone trade.\nMore info: https://publishing.tor.com/
 URL:https://publishing.tor.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:t-kingfisher-a-devil-of-a-crime@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:Book Release: A Devil of a Crime — T. Kingfisher
+DESCRIPTION:Predicted: 4.3★ ± 1.1 (CORE)\nA retired devil and a retired angel investigate a murder.\nMore info: https://www.panmacmillan.com/authors/t-kingfisher/a-devil-of-a-crime/9781037421563
+URL:https://www.panmacmillan.com/authors/t-kingfisher/a-devil-of-a-crime/9781037421563
 END:VEVENT
 BEGIN:VEVENT
 UID:v-e-schwab-bury-our-bones-in-the-midnight-soil@emberglass.local
@@ -168,12 +276,21 @@ DESCRIPTION:Predicted: 4.1★ ± 1.1 (WATCHLIST)\nAcross 1532 Spain\, 1837 Londo
 URL:https://publishing.tor.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:tade-thompson-antara@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270324
+SUMMARY:Book Release: Antara — Tade Thompson
+DESCRIPTION:Predicted: 3.8★ ± 0.9 (DISCOVERED)\nIn the shifting deserts of pre-Islamic Arabia\, legend and brutal history collide around the warrior-poet Antara ibn Shaddad in an incandescent mythic epic.\nMore info: https://books.apple.com/us/book/antara/id6820317833?uo=4
+URL:https://books.apple.com/us/book/antara/id6820317833?uo=4
+END:VEVENT
+BEGIN:VEVENT
 UID:naomi-novik-the-summer-war@emberglass.local
 DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270406
 DTEND;VALUE=DATE:20270407
 SUMMARY:Book Release: The Summer War — Naomi Novik
-DESCRIPTION:Predicted: 4.7★ ± 1.0 (CORE)\nA fierce young sorceress who accidentally cursed her own brother into exile with the Winter Court must unravel a generations-old faerie blood feud before the borders burn.\nMore info: https://www.penguinrandomhouse.com/
+DESCRIPTION:Predicted: 4.7★ ± 1.1 (CORE)\nA fierce young sorceress who accidentally cursed her own brother into exile with the Winter Court must unravel a generations-old faerie blood feud before the borders burn.\nMore info: https://www.penguinrandomhouse.com/
 URL:https://www.penguinrandomhouse.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -182,7 +299,7 @@ DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270427
 DTEND;VALUE=DATE:20270428
 SUMMARY:Book Release: The Black Wolf — Louise Penny
-DESCRIPTION:Predicted: 4.1★ ± 1.0 (WATCHLIST)\nIn snow-cloaked Three Pines\, Armand Gamache discovers that the dark conspiracy from The Grey Wolf was only the opening gambit—and a lethal predator is circling far closer to home.\nMore info: https://us.macmillan.com/
+DESCRIPTION:Predicted: 4.1★ ± 1.1 (WATCHLIST)\nIn snow-cloaked Three Pines\, Armand Gamache discovers that the dark conspiracy from The Grey Wolf was only the opening gambit—and a lethal predator is circling far closer to home.\nMore info: https://us.macmillan.com/
 URL:https://us.macmillan.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -193,5 +310,32 @@ DTEND;VALUE=DATE:20270512
 SUMMARY:Book Release: A Grave Robbery — Deanna Raybourn
 DESCRIPTION:Predicted: 4.0★ ± 1.1 (WATCHLIST)\nLepidopterist Veronica Speedwell and natural historian Stoker investigate a sinister waxworks museum where an exhibit appears to be an all-too-real victim of Victorian murder.\nMore info: https://www.penguinrandomhouse.com/
 URL:https://www.penguinrandomhouse.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:tamsyn-muir-floralinda@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270727
+DTEND;VALUE=DATE:20270728
+SUMMARY:Book Release: Floralinda — Tamsyn Muir
+DESCRIPTION:Predicted: 3.8★ ± 0.9 (DISCOVERED)\nTrapped atop a forty-flight cursed tower packed with bizarre monsters and fairy-tale horrors\, an exasperated princess realizes no rescue is coming and begins fighting her own way down.\nMore info: https://books.apple.com/us/book/floralinda/id6808301964?uo=4
+URL:https://books.apple.com/us/book/floralinda/id6808301964?uo=4
+END:VEVENT
+BEGIN:VEVENT
+UID:travis-baldree-four-bastards-and-a-baby@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270812
+DTEND;VALUE=DATE:20270813
+SUMMARY:Book Release: Four Bastards and a Baby — Travis Baldree
+DESCRIPTION:Predicted: 4.3★ ± 1.1 (CORE)\nThe half-devil Brindle must carry an egg up twelve lethal dungeon floors\, and the egg hatches into a human baby.\nMore info: https://www.panmacmillan.com/authors/travis-baldree/four-bastards-and-a-baby/9781035035991
+URL:https://www.panmacmillan.com/authors/travis-baldree/four-bastards-and-a-baby/9781035035991
+END:VEVENT
+BEGIN:VEVENT
+UID:freya-marske-bodies-of-magic@emberglass.local
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270819
+DTEND;VALUE=DATE:20270820
+SUMMARY:Book Release: Bodies of Magic — Freya Marske
+DESCRIPTION:Predicted: 4.1★ ± 1.1 (WATCHLIST)\nDark academia fantasy at a healing-magic academy where students face a high-stakes final exam.\nMore info: https://www.panmacmillan.com/authors/freya-marske/bodies-of-magic/9781035039357
+URL:https://www.panmacmillan.com/authors/freya-marske/bodies-of-magic/9781035039357
 END:VEVENT
 END:VCALENDAR

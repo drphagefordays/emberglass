@@ -3,9 +3,9 @@
   "today": "2026-12-13",
   "latest_run": {
     "date": "2026-12-13",
-    "updates_found": 18,
+    "updates_found": 6,
     "email_sent": false,
-    "notes": "Initial EMBERGLASS archive seed: 18 curated Fantasy & Mystery authors and 18 tracked recent & forthcoming releases across all 11 subgenres."
+    "notes": "First full weekly run, done locally. enrich.py --only-new --no-claude (no ANTHROPIC_API_KEY): Claude profiles skipped (51 pending); embeddings for 34 books, basis 8611344bd6c6; 17 backlist calibration books added from Open Library. Web scan added 6: Emily Wilde's History of Dark Faerie (Fawcett, 2027-01-19, penguinrandomhouse.com), A Devil of a Crime (Kingfisher, 2027-03-11 UK, panmacmillan.com; Book Riot gives US 2027-05-25), Four Bastards and a Baby (Baldree, 2027-08-12 UK, panmacmillan.com), Untitled Thursday Murder Club 6 (Osman, 2027, penguin.co.uk), The Vanishing Jury (Horowitz, 2027-04, penguin.com.au; editions 6 Apr to 8 May), Bodies of Magic (Marske, 2027-08-19, panmacmillan.com). Not added (aggregator or fan sites only): Rebecca Ross A Bittersweet Spell 2027-04-06, Novik The Lake Witch, Gillig Stonewater 3, Schwab Threads of Power 2, Bardugo Six of Crows 3, RJB Shadow of the Leviathan 4. No 2027 news for Addison, Hallett, Turton, Stevenson. Awards: fetch_awards.py rate-limited by Wikidata (0 changes); web check of World Fantasy 2026 winners and Le Guin Prize 2026 found no tracked books. fetch_covers.py: 8 covers added, 3 missing. Gmail: no Gmail access on this machine; the 4 core-author announcements qualify for a digest, drafted in latest_digest.md but not sent."
   },
   "email_honor_alerts": true,
   "honor_alerts": [
@@ -92,7 +92,7 @@
     "reason": "no-saved-model",
     "events": 1,
     "as_of": "2026-12-13",
-    "fingerprint": "3f89b717"
+    "fingerprint": "c8785b69"
   },
   "top_upcoming": [
     {
@@ -130,7 +130,25 @@
       "url": "https://www.penguinrandomhouse.com/",
       "last_reported": "2026-12-13",
       "cover_url": "https://covers.openlibrary.org/b/id/14870214-L.jpg",
-      "match_score": 93,
+      "embedding": [
+        -0.1866,
+        -0.3496,
+        -0.2165,
+        -0.1311,
+        -0.199,
+        -0.3833,
+        0.2755,
+        0.4065,
+        -0.37,
+        0.1505,
+        -0.0885,
+        0.1307,
+        -0.0307,
+        0.2574,
+        0.0759,
+        -0.0792
+      ],
+      "match_score": 92,
       "tier": "core",
       "days_until_release": -60,
       "triggers_email": true,
@@ -142,26 +160,28 @@
       ],
       "breakdown": {
         "tierBase": 70,
-        "affinityBonus": 5,
-        "tagScore": 8,
-        "awardScore": 9,
+        "affinityBonus": 4,
+        "tagScore": 7,
+        "awardScore": 10,
         "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
         "rating": 5.0,
-        "sd": 1.054,
-        "pLike": 0.931,
-        "utility": 1.212,
+        "sd": 1.092,
+        "pLike": 0.925,
+        "utility": 1.218,
         "contributions": {
-          "bias": -0.294,
-          "tag": 0.248,
-          "tier": 0.506,
+          "bias": -0.295,
+          "tag": 0.25,
+          "tier": 0.505,
           "honor": 0.25,
-          "pedigree": 0.152,
+          "pedigree": 0.151,
           "imprint": 0.051,
-          "series": 0.3
+          "series": 0.3,
+          "author": 0.005,
+          "emb": 0.0
         }
       },
       "honor_alert": true,
@@ -205,6 +225,24 @@
       "url": "https://www.penguinrandomhouse.com/",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/0b/25/02/0b25023d-f58c-3935-a1d8-82ba032277b2/9781984820723.d.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.2879,
+        0.0692,
+        -0.2438,
+        -0.2075,
+        0.2658,
+        0.3532,
+        0.2461,
+        -0.0009,
+        -0.1962,
+        -0.2461,
+        -0.186,
+        0.1931,
+        -0.1046,
+        0.0047,
+        -0.203,
+        -0.1627
+      ],
       "match_score": 89,
       "tier": "core",
       "days_until_release": -96,
@@ -216,8 +254,8 @@
         "elemental-spellcraft"
       ],
       "breakdown": {
-        "tierBase": 72,
-        "affinityBonus": 0,
+        "tierBase": 71,
+        "affinityBonus": 1,
         "tagScore": 9,
         "awardScore": 7,
         "imprintScore": 1,
@@ -225,18 +263,20 @@
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.957,
-        "sd": 0.981,
-        "pLike": 0.891,
-        "utility": 0.857,
+        "rating": 4.963,
+        "sd": 1.01,
+        "pLike": 0.885,
+        "utility": 0.863,
         "contributions": {
-          "bias": -0.294,
-          "tag": 0.29,
-          "tier": 0.506,
-          "honor": 0.153,
-          "pedigree": 0.152,
+          "bias": -0.295,
+          "tag": 0.292,
+          "tier": 0.505,
+          "honor": 0.152,
+          "pedigree": 0.151,
           "imprint": 0.051,
-          "series": 0.0
+          "series": 0.0,
+          "author": 0.005,
+          "emb": 0.001
         }
       },
       "honor_alert": true,
@@ -278,7 +318,25 @@
       "url": "https://publishing.tor.com/",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/c1/f8/d8/c1f8d8e0-0391-75c4-8dba-81f394358ed4/9781250821010.jpg/600x600bb.jpg",
-      "match_score": 85,
+      "embedding": [
+        -0.3172,
+        -0.3443,
+        0.3463,
+        0.0164,
+        -0.4569,
+        -0.4527,
+        0.0161,
+        0.4451,
+        0.1654,
+        -0.2259,
+        -0.0735,
+        0.0966,
+        -0.2568,
+        -0.2123,
+        0.3707,
+        0.3478
+      ],
+      "match_score": 84,
       "tier": "core",
       "days_until_release": 5,
       "triggers_email": true,
@@ -292,24 +350,26 @@
         "tierBase": 71,
         "affinityBonus": 0,
         "tagScore": 5,
-        "awardScore": 8,
+        "awardScore": 7,
         "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
         "rating": 4.794,
-        "sd": 0.997,
-        "pLike": 0.853,
+        "sd": 1.035,
+        "pLike": 0.843,
         "utility": 0.694,
         "contributions": {
-          "bias": -0.294,
-          "tag": 0.153,
-          "tier": 0.506,
+          "bias": -0.295,
+          "tag": 0.155,
+          "tier": 0.505,
           "honor": 0.127,
-          "pedigree": 0.152,
+          "pedigree": 0.151,
           "imprint": 0.051,
-          "series": 0.0
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
         }
       },
       "honor_alert": true,
@@ -339,7 +399,25 @@
       "url": "https://www.penguinrandomhouse.com/",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/2f/40/ad/2f40ad07-965a-d194-2d75-282b8fb5f882/9780593984710.d.jpg/600x600bb.jpg",
-      "match_score": 81,
+      "embedding": [
+        0.2523,
+        0.129,
+        0.0569,
+        0.0958,
+        -0.3224,
+        -0.1665,
+        -0.0395,
+        -0.2282,
+        -0.0407,
+        0.0469,
+        -0.3857,
+        -0.2906,
+        0.2233,
+        0.1252,
+        -0.1085,
+        -0.1137
+      ],
+      "match_score": 80,
       "tier": "core",
       "days_until_release": 114,
       "triggers_email": true,
@@ -349,31 +427,33 @@
         "whimsical-folklore"
       ],
       "breakdown": {
-        "tierBase": 71,
+        "tierBase": 70,
         "affinityBonus": 0,
         "tagScore": 5,
-        "awardScore": 4,
-        "imprintScore": 1,
+        "awardScore": 3,
+        "imprintScore": 2,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.656,
-        "sd": 1.025,
-        "pLike": 0.812,
-        "utility": 0.556,
+        "rating": 4.657,
+        "sd": 1.098,
+        "pLike": 0.796,
+        "utility": 0.557,
         "contributions": {
-          "bias": -0.294,
-          "tag": 0.167,
-          "tier": 0.506,
+          "bias": -0.295,
+          "tag": 0.17,
+          "tier": 0.505,
           "honor": 0.0,
           "pedigree": 0.126,
           "imprint": 0.051,
-          "series": 0.0
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
         }
       },
       "honor_alert": false,
-      "prediction_text": "4.7★ ± 1.0"
+      "prediction_text": "4.7★ ± 1.1"
     },
     {
       "id": "rebecca-ross-divine-rivals",
@@ -400,7 +480,25 @@
       "url": "https://us.macmillan.com/",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/36/75/3d/36753dc3-8b41-d66a-66c2-1ca94c59bece/9781250857446.jpg/600x600bb.jpg",
-      "match_score": 79,
+      "embedding": [
+        0.306,
+        0.0255,
+        0.1663,
+        0.138,
+        0.145,
+        0.0208,
+        -0.5704,
+        0.226,
+        -0.422,
+        -0.3098,
+        -0.1561,
+        0.213,
+        -0.2239,
+        0.2531,
+        0.1493,
+        -0.3578
+      ],
+      "match_score": 78,
       "tier": "core",
       "days_until_release": -19,
       "triggers_email": true,
@@ -412,25 +510,27 @@
       "breakdown": {
         "tierBase": 70,
         "affinityBonus": 0,
-        "tagScore": 4,
-        "awardScore": 3,
-        "imprintScore": 2,
+        "tagScore": 3,
+        "awardScore": 4,
+        "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.588,
-        "sd": 1.05,
-        "pLike": 0.788,
-        "utility": 0.488,
+        "rating": 4.589,
+        "sd": 1.085,
+        "pLike": 0.78,
+        "utility": 0.489,
         "contributions": {
-          "bias": -0.294,
-          "tag": 0.099,
-          "tier": 0.506,
+          "bias": -0.295,
+          "tag": 0.101,
+          "tier": 0.505,
           "honor": 0.0,
           "pedigree": 0.126,
           "imprint": 0.051,
-          "series": 0.0
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
         }
       },
       "honor_alert": false,
@@ -461,7 +561,25 @@
       "url": "https://publishing.tor.com/",
       "last_reported": "2026-12-13",
       "cover_url": "https://covers.openlibrary.org/b/id/15283866-L.jpg",
-      "match_score": 79,
+      "embedding": [
+        0.166,
+        -0.4889,
+        0.3018,
+        -0.0341,
+        -0.2128,
+        0.43,
+        -0.0022,
+        -0.0252,
+        0.1107,
+        -0.2626,
+        -0.2097,
+        -0.118,
+        -0.3351,
+        -0.105,
+        0.05,
+        0.0142
+      ],
+      "match_score": 78,
       "tier": "core",
       "days_until_release": -32,
       "triggers_email": true,
@@ -472,149 +590,33 @@
         "elemental-spellcraft"
       ],
       "breakdown": {
-        "tierBase": 71,
+        "tierBase": 69,
         "affinityBonus": 0,
-        "tagScore": 3,
-        "awardScore": 4,
-        "imprintScore": 1,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.585,
-        "sd": 1.019,
-        "pLike": 0.794,
-        "utility": 0.485,
-        "contributions": {
-          "bias": -0.294,
-          "tag": 0.096,
-          "tier": 0.506,
-          "honor": 0.0,
-          "pedigree": 0.126,
-          "imprint": 0.051,
-          "series": 0.0
-        }
-      },
-      "honor_alert": false,
-      "prediction_text": "4.6★ ± 1.0"
-    },
-    {
-      "id": "leigh-bardugo-the-familiar",
-      "author": "Leigh Bardugo",
-      "author_id": "leigh-bardugo",
-      "title": "The Familiar",
-      "release_date": "2027-02-02",
-      "status": "New Announcement",
-      "tags": [
-        "dark-romantasy",
-        "historical-mystery",
-        "elemental-spellcraft"
-      ],
-      "awards": [
-        "World Fantasy",
-        "Locus"
-      ],
-      "imprint": "Tor",
-      "pages": 400,
-      "source_name": "Flatiron / Tor",
-      "synopsis": "In candlelit Golden Age Madrid, a scullion hiding forbidden household miracles is drawn into a lethal tournament of alchemists and immortals under the watchful gaze of a ruined familiar.",
-      "url": "https://us.macmillan.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/40/da/1d40daaf-9b0b-b90a-7700-987aaace33af/9781250884268.jpg/600x600bb.jpg",
-      "match_score": 78,
-      "tier": "core",
-      "days_until_release": 51,
-      "triggers_email": true,
-      "matched_tags": [
-        "dark-romantasy",
-        "historical-mystery",
-        "elemental-spellcraft"
-      ],
-      "breakdown": {
-        "tierBase": 70,
-        "affinityBonus": 0,
-        "tagScore": 2,
-        "awardScore": 4,
+        "tagScore": 4,
+        "awardScore": 3,
         "imprintScore": 2,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.556,
-        "sd": 1.053,
-        "pLike": 0.778,
-        "utility": 0.456,
+        "rating": 4.586,
+        "sd": 1.102,
+        "pLike": 0.776,
+        "utility": 0.486,
         "contributions": {
-          "bias": -0.294,
-          "tag": 0.042,
-          "tier": 0.506,
+          "bias": -0.295,
+          "tag": 0.099,
+          "tier": 0.505,
           "honor": 0.0,
-          "pedigree": 0.152,
+          "pedigree": 0.126,
           "imprint": 0.051,
-          "series": 0.0
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
         }
       },
       "honor_alert": false,
       "prediction_text": "4.6★ ± 1.1"
-    },
-    {
-      "id": "richard-osman-we-solve-murders",
-      "author": "Richard Osman",
-      "author_id": "richard-osman",
-      "title": "We Solve Murders",
-      "series": "We Solve Murders",
-      "series_number": 1,
-      "release_date": "2026-10-20",
-      "status": "Recently Released",
-      "tags": [
-        "cozy-whodunit",
-        "locked-room-puzzle"
-      ],
-      "awards": [
-        "Agatha",
-        "Edgar"
-      ],
-      "imprint": "Minotaur",
-      "pages": 400,
-      "source_name": "Publisher Catalog",
-      "synopsis": "Retired village detective Steve Wheeler prefers pub quizzes and his cat, until his bodyguard daughter-in-law calls from a private island with a dead body and a frame-up.",
-      "url": "https://www.penguinrandomhouse.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/5b/48/89/5b4889a8-c813-936a-59ad-147b09a345e6/9780593653234.d.jpg/600x600bb.jpg",
-      "match_score": 78,
-      "tier": "core",
-      "days_until_release": -54,
-      "triggers_email": true,
-      "matched_tags": [
-        "cozy-whodunit",
-        "locked-room-puzzle"
-      ],
-      "breakdown": {
-        "tierBase": 71,
-        "affinityBonus": 0,
-        "tagScore": 1,
-        "awardScore": 4,
-        "imprintScore": 2,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.52,
-        "sd": 1.013,
-        "pLike": 0.776,
-        "utility": 0.42,
-        "contributions": {
-          "bias": -0.294,
-          "tag": 0.019,
-          "tier": 0.506,
-          "honor": 0.0,
-          "pedigree": 0.139,
-          "imprint": 0.051,
-          "series": 0.0
-        }
-      },
-      "honor_alert": false,
-      "prediction_text": "4.5★ ± 1.0"
     },
     {
       "id": "benjamin-stevenson-everyone-this-christmas-has-a-secret",
@@ -640,7 +642,25 @@
       "url": "https://www.fantasticfiction.com/s/benjamin-stevenson/",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/87/7b/c8/877bc8b7-26f2-c0a7-95c3-7ef227917128/9780063412835.jpg/600x600bb.jpg",
-      "match_score": 77,
+      "embedding": [
+        -0.2962,
+        -0.2143,
+        0.5844,
+        -0.2014,
+        0.0884,
+        0.4149,
+        -0.2101,
+        0.1708,
+        -0.0191,
+        0.0643,
+        0.0041,
+        -0.2751,
+        0.2097,
+        0.2192,
+        -0.1516,
+        0.0589
+      ],
+      "match_score": 76,
       "tier": "core",
       "days_until_release": 9,
       "triggers_email": true,
@@ -650,31 +670,112 @@
         "bibliomystery"
       ],
       "breakdown": {
-        "tierBase": 71,
+        "tierBase": 70,
         "affinityBonus": 0,
         "tagScore": 0,
+        "awardScore": 4,
+        "imprintScore": 2,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.516,
+        "sd": 1.096,
+        "pLike": 0.758,
+        "utility": 0.416,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.016,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.139,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false,
+      "prediction_text": "4.5★ ± 1.1"
+    },
+    {
+      "id": "leigh-bardugo-the-familiar",
+      "author": "Leigh Bardugo",
+      "author_id": "leigh-bardugo",
+      "title": "The Familiar",
+      "release_date": "2027-02-02",
+      "status": "New Announcement",
+      "tags": [
+        "dark-romantasy",
+        "historical-mystery",
+        "elemental-spellcraft"
+      ],
+      "awards": [
+        "World Fantasy",
+        "Locus"
+      ],
+      "imprint": "Tor",
+      "pages": 400,
+      "source_name": "Flatiron / Tor",
+      "synopsis": "In candlelit Golden Age Madrid, a scullion hiding forbidden household miracles is drawn into a lethal tournament of alchemists and immortals under the watchful gaze of a ruined familiar.",
+      "url": "https://us.macmillan.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/40/da/1d40daaf-9b0b-b90a-7700-987aaace33af/9781250884268.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.0579,
+        0.3831,
+        -0.0266,
+        -0.4332,
+        -0.1629,
+        -0.4724,
+        -0.0532,
+        0.1807,
+        0.2908,
+        0.0279,
+        0.0596,
+        -0.0391,
+        0.1372,
+        0.2054,
+        -0.1779,
+        -0.331
+      ],
+      "match_score": 76,
+      "tier": "core",
+      "days_until_release": 51,
+      "triggers_email": true,
+      "matched_tags": [
+        "dark-romantasy",
+        "historical-mystery",
+        "elemental-spellcraft"
+      ],
+      "breakdown": {
+        "tierBase": 69,
+        "affinityBonus": 0,
+        "tagScore": 1,
         "awardScore": 5,
         "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.516,
-        "sd": 1.016,
-        "pLike": 0.775,
-        "utility": 0.416,
+        "rating": 4.556,
+        "sd": 1.132,
+        "pLike": 0.762,
+        "utility": 0.456,
         "contributions": {
-          "bias": -0.294,
-          "tag": 0.015,
-          "tier": 0.506,
+          "bias": -0.295,
+          "tag": 0.044,
+          "tier": 0.505,
           "honor": 0.0,
-          "pedigree": 0.139,
+          "pedigree": 0.151,
           "imprint": 0.051,
-          "series": 0.0
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
         }
       },
       "honor_alert": false,
-      "prediction_text": "4.5★ ± 1.0"
+      "prediction_text": "4.6★ ± 1.1"
     },
     {
       "id": "rachel-gillig-one-dark-window",
@@ -701,7 +802,25 @@
       "url": "https://www.orbitbooks.net/",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/09/69/f2/0969f246-c75a-5ec4-7175-1e9fa076ede7/9780316312585.jpg/600x600bb.jpg",
-      "match_score": 77,
+      "embedding": [
+        0.44,
+        0.0513,
+        -0.2173,
+        -0.1852,
+        -0.1625,
+        0.1098,
+        -0.2456,
+        -0.4185,
+        -0.1514,
+        0.115,
+        0.1808,
+        -0.0138,
+        0.0686,
+        -0.1888,
+        0.3235,
+        0.0953
+      ],
+      "match_score": 76,
       "tier": "core",
       "days_until_release": 30,
       "triggers_email": true,
@@ -711,27 +830,108 @@
         "atmospheric-noir"
       ],
       "breakdown": {
-        "tierBase": 70,
+        "tierBase": 69,
         "affinityBonus": 0,
-        "tagScore": 2,
-        "awardScore": 4,
+        "tagScore": 1,
+        "awardScore": 5,
         "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
         "rating": 4.539,
-        "sd": 1.05,
-        "pLike": 0.774,
+        "sd": 1.136,
+        "pLike": 0.756,
         "utility": 0.439,
         "contributions": {
-          "bias": -0.294,
-          "tag": 0.037,
-          "tier": 0.506,
+          "bias": -0.295,
+          "tag": 0.039,
+          "tier": 0.505,
           "honor": 0.0,
-          "pedigree": 0.152,
+          "pedigree": 0.151,
           "imprint": 0.038,
-          "series": 0.0
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false,
+      "prediction_text": "4.5★ ± 1.1"
+    },
+    {
+      "id": "richard-osman-we-solve-murders",
+      "author": "Richard Osman",
+      "author_id": "richard-osman",
+      "title": "We Solve Murders",
+      "series": "We Solve Murders",
+      "series_number": 1,
+      "release_date": "2026-10-20",
+      "status": "Recently Released",
+      "tags": [
+        "cozy-whodunit",
+        "locked-room-puzzle"
+      ],
+      "awards": [
+        "Agatha",
+        "Edgar"
+      ],
+      "imprint": "Minotaur",
+      "pages": 400,
+      "source_name": "Publisher Catalog",
+      "synopsis": "Retired village detective Steve Wheeler prefers pub quizzes and his cat, until his bodyguard daughter-in-law calls from a private island with a dead body and a frame-up.",
+      "url": "https://www.penguinrandomhouse.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/5b/48/89/5b4889a8-c813-936a-59ad-147b09a345e6/9780593653234.d.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.6831,
+        -0.2351,
+        -0.458,
+        0.6949,
+        0.0381,
+        0.2626,
+        -0.1316,
+        -0.0024,
+        0.0194,
+        0.3921,
+        -0.0093,
+        -0.2578,
+        -0.1753,
+        -0.0675,
+        -0.1265,
+        -0.0806
+      ],
+      "match_score": 76,
+      "tier": "core",
+      "days_until_release": -54,
+      "triggers_email": true,
+      "matched_tags": [
+        "cozy-whodunit",
+        "locked-room-puzzle"
+      ],
+      "breakdown": {
+        "tierBase": 70,
+        "affinityBonus": 0,
+        "tagScore": 0,
+        "awardScore": 4,
+        "imprintScore": 2,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.52,
+        "sd": 1.093,
+        "pLike": 0.759,
+        "utility": 0.42,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.02,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.139,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
         }
       },
       "honor_alert": false,

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-13",
+  "source": "openlibrary",
+  "window": {
+    "from": "2026-11-13",
+    "to": "2028-06-13"
+  },
+  "authors_checked": 31,
+  "authors_failed": [],
+  "dropped": {
+    "no_date": 0,
+    "no_work": 0,
+    "other_author": 75,
+    "other_language": 7,
+    "out_of_window": 420
+  },
+  "books": [
+    {
+      "title": "Wondrous",
+      "author": "Heather Fawcett",
+      "author_id": "heather-fawcett",
+      "release_date": "2026",
+      "ol_work": "OL46001212W",
+      "source_url": "https://openlibrary.org/works/OL46001212W",
+      "matched_existing_id": "heather-fawcett-wondrous"
+    },
+    {
+      "title": "Guns and Sorcery",
+      "author": "Lavie Tidhar",
+      "author_id": "lavie-tidhar",
+      "release_date": "2026",
+      "ol_work": "OL45608427W",
+      "source_url": "https://openlibrary.org/works/OL45608427W",
+      "isbn13": "9781035928996"
+    },
+    {
+      "title": "Uprooted by Naomi Novik S Press",
+      "author": "Naomi Novik",
+      "author_id": "naomi-novik",
+      "release_date": "2026",
+      "ol_work": "OL45628262W",
+      "source_url": "https://openlibrary.org/works/OL45628262W",
+      "isbn13": "9781965800881",
+      "matched_existing_id": "naomi-novik-uprooted-by-naomi-novik-s-press"
+    },
+    {
+      "title": "Babel Collector's Edition : Or the Necessity of Violence",
+      "author": "R. F. Kuang",
+      "author_id": "r-f-kuang",
+      "release_date": "2026",
+      "ol_work": "OL45153505W",
+      "source_url": "https://openlibrary.org/works/OL45153505W",
+      "isbn13": "9780063432888"
+    },
+    {
+      "title": "Sea of Charms",
+      "author": "Sarah Beth Durst",
+      "author_id": "sarah-beth-durst",
+      "release_date": "2026",
+      "ol_work": "OL45346208W",
+      "source_url": "https://openlibrary.org/works/OL45346208W",
+      "isbn13": "9781035079520",
+      "matched_existing_id": "sarah-beth-durst-sea-of-charms"
+    },
+    {
+      "title": "The Intrigue",
+      "author": "Silvia Moreno-Garcia",
+      "author_id": "silvia-moreno-garcia",
+      "release_date": "2026",
+      "ol_work": "OL45907326W",
+      "source_url": "https://openlibrary.org/works/OL45907326W",
+      "isbn13": "9780593874356"
+    },
+    {
+      "title": "Daggerbound",
+      "author": "T. Kingfisher",
+      "author_id": "t-kingfisher",
+      "release_date": "2026",
+      "ol_work": "OL45032727W",
+      "source_url": "https://openlibrary.org/works/OL45032727W",
+      "isbn13": "9780356530888",
+      "matched_existing_id": "t-kingfisher-daggerbound"
+    },
+    {
+      "title": "Wolf Worm",
+      "author": "T. Kingfisher",
+      "author_id": "t-kingfisher",
+      "release_date": "2026",
+      "ol_work": "OL45032616W",
+      "source_url": "https://openlibrary.org/works/OL45032616W",
+      "matched_existing_id": "t-kingfisher-wolf-worm"
+    },
+    {
+      "title": "What's Your Name, Who'd You Kill?",
+      "author": "Benjamin Stevenson",
+      "author_id": "benjamin-stevenson",
+      "release_date": "2026-12-08",
+      "ol_work": "OL47111873W",
+      "source_url": "https://openlibrary.org/works/OL47111873W",
+      "isbn13": "9781662547690",
+      "matched_existing_id": "benjamin-stevenson-what-s-your-name-who-d-you-kill"
+    }
+  ],
+  "gaps": []
+}

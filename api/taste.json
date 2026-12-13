@@ -67,6 +67,36 @@
       "label": "Atmospheric & Gothic Mystery",
       "weight": 0.95,
       "description": "Rain-slicked cobblestones, brooding estates, psychological tension, and shadow"
+    },
+    "mythic-retelling": {
+      "label": "Mythic & Classical Retellings",
+      "weight": 1.08,
+      "description": "Ancient deities, reimagined legends, cursed lineages, and tragic prophecies"
+    },
+    "epic-political-fantasy": {
+      "label": "Silk-Road & Political Epic",
+      "weight": 1.08,
+      "description": "Rival dynasties, maritime legends, clan warfare, and sweeping imperial statecraft"
+    },
+    "arcane-heist-noir": {
+      "label": "Arcane Heist & Underworld",
+      "weight": 1.06,
+      "description": "Clever thieves, alchemical cons, shadowed guilds, and razor-edged capers"
+    },
+    "historical-speculative": {
+      "label": "Historical Speculative & Time-Slip",
+      "weight": 1.06,
+      "description": "Secret histories, occult translation, archival time-slips, and vanished eras"
+    },
+    "weird-surreal": {
+      "label": "Weird & Labyrinthine Speculative",
+      "weight": 1.05,
+      "description": "Impossible architecture, dreamlike corridors, surreal scholarship, and uncanny riddles"
+    },
+    "folk-horror-haunting": {
+      "label": "Folk Horror & Haunted Estates",
+      "weight": 1.04,
+      "description": "Ancestral manors, creeping folklore dread, gothic hauntings, and eldritch bargains"
     }
   },
   "award_boosts": {

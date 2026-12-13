@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T07:40:00+01:00",
+  "updated_at": "2026-12-13T19:09:30+01:00",
   "books": [
     {
       "id": "robert-jackson-bennett-a-drop-of-corruption",
@@ -36,7 +36,25 @@
       "synopsis": "Investigator Ana Dolabra and her engraved assistant Dinios Kol are summoned to a remote imperial tributary where a treasury officer vanishes from a locked, magically warded chamber—and every clue leads back to leviathan blood alchemy.",
       "url": "https://www.penguinrandomhouse.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://covers.openlibrary.org/b/id/14870214-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/14870214-L.jpg",
+      "embedding": [
+        -0.1866,
+        -0.3496,
+        -0.2165,
+        -0.1311,
+        -0.199,
+        -0.3833,
+        0.2755,
+        0.4065,
+        -0.37,
+        0.1505,
+        -0.0885,
+        0.1307,
+        -0.0307,
+        0.2574,
+        0.0759,
+        -0.0792
+      ]
     },
     {
       "id": "robert-jackson-bennett-a-blade-so-black-ledger",
@@ -75,7 +93,25 @@
       "synopsis": "At the edge of a storm-battered empire defended against sea-beasts, an eccentric recluse detective and her memory-altered clerk investigate an impossible botanical murder inside a fortified canton.",
       "url": "https://www.penguinrandomhouse.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/0b/25/02/0b25023d-f58c-3935-a1d8-82ba032277b2/9781984820723.d.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/0b/25/02/0b25023d-f58c-3935-a1d8-82ba032277b2/9781984820723.d.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.2879,
+        0.0692,
+        -0.2438,
+        -0.2075,
+        0.2658,
+        0.3532,
+        0.2461,
+        -0.0009,
+        -0.1962,
+        -0.2461,
+        -0.186,
+        0.1931,
+        -0.1046,
+        0.0047,
+        -0.203,
+        -0.1627
+      ]
     },
     {
       "id": "katherine-addison-the-tomb-of-dragons",
@@ -112,7 +148,25 @@
       "synopsis": "Thara Celehar, Witness for the Dead, is stripped of his voice with the departed just as a subterranean dragon-crypt is unsealed beneath Amalo and old murders demand an accounting.",
       "url": "https://publishing.tor.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/c1/f8/d8/c1f8d8e0-0391-75c4-8dba-81f394358ed4/9781250821010.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/c1/f8/d8/c1f8d8e0-0391-75c4-8dba-81f394358ed4/9781250821010.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.3172,
+        -0.3443,
+        0.3463,
+        0.0164,
+        -0.4569,
+        -0.4527,
+        0.0161,
+        0.4451,
+        0.1654,
+        -0.2259,
+        -0.0735,
+        0.0966,
+        -0.2568,
+        -0.2123,
+        0.3707,
+        0.3478
+      ]
     },
     {
       "id": "travis-baldree-brigands-and-breadknives",
@@ -138,7 +192,25 @@
       "synopsis": "Bookseller Fern leaves the quiet comfort of Thune behind on an unruly cross-country quest involving a foul-mouthed bounty hunter, an enchanted prison break, and a very stubborn dragon-hoard rumor.",
       "url": "https://publishing.tor.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://covers.openlibrary.org/b/id/15283866-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/15283866-L.jpg",
+      "embedding": [
+        0.166,
+        -0.4889,
+        0.3018,
+        -0.0341,
+        -0.2128,
+        0.43,
+        -0.0022,
+        -0.0252,
+        0.1107,
+        -0.2626,
+        -0.2097,
+        -0.118,
+        -0.3351,
+        -0.105,
+        0.05,
+        0.0142
+      ]
     },
     {
       "id": "t-kingfisher-hemlock-and-silver",
@@ -162,7 +234,25 @@
       "synopsis": "A reluctant poison-researcher is summoned to a grim mountain palace to cure a dying princess, only to uncover mirrored magic, lethal courtly lies, and a creature watching from inside the silvered glass.",
       "url": "https://publishing.tor.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/cf/a3/7b/cfa37b16-5c69-dd96-fc20-e129413d9725/9781250342041.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/cf/a3/7b/cfa37b16-5c69-dd96-fc20-e129413d9725/9781250342041.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.1155,
+        -0.3079,
+        -0.1865,
+        -0.4897,
+        -0.1754,
+        -0.1297,
+        0.2928,
+        0.0306,
+        0.2061,
+        0.2659,
+        -0.2438,
+        -0.0825,
+        -0.1521,
+        0.0789,
+        -0.3523,
+        -0.0255
+      ]
     },
     {
       "id": "heather-fawcett-emily-wildes-compendium-of-lost-tales",
@@ -187,7 +277,25 @@
       "synopsis": "Dryadologist Emily Wilde accompanies Wendell Bambleby to reclaim a shadow-drenched faerie realm, where the royal court is cursed by an old murder and only meticulous field notes can keep them alive.",
       "url": "https://www.penguinrandomhouse.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://covers.openlibrary.org/b/id/14845206-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/14845206-L.jpg",
+      "embedding": [
+        -0.129,
+        -0.0301,
+        0.1843,
+        -0.0789,
+        -0.1221,
+        0.0876,
+        0.0055,
+        -0.3406,
+        -0.3564,
+        0.1012,
+        -0.217,
+        -0.4676,
+        -0.04,
+        -0.0595,
+        0.0914,
+        -0.2006
+      ]
     },
     {
       "id": "anthony-horowitz-marble-hall-murders",
@@ -224,7 +332,25 @@
       "synopsis": "Returning to London editing, Susan Ryeland takes on an Atticus Pünd continuation novel set in a 1955 French château—until the manuscript's hidden clues begin mirroring a real murder.",
       "url": "https://www.fantasticfiction.com/h/anthony-horowitz/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/2a/2d/f6/2a2df631-3cd9-2f7d-3f2a-c62e9fb31507/9780063305717.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/2a/2d/f6/2a2df631-3cd9-2f7d-3f2a-c62e9fb31507/9780063305717.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.1972,
+        -0.0309,
+        0.4216,
+        0.1894,
+        0.2823,
+        0.4694,
+        0.0682,
+        0.088,
+        0.3092,
+        0.3505,
+        -0.1171,
+        0.6128,
+        -0.0465,
+        0.1365,
+        -0.0462,
+        -0.059
+      ]
     },
     {
       "id": "benjamin-stevenson-everyone-this-christmas-has-a-secret",
@@ -249,7 +375,25 @@
       "synopsis": "Fair-play mystery writer Ernest Cunningham faces a snowbound Yuletide locked-room murder centered on a stage magician, an advent calendar of clues, and a murderer hiding in plain sight.",
       "url": "https://www.fantasticfiction.com/s/benjamin-stevenson/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/87/7b/c8/877bc8b7-26f2-c0a7-95c3-7ef227917128/9780063412835.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/87/7b/c8/877bc8b7-26f2-c0a7-95c3-7ef227917128/9780063412835.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.2962,
+        -0.2143,
+        0.5844,
+        -0.2014,
+        0.0884,
+        0.4149,
+        -0.2101,
+        0.1708,
+        -0.0191,
+        0.0643,
+        0.0041,
+        -0.2751,
+        0.2097,
+        0.2192,
+        -0.1516,
+        0.0589
+      ]
     },
     {
       "id": "richard-osman-we-solve-murders",
@@ -274,7 +418,25 @@
       "synopsis": "Retired village detective Steve Wheeler prefers pub quizzes and his cat, until his bodyguard daughter-in-law calls from a private island with a dead body and a frame-up.",
       "url": "https://www.penguinrandomhouse.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/5b/48/89/5b4889a8-c813-936a-59ad-147b09a345e6/9780593653234.d.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/5b/48/89/5b4889a8-c813-936a-59ad-147b09a345e6/9780593653234.d.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.6831,
+        -0.2351,
+        -0.458,
+        0.6949,
+        0.0381,
+        0.2626,
+        -0.1316,
+        -0.0024,
+        0.0194,
+        0.3921,
+        -0.0093,
+        -0.2578,
+        -0.1753,
+        -0.0675,
+        -0.1265,
+        -0.0806
+      ]
     },
     {
       "id": "janice-hallett-the-examiner",
@@ -298,7 +460,25 @@
       "synopsis": "An external examiner reviewing the message logs, essays, and studio notes of a fractured multimedia arts course realizes one of the six students never made it out alive.",
       "url": "https://www.fantasticfiction.com/h/janice-hallett/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://covers.openlibrary.org/b/id/15511439-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/15511439-L.jpg",
+      "embedding": [
+        -0.8239,
+        -0.2039,
+        0.068,
+        0.0569,
+        0.1943,
+        -0.4933,
+        -0.4949,
+        -0.3707,
+        0.1027,
+        -0.2851,
+        -0.0635,
+        0.1195,
+        0.2567,
+        0.0139,
+        0.0395,
+        0.0444
+      ]
     },
     {
       "id": "stuart-turton-the-last-murder-at-the-end-of-the-world",
@@ -327,7 +507,25 @@
           "changed_on": "2026-12-09"
         }
       ],
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/eb/cb/df/ebcbdf5b-f083-a4d3-b92e-3ea476343ad7/9781728254678.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/eb/cb/df/ebcbdf5b-f083-a4d3-b92e-3ea476343ad7/9781728254678.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.2178,
+        0.2561,
+        -0.4049,
+        -0.1966,
+        -0.1732,
+        0.3634,
+        -0.0746,
+        -0.0368,
+        0.2947,
+        -0.2772,
+        -0.1925,
+        -0.0444,
+        0.3491,
+        -0.0105,
+        0.4538,
+        -0.1386
+      ]
     },
     {
       "id": "sarah-beth-durst-the-enchanted-greenhouse",
@@ -352,7 +550,25 @@
       "synopsis": "Awakened from a century-long enchantment as a wooden statue, a disgraced librarian finds refuge on a storm-girt island tending a magical greenhouse of sentient roses and brewing contraband elixirs.",
       "url": "https://publishing.tor.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/27/f1/6b/27f16b09-682b-1dcb-e4ee-530dd37cb27d/9781250324634.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/27/f1/6b/27f16b09-682b-1dcb-e4ee-530dd37cb27d/9781250324634.jpg/600x600bb.jpg",
+      "embedding": [
+        0.3508,
+        -0.3309,
+        -0.4184,
+        -0.2763,
+        0.0519,
+        0.2097,
+        -0.286,
+        -0.1074,
+        -0.0723,
+        -0.2483,
+        0.1022,
+        0.0463,
+        0.0257,
+        0.3775,
+        -0.2195,
+        0.2032
+      ]
     },
     {
       "id": "v-e-schwab-bury-our-bones-in-the-midnight-soil",
@@ -376,7 +592,25 @@
       "synopsis": "Across 1532 Spain, 1837 London, and modern Boston, three women bound by dark hunger and older magic collide in a lush, sharp-toothed gothic tale of vengeance and survival.",
       "url": "https://publishing.tor.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/fa/fa/62/fafa6217-956f-365b-b408-76a930806f10/9781250320537.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/fa/fa/62/fafa6217-956f-365b-b408-76a930806f10/9781250320537.jpg/600x600bb.jpg",
+      "embedding": [
+        0.3178,
+        0.5254,
+        0.0645,
+        -0.1837,
+        0.2944,
+        -0.1618,
+        0.2329,
+        -0.2256,
+        0.219,
+        0.0714,
+        0.1441,
+        -0.0199,
+        -0.3169,
+        -0.006,
+        0.0674,
+        -0.1018
+      ]
     },
     {
       "id": "naomi-novik-the-summer-war",
@@ -401,7 +635,25 @@
       "synopsis": "A fierce young sorceress who accidentally cursed her own brother into exile with the Winter Court must unravel a generations-old faerie blood feud before the borders burn.",
       "url": "https://www.penguinrandomhouse.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/2f/40/ad/2f40ad07-965a-d194-2d75-282b8fb5f882/9780593984710.d.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/2f/40/ad/2f40ad07-965a-d194-2d75-282b8fb5f882/9780593984710.d.jpg/600x600bb.jpg",
+      "embedding": [
+        0.2523,
+        0.129,
+        0.0569,
+        0.0958,
+        -0.3224,
+        -0.1665,
+        -0.0395,
+        -0.2282,
+        -0.0407,
+        0.0469,
+        -0.3857,
+        -0.2906,
+        0.2233,
+        0.1252,
+        -0.1085,
+        -0.1137
+      ]
     },
     {
       "id": "marie-brennan-the-night-parade-of-100-demons",
@@ -426,7 +678,25 @@
       "synopsis": "Isabella, Lady Trent, recounts her perilous first mountain expedition to study alpine rock-wyrms—fighting Victorian propriety, frostbite, and a shadowy conspiracy over dragon-bone trade.",
       "url": "https://publishing.tor.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://covers.openlibrary.org/b/id/7480710-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/7480710-L.jpg",
+      "embedding": [
+        0.1182,
+        -0.4662,
+        -0.0321,
+        0.0221,
+        0.6594,
+        -0.2453,
+        0.4039,
+        -0.197,
+        -0.1161,
+        -0.3396,
+        0.1697,
+        -0.3442,
+        -0.3106,
+        -0.2073,
+        0.063,
+        -0.1534
+      ]
     },
     {
       "id": "deanna-raybourn-a-grave-robbery",
@@ -452,7 +722,25 @@
       "synopsis": "Lepidopterist Veronica Speedwell and natural historian Stoker investigate a sinister waxworks museum where an exhibit appears to be an all-too-real victim of Victorian murder.",
       "url": "https://www.penguinrandomhouse.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/37/03/8c/37038cfa-702a-8d2d-3313-94ba90cee207/9780593545973.d.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/37/03/8c/37038cfa-702a-8d2d-3313-94ba90cee207/9780593545973.d.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.6256,
+        0.0751,
+        -0.0843,
+        -0.3349,
+        0.2307,
+        -0.087,
+        0.2904,
+        -0.2394,
+        -0.0961,
+        -0.1429,
+        0.2917,
+        0.2898,
+        0.1623,
+        -0.1451,
+        -0.1338,
+        0.1079
+      ]
     },
     {
       "id": "louise-penny-the-black-wolf",
@@ -478,7 +766,25 @@
       "synopsis": "In snow-cloaked Three Pines, Armand Gamache discovers that the dark conspiracy from The Grey Wolf was only the opening gambit—and a lethal predator is circling far closer to home.",
       "url": "https://us.macmillan.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/ef/89/6c/ef896c99-50de-61e0-4891-adc8ec67c15c/9781250328182.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/ef/89/6c/ef896c99-50de-61e0-4891-adc8ec67c15c/9781250328182.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.036,
+        0.0407,
+        0.1034,
+        0.2039,
+        0.0647,
+        0.1844,
+        0.2769,
+        0.4247,
+        0.3573,
+        -0.1112,
+        0.5954,
+        -0.4194,
+        0.2447,
+        0.3341,
+        0.2789,
+        -0.1322
+      ]
     },
     {
       "id": "freya-marske-untitled-arcane-folio",
@@ -500,7 +806,25 @@
       "source_name": "Author Dispatch",
       "synopsis": "An unannounced Edwardian occult mystery set in a fog-choked archival vault where cursed ledgers rewrite the deeds of murdered magicians.",
       "url": "https://publishing.tor.com/",
-      "last_reported": "2026-12-13"
+      "last_reported": "2026-12-13",
+      "embedding": [
+        0.027,
+        0.0592,
+        0.1623,
+        -0.2585,
+        -0.2585,
+        0.0746,
+        -0.247,
+        -0.1058,
+        -0.3776,
+        0.1853,
+        0.3487,
+        0.0327,
+        -0.0565,
+        -0.1249,
+        -0.1283,
+        0.2679
+      ]
     },
     {
       "id": "mary-e-pearson-dance-of-thieves",
@@ -525,7 +849,25 @@
       "synopsis": "A former street thief sworn to the queen's guard travels to a fortress-city ruled by a razor-sharp outlaw heir, where stolen coin-tokens, barbed vows, and a shadowed border conspiracy chain them together.",
       "url": "https://us.macmillan.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication128/v4/72/ec/25/72ec252f-c673-9e27-eb86-6a109a07fe9e/9781250159021.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication128/v4/72/ec/25/72ec252f-c673-9e27-eb86-6a109a07fe9e/9781250159021.jpg/600x600bb.jpg",
+      "embedding": [
+        0.101,
+        0.3928,
+        -0.0678,
+        0.4687,
+        -0.243,
+        0.0622,
+        0.5148,
+        0.2185,
+        -0.3864,
+        -0.2071,
+        -0.2615,
+        -0.085,
+        0.253,
+        -0.0463,
+        -0.1891,
+        0.3067
+      ]
     },
     {
       "id": "rachel-gillig-one-dark-window",
@@ -551,7 +893,25 @@
       "synopsis": "In a mist-choked kingdom governed by enchanted Providence Cards, a woman harboring an ancient nightmare behind her ribs allies with a brooding highwayman to break a centuries-old curse before the fog claims them.",
       "url": "https://www.orbitbooks.net/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/09/69/f2/0969f246-c75a-5ec4-7175-1e9fa076ede7/9780316312585.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/09/69/f2/0969f246-c75a-5ec4-7175-1e9fa076ede7/9780316312585.jpg/600x600bb.jpg",
+      "embedding": [
+        0.44,
+        0.0513,
+        -0.2173,
+        -0.1852,
+        -0.1625,
+        0.1098,
+        -0.2456,
+        -0.4185,
+        -0.1514,
+        0.115,
+        0.1808,
+        -0.0138,
+        0.0686,
+        -0.1888,
+        0.3235,
+        0.0953
+      ]
     },
     {
       "id": "rebecca-ross-divine-rivals",
@@ -577,7 +937,25 @@
       "synopsis": "As ancient gods wake to wage war across rain-lashed trenches, two rival columnists forge an anonymous bond through enchanted warded typewriters whose letters slip beneath a wardrobe door.",
       "url": "https://us.macmillan.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/36/75/3d/36753dc3-8b41-d66a-66c2-1ca94c59bece/9781250857446.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/36/75/3d/36753dc3-8b41-d66a-66c2-1ca94c59bece/9781250857446.jpg/600x600bb.jpg",
+      "embedding": [
+        0.306,
+        0.0255,
+        0.1663,
+        0.138,
+        0.145,
+        0.0208,
+        -0.5704,
+        0.226,
+        -0.422,
+        -0.3098,
+        -0.1561,
+        0.213,
+        -0.2239,
+        0.2531,
+        0.1493,
+        -0.3578
+      ]
     },
     {
       "id": "leigh-bardugo-the-familiar",
@@ -601,7 +979,25 @@
       "synopsis": "In candlelit Golden Age Madrid, a scullion hiding forbidden household miracles is drawn into a lethal tournament of alchemists and immortals under the watchful gaze of a ruined familiar.",
       "url": "https://us.macmillan.com/",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/40/da/1d40daaf-9b0b-b90a-7700-987aaace33af/9781250884268.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/40/da/1d40daaf-9b0b-b90a-7700-987aaace33af/9781250884268.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.0579,
+        0.3831,
+        -0.0266,
+        -0.4332,
+        -0.1629,
+        -0.4724,
+        -0.0532,
+        0.1807,
+        0.2908,
+        0.0279,
+        0.0596,
+        -0.0391,
+        0.1372,
+        0.2054,
+        -0.1779,
+        -0.331
+      ]
     },
     {
       "id": "madeline-miller-mestra",
@@ -615,9 +1011,6 @@
         "mythic-retelling",
         "whimsical-folklore"
       ],
-      "theme_probs": {
-        "oracle-retellings": 0.95
-      },
       "awards": [
         "Women's Prize"
       ],
@@ -627,7 +1020,25 @@
       "synopsis": "Madeline Miller returns to ancient Greece to reimagine the forgotten myth of Mestra—a shapeshifting daughter caught between a cursed father's insatiable hunger and divine cruelty.",
       "url": "https://books.apple.com/us/book/mestra/id6758157173?uo=4",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/a2/28/b0/a228b025-31c2-ced1-cf9b-6c01b9ceb28c/9780063566293.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/a2/28/b0/a228b025-31c2-ced1-cf9b-6c01b9ceb28c/9780063566293.jpg/600x600bb.jpg",
+      "embedding": [
+        0.3675,
+        -0.1166,
+        0.1912,
+        0.2815,
+        0.3444,
+        -0.1893,
+        0.3008,
+        -0.4103,
+        0.0067,
+        0.1079,
+        -0.285,
+        0.2113,
+        0.2715,
+        0.4332,
+        0.3152,
+        0.3236
+      ]
     },
     {
       "id": "natalie-haynes-no-friend-to-this-house",
@@ -641,9 +1052,6 @@
         "mythic-retelling",
         "historical-speculative"
       ],
-      "theme_probs": {
-        "oracle-retellings": 0.95
-      },
       "awards": [],
       "imprint": "Harper",
       "pages": 368,
@@ -651,7 +1059,25 @@
       "synopsis": "A fierce, luminous reimagining of Medea and the voyage of the Argonauts that strips away heroic propaganda to reveal the witch-princess who paid the real price for the Golden Fleece.",
       "url": "https://books.apple.com/us/book/no-friend-to-this-house/id6745016122?uo=4",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/6c/b5/51/6cb55183-d103-4a60-2eec-182303871100/9780063258464.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/6c/b5/51/6cb55183-d103-4a60-2eec-182303871100/9780063258464.jpg/600x600bb.jpg",
+      "embedding": [
+        0.5833,
+        -0.1297,
+        0.1278,
+        -0.2176,
+        0.0521,
+        -0.0444,
+        0.0365,
+        0.168,
+        0.1333,
+        0.1346,
+        0.0816,
+        0.0503,
+        -0.2021,
+        0.1292,
+        -0.0746,
+        0.1445
+      ]
     },
     {
       "id": "alix-e-harrow-the-slantwise-histories",
@@ -665,9 +1091,6 @@
         "weird-surreal",
         "historical-speculative"
       ],
-      "theme_probs": {
-        "labyrinthine-architecture": 0.85
-      },
       "awards": [
         "Hugo"
       ],
@@ -677,7 +1100,25 @@
       "synopsis": "Secret doorways, bruised fairy tales, and slantwise secret histories—Alix E. Harrow gathers uncanny tales of the past as it almost was, and the haunted doors that still open onto it.",
       "url": "https://books.apple.com/us/book/the-slantwise-histories/id6761375589?uo=4",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/8c/3e/8f/8c3e8f23-73f2-c686-5562-fa408cbf28cb/9781250345370.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/8c/3e/8f/8c3e8f23-73f2-c686-5562-fa408cbf28cb/9781250345370.jpg/600x600bb.jpg",
+      "embedding": [
+        0.0843,
+        0.0246,
+        0.356,
+        0.0377,
+        -0.0642,
+        0.14,
+        -0.1643,
+        0.0472,
+        -0.1118,
+        -0.1273,
+        0.4539,
+        0.0239,
+        0.1942,
+        -0.215,
+        -0.2051,
+        0.1579
+      ]
     },
     {
       "id": "r-f-kuang-katabasis",
@@ -691,10 +1132,6 @@
         "weird-surreal",
         "historical-speculative"
       ],
-      "theme_probs": {
-        "labyrinthine-architecture": 0.95,
-        "cursed-bookshops": 0.72
-      },
       "awards": [
         "Nebula",
         "Locus"
@@ -705,7 +1142,25 @@
       "synopsis": "Dante's Inferno meets Piranesi in dark-academia Cambridge as two fiercely rivalrous magick graduate students descend into the bureaucratic circles of Hell to retrieve their dead advisor's soul.",
       "url": "https://books.apple.com/us/book/katabasis/id6479694621?uo=4",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/f4/bb/20/f4bb2040-2d7a-4a9e-321d-9b346a3dd812/9780063021495.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/f4/bb/20/f4bb2040-2d7a-4a9e-321d-9b346a3dd812/9780063021495.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.194,
+        0.4454,
+        0.0958,
+        0.0312,
+        0.2926,
+        -0.2066,
+        -0.2797,
+        -0.0318,
+        0.0424,
+        0.4631,
+        -0.0541,
+        -0.3548,
+        -0.1951,
+        0.1302,
+        0.0068,
+        0.3658
+      ]
     },
     {
       "id": "shannon-chakraborty-the-tapestry-of-fate",
@@ -721,10 +1176,6 @@
         "epic-political-fantasy",
         "arcane-heist-noir"
       ],
-      "theme_probs": {
-        "dynastic-alchemy": 0.92,
-        "obsidian-heists": 0.75
-      },
       "awards": [
         "Hugo"
       ],
@@ -734,7 +1185,25 @@
       "synopsis": "Notorious Indian Ocean pirate captain Amina al-Sirafi sets sail in pursuit of stolen magical artifacts, steering straight into a sorceress's enchanted island labyrinth.",
       "url": "https://books.apple.com/us/book/the-tapestry-of-fate/id6752489505?uo=4",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/e5/55/9a/e5559a0b-5326-2a87-c840-80995a4a54fb/9780062963567.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/e5/55/9a/e5559a0b-5326-2a87-c840-80995a4a54fb/9780062963567.jpg/600x600bb.jpg",
+      "embedding": [
+        0.3003,
+        -0.2683,
+        -0.0303,
+        -0.0617,
+        0.1026,
+        -0.0977,
+        0.0963,
+        0.2565,
+        -0.4178,
+        0.3421,
+        0.1063,
+        0.1337,
+        0.5273,
+        -0.288,
+        0.0197,
+        -0.2651
+      ]
     },
     {
       "id": "tade-thompson-antara",
@@ -748,10 +1217,6 @@
         "epic-political-fantasy",
         "mythic-retelling"
       ],
-      "theme_probs": {
-        "dynastic-alchemy": 0.88,
-        "oracle-retellings": 0.75
-      },
       "awards": [],
       "imprint": "Orbit",
       "pages": 448,
@@ -759,7 +1224,25 @@
       "synopsis": "In the shifting deserts of pre-Islamic Arabia, legend and brutal history collide around the warrior-poet Antara ibn Shaddad in an incandescent mythic epic.",
       "url": "https://books.apple.com/us/book/antara/id6820317833?uo=4",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/aa/0c/71/aa0c7105-0b00-984d-4c7c-74596255a2c6/9781915556844.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/aa/0c/71/aa0c7105-0b00-984d-4c7c-74596255a2c6/9781915556844.jpg/600x600bb.jpg",
+      "embedding": [
+        0.3259,
+        0.1427,
+        0.1401,
+        0.0437,
+        0.5061,
+        -0.147,
+        -0.3056,
+        0.4037,
+        0.2206,
+        0.1264,
+        -0.3396,
+        -0.0278,
+        0.1495,
+        -0.5804,
+        -0.0218,
+        -0.0874
+      ]
     },
     {
       "id": "fonda-lee-jade-city",
@@ -775,10 +1258,6 @@
         "epic-political-fantasy",
         "arcane-heist-noir"
       ],
-      "theme_probs": {
-        "dynastic-alchemy": 0.96,
-        "obsidian-heists": 0.78
-      },
       "awards": [
         "World Fantasy"
       ],
@@ -788,7 +1267,25 @@
       "synopsis": "On the island metropolis of Kekon, rival syndicate clans wield bio-energetic jade in a ferocious generational war over honor, commerce, and political power.",
       "url": "https://books.apple.com/us/book/jade-city/id1217356239?uo=4",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/c5/34/f0/c534f0a2-ad66-ef99-6212-962d6746b68c/9780316440899.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/c5/34/f0/c534f0a2-ad66-ef99-6212-962d6746b68c/9780316440899.jpg/600x600bb.jpg",
+      "embedding": [
+        0.2209,
+        0.1422,
+        -0.8805,
+        0.2981,
+        0.2041,
+        -0.0457,
+        -0.2779,
+        0.3587,
+        0.083,
+        -0.1805,
+        0.0559,
+        0.0306,
+        -0.0955,
+        0.0162,
+        -0.1225,
+        0.2771
+      ]
     },
     {
       "id": "c-l-polk-the-feywild-job",
@@ -802,9 +1299,6 @@
         "arcane-heist-noir",
         "whimsical-folklore"
       ],
-      "theme_probs": {
-        "obsidian-heists": 0.95
-      },
       "awards": [
         "World Fantasy"
       ],
@@ -814,7 +1308,25 @@
       "synopsis": "Bitter ex-partners are forced to reunite for an impossible Feywild vault heist packed with shifting bargains, glittering traps, and razor-edged banter.",
       "url": "https://books.apple.com/us/book/the-feywild-job/id6756904577?uo=4",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/0b/18/ec/0b18ec15-27d9-963c-0654-e75a870e75a9/9780593599808.d.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/0b/18/ec/0b18ec15-27d9-963c-0654-e75a870e75a9/9780593599808.d.jpg/600x600bb.jpg",
+      "embedding": [
+        0.1375,
+        0.0842,
+        0.2076,
+        0.8022,
+        -0.3604,
+        -0.3067,
+        -0.0012,
+        -0.2855,
+        0.0165,
+        -0.0483,
+        0.3203,
+        0.2181,
+        -0.1523,
+        0.0817,
+        -0.223,
+        -0.3283
+      ]
     },
     {
       "id": "scott-lynch-the-lies-of-locke-lamora",
@@ -830,9 +1342,6 @@
         "arcane-heist-noir",
         "gaslamp-manners"
       ],
-      "theme_probs": {
-        "obsidian-heists": 0.98
-      },
       "awards": [
         "British Fantasy"
       ],
@@ -842,7 +1351,25 @@
       "synopsis": "In the canal-laced city of Camorr, orphan con-artist Locke Lamora and his Gentleman Bastards orchestrate dazzling schemes against the decadent nobility—until a shadowy killer disrupts the underworld.",
       "url": "https://books.apple.com/us/book/the-lies-of-locke-lamora/id419968238?uo=4",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/6f/1b/40/6f1b40a1-92f4-d8dd-134e-d53a4ce2a8a1/9780553902716.d.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/6f/1b/40/6f1b40a1-92f4-d8dd-134e-d53a4ce2a8a1/9780553902716.d.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.2001,
+        0.4797,
+        0.0633,
+        0.0079,
+        -0.0541,
+        0.2403,
+        0.3294,
+        -0.0149,
+        -0.1444,
+        -0.0274,
+        -0.0091,
+        0.1272,
+        -0.1615,
+        -0.2,
+        0.2138,
+        0.0832
+      ]
     },
     {
       "id": "lavie-tidhar-the-three-coffin-problem",
@@ -856,10 +1383,6 @@
         "folk-horror-haunting",
         "locked-room-puzzle"
       ],
-      "theme_probs": {
-        "haunted-manors": 0.92,
-        "alchemical-forensics": 0.72
-      },
       "awards": [
         "World Fantasy"
       ],
@@ -869,7 +1392,25 @@
       "synopsis": "Across shadowed medieval castles and isolated monasteries, an ancient taboo is broken when one vampire murders another inside an impossible sealed crypt.",
       "url": "https://books.apple.com/us/book/the-three-coffin-problem/id6749695731?uo=4",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/22/54/ae/2254ae02-bed1-aa2e-4eac-c43f7187303a/08bbd14b-2441-444c-8f5f-4514e50c9443_cover_image.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/22/54/ae/2254ae02-bed1-aa2e-4eac-c43f7187303a/08bbd14b-2441-444c-8f5f-4514e50c9443_cover_image.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.0604,
+        0.6331,
+        0.1734,
+        -0.1225,
+        -0.2384,
+        0.0542,
+        -0.0409,
+        -0.005,
+        0.0847,
+        -0.2916,
+        -0.1219,
+        0.0344,
+        -0.1906,
+        -0.0238,
+        -0.1945,
+        -0.0499
+      ]
     },
     {
       "id": "silvia-moreno-garcia-mexican-gothic",
@@ -883,9 +1424,6 @@
         "folk-horror-haunting",
         "atmospheric-noir"
       ],
-      "theme_probs": {
-        "haunted-manors": 0.98
-      },
       "awards": [
         "British Fantasy",
         "Locus"
@@ -896,7 +1434,25 @@
       "synopsis": "Summoned by a frantic letter to a decaying fog-shrouded mansion in 1950s Mexico, glamorous debutante Noemí Taboada confronts an eerie aristocratic family whose walls breathe fungal nightmares.",
       "url": "https://books.apple.com/us/book/mexican-gothic/id1481770953?uo=4",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication115/v4/7c/b9/4f/7cb94f7d-aa00-ea9b-6cff-121b9ab66ab1/9780525620792.d.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication115/v4/7c/b9/4f/7cb94f7d-aa00-ea9b-6cff-121b9ab66ab1/9780525620792.d.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.065,
+        -0.0396,
+        -0.4079,
+        -0.1209,
+        -0.3073,
+        0.0995,
+        -0.0483,
+        -0.0775,
+        -0.0037,
+        0.4254,
+        0.1452,
+        0.2134,
+        -0.232,
+        -0.0391,
+        0.3773,
+        -0.1469
+      ]
     },
     {
       "id": "tamsyn-muir-floralinda",
@@ -910,10 +1466,6 @@
         "weird-surreal",
         "folk-horror-haunting"
       ],
-      "theme_probs": {
-        "labyrinthine-architecture": 0.88,
-        "haunted-manors": 0.72
-      },
       "awards": [
         "Locus"
       ],
@@ -923,7 +1475,436 @@
       "synopsis": "Trapped atop a forty-flight cursed tower packed with bizarre monsters and fairy-tale horrors, an exasperated princess realizes no rescue is coming and begins fighting her own way down.",
       "url": "https://books.apple.com/us/book/floralinda/id6808301964?uo=4",
       "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/8d/ec/1d8dec63-78d0-dc33-c33a-4caee30f9c8a/9781250479648.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/8d/ec/1d8dec63-78d0-dc33-c33a-4caee30f9c8a/9781250479648.jpg/600x600bb.jpg",
+      "embedding": [
+        0.3945,
+        -0.4032,
+        -0.1401,
+        0.1452,
+        -0.3037,
+        0.0526,
+        0.0867,
+        -0.3013,
+        0.6193,
+        -0.0398,
+        -0.0457,
+        0.0626,
+        0.2052,
+        -0.2769,
+        -0.2182,
+        0.0155
+      ]
+    },
+    {
+      "id": "sarah-beth-durst-sea-of-charms",
+      "author": "Sarah Beth Durst",
+      "author_id": "sarah-beth-durst",
+      "title": "Sea of Charms",
+      "release_date": "2026",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL45346208W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL45346208W",
+      "pages": 384,
+      "isbn13": "9781035079520",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/7b/42/37/7b4237a3-e667-ea01-aee0-3fa9ad600c11/9781250400680.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "rachel-gillig-the-knave-and-the-moon",
+      "author": "Rachel Gillig",
+      "author_id": "rachel-gillig",
+      "title": "The Knave and the Moon",
+      "release_date": "2026-09-01",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL45040569W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL45040569W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15266159-L.jpg",
+      "pages": 384
+    },
+    {
+      "id": "sarah-beth-durst-the-faraway-inn",
+      "author": "Sarah Beth Durst",
+      "author_id": "sarah-beth-durst",
+      "title": "The Faraway Inn",
+      "release_date": "2026-04-09",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL45588963W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL45588963W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15228842-L.jpg",
+      "pages": 393
+    },
+    {
+      "id": "benjamin-stevenson-everyone-in-this-bank-is-a-thief",
+      "author": "Benjamin Stevenson",
+      "author_id": "benjamin-stevenson",
+      "title": "Everyone in This Bank Is a Thief",
+      "release_date": "2026-03-17",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL44721319W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL44721319W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15201377-L.jpg"
+    },
+    {
+      "id": "louise-penny-miss-wolcott-s-ghost",
+      "author": "Louise Penny",
+      "author_id": "louise-penny",
+      "title": "Miss Wolcott's Ghost",
+      "release_date": "2026-10-01",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL45083925W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL45083925W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15268517-L.jpg"
+    },
+    {
+      "id": "heather-fawcett-agnes-aubert-s-mystical-cat-shelter",
+      "author": "Heather Fawcett",
+      "author_id": "heather-fawcett",
+      "title": "Agnes Aubert's Mystical Cat Shelter",
+      "release_date": "2026-02-17",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [
+        "cozy-humanist-sf"
+      ],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL44983631W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL44983631W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15174440-L.jpg",
+      "pages": 368
+    },
+    {
+      "id": "benjamin-stevenson-what-s-your-name-who-d-you-kill",
+      "author": "Benjamin Stevenson",
+      "author_id": "benjamin-stevenson",
+      "title": "What's Your Name, Who'd You Kill?",
+      "release_date": "2026-12-08",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL47111873W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL47111873W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15767781-L.jpg",
+      "isbn13": "9781662547690"
+    },
+    {
+      "id": "leigh-bardugo-better-pets",
+      "author": "Leigh Bardugo",
+      "author_id": "leigh-bardugo",
+      "title": "Better Pets",
+      "release_date": "2026-06-02",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL45588910W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL45588910W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15228768-L.jpg",
+      "pages": 40,
+      "isbn13": "9781250899125"
+    },
+    {
+      "id": "t-kingfisher-astarion",
+      "author": "T. Kingfisher",
+      "author_id": "t-kingfisher",
+      "title": "Astarion",
+      "release_date": "2026-09-29",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL46015150W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL46015150W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15256680-L.jpg",
+      "pages": 288
+    },
+    {
+      "id": "janice-hallett-death-at-the-museum",
+      "author": "Janice Hallett",
+      "author_id": "janice-hallett",
+      "title": "Death at the Museum",
+      "release_date": "2026-06-09",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL45018345W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL45018345W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15183832-L.jpg",
+      "pages": 400,
+      "isbn13": "9780241636220"
+    },
+    {
+      "id": "heather-fawcett-wondrous",
+      "author": "Heather Fawcett",
+      "author_id": "heather-fawcett",
+      "title": "Wondrous",
+      "release_date": "2026",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL46001212W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL46001212W",
+      "pages": 384,
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/dc/9e/f1/dc9ef164-c43b-43c4-ba86-d6cc56e08ea1/9780736447911.d.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "leigh-bardugo-dead-beat",
+      "author": "Leigh Bardugo",
+      "author_id": "leigh-bardugo",
+      "title": "Dead Beat",
+      "release_date": "2026-09-15",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL45345753W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL45345753W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15273181-L.jpg",
+      "pages": 479
+    },
+    {
+      "id": "t-kingfisher-daggerbound",
+      "author": "T. Kingfisher",
+      "author_id": "t-kingfisher",
+      "title": "Daggerbound",
+      "release_date": "2026",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL45032727W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL45032727W",
+      "pages": 448,
+      "isbn13": "9780356530888",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/bb/9d/2c/bb9d2cfc-afdc-2bf6-5d18-f4c2115cd9cc/9781250400093.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "travis-baldree-tales-of-the-territory",
+      "author": "Travis Baldree",
+      "author_id": "travis-baldree",
+      "title": "Tales of the Territory",
+      "release_date": "2026-10-01",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL46145146W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL46145146W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15273184-L.jpg",
+      "pages": 224,
+      "isbn13": "9781035083350"
+    },
+    {
+      "id": "t-kingfisher-wolf-worm",
+      "author": "T. Kingfisher",
+      "author_id": "t-kingfisher",
+      "title": "Wolf Worm",
+      "release_date": "2026",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL45032616W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL45032616W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15262589-L.jpg",
+      "pages": 338
+    },
+    {
+      "id": "richard-osman-we-chase-shadows",
+      "author": "Richard Osman",
+      "author_id": "richard-osman",
+      "title": "We Chase Shadows",
+      "release_date": "2026-09-10",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL45345800W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL45345800W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15273185-L.jpg",
+      "pages": 414
+    },
+    {
+      "id": "naomi-novik-uprooted-by-naomi-novik-s-press",
+      "author": "Naomi Novik",
+      "author_id": "naomi-novik",
+      "title": "Uprooted by Naomi Novik S Press",
+      "release_date": "2026",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [],
+      "awards": [],
+      "source_name": "Open Library (tracked author)",
+      "url": "https://openlibrary.org/works/OL45628262W",
+      "last_reported": "2026-12-13",
+      "ol_work": "OL45628262W",
+      "isbn13": "9781965800881"
+    },
+    {
+      "id": "heather-fawcett-emily-wildes-history-of-dark-faerie",
+      "author": "Heather Fawcett",
+      "author_id": "heather-fawcett",
+      "title": "Emily Wilde's History of Dark Faerie",
+      "series": "Emily Wilde",
+      "series_number": 4,
+      "release_date": "2027-01-19",
+      "status": "New Announcement",
+      "tags": [
+        "whimsical-folklore",
+        "gaslamp-manners"
+      ],
+      "imprint": "Del Rey",
+      "pages": 368,
+      "source_name": "Penguin Random House",
+      "synopsis": "Emily Wilde braves the haunted Black Forest to open a portal to a long-lost eldritch realm the Folk dread; told by Emily, Wendell and Ariadne.",
+      "url": "https://www.penguinrandomhouse.com/books/770051/emily-wildes-history-of-dark-faerie-by-heather-fawcett/9780593973868",
+      "awards": [],
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/dc/ae/ea/dcaeea4c-4dc9-6049-5d60-f6069ea65f52/9780593973875.d.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "t-kingfisher-a-devil-of-a-crime",
+      "author": "T. Kingfisher",
+      "author_id": "t-kingfisher",
+      "title": "A Devil of a Crime",
+      "release_date": "2027-03-11",
+      "status": "New Announcement",
+      "tags": [
+        "cozy-whodunit",
+        "whimsical-folklore"
+      ],
+      "imprint": "Tor",
+      "source_name": "Pan Macmillan",
+      "synopsis": "A retired devil and a retired angel investigate a murder.",
+      "url": "https://www.panmacmillan.com/authors/t-kingfisher/a-devil-of-a-crime/9781037421563",
+      "awards": [],
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/f5/da/0d/f5da0dd2-e818-56b6-8097-091cf1023a81/9781250342072.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "travis-baldree-four-bastards-and-a-baby",
+      "author": "Travis Baldree",
+      "author_id": "travis-baldree",
+      "title": "Four Bastards and a Baby",
+      "release_date": "2027-08-12",
+      "status": "New Announcement",
+      "tags": [
+        "cozy-tavern-hearth",
+        "arcane-heist-noir"
+      ],
+      "imprint": "Tor",
+      "source_name": "Pan Macmillan",
+      "synopsis": "The half-devil Brindle must carry an egg up twelve lethal dungeon floors, and the egg hatches into a human baby.",
+      "url": "https://www.panmacmillan.com/authors/travis-baldree/four-bastards-and-a-baby/9781035035991",
+      "awards": [],
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/01/30/15/01301536-9acb-e103-ba2d-64c0461471e1/9781250334923.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "anthony-horowitz-the-vanishing-jury",
+      "author": "Anthony Horowitz",
+      "author_id": "anthony-horowitz",
+      "title": "The Vanishing Jury",
+      "series": "Hawthorne and Horowitz",
+      "series_number": 7,
+      "release_date": "2027-04",
+      "status": "New Announcement",
+      "tags": [
+        "locked-room-puzzle",
+        "bibliomystery"
+      ],
+      "source_name": "Penguin Australia",
+      "synopsis": "Anthony is called for jury service, and Hawthorne takes an interest in the case.",
+      "url": "https://www.penguin.com.au/books/the-vanishing-jury-9781529984118",
+      "awards": [],
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/ef/15/1f/ef151f8e-07e5-2622-30b5-deffdc867d2e/coverArt.80ba95.png/600x600bb.jpg"
+    },
+    {
+      "id": "freya-marske-bodies-of-magic",
+      "author": "Freya Marske",
+      "author_id": "freya-marske",
+      "title": "Bodies of Magic",
+      "release_date": "2027-08-19",
+      "status": "New Announcement",
+      "tags": [
+        "gaslamp-manners",
+        "elemental-spellcraft"
+      ],
+      "imprint": "Tor",
+      "pages": 400,
+      "source_name": "Pan Macmillan",
+      "synopsis": "Dark academia fantasy at a healing-magic academy where students face a high-stakes final exam.",
+      "url": "https://www.panmacmillan.com/authors/freya-marske/bodies-of-magic/9781035039357",
+      "awards": [],
+      "last_reported": "2026-12-13",
+      "cover_url": "https://covers.openlibrary.org/b/id/15262105-L.jpg"
+    },
+    {
+      "id": "richard-osman-untitled-thursday-murder-club-6",
+      "author": "Richard Osman",
+      "author_id": "richard-osman",
+      "title": "Untitled Thursday Murder Club 6",
+      "series": "The Thursday Murder Club",
+      "series_number": 6,
+      "release_date": "2027",
+      "status": "New Announcement",
+      "tags": [
+        "cozy-whodunit"
+      ],
+      "source_name": "Penguin UK",
+      "synopsis": "The sixth Thursday Murder Club novel, with Elizabeth, Ibrahim, Joyce and Ron.",
+      "url": "https://www.penguin.co.uk/books/453611/untitled-thursday-murder-club-6-by-osman-richard/9781405977265",
+      "awards": [],
+      "last_reported": "2026-12-13"
     }
   ]
 }

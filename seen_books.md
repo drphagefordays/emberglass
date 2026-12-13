@@ -6,31 +6,74 @@ Automatically synced from `data/books.json` and `data/runs.json`.
 
 | Predicted | Tier | Author | Title | Release Date | Status | Honors | Last Reported | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3.8★ ± 0.9 | discovered | Scott Lynch | The Lies of Locke Lamora | 2006-06-27 | Horizon Stretch · Heist Classic | — | 2026-12-13 | [Link](https://books.apple.com/us/book/the-lies-of-locke-lamora/id419968238?uo=4) |
+| 3.9★ ± 1.0 | discovered | Fonda Lee | Jade City | 2017-11-07 | Horizon Stretch · World Fantasy Winner | — | 2026-12-13 | [Link](https://books.apple.com/us/book/jade-city/id1217356239?uo=4) |
+| 3.8★ ± 0.9 | discovered | Silvia Moreno-Garcia | Mexican Gothic | 2020-06-30 | Horizon Stretch · Gothic Landmark | — | 2026-12-13 | [Link](https://books.apple.com/us/book/mexican-gothic/id1481770953?uo=4) |
+| 3.8★ ± 0.9 | discovered | R. F. Kuang | Katabasis | 2025-08-26 | Horizon Stretch · Acclaimed | — | 2026-12-13 | [Link](https://books.apple.com/us/book/katabasis/id6479694621?uo=4) |
+| 3.7★ ± 0.9 | discovered | Natalie Haynes | No Friend to This House | 2026-03-10 | Horizon Stretch · 2026 | — | 2026-12-13 | [Link](https://books.apple.com/us/book/no-friend-to-this-house/id6745016122?uo=4) |
+| 3.8★ ± 0.9 | discovered | Shannon Chakraborty | The Tapestry of Fate | 2026-05-12 | Horizon Stretch · 2026 | — | 2026-12-13 | [Link](https://books.apple.com/us/book/the-tapestry-of-fate/id6752489505?uo=4) |
+| 3.9★ ± 0.9 | discovered | Lavie Tidhar | The Three Coffin Problem | 2026-06-16 | Horizon Stretch · 2026 | — | 2026-12-13 | [Link](https://books.apple.com/us/book/the-three-coffin-problem/id6749695731?uo=4) |
+| 4.0★ ± 1.0 | discovered | C. L. Polk | The Feywild Job | 2026-06-30 | Horizon Stretch · 2026 | — | 2026-12-13 | [Link](https://books.apple.com/us/book/the-feywild-job/id6756904577?uo=4) |
 | 5.0★ ± 1.0 | core | Robert Jackson Bennett | The Tainted Cup | 2026-09-08 | Recently Released | Finalist World Fantasy Award 2026 | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/) |
+| 3.8★ ± 0.9 | discovered | Madeline Miller | Mestra | 2026-09-29 | Horizon Stretch · New Release | — | 2026-12-13 | [Link](https://books.apple.com/us/book/mestra/id6758157173?uo=4) |
 | 5.0★ ± 1.1 | core | Robert Jackson Bennett | A Drop of Corruption | 2026-10-14 | Recently Released | Won Hugo Award 2026 | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/) |
-| 4.5★ ± 1.0 | core | Richard Osman | We Solve Murders | 2026-10-20 | Recently Released | — | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/) |
-| 4.6★ ± 1.0 | core | Travis Baldree | Brigands & Breadknives | 2026-11-11 | Recently Released | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
-| 4.4★ ± 1.0 | core | Janice Hallett | The Examiner | 2026-11-18 | Recently Released | — | 2026-12-13 | [Link](https://www.fantasticfiction.com/h/janice-hallett/) |
+| 4.5★ ± 1.1 | core | Richard Osman | We Solve Murders | 2026-10-20 | Recently Released | — | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/) |
+| 3.9★ ± 1.0 | discovered | Alix E. Harrow | The Slantwise Histories | 2026-10-20 | Horizon Stretch · New Release | — | 2026-12-13 | [Link](https://books.apple.com/us/book/the-slantwise-histories/id6761375589?uo=4) |
+| 4.6★ ± 1.1 | core | Travis Baldree | Brigands & Breadknives | 2026-11-11 | Recently Released | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
+| 4.4★ ± 1.1 | core | Janice Hallett | The Examiner | 2026-11-18 | Recently Released | — | 2026-12-13 | [Link](https://www.fantasticfiction.com/h/janice-hallett/) |
 | 4.6★ ± 1.1 | core | Rebecca Ross | Divine Rivals | 2026-11-24 | Recently Released | — | 2026-12-13 | [Link](https://us.macmillan.com/) |
-| 4.3★ ± 1.0 | core | Heather Fawcett | Emily Wilde's Compendium of Lost Tales | 2026-12-15 | Arriving Soon | — | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/) |
+| 4.3★ ± 1.1 | core | Heather Fawcett | Emily Wilde's Compendium of Lost Tales | 2026-12-15 | Arriving Soon | — | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/) |
 | 4.8★ ± 1.0 | core | Katherine Addison | The Tomb of Dragons | 2026-12-18 | Arriving Soon | Finalist Mythopoeic Fantasy Award 2026 | 2026-12-13 | [Link](https://publishing.tor.com/) |
-| 4.5★ ± 1.0 | core | Benjamin Stevenson | Everyone This Christmas Has a Secret | 2026-12-22 | Arriving Soon | — | 2026-12-13 | [Link](https://www.fantasticfiction.com/s/benjamin-stevenson/) |
-| 4.3★ ± 1.0 | core | Mary E. Pearson | Dance of Thieves | 2026-12-29 | Collector Edition | — | 2026-12-13 | [Link](https://us.macmillan.com/) |
+| 4.5★ ± 1.1 | core | Benjamin Stevenson | Everyone This Christmas Has a Secret | 2026-12-22 | Arriving Soon | — | 2026-12-13 | [Link](https://www.fantasticfiction.com/s/benjamin-stevenson/) |
+| 4.3★ ± 1.1 | core | Mary E. Pearson | Dance of Thieves | 2026-12-29 | Collector Edition | — | 2026-12-13 | [Link](https://us.macmillan.com/) |
+| 4.3★ ± 1.0 | core | Richard Osman | Untitled Thursday Murder Club 6 | 2027 | New Announcement | — | 2026-12-13 | [Link](https://www.penguin.co.uk/books/453611/untitled-thursday-murder-club-6-by-osman-richard/9781405977265) |
 | 4.5★ ± 1.1 | core | Rachel Gillig | One Dark Window | 2027-01-12 | Arriving Soon | — | 2026-12-13 | [Link](https://www.orbitbooks.net/) |
-| 4.5★ ± 1.0 | core | T. Kingfisher | Hemlock & Silver | 2027-01-19 | New Announcement | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
-| 4.3★ ± 1.1 | watchlist | Anthony Horowitz | Marble Hall Murders | 2027-01-26 | New Announcement | Shortlist CWA Dagger Award 2026 | 2026-12-13 | [Link](https://www.fantasticfiction.com/h/anthony-horowitz/) |
+| 4.5★ ± 1.1 | core | T. Kingfisher | Hemlock & Silver | 2027-01-19 | New Announcement | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
+| 4.3★ ± 1.1 | core | Heather Fawcett | Emily Wilde's History of Dark Faerie | 2027-01-19 | New Announcement | — | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/books/770051/emily-wildes-history-of-dark-faerie-by-heather-fawcett/9780593973868) |
+| 4.3★ ± 1.2 | watchlist | Anthony Horowitz | Marble Hall Murders | 2027-01-26 | New Announcement | Shortlist CWA Dagger Award 2026 | 2026-12-13 | [Link](https://www.fantasticfiction.com/h/anthony-horowitz/) |
 | 4.6★ ± 1.1 | core | Leigh Bardugo | The Familiar | 2027-02-02 | New Announcement | — | 2026-12-13 | [Link](https://us.macmillan.com/) |
 | 4.5★ ± 1.0 | core | Stuart Turton | The Last Murder at the End of the World | 2027-02-09 | Date Updated | — | 2026-12-13 | [Link](https://www.fantasticfiction.com/t/stuart-turton/) |
 | 4.3★ ± 1.1 | watchlist | Sarah Beth Durst | The Enchanted Greenhouse | 2027-02-23 | New Announcement | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
-| 4.5★ ± 1.0 | core | Marie Brennan | A Natural History of Dragons: Folio Edition | 2027-03-04 | Collector Edition | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
+| 4.5★ ± 1.1 | core | Marie Brennan | A Natural History of Dragons: Folio Edition | 2027-03-04 | Collector Edition | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
+| 4.3★ ± 1.1 | core | T. Kingfisher | A Devil of a Crime | 2027-03-11 | New Announcement | — | 2026-12-13 | [Link](https://www.panmacmillan.com/authors/t-kingfisher/a-devil-of-a-crime/9781037421563) |
 | 4.1★ ± 1.1 | watchlist | V. E. Schwab | Bury Our Bones in the Midnight Soil | 2027-03-16 | New Announcement | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
-| 4.7★ ± 1.0 | core | Naomi Novik | The Summer War | 2027-04-06 | New Announcement | — | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/) |
-| 4.1★ ± 1.0 | watchlist | Louise Penny | The Black Wolf | 2027-04-27 | New Announcement | — | 2026-12-13 | [Link](https://us.macmillan.com/) |
+| 3.8★ ± 0.9 | discovered | Tade Thompson | Antara | 2027-03-23 | Horizon Stretch · Forthcoming | — | 2026-12-13 | [Link](https://books.apple.com/us/book/antara/id6820317833?uo=4) |
+| 4.0★ ± 1.1 | watchlist | Anthony Horowitz | The Vanishing Jury | 2027-04 | New Announcement | — | 2026-12-13 | [Link](https://www.penguin.com.au/books/the-vanishing-jury-9781529984118) |
+| 4.7★ ± 1.1 | core | Naomi Novik | The Summer War | 2027-04-06 | New Announcement | — | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/) |
+| 4.1★ ± 1.1 | watchlist | Louise Penny | The Black Wolf | 2027-04-27 | New Announcement | — | 2026-12-13 | [Link](https://us.macmillan.com/) |
 | 4.0★ ± 1.1 | watchlist | Deanna Raybourn | A Grave Robbery | 2027-05-11 | New Announcement | — | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/) |
-| 4.3★ ± 1.0 | watchlist | Freya Marske | The Ash-Sealed Ledger |  | Early Rumor · TBA | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
+| 3.8★ ± 0.9 | discovered | Tamsyn Muir | Floralinda | 2027-07-27 | Horizon Stretch · Forthcoming | — | 2026-12-13 | [Link](https://books.apple.com/us/book/floralinda/id6808301964?uo=4) |
+| 4.3★ ± 1.1 | core | Travis Baldree | Four Bastards and a Baby | 2027-08-12 | New Announcement | — | 2026-12-13 | [Link](https://www.panmacmillan.com/authors/travis-baldree/four-bastards-and-a-baby/9781035035991) |
+| 4.1★ ± 1.1 | watchlist | Freya Marske | Bodies of Magic | 2027-08-19 | New Announcement | — | 2026-12-13 | [Link](https://www.panmacmillan.com/authors/freya-marske/bodies-of-magic/9781035039357) |
+| 4.3★ ± 1.1 | watchlist | Freya Marske | The Ash-Sealed Ledger |  | Early Rumor · TBA | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
+
+## Backlist for Calibration
+
+Published in the last year; added by `scripts/enrich.py --backlist` so the deck can ask whether you read them.
+
+| Predicted | Author | Title | Published | Source |
+| --- | --- | --- | --- | --- |
+| 4.3★ ± 1.0 | Benjamin Stevenson | What's Your Name, Who'd You Kill? | 2026-12-08 | [Link](https://openlibrary.org/works/OL47111873W) |
+| 4.3★ ± 1.0 | Travis Baldree | Tales of the Territory | 2026-10-01 | [Link](https://openlibrary.org/works/OL46145146W) |
+| 4.0★ ± 1.0 | Louise Penny | Miss Wolcott's Ghost | 2026-10-01 | [Link](https://openlibrary.org/works/OL45083925W) |
+| 4.3★ ± 1.0 | T. Kingfisher | Astarion | 2026-09-29 | [Link](https://openlibrary.org/works/OL46015150W) |
+| 4.3★ ± 1.0 | Leigh Bardugo | Dead Beat | 2026-09-15 | [Link](https://openlibrary.org/works/OL45345753W) |
+| 4.3★ ± 1.0 | Richard Osman | We Chase Shadows | 2026-09-10 | [Link](https://openlibrary.org/works/OL45345800W) |
+| 4.3★ ± 1.0 | Rachel Gillig | The Knave and the Moon | 2026-09-01 | [Link](https://openlibrary.org/works/OL45040569W) |
+| 4.3★ ± 1.0 | Janice Hallett | Death at the Museum | 2026-06-09 | [Link](https://openlibrary.org/works/OL45018345W) |
+| 4.3★ ± 1.0 | Leigh Bardugo | Better Pets | 2026-06-02 | [Link](https://openlibrary.org/works/OL45588910W) |
+| 4.1★ ± 1.0 | Sarah Beth Durst | The Faraway Inn | 2026-04-09 | [Link](https://openlibrary.org/works/OL45588963W) |
+| 4.3★ ± 1.0 | Benjamin Stevenson | Everyone in This Bank Is a Thief | 2026-03-17 | [Link](https://openlibrary.org/works/OL44721319W) |
+| 4.3★ ± 1.0 | Heather Fawcett | Agnes Aubert's Mystical Cat Shelter | 2026-02-17 | [Link](https://openlibrary.org/works/OL44983631W) |
+| 4.3★ ± 1.0 | T. Kingfisher | Wolf Worm | 2026 | [Link](https://openlibrary.org/works/OL45032616W) |
+| 4.3★ ± 1.0 | T. Kingfisher | Daggerbound | 2026 | [Link](https://openlibrary.org/works/OL45032727W) |
+| 4.1★ ± 1.0 | Sarah Beth Durst | Sea of Charms | 2026 | [Link](https://openlibrary.org/works/OL45346208W) |
+| 4.4★ ± 1.0 | Naomi Novik | Uprooted by Naomi Novik S Press | 2026 | [Link](https://openlibrary.org/works/OL45628262W) |
+| 4.3★ ± 1.0 | Heather Fawcett | Wondrous | 2026 | [Link](https://openlibrary.org/works/OL46001212W) |
 
 ## Weekly Run Log
 
 | Date | Updates Found | Email Sent | Notes |
 | --- | --- | --- | --- |
 | 2026-12-13 | 18 | No | Initial EMBERGLASS archive seed: 18 curated Fantasy & Mystery authors and 18 tracked recent & forthcoming releases across all 11 subgenres. |
+| 2026-12-13 | 6 | No | First full weekly run, done locally. enrich.py --only-new --no-claude (no ANTHROPIC_API_KEY): Claude profiles skipped (51 pending); embeddings for 34 books, basis 8611344bd6c6; 17 backlist calibration books added from Open Library. Web scan added 6: Emily Wilde's History of Dark Faerie (Fawcett, 2027-01-19, penguinrandomhouse.com), A Devil of a Crime (Kingfisher, 2027-03-11 UK, panmacmillan.com; Book Riot gives US 2027-05-25), Four Bastards and a Baby (Baldree, 2027-08-12 UK, panmacmillan.com), Untitled Thursday Murder Club 6 (Osman, 2027, penguin.co.uk), The Vanishing Jury (Horowitz, 2027-04, penguin.com.au; editions 6 Apr to 8 May), Bodies of Magic (Marske, 2027-08-19, panmacmillan.com). Not added (aggregator or fan sites only): Rebecca Ross A Bittersweet Spell 2027-04-06, Novik The Lake Witch, Gillig Stonewater 3, Schwab Threads of Power 2, Bardugo Six of Crows 3, RJB Shadow of the Leviathan 4. No 2027 news for Addison, Hallett, Turton, Stevenson. Awards: fetch_awards.py rate-limited by Wikidata (0 changes); web check of World Fantasy 2026 winners and Le Guin Prize 2026 found no tracked books. fetch_covers.py: 8 covers added, 3 missing. Gmail: no Gmail access on this machine; the 4 core-author announcements qualify for a digest, drafted in latest_digest.md but not sent. |

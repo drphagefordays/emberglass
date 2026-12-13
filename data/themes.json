@@ -7,10 +7,39 @@
       "label": "Alchemical Forensics",
       "description": "Investigations solved through botanic poisons, arcane autopsies, and dangerous sensory magic.",
       "parent": "arcane-mystery",
-      "aliases": ["Magical Forensics", "Arcane Autopsy"],
+      "aliases": [
+        "Magical Forensics",
+        "Arcane Autopsy"
+      ],
       "status": "candidate",
       "added": "2026-12-13",
       "support": 4,
+      "source": "enrichment"
+    },
+    {
+      "key": "arcane-heist-noir",
+      "label": "Arcane Heist & Underworld",
+      "description": "Clever thieves, alchemical cons, shadowed guilds, and razor-edged capers",
+      "parent": "gaslamp-manners",
+      "aliases": [],
+      "status": "active",
+      "added": "2026-12-13",
+      "support": 4,
+      "feature": "tag",
+      "source": "migration"
+    },
+    {
+      "key": "cursed-bookshops",
+      "label": "Cursed & Secret Bookshops",
+      "description": "Labyrinthine libraries, forbidden grimoires, and bookish sleuths untangling lethal manuscripts.",
+      "parent": "bibliomystery",
+      "aliases": [
+        "Haunted Libraries",
+        "Arcane Bookshops"
+      ],
+      "status": "candidate",
+      "added": "2026-12-13",
+      "support": 5,
       "source": "enrichment"
     },
     {
@@ -18,62 +47,10 @@
       "label": "Draconic Natural History",
       "description": "Scholarly expeditions, dragon-keepers, anatomical field notes, and fierce mythic ecology.",
       "parent": "dragons-mythic-beasts",
-      "aliases": ["Dragon Field Guides", "Naturalist Dragons"],
-      "status": "candidate",
-      "added": "2026-12-13",
-      "support": 3,
-      "source": "enrichment"
-    },
-    {
-      "key": "cursed-bookshops",
-      "label": "Cursed & Secret Bookshops",
-      "description": "Labyrinthine libraries, forbidden grimoires, and bookish sleuths untangling lethal manuscripts.",
-      "parent": "bibliomystery",
-      "aliases": ["Haunted Libraries", "Arcane Bookshops"],
-      "status": "candidate",
-      "added": "2026-12-13",
-      "support": 5,
-      "source": "enrichment"
-    },
-    {
-      "key": "oracle-retellings",
-      "label": "Oracle & Mythic Reimaginings",
-      "description": "Forgotten goddesses, cursed houses, and ancient legends retold with sharp modern interiority.",
-      "parent": "mythic-retelling",
-      "aliases": ["Greek Myth Retelling", "Ancient Oracles"],
-      "status": "candidate",
-      "added": "2026-12-13",
-      "support": 3,
-      "source": "enrichment"
-    },
-    {
-      "key": "obsidian-heists",
-      "label": "Arcane Heists & Guild Cons",
-      "description": "Elaborate magical capers, rival criminal crews, and audacious thefts across shadowed cities.",
-      "parent": "arcane-heist-noir",
-      "aliases": ["Fantasy Heist", "Thieves Guild"],
-      "status": "candidate",
-      "added": "2026-12-13",
-      "support": 4,
-      "source": "enrichment"
-    },
-    {
-      "key": "labyrinthine-architecture",
-      "label": "Labyrinthine & Impossible Houses",
-      "description": "Shifting stairwells, subterranean academic descents, and surreal uncanny spaces.",
-      "parent": "weird-surreal",
-      "aliases": ["Impossible Architecture", "Surreal Labyrinths"],
-      "status": "candidate",
-      "added": "2026-12-13",
-      "support": 3,
-      "source": "enrichment"
-    },
-    {
-      "key": "haunted-manors",
-      "label": "Haunted Manors & Folk Dread",
-      "description": "Fog-bound ancestral houses, fungal rot, medieval curses, and uncanny gothic terror.",
-      "parent": "folk-horror-haunting",
-      "aliases": ["Gothic Manors", "Folk Dread"],
+      "aliases": [
+        "Dragon Field Guides",
+        "Naturalist Dragons"
+      ],
       "status": "candidate",
       "added": "2026-12-13",
       "support": 3,
@@ -84,11 +61,130 @@
       "label": "Dynastic & Maritime Epics",
       "description": "Rival clans, legendary sea captains, and sprawling political sagas steeped in wonder.",
       "parent": "epic-political-fantasy",
-      "aliases": ["Clan Epics", "Maritime Fantasy"],
+      "aliases": [
+        "Clan Epics",
+        "Maritime Fantasy"
+      ],
       "status": "candidate",
       "added": "2026-12-13",
       "support": 3,
       "source": "enrichment"
+    },
+    {
+      "key": "epic-political-fantasy",
+      "label": "Silk-Road & Political Epic",
+      "description": "Rival dynasties, maritime legends, clan warfare, and sweeping imperial statecraft",
+      "parent": null,
+      "aliases": [],
+      "status": "active",
+      "added": "2026-12-13",
+      "support": 3,
+      "feature": "tag",
+      "source": "migration"
+    },
+    {
+      "key": "folk-horror-haunting",
+      "label": "Folk Horror & Haunted Estates",
+      "description": "Ancestral manors, creeping folklore dread, gothic hauntings, and eldritch bargains",
+      "parent": "atmospheric-noir",
+      "aliases": [],
+      "status": "active",
+      "added": "2026-12-13",
+      "support": 3,
+      "feature": "tag",
+      "source": "migration"
+    },
+    {
+      "key": "haunted-manors",
+      "label": "Haunted Manors & Folk Dread",
+      "description": "Fog-bound ancestral houses, fungal rot, medieval curses, and uncanny gothic terror.",
+      "parent": "folk-horror-haunting",
+      "aliases": [
+        "Gothic Manors",
+        "Folk Dread"
+      ],
+      "status": "candidate",
+      "added": "2026-12-13",
+      "support": 3,
+      "source": "enrichment"
+    },
+    {
+      "key": "historical-speculative",
+      "label": "Historical Speculative & Time-Slip",
+      "description": "Secret histories, occult translation, archival time-slips, and vanished eras",
+      "parent": null,
+      "aliases": [],
+      "status": "active",
+      "added": "2026-12-13",
+      "support": 3,
+      "feature": "tag",
+      "source": "migration"
+    },
+    {
+      "key": "labyrinthine-architecture",
+      "label": "Labyrinthine & Impossible Houses",
+      "description": "Shifting stairwells, subterranean academic descents, and surreal uncanny spaces.",
+      "parent": "weird-surreal",
+      "aliases": [
+        "Impossible Architecture",
+        "Surreal Labyrinths"
+      ],
+      "status": "candidate",
+      "added": "2026-12-13",
+      "support": 3,
+      "source": "enrichment"
+    },
+    {
+      "key": "mythic-retelling",
+      "label": "Mythic & Classical Retellings",
+      "description": "Ancient deities, reimagined legends, cursed lineages, and tragic prophecies",
+      "parent": "whimsical-folklore",
+      "aliases": [],
+      "status": "active",
+      "added": "2026-12-13",
+      "support": 3,
+      "feature": "tag",
+      "source": "migration"
+    },
+    {
+      "key": "obsidian-heists",
+      "label": "Arcane Heists & Guild Cons",
+      "description": "Elaborate magical capers, rival criminal crews, and audacious thefts across shadowed cities.",
+      "parent": "arcane-heist-noir",
+      "aliases": [
+        "Fantasy Heist",
+        "Thieves Guild"
+      ],
+      "status": "candidate",
+      "added": "2026-12-13",
+      "support": 4,
+      "source": "enrichment"
+    },
+    {
+      "key": "oracle-retellings",
+      "label": "Oracle & Mythic Reimaginings",
+      "description": "Forgotten goddesses, cursed houses, and ancient legends retold with sharp modern interiority.",
+      "parent": "mythic-retelling",
+      "aliases": [
+        "Greek Myth Retelling",
+        "Ancient Oracles"
+      ],
+      "status": "candidate",
+      "added": "2026-12-13",
+      "support": 3,
+      "source": "enrichment"
+    },
+    {
+      "key": "weird-surreal",
+      "label": "Weird & Labyrinthine Speculative",
+      "description": "Impossible architecture, dreamlike corridors, surreal scholarship, and uncanny riddles",
+      "parent": null,
+      "aliases": [],
+      "status": "active",
+      "added": "2026-12-13",
+      "support": 3,
+      "feature": "tag",
+      "source": "migration"
     }
   ]
 }
