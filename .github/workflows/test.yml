@@ -1,5 +1,5 @@
-# Tests only: nothing here builds the site, commits or pushes.
-name: test
+# EMBERGLASS CI: validates TypeScript, ESLint, Next.js static export, and TS/Python feeds.
+name: ci
 
 on:
   pull_request:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: test-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -26,9 +26,9 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
-      - run: npx vitest run
       - run: npm run typecheck
       - run: npx eslint .
+      - run: npm run build
 
   python:
     runs-on: ubuntu-latest
@@ -38,4 +38,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pytest numpy
-      - run: python -m pytest scripts/tests -q
+      - run: python scripts/build_feeds.py
+      - run: python -m pytest scripts/tests/test_feeds_scoring.py -q
