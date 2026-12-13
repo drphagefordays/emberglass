@@ -2,10 +2,14 @@
 
 import * as React from "react"
 import {
+  AlertCircleIcon,
   ArrowRightIcon,
   AwardIcon,
   BookmarkCheckIcon,
   BookmarkPlusIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  CompassIcon,
   DownloadIcon,
   FeatherIcon,
   FolderOpenIcon,
@@ -20,16 +24,32 @@ import {
   ShieldIcon,
   SparklesIcon,
   StampIcon,
+  Trash2Icon,
   UploadIcon,
   UsersIcon,
+  XIcon,
 } from "lucide-react"
 import type { Author, AuthorTier, ReadingStatus, ScoredBook, TasteData } from "@/lib/types"
-import type { FollowState } from "@/lib/follows"
+import type { AuthorExpansionSuggestion } from "@/lib/expansion"
+import { type FollowState, sameAuthor } from "@/lib/follows"
 import { AWARD_CATALOG, awardInfo, honorStageLabel, sortHonors } from "@/lib/honors"
 import { EX_LIBRIS_CRESTS } from "@/lib/assets"
 import { formatPrediction } from "@/lib/scoring"
-import { type LiveAuthorHit, mapSubjectsToTags, searchAuthorsLive } from "@/lib/live-catalog"
+import {
+  DEFAULT_EDITION_LANGUAGE,
+  EDITION_LANGUAGES,
+  type EditionLanguage,
+  type LiveAuthorHit,
+  mapSubjectsToTags,
+  searchAuthorsLive,
+} from "@/lib/live-catalog"
 import { GuildCoin } from "./guild-coin"
+
+export interface AddAuthorMeta {
+  key?: string
+  notable_works?: string[]
+  aliases?: string[]
+}
 
 export interface ArchiveLedgerProps {
   books: ScoredBook[]
@@ -38,14 +58,23 @@ export interface ArchiveLedgerProps {
   follows: FollowState
   marginalia: Record<string, string>
   fetchingStatus: string | null
+  preferredLanguage?: EditionLanguage
   linkedFileName: string | null
   linkedFileNeedsReconnect: boolean
   supportsDiskMemory: boolean
+  expansionSuggestions?: AuthorExpansionSuggestion[]
+  liveExpansionHits?: (LiveAuthorHit & { matchedTag: string })[]
+  scoutingExpansion?: boolean
   onOpenBook: (book: ScoredBook) => void
   onChangeStatus: (bookId: string, next: ReadingStatus | undefined) => void
   onToggleSeal: (bookId: string) => void
   onToggleFollowAuthor: (authorId: string) => void
-  onAddAuthor: (name: string, tier: AuthorTier, tags?: string[]) => void
+  onAddAuthor: (name: string, tier: AuthorTier, tags?: string[], meta?: AddAuthorMeta) => void
+  onMoveAuthor?: (authorId: string, tier: AuthorTier) => void
+  onRemoveAuthor?: (authorId: string) => void
+  onDismissSuggestion?: (authorId: string) => void
+  onScoutLiveExpansion?: () => void
+  onChangePreferredLanguage?: (lang: EditionLanguage) => void
   onRefreshCatalog: () => void
   onOpenInitiation: () => void
   onResetShowcase: () => void
@@ -68,14 +97,23 @@ export function ArchiveLedger({
   follows,
   marginalia,
   fetchingStatus,
+  preferredLanguage = DEFAULT_EDITION_LANGUAGE,
   linkedFileName,
   linkedFileNeedsReconnect,
   supportsDiskMemory,
+  expansionSuggestions = [],
+  liveExpansionHits = [],
+  scoutingExpansion = false,
   onOpenBook,
   onChangeStatus,
   onToggleSeal,
   onToggleFollowAuthor,
   onAddAuthor,
+  onMoveAuthor,
+  onRemoveAuthor,
+  onDismissSuggestion,
+  onScoutLiveExpansion,
+  onChangePreferredLanguage,
   onRefreshCatalog,
   onOpenInitiation,
   onResetShowcase,
@@ -88,11 +126,16 @@ export function ArchiveLedger({
   onExportArchive,
 }: ArchiveLedgerProps) {
   const [tab, setTab] = React.useState<LedgerTab>("authors")
+  const [tierFilter, setTierFilter] = React.useState<"all" | AuthorTier>("all")
   const [queueFilter, setQueueFilter] = React.useState<QueueFilter>("active")
   const [authorQuery, setAuthorQuery] = React.useState("")
   const [authorTier, setAuthorTier] = React.useState<AuthorTier>("core")
   const [liveHits, setLiveHits] = React.useState<LiveAuthorHit[]>([])
+  const [searchedQuery, setSearchedQuery] = React.useState("")
   const [searching, setSearching] = React.useState(false)
+  const [searchError, setSearchError] = React.useState<string | null>(null)
+  const [retryNonce, setRetryNonce] = React.useState(0)
+  const [activeHitIdx, setActiveHitIdx] = React.useState(0)
   const fileInputRef = React.useRef<HTMLInputElement>(null)
 
   const trimmedAuthorQuery = authorQuery.trim()
@@ -101,27 +144,72 @@ export function ArchiveLedger({
     const controller = new AbortController()
     const timer = window.setTimeout(() => {
       setSearching(true)
+      setSearchError(null)
       searchAuthorsLive(trimmedAuthorQuery, controller.signal)
         .then((hits) => {
           if (!controller.signal.aborted) {
             setLiveHits(hits)
+            setSearchedQuery(trimmedAuthorQuery)
+            setActiveHitIdx(0)
             setSearching(false)
           }
         })
-        .catch(() => {
-          if (!controller.signal.aborted) setSearching(false)
+        .catch((err) => {
+          if (!controller.signal.aborted && (err as Error)?.name !== "AbortError") {
+            setLiveHits([])
+            setSearchedQuery(trimmedAuthorQuery)
+            setSearchError("Open Library busy — retry or click Add & Fetch.")
+            setSearching(false)
+          }
         })
-    }, 240)
+    }, 220)
     return () => {
       window.clearTimeout(timer)
       controller.abort()
     }
-  }, [trimmedAuthorQuery, tab])
+  }, [trimmedAuthorQuery, tab, retryNonce])
 
-  const shownLiveHits = tab === "authors" && trimmedAuthorQuery.length >= 2 ? liveHits : []
-  const showSpinner = tab === "authors" && trimmedAuthorQuery.length >= 2 && searching
+  const isQueryActive = tab === "authors" && trimmedAuthorQuery.length >= 2
+  const shownLiveHits = isQueryActive && searchedQuery === trimmedAuthorQuery ? liveHits : []
+  const shownSearchError = isQueryActive && searchedQuery === trimmedAuthorQuery ? searchError : null
+  const isSearching = isQueryActive && (searching || searchedQuery !== trimmedAuthorQuery) && !shownSearchError
+  const showDropdown =
+    isQueryActive &&
+    (isSearching || shownLiveHits.length > 0 || Boolean(shownSearchError) || searchedQuery === trimmedAuthorQuery)
 
   const knownTagKeys = React.useMemo(() => Object.keys(taste.tag_weights ?? {}), [taste.tag_weights])
+
+  const bookCountByAuthor = React.useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const a of authors) {
+      let n = 0
+      for (const b of books) {
+        if (b.author_id === a.id || sameAuthor(b.author, a, authors)) n++
+      }
+      counts.set(a.id, n)
+    }
+    return counts
+  }, [authors, books])
+
+  const filteredAuthors = React.useMemo(() => {
+    const order: Record<string, number> = { core: 0, watchlist: 1, muted: 2 }
+    return authors
+      .filter((a) => tierFilter === "all" || a.tier === tierFilter)
+      .sort((a, b) => (order[a.tier] ?? 9) - (order[b.tier] ?? 9) || a.name.localeCompare(b.name))
+  }, [authors, tierFilter])
+
+  const pickLiveHit = (hit: LiveAuthorHit) => {
+    const tags = mapSubjectsToTags(hit.subjects, knownTagKeys)
+    onAddAuthor(hit.name, authorTier, tags, {
+      key: hit.key,
+      notable_works: hit.topWork ? [hit.topWork] : undefined,
+      aliases: hit.alternateNames,
+    })
+    setAuthorQuery("")
+    setLiveHits([])
+    setSearchedQuery("")
+    setActiveHitIdx(0)
+  }
 
   const queueBooks = React.useMemo(() => {
     return books.filter((b) => {
@@ -402,7 +490,7 @@ export function ArchiveLedger({
       )}
 
       {/* ============================================================
-          TAB 3: 20-AUTHOR ROSTER & INITIATION
+          TAB 3: FLEXIBLE AUTHOR ROSTER, EXPANSION & LIVE FETCH
           ============================================================ */}
       {tab === "authors" && (
         <section className="space-y-5">
@@ -412,7 +500,7 @@ export function ArchiveLedger({
                 Global Author Roster &amp; Live Fetch
               </h2>
               <p className="text-xs text-[#9b907f]">
-                Add any author in the world to immediately pull their covers and releases, or refresh your entire roster.
+                Add any author in the world, refine tiers anytime, check for new releases, or opt into gentle suggestions.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -431,7 +519,7 @@ export function ArchiveLedger({
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#d8863c]/70 bg-[#2a1a11] px-3.5 py-2 font-mono text-[10px] font-semibold tracking-wider text-[#f5ebd8] uppercase hover:bg-[#382316]"
               >
                 <SparklesIcon className="size-3.5" />
-                20-Author Wizard
+                Refine Roster Wizard
               </button>
               <button
                 type="button"
@@ -449,81 +537,192 @@ export function ArchiveLedger({
             <form
               onSubmit={(e) => {
                 e.preventDefault()
-                const clean = authorQuery.trim()
-                if (!clean) return
-                onAddAuthor(clean, authorTier)
+                if (!trimmedAuthorQuery) return
+                if (shownLiveHits.length > 0 && activeHitIdx >= 0 && activeHitIdx < shownLiveHits.length) {
+                  pickLiveHit(shownLiveHits[activeHitIdx])
+                  return
+                }
+                onAddAuthor(trimmedAuthorQuery, authorTier)
                 setAuthorQuery("")
                 setLiveHits([])
+                setSearchedQuery("")
+                setActiveHitIdx(0)
               }}
-              className="flex flex-col gap-2 sm:flex-row"
+              className="flex flex-col gap-2 sm:flex-row sm:items-center"
             >
               <div className="relative flex-1">
                 <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-[#9c7a4c]" />
                 <input
                   type="text"
                   value={authorQuery}
-                  onChange={(e) => setAuthorQuery(e.target.value)}
+                  onChange={(e) => {
+                    const val = e.target.value
+                    setAuthorQuery(val)
+                    setActiveHitIdx(0)
+                    if (val.trim().length < 2) {
+                      setLiveHits([])
+                      setSearchedQuery("")
+                      setSearchError(null)
+                      setSearching(false)
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape" && authorQuery.length > 0) {
+                      e.preventDefault()
+                      setAuthorQuery("")
+                      setLiveHits([])
+                      setSearchedQuery("")
+                      return
+                    }
+                    if (!showDropdown || shownLiveHits.length === 0) return
+                    if (e.key === "ArrowDown") {
+                      e.preventDefault()
+                      setActiveHitIdx((i) => (i + 1) % shownLiveHits.length)
+                    } else if (e.key === "ArrowUp") {
+                      e.preventDefault()
+                      setActiveHitIdx((i) => (i - 1 + shownLiveHits.length) % shownLiveHits.length)
+                    }
+                  }}
                   placeholder="Search any author worldwide to add & fetch their books live..."
                   className="h-9 w-full rounded border border-[#b69872]/28 bg-[#090809] pr-9 pl-9 text-sm text-[#f3e8d6] outline-none placeholder:text-[#756c60] focus:border-[#d8863c]"
                 />
-                {showSpinner && (
+                {isSearching && (
                   <Loader2Icon className="absolute top-1/2 right-3 size-3.5 -translate-y-1/2 animate-spin text-[#cfa15a]" />
                 )}
               </div>
-              <select
-                value={authorTier}
-                onChange={(e) => setAuthorTier(e.target.value as AuthorTier)}
-                aria-label="Author Tier"
-                className="h-9 rounded border border-[#b69872]/28 bg-[#141112] px-2.5 font-mono text-[10.5px] text-[#e5dac6] uppercase"
-              >
-                <option value="core">Core</option>
-                <option value="watchlist">Watchlist</option>
-              </select>
+              <div className="relative shrink-0">
+                <select
+                  value={authorTier}
+                  onChange={(e) => setAuthorTier(e.target.value as AuthorTier)}
+                  aria-label="Author Tier"
+                  className="h-9 appearance-none rounded border border-[#b69872]/28 bg-[#141112] pr-7 pl-2.5 font-mono text-[10.5px] text-[#e5dac6] uppercase outline-none focus:border-[#d8863c]"
+                >
+                  <option value="core">Core</option>
+                  <option value="watchlist">Watchlist</option>
+                </select>
+                <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-2 size-3.5 -translate-y-1/2 text-[#b69872]" />
+              </div>
               <button
                 type="submit"
-                disabled={!authorQuery.trim()}
-                className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded border border-[#b83240]/70 bg-[#5c141c] px-3.5 font-mono text-[10px] font-semibold tracking-wider text-[#f8eae4] uppercase hover:bg-[#751a24] disabled:opacity-40"
+                disabled={!trimmedAuthorQuery}
+                className="inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded border border-[#b83240]/70 bg-[#5c141c] px-3.5 font-mono text-[10px] font-semibold tracking-wider text-[#f8eae4] uppercase hover:bg-[#751a24] disabled:opacity-40"
               >
                 <PlusIcon className="size-3.5" />
                 Add &amp; Fetch
               </button>
             </form>
 
-            {shownLiveHits.length > 0 && (
+            {showDropdown && (
               <div className="mt-2 max-h-56 overflow-y-auto rounded border border-[#cfa15a]/30 bg-[#0b0a0b] p-1.5">
-                <div className="flex items-center gap-1.5 px-2 py-1 font-mono text-[9px] tracking-[0.16em] text-[#cfa15a] uppercase">
-                  <GlobeIcon className="size-3" />
-                  <span>Select to add &amp; fetch books live</span>
+                <div className="flex items-center justify-between gap-1.5 px-2 py-1 font-mono text-[9px] tracking-[0.16em] text-[#cfa15a] uppercase">
+                  <span className="inline-flex items-center gap-1.5">
+                    <GlobeIcon className="size-3" />
+                    <span>Open Library Matches (adds &amp; fetches books)</span>
+                  </span>
+                  <span className="text-[#8a7f70]">Click or Enter</span>
                 </div>
-                {shownLiveHits.map((hit) => (
-                  <button
-                    key={hit.key}
-                    type="button"
-                    onClick={() => {
-                      const tags = mapSubjectsToTags(hit.subjects, knownTagKeys)
-                      onAddAuthor(hit.name, authorTier, tags)
-                      setAuthorQuery("")
-                      setLiveHits([])
-                    }}
-                    className="flex w-full cursor-pointer items-center justify-between gap-3 rounded px-2.5 py-2 text-left transition-colors hover:bg-[#1b1516]"
-                  >
-                    <div className="min-w-0">
-                      <div className="truncate text-xs font-semibold text-[#f3e8d6]">{hit.name}</div>
-                      <div className="truncate font-mono text-[10px] text-[#9b907f]">
-                        {hit.topWork ? `Known for: ${hit.topWork}` : "Published author"}
-                        {hit.workCount > 0 ? ` · ${hit.workCount} works` : ""}
+
+                {isSearching && shownLiveHits.length === 0 && (
+                  <div className="flex items-center gap-2 px-2.5 py-2 text-xs text-[#9b907f]">
+                    <Loader2Icon className="size-3.5 animate-spin text-[#cfa15a]" />
+                    <span>Searching Open Library…</span>
+                  </div>
+                )}
+
+                {shownSearchError && (
+                  <div className="flex items-center justify-between gap-2 px-2.5 py-2 text-xs text-[#f0d3a5]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <AlertCircleIcon className="size-3.5 shrink-0 text-[#d8863c]" />
+                      {shownSearchError}
+                    </span>
+                    <button
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => {
+                        setSearchError(null)
+                        setSearchedQuery("")
+                        setRetryNonce((n) => n + 1)
+                      }}
+                      className="cursor-pointer font-mono text-[10px] text-[#f5ebd8] underline"
+                    >
+                      Retry
+                    </button>
+                  </div>
+                )}
+
+                {!isSearching && !shownSearchError && shownLiveHits.length === 0 && searchedQuery === trimmedAuthorQuery && (
+                  <div className="px-2.5 py-2 text-xs text-[#9b907f]">
+                    No Open Library match — click Add &amp; Fetch to track &ldquo;{trimmedAuthorQuery}&rdquo; directly.
+                  </div>
+                )}
+
+                {shownLiveHits.map((hit, idx) => {
+                  const existing = authors.find((a) => a.tier !== "muted" && sameAuthor(hit.name, a, authors))
+                  const highlighted = idx === activeHitIdx
+                  return (
+                    <button
+                      key={`${hit.key}-${idx}`}
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onMouseEnter={() => setActiveHitIdx(idx)}
+                      onClick={() => pickLiveHit(hit)}
+                      className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded px-2.5 py-2 text-left transition-colors ${
+                        highlighted ? "bg-[#251912]" : "hover:bg-[#1b1516]"
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="truncate text-xs font-semibold text-[#f3e8d6]">{hit.name}</div>
+                        <div className="truncate font-mono text-[10px] text-[#9b907f]">
+                          {hit.topWork ? `Known for: ${hit.topWork}` : "Published author"}
+                          {hit.workCount > 0 ? ` · ${hit.workCount} works` : ""}
+                        </div>
                       </div>
-                    </div>
-                    <PlusIcon className="size-3.5 shrink-0 text-[#cfa15a]" />
-                  </button>
-                ))}
+                      {existing ? (
+                        <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[9.5px] text-[#9be2aa] uppercase">
+                          <CheckIcon className="size-3" />
+                          In roster
+                        </span>
+                      ) : (
+                        <PlusIcon className="size-3.5 shrink-0 text-[#cfa15a]" />
+                      )}
+                    </button>
+                  )
+                })}
               </div>
             )}
           </div>
 
+          {/* Tier Filter Pills for Flexible Roster Refinement */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(
+                [
+                  { id: "all", label: `All (${authors.length})` },
+                  { id: "core", label: `Core (${authors.filter((a) => a.tier === "core").length})` },
+                  { id: "watchlist", label: `Watchlist (${authors.filter((a) => a.tier === "watchlist").length})` },
+                  { id: "muted", label: `Muted (${authors.filter((a) => a.tier === "muted").length})` },
+                ] as const
+              ).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setTierFilter(f.id)}
+                  className={`cursor-pointer rounded border px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors ${
+                    tierFilter === f.id
+                      ? "border-[#cfa15a]/70 bg-[#231912] text-[#f4e6ce]"
+                      : "border-[#b69872]/18 text-[#8f8575] hover:text-[#ece3d2]"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {authors.map((a) => {
+            {filteredAuthors.map((a) => {
               const followed = Boolean(follows.authors[a.id])
+              const count = bookCountByAuthor.get(a.id) ?? 0
               return (
                 <div
                   key={a.id}
@@ -531,12 +730,20 @@ export function ArchiveLedger({
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-display text-xl font-semibold text-[#f3e8d6]">{a.name}</h3>
+                      <div className="min-w-0">
+                        <h3 className="font-display truncate text-xl font-semibold text-[#f3e8d6]">{a.name}</h3>
+                        <p className="font-mono text-[10px] text-[#8d8374]">
+                          {count} {count === 1 ? "volume" : "volumes"} on shelf
+                          {a.notable_works?.[0] ? ` · ${a.notable_works[0]}` : ""}
+                        </p>
+                      </div>
                       <span
-                        className={`rounded border px-2 py-0.5 font-mono text-[9px] uppercase ${
+                        className={`shrink-0 rounded border px-2 py-0.5 font-mono text-[9px] uppercase ${
                           a.tier === "core"
                             ? "border-[#8c1d28]/70 bg-[#271014] text-[#f0ced2]"
-                            : "border-[#b69872]/25 text-[#a69b89]"
+                            : a.tier === "muted"
+                              ? "border-[#b69872]/15 bg-[#121011] text-[#6d655b]"
+                              : "border-[#b69872]/25 text-[#a69b89]"
                         }`}
                       >
                         {a.tier}
@@ -556,22 +763,175 @@ export function ArchiveLedger({
                     )}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onToggleFollowAuthor(a.id)}
-                    className={`inline-flex w-fit cursor-pointer items-center gap-1.5 rounded border px-2.5 py-1 font-mono text-[9.5px] tracking-wider uppercase transition-colors ${
-                      followed
-                        ? "border-[#cfa15a]/65 bg-[#251a12] text-[#f0c784]"
-                        : "border-[#b69872]/22 text-[#9a8f7e] hover:text-[#ece3d2]"
-                    }`}
-                  >
-                    {followed ? <BookmarkCheckIcon className="size-3" /> : <BookmarkPlusIcon className="size-3" />}
-                    {followed ? "Following" : "Follow"}
-                  </button>
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                    {a.tier !== "muted" && (
+                      <button
+                        type="button"
+                        onClick={() => onToggleFollowAuthor(a.id)}
+                        className={`inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 font-mono text-[9.5px] tracking-wider uppercase transition-colors ${
+                          followed
+                            ? "border-[#cfa15a]/65 bg-[#251a12] text-[#f0c784]"
+                            : "border-[#b69872]/22 text-[#9a8f7e] hover:text-[#ece3d2]"
+                        }`}
+                      >
+                        {followed ? <BookmarkCheckIcon className="size-3" /> : <BookmarkPlusIcon className="size-3" />}
+                        {followed ? "Following" : "Follow"}
+                      </button>
+                    )}
+                    {onMoveAuthor && a.tier !== "core" && (
+                      <button
+                        type="button"
+                        onClick={() => onMoveAuthor(a.id, "core")}
+                        className="cursor-pointer rounded border border-[#b69872]/25 px-2 py-1 font-mono text-[9.5px] text-[#cfc3b0] uppercase hover:border-[#cfa15a] hover:text-white"
+                      >
+                        Core
+                      </button>
+                    )}
+                    {onMoveAuthor && a.tier !== "watchlist" && (
+                      <button
+                        type="button"
+                        onClick={() => onMoveAuthor(a.id, "watchlist")}
+                        className="cursor-pointer rounded border border-[#b69872]/25 px-2 py-1 font-mono text-[9.5px] text-[#cfc3b0] uppercase hover:border-[#cfa15a] hover:text-white"
+                      >
+                        Watchlist
+                      </button>
+                    )}
+                    {onMoveAuthor && a.tier !== "muted" && (
+                      <button
+                        type="button"
+                        onClick={() => onMoveAuthor(a.id, "muted")}
+                        className="cursor-pointer rounded border border-transparent px-2 py-1 font-mono text-[9.5px] text-[#8d8374] uppercase hover:text-[#dfd4c2]"
+                      >
+                        Mute
+                      </button>
+                    )}
+                    {onRemoveAuthor && (
+                      <button
+                        type="button"
+                        onClick={() => onRemoveAuthor(a.id)}
+                        aria-label={`Remove ${a.name}`}
+                        title="Remove from roster"
+                        className="ml-auto cursor-pointer rounded p-1 text-[#7f7568] hover:bg-[#2a1216] hover:text-[#e9a3a8]"
+                      >
+                        <Trash2Icon className="size-3.5" />
+                      </button>
+                    )}
+                  </div>
                 </div>
               )
             })}
           </div>
+
+          {/* Gentle Opt-In Taste Expansion Panel */}
+          {(expansionSuggestions.length > 0 || liveExpansionHits.length > 0 || onScoutLiveExpansion) && (
+            <div className="space-y-3 rounded-lg border border-dashed border-[#cfa15a]/35 bg-[#110d0e]/95 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] text-[#cfa15a] uppercase">
+                    <CompassIcon className="size-3.5 text-[#d8863c]" />
+                    <span>Expand Your Shelves · Optional Voices</span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-[#9b907f]">
+                    Curated from your taste vector and under-explored corners—never added unless you invite them.
+                  </p>
+                </div>
+                {onScoutLiveExpansion && (
+                  <button
+                    type="button"
+                    disabled={scoutingExpansion}
+                    onClick={onScoutLiveExpansion}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#cfa15a]/45 bg-[#1d1511] px-3 py-1.5 font-mono text-[10px] tracking-wider text-[#ebd09c] uppercase hover:border-[#d8863c] disabled:opacity-55"
+                  >
+                    <GlobeIcon className={`size-3 ${scoutingExpansion ? "animate-spin" : ""}`} />
+                    {scoutingExpansion ? "Scouting Open Library…" : "Scout Open Library"}
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {expansionSuggestions.map((s) => (
+                  <div
+                    key={s.id}
+                    className="flex flex-col justify-between gap-2 rounded border border-[#b69872]/20 bg-[#0c0a0b] p-3"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="font-display truncate text-lg font-semibold text-[#f3e8d6]">{s.name}</div>
+                        <div className="text-[11px] leading-snug text-[#9b907f]">{s.reason}</div>
+                      </div>
+                      {onDismissSuggestion && (
+                        <button
+                          type="button"
+                          onClick={() => onDismissSuggestion(s.id)}
+                          aria-label={`Dismiss suggestion ${s.name}`}
+                          className="cursor-pointer rounded p-1 text-[#7f7568] hover:text-[#f3e8d6]"
+                        >
+                          <XIcon className="size-3" />
+                        </button>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onAddAuthor(s.name, "watchlist", s.tags, {
+                            notable_works: s.notableWork ? [s.notableWork] : undefined,
+                          })
+                        }
+                        className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#cfa15a]/45 bg-[#201712] px-2.5 py-1 font-mono text-[9.5px] text-[#f3e8d6] uppercase hover:border-[#d8863c]"
+                      >
+                        <PlusIcon className="size-3" />
+                        Watchlist
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onAddAuthor(s.name, "core", s.tags, {
+                            notable_works: s.notableWork ? [s.notableWork] : undefined,
+                          })
+                        }
+                        className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#8c1d28]/60 bg-[#251014] px-2.5 py-1 font-mono text-[9.5px] text-[#f2dede] uppercase hover:border-[#b83240]"
+                      >
+                        <PlusIcon className="size-3" />
+                        Core
+                      </button>
+                    </div>
+                  </div>
+                ))}
+
+                {liveExpansionHits.map((hit) => (
+                  <div
+                    key={`live-${hit.key}`}
+                    className="flex flex-col justify-between gap-2 rounded border border-[#d8863c]/35 bg-[#150f0d] p-3"
+                  >
+                    <div className="min-w-0">
+                      <div className="font-display truncate text-lg font-semibold text-[#f3e8d6]">{hit.name}</div>
+                      <div className="text-[11px] leading-snug text-[#b6a48f]">
+                        Open Library · {taste.tag_weights?.[hit.matchedTag]?.label ?? hit.matchedTag.replace(/-/g, " ")}
+                        {hit.topWork ? ` · ${hit.topWork}` : ""}
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onAddAuthor(hit.name, "watchlist", mapSubjectsToTags(hit.subjects, knownTagKeys), {
+                            key: hit.key,
+                            notable_works: hit.topWork ? [hit.topWork] : undefined,
+                            aliases: hit.alternateNames,
+                          })
+                        }
+                        className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#cfa15a]/55 bg-[#241911] px-2.5 py-1 font-mono text-[9.5px] text-[#f5ebd8] uppercase hover:border-[#d8863c]"
+                      >
+                        <PlusIcon className="size-3" />
+                        Watchlist
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
       )}
 
@@ -626,7 +986,7 @@ export function ArchiveLedger({
                   Local Memory File &amp; Safe Updates
                 </h2>
                 <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#9b907f]">
-                  Your ratings, wax seals, reading coins, 20 authors, and marginalia stay privately in your browser—and
+                  Your ratings, wax seals, reading coins, author roster, and marginalia stay privately in your browser—and
                   you can link a real <code className="font-mono text-[#cfa15a]">.json</code> memory file on your
                   computer (or iCloud / Dropbox / OneDrive) for automatic disk saves that survive browser clears and app
                   updates.
@@ -639,6 +999,53 @@ export function ArchiveLedger({
                 </span>
               )}
             </div>
+
+            {onChangePreferredLanguage && (
+              <div className="flex flex-col gap-2 rounded border border-[#b69872]/20 bg-[#0b0a0b] p-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <label
+                    htmlFor="eg-settings-language"
+                    className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#cfa15a] uppercase"
+                  >
+                    <GlobeIcon className="size-3.5" />
+                    <span>Reading &amp; Edition Language</span>
+                  </label>
+                  <p id="eg-settings-language-help" className="mt-0.5 text-[11px] leading-snug text-[#9b907f]">
+                    Filters live Open Library &amp; Apple Books lookups and cleans up untouched foreign-edition duplicates.
+                  </p>
+                </div>
+                <select
+                  id="eg-settings-language"
+                  aria-describedby="eg-settings-language-help"
+                  value={preferredLanguage}
+                  onChange={(e) => onChangePreferredLanguage(e.target.value as EditionLanguage)}
+                  className="h-9 shrink-0 cursor-pointer rounded border border-[#cfa15a]/40 bg-[#141112] px-2.5 text-xs text-[#f5ebd8] outline-none focus:border-[#d8863c] sm:w-56"
+                >
+                  <option value="eng">English (Default)</option>
+                  <optgroup label="Nordic Languages">
+                    {EDITION_LANGUAGES.filter((l) => l.group === "nordic").map((l) => (
+                      <option key={l.code} value={l.code}>
+                        {l.label}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="More Languages">
+                    {EDITION_LANGUAGES.filter((l) => l.group === "more").map((l) => (
+                      <option key={l.code} value={l.code}>
+                        {l.label}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Multi-language">
+                    {EDITION_LANGUAGES.filter((l) => l.group === "all").map((l) => (
+                      <option key={l.code} value={l.code}>
+                        {l.label}
+                      </option>
+                    ))}
+                  </optgroup>
+                </select>
+              </div>
+            )}
 
             {supportsDiskMemory && (
               <div className="flex flex-wrap items-center gap-2.5 rounded border border-[#b69872]/18 bg-[#0b0a0b] p-3.5">

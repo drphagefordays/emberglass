@@ -24,7 +24,7 @@ import type { SavedCrucibleBrew } from "@/lib/local-memory"
 import { formatPrediction } from "@/lib/scoring"
 import { getPrimarySubgenre } from "@/lib/subgenres"
 import { computeTonalProfile } from "@/lib/tonal-profile"
-import { searchBooksLiveByQuery } from "@/lib/live-catalog"
+import { DEFAULT_EDITION_LANGUAGE, type EditionLanguage, searchBooksLiveByQuery } from "@/lib/live-catalog"
 import { normalize, stripSeriesSuffix } from "@/lib/covers"
 import { spritePath, subgenreEmblemPath } from "@/lib/assets"
 import { SpriteAnimation } from "./sprite-animation"
@@ -140,6 +140,7 @@ export interface ScryingCrucibleProps {
   books: ScoredBook[]
   taste: TasteData
   todayIso: string | null
+  preferredLanguage?: EditionLanguage
   seedBookId?: string | null
   customBrews?: SavedCrucibleBrew[]
   onSaveCustomBrew?: (brew: SavedCrucibleBrew) => void
@@ -175,6 +176,7 @@ export function ScryingCrucible({
   books,
   taste,
   todayIso,
+  preferredLanguage = DEFAULT_EDITION_LANGUAGE,
   seedBookId,
   customBrews = [],
   onSaveCustomBrew,
@@ -505,6 +507,7 @@ export function ScryingCrucible({
         excludeNormTitles,
         limit: 6,
         todayIso: todayIso ?? undefined,
+        language: preferredLanguage,
       })
       setOnlineResults(found)
     } finally {

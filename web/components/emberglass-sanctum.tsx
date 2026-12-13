@@ -24,13 +24,30 @@ import {
   recordBoost,
   recordDnf,
   recordMatchup,
+  recordMoveAuthor,
   recordRating,
+  recordRemoveAuthor,
 } from "@/lib/signals"
 import {
+  DEFAULT_EDITION_LANGUAGE,
+  type EditionLanguage,
+  type LiveAuthorHit,
+  canonicalAuthorId,
+  dedupeLiveBooks,
   fetchBooksForAuthor,
   fetchBooksForRoster,
+  fetchExpansionAuthorsLive,
+  findCanonicalAuthor,
+  getEditionLanguageOption,
   mergeFetchedBooks,
+  normalizeEditionLanguage,
+  pruneUntouchedLiveBooks,
 } from "@/lib/live-catalog"
+import {
+  pickExpansionTargetTags,
+  seedTasteFromRoster,
+  suggestExpansionAuthors,
+} from "@/lib/expansion"
 import {
   type CatalogUpdateDiff,
   type LocalFileHandle,
@@ -51,11 +68,16 @@ import {
 import {
   EMPTY_FOLLOWS,
   type FollowState,
+  followAuthor,
+  followAuthors,
   loadFollows,
   makeAuthorResolver,
+  sameAuthor,
   saveFollows,
+  snapshotFor,
   toggleAuthor,
   toggleSeries,
+  unfollowAuthor,
 } from "@/lib/follows"
 import {
   type AtmosphereMode,
@@ -71,9 +93,9 @@ import { HouseAlcovesGallery } from "./house-alcoves-gallery"
 import { TwoPageSpread } from "./two-page-spread"
 import { ScryingCrucible } from "./scrying-crucible"
 import { CorrespondenceTable } from "./correspondence-table"
-import { ArchiveLedger } from "./archive-ledger"
+import { type AddAuthorMeta, ArchiveLedger } from "./archive-ledger"
 import { ScryingLoupe } from "./scrying-loupe"
-import { AuthorOnboarding } from "./author-onboarding"
+import { AuthorOnboarding, STARTER_POOL } from "./author-onboarding"
 import { SanctumPalette } from "./sanctum-palette"
 import { RatePrompt } from "./rate-prompt"
 import { LaunchSequence } from "./launch-sequence"
@@ -85,6 +107,8 @@ const SAVE_NUDGE_DISMISSED_KEY = "emberglass_save_nudge_dismissed_v1"
 const MARGINALIA_KEY = "emberglass_marginalia_v1"
 const CUSTOM_BREWS_KEY = "emberglass_custom_brews_v1"
 const PROFILE_NAME_KEY = "emberglass_profile_name_v1"
+const PREFERRED_LANGUAGE_KEY = "emberglass_preferred_language_v1"
+const DISMISSED_EXPANSION_KEY = "emberglass_dismissed_expansion_v1"
 const ATMO_KEY = "emberglass_atmosphere_v1"
 const CATALOG_FP_KEY = "emberglass_catalog_fp_v1"
 const PROFILE_ID = "default"
@@ -135,6 +159,10 @@ export function EmberglassSanctum({
   const [isFirstLaunch, setIsFirstLaunch] = React.useState(false)
   const [canCloseOnboarding, setCanCloseOnboarding] = React.useState(true)
   const [profileName, setProfileName] = React.useState("")
+  const [preferredLanguage, setPreferredLanguage] = React.useState<EditionLanguage>(DEFAULT_EDITION_LANGUAGE)
+  const [dismissedSuggestions, setDismissedSuggestions] = React.useState<Set<string>>(() => new Set())
+  const [liveExpansionHits, setLiveExpansionHits] = React.useState<(LiveAuthorHit & { matchedTag: string })[]>([])
+  const [scoutingExpansion, setScoutingExpansion] = React.useState(false)
   const [ratePromptBookId, setRatePromptBookId] = React.useState<string | null>(null)
   const [wyrmStirKey, setWyrmStirKey] = React.useState(0)
   const [fetchingStatus, setFetchingStatus] = React.useState<string | null>(null)
@@ -151,6 +179,7 @@ export function EmberglassSanctum({
   const marginaliaRef = React.useRef<Record<string, string>>({})
   const customBrewsRef = React.useRef<SavedCrucibleBrew[]>([])
   const profileNameRef = React.useRef<string>("")
+  const preferredLanguageRef = React.useRef<EditionLanguage>(DEFAULT_EDITION_LANGUAGE)
   const latestStateRef = React.useRef<SignalState>({ authorsData, booksData, tasteData })
   React.useEffect(() => {
     latestStateRef.current = { authorsData, booksData, tasteData }
@@ -167,6 +196,9 @@ export function EmberglassSanctum({
   React.useEffect(() => {
     profileNameRef.current = profileName
   }, [profileName])
+  React.useEffect(() => {
+    preferredLanguageRef.current = preferredLanguage
+  }, [preferredLanguage])
 
   const upstreamSnapshot = React.useMemo<SignalState>(
     () => ({ authorsData: initialAuthors, booksData: initialBooks, tasteData: initialTaste }),
@@ -182,7 +214,8 @@ export function EmberglassSanctum({
       state: SignalState,
       nextFollows?: FollowState,
       nextMarg?: Record<string, string>,
-      nextProfileName?: string
+      nextProfileName?: string,
+      nextLanguage?: EditionLanguage
     ): MemoryFileEnvelope => {
       const cleanName = (nextProfileName ?? profileNameRef.current).trim()
       return {
@@ -190,6 +223,7 @@ export function EmberglassSanctum({
         schema_version: 1,
         saved_at: new Date().toISOString(),
         profile_name: cleanName || undefined,
+        preferred_language: nextLanguage ?? preferredLanguageRef.current,
         catalog_fingerprint: upstreamCatalogFp,
         state,
         follows: nextFollows ?? followsRef.current,
@@ -205,13 +239,14 @@ export function EmberglassSanctum({
       state: SignalState,
       nextFollows?: FollowState,
       nextMarg?: Record<string, string>,
-      nextProfileName?: string
+      nextProfileName?: string,
+      nextLanguage?: EditionLanguage
     ) => {
       const handle = fileHandleRef.current
       if (!handle) return
       void writeEnvelopeToHandle(
         handle,
-        buildEnvelope(state, nextFollows, nextMarg, nextProfileName),
+        buildEnvelope(state, nextFollows, nextMarg, nextProfileName, nextLanguage),
         false
       ).then((ok) => {
         if (!ok) setLinkedFileNeedsReconnect(true)
@@ -233,20 +268,42 @@ export function EmberglassSanctum({
     setTodayIso(localIsoDate())
     setDiskSupported(supportsFileSystemAccess())
     try {
+      const savedLang = normalizeEditionLanguage(localStorage.getItem(PREFERRED_LANGUAGE_KEY))
+      preferredLanguageRef.current = savedLang
+      setPreferredLanguage(savedLang)
+      try {
+        const rawDismissed = JSON.parse(localStorage.getItem(DISMISSED_EXPANSION_KEY) || "[]")
+        if (Array.isArray(rawDismissed)) {
+          setDismissedSuggestions(new Set(rawDismissed.filter((x): x is string => typeof x === "string")))
+        }
+      } catch {
+        // Ignore storage errors
+      }
+
       let hydratedState: SignalState | null = null
       const rawState = localStorage.getItem(STATE_KEY)
       if (rawState) {
         const parsed = JSON.parse(rawState) as Partial<SignalState>
         if (parsed.authorsData?.authors && parsed.booksData?.books && parsed.tasteData?.tag_weights) {
+          const { books: cleanedBooks, removedCount } = dedupeLiveBooks(parsed.booksData.books, savedLang)
+          const cleanBooksData =
+            removedCount > 0 ? { ...parsed.booksData, books: cleanedBooks } : parsed.booksData
           hydratedState = {
             authorsData: parsed.authorsData,
-            booksData: parsed.booksData,
+            booksData: cleanBooksData,
             tasteData: parsed.tasteData,
           }
           latestStateRef.current = hydratedState
           setAuthorsData(parsed.authorsData)
-          setBooksData(parsed.booksData)
+          setBooksData(cleanBooksData)
           setTasteData(parsed.tasteData)
+          if (removedCount > 0) {
+            try {
+              localStorage.setItem(STATE_KEY, JSON.stringify(hydratedState))
+            } catch {
+              // Ignore storage errors
+            }
+          }
         }
       }
       const loadedFollows = loadFollows(PROFILE_ID)
@@ -400,6 +457,33 @@ export function EmberglassSanctum({
     [booksData.books, authorsData.authors]
   )
 
+  const expansionSuggestions = React.useMemo(() => {
+    const pool = [
+      ...initialAuthors.authors.map((a) => ({
+        id: a.id,
+        name: a.name,
+        tags: a.tags,
+        notable_works: a.notable_works,
+        similar_to: a.similar_to,
+      })),
+      ...STARTER_POOL.map((s) => ({
+        id: canonicalAuthorId(s.name),
+        name: s.name,
+        tags: s.tags,
+        notableWork: s.notableWork,
+      })),
+    ]
+    return suggestExpansionAuthors({
+      model,
+      authors: authorsData.authors,
+      books: booksData.books,
+      taste: tasteData,
+      candidatePool: pool,
+      dismissedIds: dismissedSuggestions,
+      limit: 5,
+    })
+  }, [model, authorsData.authors, booksData.books, tasteData, initialAuthors.authors, dismissedSuggestions])
+
   const spreadBook = React.useMemo(
     () => (spreadBookId ? scoredBooks.find((b) => b.id === spreadBookId) ?? null : null),
     [spreadBookId, scoredBooks]
@@ -520,22 +604,26 @@ export function EmberglassSanctum({
     (authorId: string) => {
       setFollows((prev) => {
         const next = toggleAuthor(prev, authorId, booksData.books, effectiveToday, authorsData.authors)
+        followsRef.current = next
         saveFollows(PROFILE_ID, next)
+        mirrorToLinkedFile(latestStateRef.current, next)
         return next
       })
     },
-    [booksData.books, authorsData.authors, effectiveToday]
+    [booksData.books, authorsData.authors, effectiveToday, mirrorToLinkedFile]
   )
 
   const handleToggleFollowSeries = React.useCallback(
     (seriesName: string) => {
       setFollows((prev) => {
         const next = toggleSeries(prev, seriesName, booksData.books, effectiveToday, authorsData.authors)
+        followsRef.current = next
         saveFollows(PROFILE_ID, next)
+        mirrorToLinkedFile(latestStateRef.current, next)
         return next
       })
     },
-    [booksData.books, authorsData.authors, effectiveToday]
+    [booksData.books, authorsData.authors, effectiveToday, mirrorToLinkedFile]
   )
 
   const handleCycleAtmosphere = React.useCallback(() => {
@@ -552,27 +640,78 @@ export function EmberglassSanctum({
 
   const handleCompleteOnboarding = React.useCallback(
     (picked: Author[], resetBooks: boolean) => {
-      const nextAuthors: AuthorsData = {
-        ...authorsData,
-        updated_at: new Date().toISOString(),
-        authors: picked,
-      }
+      const cur = latestStateRef.current
+      const nowIso = new Date().toISOString()
       const pickedIds = new Set(picked.map((a) => a.id))
-      const nextBooks: BooksData = resetBooks
-        ? {
-            ...booksData,
-            updated_at: new Date().toISOString(),
-            books: initialBooks.books.filter((b) => b.author_id && pickedIds.has(b.author_id)),
-          }
-        : booksData
-
-      persistState({ authorsData: nextAuthors, booksData: nextBooks, tasteData })
-      let nextFollows = EMPTY_FOLLOWS
-      for (const a of picked) {
-        nextFollows = toggleAuthor(nextFollows, a.id, nextBooks.books, effectiveToday, picked)
+      // Keep previously muted authors muted unless explicitly re-picked by the reader
+      const preservedMuted = cur.authorsData.authors.filter(
+        (a) => a.tier === "muted" && !pickedIds.has(a.id) && !picked.some((p) => sameAuthor(p, a, picked))
+      )
+      const nextAuthorsList = [...picked, ...preservedMuted]
+      const nextAuthors: AuthorsData = {
+        ...cur.authorsData,
+        updated_at: nowIso,
+        authors: nextAuthorsList,
       }
+
+      const matchesPicked = (b: BookRecord) => {
+        const aid = b.author_id || canonicalAuthorId(b.author)
+        if (pickedIds.has(aid)) return true
+        return picked.some((a) => sameAuthor(b.author, a, picked))
+      }
+      const isPersonalBook = (b: BookRecord) =>
+        Boolean(
+          b.is_cataloged ||
+            (b.rating ?? 0) > 0 ||
+            b.reading_status ||
+            b.user_signal === "liked" ||
+            (b.user_note && b.user_note.trim().length > 0) ||
+            (marginaliaRef.current[b.id] && marginaliaRef.current[b.id].trim().length > 0)
+        )
+
+      let baseBooks: BookRecord[]
+      if (resetBooks) {
+        const keptPersonal = cur.booksData.books.filter(isPersonalBook)
+        const matchedCurated = initialBooks.books.filter(matchesPicked)
+        const existingPickedLive = cur.booksData.books.filter(
+          (b) => !isPersonalBook(b) && matchesPicked(b)
+        )
+        const merged1 = mergeFetchedBooks(keptPersonal, matchedCurated).books
+        baseBooks = mergeFetchedBooks(merged1, existingPickedLive).books
+      } else {
+        const matchedCurated = initialBooks.books.filter(matchesPicked)
+        baseBooks = mergeFetchedBooks(cur.booksData.books, matchedCurated).books
+      }
+
+      const { books: dedupedBase } = dedupeLiveBooks(baseBooks, preferredLanguageRef.current)
+      const nextBooks: BooksData = {
+        ...cur.booksData,
+        updated_at: nowIso,
+        books: dedupedBase,
+      }
+
+      // Gently propagate chosen roster subgenres into the Bayesian prior
+      const nextTaste = seedTasteFromRoster(cur.tasteData, picked)
+
+      // Sync follows BEFORE persisting so the linked disk memory file captures everything atomically
+      const baseFollows: FollowState = {
+        ...followsRef.current,
+        authors: Object.fromEntries(
+          Object.entries(followsRef.current.authors).filter(([id]) => pickedIds.has(id))
+        ),
+      }
+      const nextFollows = followAuthors(
+        baseFollows,
+        picked.filter((a) => a.tier !== "muted").map((a) => a.id),
+        nextBooks.books,
+        effectiveToday,
+        nextAuthorsList
+      )
+      followsRef.current = nextFollows
       setFollows(nextFollows)
       saveFollows(PROFILE_ID, nextFollows)
+
+      persistState({ authorsData: nextAuthors, booksData: nextBooks, tasteData: nextTaste })
 
       try {
         localStorage.setItem(INITIATED_KEY, "custom")
@@ -581,97 +720,329 @@ export function EmberglassSanctum({
         // Ignore storage errors
       }
       setIsFirstLaunch(false)
-      showNotice(`Inscribed ${picked.length} authors — fetching live catalog...`)
+      setCanCloseOnboarding(true)
+      showNotice(`Inscribed ${picked.length} ${picked.length === 1 ? "author" : "authors"} — fetching live catalog…`)
 
-      // Immediately fetch real books & covers for all newly inscribed authors
-      const knownTags = Object.keys(tasteData.tag_weights ?? {})
+      // Immediately stream real books & covers for all newly inscribed authors
+      const knownTags = Object.keys(nextTaste.tag_weights ?? {})
+      let totalStreamed = 0
       setFetchingStatus(`Fetching books for ${picked.length} authors…`)
       void fetchBooksForRoster(picked, knownTags, {
         maxPerAuthor: 3,
         todayIso: effectiveToday,
+        language: preferredLanguageRef.current,
         onProgress: (done, total, name) => {
           setFetchingStatus(`Scouring Open Library & Apple Books · ${name} (${done}/${total})`)
         },
-      }).then((fetched) => {
+        onBatch: (batch) => {
+          const latest = latestStateRef.current
+          const { books: merged, addedCount } = mergeFetchedBooks(latest.booksData.books, batch)
+          if (addedCount > 0) {
+            totalStreamed += addedCount
+            const snap = snapshotFor(merged, followsRef.current, latest.authorsData.authors)
+            const syncedFollows = { ...followsRef.current, ...snap }
+            followsRef.current = syncedFollows
+            setFollows(syncedFollows)
+            saveFollows(PROFILE_ID, syncedFollows)
+            persistState({
+              ...latest,
+              booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
+            })
+          }
+        },
+      }).then(() => {
         setFetchingStatus(null)
         const latest = latestStateRef.current
-        const { books: merged, addedCount } = mergeFetchedBooks(latest.booksData.books, fetched)
-        if (addedCount > 0) {
-          persistState({
-            ...latest,
-            booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
-          })
-          showNotice(`Shelved ${addedCount} live ${addedCount === 1 ? "volume" : "volumes"} for your roster`)
+        if (totalStreamed > 0) {
+          showNotice(`Shelved ${totalStreamed} live ${totalStreamed === 1 ? "volume" : "volumes"} for your roster`)
         } else {
           showNotice(`Roster ready (${latest.booksData.books.length} volumes on shelves)`)
         }
       })
     },
-    [authorsData, booksData, initialBooks.books, tasteData, effectiveToday, persistState, showNotice]
+    [initialBooks.books, effectiveToday, persistState, showNotice]
   )
 
   const handleAddAuthorLive = React.useCallback(
-    (name: string, tier: AuthorTier, tags?: string[]) => {
+    (name: string, tier: AuthorTier, tags?: string[], meta?: AddAuthorMeta) => {
       const clean = name.trim()
       if (!clean) return
-      const res = recordAddAuthor(latestStateRef.current, { name: clean, tier, tags }, effectiveToday)
-      const aid = slugify(clean)
-      if (res.entry) {
-        persistState(res.state)
-        setFollows((prev) => {
-          const next = toggleAuthor(prev, aid, res.state.booksData.books, effectiveToday, res.state.authorsData.authors)
-          saveFollows(PROFILE_ID, next)
-          return next
-        })
+      const cur = latestStateRef.current
+      const knownPool = [...cur.authorsData.authors, ...initialAuthors.authors]
+      const canonical = findCanonicalAuthor(clean, knownPool, meta?.aliases ?? [])
+      const authorId = canonical?.id ?? canonicalAuthorId(clean, meta?.key)
+      const authorName = canonical?.name ?? clean
+      const existingEntry = cur.authorsData.authors.find(
+        (a) => a.id === authorId || sameAuthor({ id: authorId, name: authorName }, a, cur.authorsData.authors)
+      )
+
+      let nextState = cur
+      let addedOrRestored = false
+      if (existingEntry) {
+        if (existingEntry.tier === "muted" || existingEntry.tier !== tier) {
+          const moveRes = recordMoveAuthor(cur, { authorId: existingEntry.id, tier }, effectiveToday)
+          if (moveRes.entry) {
+            nextState = moveRes.state
+            addedOrRestored = true
+          }
+        }
+      } else {
+        const mergedTags = [...new Set([...(canonical?.tags ?? []), ...(tags ?? [])])]
+        const notable = [...new Set([...(canonical?.notable_works ?? []), ...(meta?.notable_works ?? [])])]
+        const aliases = [
+          ...new Set([
+            ...(canonical?.aliases ?? []),
+            ...(meta?.aliases ?? []),
+            ...(canonical && canonical.name.toLowerCase() !== clean.toLowerCase() ? [clean] : []),
+          ]),
+        ]
+        const addRes = recordAddAuthor(
+          cur,
+          {
+            id: authorId,
+            name: authorName,
+            tier,
+            tags: mergedTags,
+            notable_works: notable,
+            similar_to: canonical?.similar_to,
+            aliases,
+          },
+          effectiveToday
+        )
+        if (addRes.entry) {
+          nextState = addRes.state
+          addedOrRestored = true
+        }
       }
-      const knownTags = Object.keys(latestStateRef.current.tasteData.tag_weights ?? {})
-      setFetchingStatus(`Fetching books for ${clean}…`)
-      void fetchBooksForAuthor(clean, {
+
+      const effectiveId = existingEntry?.id ?? authorId
+      const nextFollows = followAuthor(
+        followsRef.current,
+        effectiveId,
+        nextState.booksData.books,
+        effectiveToday,
+        nextState.authorsData.authors
+      )
+      followsRef.current = nextFollows
+      setFollows(nextFollows)
+      saveFollows(PROFILE_ID, nextFollows)
+      persistState(nextState)
+
+      setLiveExpansionHits((prev) =>
+        prev.filter((h) => !sameAuthor(h.name, { id: effectiveId, name: authorName }, nextState.authorsData.authors))
+      )
+
+      if (addedOrRestored) {
+        showNotice(`Added ${authorName} (${tier}) — fetching live volumes…`)
+      } else {
+        showNotice(`${authorName} is already on your roster — checking for books…`)
+      }
+
+      const knownTags = Object.keys(nextState.tasteData.tag_weights ?? {})
+      const activeAuthor = nextState.authorsData.authors.find((a) => a.id === effectiveId)
+      setFetchingStatus(`Fetching books for ${authorName}…`)
+      void fetchBooksForAuthor(authorName, {
         knownTagKeys: knownTags,
-        authorId: aid,
+        authorId: effectiveId,
+        aliases: activeAuthor?.aliases ?? meta?.aliases,
         tier,
-        fallbackTags: tags,
+        fallbackTags: activeAuthor?.tags ?? tags,
         maxBooks: 4,
         todayIso: effectiveToday,
+        language: preferredLanguageRef.current,
       }).then((fetched) => {
         setFetchingStatus(null)
         const latest = latestStateRef.current
         const { books: merged, addedCount } = mergeFetchedBooks(latest.booksData.books, fetched)
         if (addedCount > 0) {
+          const snap = snapshotFor(merged, followsRef.current, latest.authorsData.authors)
+          const syncedFollows = { ...followsRef.current, ...snap }
+          followsRef.current = syncedFollows
+          setFollows(syncedFollows)
+          saveFollows(PROFILE_ID, syncedFollows)
           persistState({
             ...latest,
             booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
           })
-          showNotice(`Added ${clean} · fetched ${addedCount} ${addedCount === 1 ? "volume" : "volumes"}`)
+          showNotice(`Added ${authorName} · fetched ${addedCount} ${addedCount === 1 ? "volume" : "volumes"}`)
         } else {
-          showNotice(res.entry ? `Added ${clean} to roster` : `${clean} is already up to date`)
+          showNotice(addedOrRestored ? `Added ${authorName} to roster` : `${authorName} is already up to date`)
         }
       })
     },
+    [initialAuthors.authors, effectiveToday, persistState, showNotice]
+  )
+
+  const handleMoveAuthor = React.useCallback(
+    (authorId: string, tier: AuthorTier) => {
+      const cur = latestStateRef.current
+      const target = cur.authorsData.authors.find((a) => a.id === authorId)
+      if (!target) return
+      if (tier === "muted") {
+        const nextFollows = unfollowAuthor(followsRef.current, authorId)
+        followsRef.current = nextFollows
+        setFollows(nextFollows)
+        saveFollows(PROFILE_ID, nextFollows)
+      }
+      const res = recordMoveAuthor(cur, { authorId, tier }, effectiveToday)
+      if (!res.entry) return
+      persistState(res.state)
+      showNotice(`Moved ${target.name} to ${tier}`)
+    },
     [effectiveToday, persistState, showNotice]
+  )
+
+  const handleRemoveAuthor = React.useCallback(
+    (authorId: string) => {
+      const cur = latestStateRef.current
+      const target = cur.authorsData.authors.find((a) => a.id === authorId)
+      if (!target) return
+      const nextFollows = unfollowAuthor(followsRef.current, authorId)
+      followsRef.current = nextFollows
+      setFollows(nextFollows)
+      saveFollows(PROFILE_ID, nextFollows)
+      const res = recordRemoveAuthor(cur, { authorId }, effectiveToday)
+      if (!res.entry) return
+      persistState(res.state)
+      showNotice(`Removed ${target.name} from roster`)
+    },
+    [effectiveToday, persistState, showNotice]
+  )
+
+  const handleDismissSuggestion = React.useCallback((authorId: string) => {
+    setDismissedSuggestions((prev) => {
+      const next = new Set(prev)
+      next.add(authorId)
+      try {
+        localStorage.setItem(DISMISSED_EXPANSION_KEY, JSON.stringify([...next]))
+      } catch {
+        // Ignore storage errors
+      }
+      return next
+    })
+  }, [])
+
+  const handleScoutLiveExpansion = React.useCallback(() => {
+    if (scoutingExpansion) return
+    const cur = latestStateRef.current
+    const targetTags = pickExpansionTargetTags({
+      model,
+      authors: cur.authorsData.authors,
+      taste: cur.tasteData,
+    })
+    if (targetTags.length === 0) return
+    setScoutingExpansion(true)
+    void fetchExpansionAuthorsLive({
+      targetTags,
+      excludeAuthors: cur.authorsData.authors,
+      knownTagKeys: Object.keys(cur.tasteData.tag_weights ?? {}),
+      language: preferredLanguageRef.current,
+      limit: 5,
+    })
+      .then((hits) => {
+        setLiveExpansionHits(hits)
+        if (hits.length === 0) showNotice("No new Open Library voices found right now — try again shortly")
+      })
+      .finally(() => setScoutingExpansion(false))
+  }, [scoutingExpansion, model, showNotice])
+
+  const handleChangePreferredLanguage = React.useCallback(
+    (nextLang: EditionLanguage) => {
+      const normalized = normalizeEditionLanguage(nextLang)
+      const changed = normalized !== preferredLanguageRef.current
+      preferredLanguageRef.current = normalized
+      setPreferredLanguage(normalized)
+      try {
+        localStorage.setItem(PREFERRED_LANGUAGE_KEY, normalized)
+      } catch {
+        // Ignore storage errors
+      }
+      const label = getEditionLanguageOption(normalized).shortLabel
+      const cur = latestStateRef.current
+      const cleanedBooks = pruneUntouchedLiveBooks(cur.booksData.books)
+      persistState({
+        ...cur,
+        booksData: {
+          ...cur.booksData,
+          updated_at: new Date().toISOString(),
+          books: cleanedBooks,
+        },
+      })
+
+      if (!changed) return
+      const activeAuthors = cur.authorsData.authors.filter((a) => a.tier !== "muted")
+      if (onboardingOpen || activeAuthors.length === 0) {
+        showNotice(`Edition language set to ${label}`)
+        return
+      }
+
+      const knownTags = Object.keys(cur.tasteData.tag_weights ?? {})
+      setFetchingStatus(`Refreshing ${label} editions for ${activeAuthors.length} authors…`)
+      showNotice(`Edition language switched to ${label} — refreshing live volumes…`)
+      void fetchBooksForRoster(activeAuthors, knownTags, {
+        maxPerAuthor: 3,
+        todayIso: effectiveToday,
+        language: normalized,
+        onProgress: (done, total, name) => {
+          setFetchingStatus(`Loading ${label} editions · ${name} (${done}/${total})`)
+        },
+        onBatch: (batch) => {
+          const latest = latestStateRef.current
+          const { books: merged, addedCount } = mergeFetchedBooks(latest.booksData.books, batch)
+          if (addedCount > 0) {
+            const snap = snapshotFor(merged, followsRef.current, latest.authorsData.authors)
+            const syncedFollows = { ...followsRef.current, ...snap }
+            followsRef.current = syncedFollows
+            setFollows(syncedFollows)
+            saveFollows(PROFILE_ID, syncedFollows)
+            persistState({
+              ...latest,
+              booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
+            })
+          }
+        },
+      }).then(() => {
+        setFetchingStatus(null)
+        const latest = latestStateRef.current
+        showNotice(`Updated shelves for ${label} (${latest.booksData.books.length} volumes)`)
+      })
+    },
+    [onboardingOpen, effectiveToday, persistState, showNotice]
   )
 
   const handleRefreshCatalog = React.useCallback(() => {
     const active = latestStateRef.current.authorsData.authors.filter((a) => a.tier !== "muted")
     if (active.length === 0) return
     const knownTags = Object.keys(latestStateRef.current.tasteData.tag_weights ?? {})
+    let totalAdded = 0
     setFetchingStatus(`Refreshing ${active.length} authors…`)
     void fetchBooksForRoster(active, knownTags, {
       maxPerAuthor: 3,
       todayIso: effectiveToday,
+      language: preferredLanguageRef.current,
       onProgress: (done, total, name) => {
         setFetchingStatus(`Checking releases · ${name} (${done}/${total})`)
       },
-    }).then((fetched) => {
+      onBatch: (batch) => {
+        const latest = latestStateRef.current
+        const { books: merged, addedCount } = mergeFetchedBooks(latest.booksData.books, batch)
+        if (addedCount > 0) {
+          totalAdded += addedCount
+          const snap = snapshotFor(merged, followsRef.current, latest.authorsData.authors)
+          const syncedFollows = { ...followsRef.current, ...snap }
+          followsRef.current = syncedFollows
+          setFollows(syncedFollows)
+          saveFollows(PROFILE_ID, syncedFollows)
+          persistState({
+            ...latest,
+            booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
+          })
+        }
+      },
+    }).then(() => {
       setFetchingStatus(null)
-      const latest = latestStateRef.current
-      const { books: merged, addedCount } = mergeFetchedBooks(latest.booksData.books, fetched)
-      if (addedCount > 0) {
-        persistState({
-          ...latest,
-          booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
-        })
-        showNotice(`Discovered ${addedCount} new ${addedCount === 1 ? "volume" : "volumes"}`)
+      if (totalAdded > 0) {
+        showNotice(`Discovered ${totalAdded} new ${totalAdded === 1 ? "volume" : "volumes"}`)
       } else {
         showNotice("All followed authors are up to date")
       }
@@ -743,7 +1114,16 @@ export function EmberglassSanctum({
           // Ignore errors
         }
       }
-      persistState(env.state)
+      if (env.preferred_language) {
+        const nextLang = normalizeEditionLanguage(env.preferred_language)
+        preferredLanguageRef.current = nextLang
+        setPreferredLanguage(nextLang)
+        try {
+          localStorage.setItem(PREFERRED_LANGUAGE_KEY, nextLang)
+        } catch {
+          // Ignore errors
+        }
+      }
       if (env.follows) {
         followsRef.current = env.follows
         setFollows(env.follows)
@@ -767,6 +1147,7 @@ export function EmberglassSanctum({
           // Ignore errors
         }
       }
+      persistState(env.state)
       try {
         localStorage.setItem(INITIATED_KEY, "custom")
         localStorage.setItem(PROFILE_WIZARD_KEY, "done")
@@ -1167,6 +1548,7 @@ export function EmberglassSanctum({
             books={scoredBooks}
             taste={tasteData}
             todayIso={todayIso}
+            preferredLanguage={preferredLanguage}
             seedBookId={crucibleSeedBookId}
             customBrews={customBrews}
             onSaveCustomBrew={handleSaveCustomBrew}
@@ -1201,14 +1583,23 @@ export function EmberglassSanctum({
             follows={follows}
             marginalia={marginalia}
             fetchingStatus={fetchingStatus}
+            preferredLanguage={preferredLanguage}
             linkedFileName={linkedFileName}
             linkedFileNeedsReconnect={linkedFileNeedsReconnect}
             supportsDiskMemory={diskSupported}
+            expansionSuggestions={expansionSuggestions}
+            liveExpansionHits={liveExpansionHits}
+            scoutingExpansion={scoutingExpansion}
             onOpenBook={(b) => setSpreadBookId(b.id)}
             onChangeStatus={handleChangeStatus}
             onToggleSeal={handleToggleSeal}
             onToggleFollowAuthor={handleToggleFollowAuthor}
             onAddAuthor={handleAddAuthorLive}
+            onMoveAuthor={handleMoveAuthor}
+            onRemoveAuthor={handleRemoveAuthor}
+            onDismissSuggestion={handleDismissSuggestion}
+            onScoutLiveExpansion={handleScoutLiveExpansion}
+            onChangePreferredLanguage={handleChangePreferredLanguage}
             onRefreshCatalog={handleRefreshCatalog}
             onOpenInitiation={openAuthorsSetup}
             onResetShowcase={handleLoadShowcase}
@@ -1253,10 +1644,14 @@ export function EmberglassSanctum({
         canClose={canCloseOnboarding}
         knownTagKeys={Object.keys(tasteData.tag_weights ?? {})}
         taste={tasteData}
+        existingAuthors={authorsData.authors}
+        catalogAuthors={initialAuthors.authors}
         profileName={profileName}
+        preferredLanguage={preferredLanguage}
         linkedFileName={linkedFileName}
         supportsDiskMemory={diskSupported}
         onChangeProfileName={handleChangeProfileName}
+        onChangePreferredLanguage={handleChangePreferredLanguage}
         onLinkNewMemoryFile={handleLinkNewMemoryFile}
         onOpenMemoryFile={handleOpenMemoryFile}
         onImportArchive={handleImportArchive}
