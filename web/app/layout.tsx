@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import "./discovery.css";
 import "./emberglass.css";
 
 const cormorant = Cormorant_Garamond({
@@ -24,9 +23,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "EMBERGLASS — Dark Fantasy & Mystery Archive",
+  title: "EMBERGLASS — Dark Fantasy, Mystery & Romantasy Archive",
   description:
-    "Chiaroscuro archive and evidence table for forthcoming dark fantasy, dragons, arcane mystery, and whodunit releases, powered by a live Bayesian taste model.",
+    "Chiaroscuro dark-bookshop archive, 221B grimoire dossier, and runic astrolabe for forthcoming fantasy, dragons, arcane mystery, and dark romantasy releases.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -36,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`dark ${cormorant.variable} ${jakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
       style={{ colorScheme: "dark" }}
     >
-      <body className="min-h-full flex flex-col bg-[#0b0c0c] text-[#e8dfd0] selection:bg-amber-700/35 selection:text-amber-100">
+      <body className="min-h-full flex flex-col bg-[#070709] text-[#ece3d2] selection:bg-amber-800/35 selection:text-amber-100">
         {children}
       </body>
     </html>

@@ -155,7 +155,6 @@ import { BookConstellation } from "./book-constellation"
 import { LaunchSequence } from "./launch-sequence"
 import { ScryingLoupe } from "./scrying-loupe"
 import { AuthorOnboarding } from "./author-onboarding"
-import { playPageTurn, playWaxSeal, setFoleyEnabled, syncRainAmbience } from "@/lib/sanctum-audio"
 import { estimateFinish } from "@/lib/reading-stats"
 import { recordTune } from "@/lib/taste-history"
 import { getPrimarySubgenre, getSubgenreStyle } from "@/lib/subgenres"
@@ -329,10 +328,6 @@ export function BookRadarWorkspace({
       window.removeEventListener("blur", blur)
     }
   }, [])
-
-  React.useEffect(() => {
-    syncRainAmbience(foleyOn && sanctumMood === "storm")
-  }, [foleyOn, sanctumMood])
 
   const triggerWyrmFlare = React.useCallback(() => {
     setWyrmFlaring(true)
@@ -1019,7 +1014,6 @@ export function BookRadarWorkspace({
     if (!applySignal(recordBoost(signalState(), { bookId }, localIsoDate()))) return
     if (turningOn) {
       setBoostWave({ bookId, seq: Date.now() })
-      playWaxSeal()
       triggerWyrmFlare()
     }
     toaster(turningOn ? `Sealed "${target.title}"` : `Unsealed volume`, {
@@ -1061,7 +1055,6 @@ export function BookRadarWorkspace({
       setTierFilter("all")
       setQuery("")
     }
-    playPageTurn()
     setSelectedBookId(book.id)
     setDossierOpen(true)
     setCalOpen(false)
@@ -1334,9 +1327,6 @@ export function BookRadarWorkspace({
   const toggleFoley = () => {
     const next = !foleyOn
     setFoleyOn(next)
-    setFoleyEnabled(next)
-    if (next) playPageTurn()
-    toaster(next ? "Parlor foley enabled" : "Parlor foley muted")
   }
 
   return (
@@ -1369,7 +1359,6 @@ export function BookRadarWorkspace({
             onHoverBook={setHoveredStageBook}
             scryingActive={scryingActive}
             onSelectBook={(id) => {
-              playPageTurn()
               setSelectedBookId(id)
               setDossierOpen(true)
               setCalOpen(false)
@@ -1388,7 +1377,6 @@ export function BookRadarWorkspace({
             onHoverBook={setHoveredStageBook}
             scryingActive={scryingActive}
             onSelectBook={(id) => {
-              playPageTurn()
               setSelectedBookId(id)
               setDossierOpen(true)
               setCalOpen(false)

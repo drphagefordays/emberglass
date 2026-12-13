@@ -15,7 +15,6 @@ import type { ScoredBook } from "@/lib/types"
 import { getPrimarySubgenre } from "@/lib/subgenres"
 import { spritePath, surfacePath } from "@/lib/assets"
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion"
-import { playUnsealChime } from "@/lib/sanctum-audio"
 import { BookCover } from "./book-cover"
 import { SpriteAnimation } from "./sprite-animation"
 
@@ -92,7 +91,6 @@ export function LaunchSequence({
 
   const handleBreakSeal = () => {
     if (breaking || unsealed) return
-    playUnsealChime()
     if (reducedMotion) {
       setUnsealed(true)
       return

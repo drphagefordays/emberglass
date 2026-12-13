@@ -1,706 +1,880 @@
-/* ================================================================== *
- * EMBERGLASS — ORIGINAL ARCHIVIST'S SANCTUM DESIGN SYSTEM
- *
- * Built from scratch: fixed left brass-tabbed spine, vertical oak
- * bookshelves with upright physical book covers, always-open stitched
- * leather Case Folio, rectangular 4-quadrant detective Caseboard,
- * and dedicated Hearth & Rituals velvet tabletop.
- * ================================================================== */
+/* ============================================================================
+ * EMBERGLASS — Chiaroscuro Dark Bookshop, 221B Grimoire & Runic Astrolabe
+ * Ground-up design system: GoT × Poe × Legends & Lattes × Sherlock Holmes
+ * × The Tainted Cup × Dance of Thieves × Dark Romantasy.
+ * Zero Perihelion chrome · Zero neon · Zero audio · Pure dark metalwork & ink.
+ * ============================================================================ */
 
 :root {
-  color-scheme: dark;
-
-  --eg-void: #0a0b0a;
-  --eg-spine: #0f100e;
-  --eg-timber: #151412;
-  --eg-folio: #191815;
-  --eg-folio-deep: #121210;
-  --eg-vellum-line: rgba(206, 174, 126, 0.2);
-  --eg-vellum-line-strong: rgba(216, 178, 120, 0.38);
-
-  --eg-bone: #ece3d2;
-  --eg-parchment: #cfc3ae;
-  --eg-muted: #938876;
-  --eg-dim: #635b4f;
-
-  --eg-ember: #cf7b34;
-  --eg-gold: #dca85e;
-  --eg-wax: #962b33;
-  --eg-wax-hi: #ba3b45;
-  --eg-verdigris: #4d7c76;
-  --eg-moss: #6d8c68;
-
-  /* Map @ui-sdk & legacy token names cleanly so zero sci-fi hues leak */
-  --background: var(--eg-void);
-  --foreground: var(--eg-bone);
-  --ui-background: #141513;
-  --ui-foreground: var(--eg-bone);
-  --ui-muted: #1c1d1a;
-  --ui-muted-foreground: var(--eg-muted);
-  --ui-border: var(--eg-vellum-line);
-  --ui-input: rgba(206, 174, 126, 0.28);
-  --ui-primary: var(--eg-ember);
-  --ui-primary-foreground: #0e0c0a;
-  --ui-ring: rgba(207, 123, 52, 0.42);
-  --ui-ring-border: var(--eg-ember);
-  --ui-overlay: rgba(5, 6, 6, 0.86);
-  --ui-font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --ui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --ui-radius: 3px;
-
-  --neon-cyan: var(--eg-ember);
-  --neon-magenta: var(--eg-wax);
-  --neon-cyan-glow: rgba(207, 123, 52, 0.34);
-  --neon-magenta-glow: rgba(150, 43, 51, 0.36);
-  --ember: var(--eg-ember);
-  --ion: var(--eg-ember);
-  --cut: 0px;
-
-  accent-color: var(--eg-ember);
+  --eg-obsidian: #070709;
+  --eg-slate: #0d0d10;
+  --eg-oak: #110f10;
+  --eg-iron: #1a1719;
+  --eg-iron-edge: rgba(182, 152, 114, 0.22);
+  --eg-iron-bright: rgba(216, 167, 92, 0.45);
+  --eg-bronze: #9c7a4c;
+  --eg-brass: #cfa15a;
+  --eg-ember: #d8863c;
+  --eg-crimson: #8c1d28;
+  --eg-crimson-bright: #b83240;
+  --eg-rose-silver: #b9a4bc;
+  --eg-vellum: #ece3d2;
+  --eg-vellum-dim: #b5ab99;
+  --eg-ash: #7e7668;
+  --eg-rail-w: 68px;
 }
 
-::selection {
-  background: rgba(207, 123, 52, 0.3);
-  color: #faf2e3;
+/* Custom dark scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(156, 122, 76, 0.32) rgba(10, 10, 12, 0.8);
 }
 
-body {
-  background: var(--eg-void);
-  color: var(--eg-bone);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  overflow: hidden;
+/* ============================================================================
+ * 1. ROOT SANCTUM SHELL & SILENT ATMOSPHERES
+ * ============================================================================ */
+
+.eg-shell {
+  position: relative;
+  min-height: 100dvh;
+  background:
+    radial-gradient(64rem 38rem at 16% 0%, rgba(164, 96, 44, 0.09), transparent 62%),
+    radial-gradient(48rem 34rem at 92% 18%, rgba(138, 44, 68, 0.06), transparent 64%),
+    radial-gradient(50rem 44rem at 50% 100%, rgba(44, 54, 68, 0.14), transparent 72%),
+    var(--eg-obsidian);
+  color: var(--eg-vellum);
 }
 
-/* Deep chiaroscuro candle-room edge vignette — zero CRT scanlines */
-body::after {
-  content: "";
+.eg-stage-main {
+  padding-left: var(--eg-rail-w);
+  min-height: 100dvh;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 767px) {
+  .eg-stage-main {
+    padding-left: 0;
+    padding-bottom: 68px;
+  }
+}
+
+/* Silent atmospheric overlays */
+.eg-atmosphere {
   position: fixed;
   inset: 0;
-  z-index: 60;
   pointer-events: none;
-  background: radial-gradient(ellipse at 52% 42%, transparent 56%, rgba(3, 3, 3, 0.66) 100%);
-}
-
-.font-display {
-  font-family: var(--font-display), Georgia, "Times New Roman", serif;
-}
-
-/* Remove legacy sci-fi chamfer cuts completely */
-.hull {
-  border-radius: 4px !important;
-  border-color: var(--eg-vellum-line) !important;
-  box-shadow: inset 0 1px 0 rgba(236, 227, 210, 0.06), 0 12px 28px -12px rgba(0, 0, 0, 0.85) !important;
-}
-.hull::before,
-.hull::after {
-  display: none !important;
-}
-
-/* Hand-burnished wax & bronze buttons */
-[data-slot="button"][data-variant="solid"] {
-  clip-path: none !important;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #8e2a32 0%, #631920 100%);
-  border: 1px solid rgba(220, 168, 94, 0.45);
-  color: #f6ecda;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-  box-shadow: inset 0 1px 0 rgba(248, 224, 182, 0.22), 0 6px 16px -6px rgba(0, 0, 0, 0.88);
-}
-[data-slot="button"][data-variant="solid"]:hover {
-  background: linear-gradient(180deg, #a3333c 0%, #731e26 100%);
-  border-color: rgba(236, 194, 128, 0.68);
-}
-
-[data-slot="button"][data-variant="outline"],
-[data-slot="toggle"][data-variant="outline"] {
-  border-radius: 3px;
-  background: linear-gradient(180deg, rgba(28, 28, 24, 0.94), rgba(16, 17, 15, 0.98));
-  border-color: rgba(206, 174, 126, 0.24);
-  color: #e2d7c5;
-}
-[data-slot="button"][data-variant="outline"]:hover,
-[data-slot="toggle"][data-variant="outline"]:hover {
-  border-color: rgba(207, 123, 52, 0.56);
-  color: #faf2e3;
-}
-
-[data-slot="segmented-control"] {
-  background: #0d0e0d;
-  border: 1px solid rgba(206, 174, 126, 0.2);
-}
-[data-slot="segmented-control-indicator"] {
-  background: linear-gradient(180deg, #2b261f, #1a1814);
-  box-shadow: inset 0 1px 0 rgba(236, 227, 210, 0.12), inset 0 -1.5px 0 var(--eg-ember);
-}
-
-[data-slot="drawer-content"],
-[data-slot="dialog-content"] {
-  background:
-    radial-gradient(ellipse at 100% 0%, rgba(150, 43, 51, 0.09), transparent 46%),
-    linear-gradient(180deg, #161714 0%, #0d0e0d 100%) !important;
-  border-color: rgba(206, 174, 126, 0.28) !important;
-  color: var(--eg-bone);
-  box-shadow: inset 0 1px 0 rgba(236, 227, 210, 0.1), -20px 0 64px rgba(0, 0, 0, 0.92);
-}
-
-.neuro-socket {
-  background: #000000;
-  border: 1px solid rgba(206, 174, 126, 0.28);
-  box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.98), 0 4px 12px rgba(0, 0, 0, 0.72);
-}
-
-/* Wrought-Iron Filigree Corners (Nano Banana artwork) */
-.iron-corner {
-  position: absolute;
-  width: 54px;
-  height: 54px;
-  pointer-events: none;
-  z-index: 6;
-  background-size: contain;
-  background-repeat: no-repeat;
-  mix-blend-mode: lighten;
-  opacity: 0.42;
-}
-.iron-corner--tl { top: 3px; left: 3px; }
-.iron-corner--tr { top: 3px; right: 3px; transform: scaleX(-1); }
-.iron-corner--bl { bottom: 3px; left: 3px; transform: scaleY(-1); }
-.iron-corner--br { bottom: 3px; right: 3px; transform: scale(-1); }
-
-/* ================================================================== *
- * ARCHITECTURAL SHELL: LEFT BRASS-TABBED SPINE + FULL ACTIVE ROOM
- * ================================================================== */
-.sanctum-shell {
-  display: grid;
-  grid-template-columns: 256px minmax(0, 1fr);
-  height: 100dvh;
-  width: 100vw;
-  overflow: hidden;
-  background: var(--eg-void);
-}
-
-@media (max-width: 1023px) {
-  .sanctum-shell {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.sanctum-spine {
-  position: relative;
-  z-index: 25;
-  display: flex;
-  flex-direction: column;
-  height: 100dvh;
-  background:
-    linear-gradient(180deg, rgba(22, 20, 17, 0.98) 0%, rgba(12, 13, 12, 0.99) 100%);
-  border-right: 1px solid rgba(206, 174, 126, 0.22);
-  box-shadow: inset -12px 0 28px -18px rgba(0, 0, 0, 0.92), 6px 0 30px rgba(0, 0, 0, 0.7);
-}
-
-.spine-room-tab {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 9px 12px;
-  border-radius: 3px;
-  border: 1px solid transparent;
-  color: var(--eg-parchment);
-  text-align: left;
-  cursor: pointer;
-  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
-}
-.spine-room-tab:hover {
-  background: rgba(206, 174, 126, 0.06);
-  color: #faf2e3;
-}
-.spine-room-tab[data-active="true"] {
-  background: linear-gradient(90deg, rgba(150, 43, 51, 0.22) 0%, rgba(207, 123, 52, 0.09) 100%);
-  border-color: rgba(206, 174, 126, 0.34);
-  color: #faf2e3;
-  box-shadow: inset 3px 0 0 var(--eg-ember), inset 0 1px 0 rgba(236, 227, 210, 0.08);
-}
-
-/* ================================================================== *
- * ROOM I: THE READING ROOM (VERTICAL OAK BOOKCASE + OPEN CASE FOLIO)
- * ================================================================== */
-.reading-room-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 468px;
-  height: 100%;
-  min-height: 0;
+  z-index: 1;
   overflow: hidden;
 }
 
-@media (max-width: 1279px) {
-  .reading-room-split {
-    grid-template-columns: minmax(0, 1fr) 400px;
-  }
-}
-@media (max-width: 960px) {
-  .reading-room-split {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.bookcase-wall {
-  position: relative;
-  overflow-y: auto;
-  overflow-x: hidden;
-  background:
-    radial-gradient(ellipse at 35% 8%, rgba(207, 123, 52, 0.09), transparent 52%),
-    radial-gradient(ellipse at 85% 92%, rgba(150, 43, 51, 0.07), transparent 46%),
-    linear-gradient(180deg, #0d0e0d 0%, #121210 50%, #0b0c0b 100%);
-}
-
-/* Physical Horizontal Carved Oak Bookcase Bay & Wooden Shelf Ledge */
-.oak-shelf-bay {
-  position: relative;
-  padding: 20px 24px 0;
-}
-
-.oak-shelf-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 20px 18px;
-  padding: 16px 14px 0;
-  min-height: 196px;
-}
-
-.oak-plank {
-  position: relative;
-  height: 22px;
-  margin-top: -2px;
-  border-radius: 2px;
-  background-color: #1c1611;
-  background-size: 520px auto;
-  border-top: 1px solid rgba(216, 178, 120, 0.32);
-  border-bottom: 2px solid #060504;
-  box-shadow:
-    inset 0 2px 5px rgba(244, 215, 168, 0.09),
-    0 16px 28px -4px rgba(0, 0, 0, 0.92),
-    0 4px 8px rgba(0, 0, 0, 0.85);
-}
-
-/* Upright Physical Book Volume Standing on the Oak Plank */
-.shelf-volume {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 118px;
-  cursor: pointer;
-  outline: none;
-  transform-origin: center bottom;
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.shelf-volume:hover,
-.shelf-volume:focus-visible {
-  transform: translateY(-10px) scale(1.03);
-  z-index: 15;
-}
-
-.shelf-volume[data-selected="true"] {
-  transform: translateY(-12px) scale(1.04);
-  z-index: 20;
-}
-
-.shelf-volume-jacket {
-  position: relative;
-  width: 108px;
-  height: 162px;
-  border-radius: 2px 5px 5px 2px;
-  background: #0e0e0d;
-  border: 1px solid rgba(206, 174, 126, 0.26);
-  border-left: 4px solid var(--vol-hex, #cf7b34);
-  box-shadow:
-    -5px 8px 18px rgba(0, 0, 0, 0.88),
-    4px 12px 22px rgba(0, 0, 0, 0.82),
-    inset 0 1px 0 rgba(255, 240, 214, 0.14);
-  overflow: hidden;
-  transition: box-shadow 260ms ease, border-color 220ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.shelf-volume:hover .shelf-volume-jacket,
-.shelf-volume[data-selected="true"] .shelf-volume-jacket {
-  border-color: rgba(220, 168, 94, 0.68);
-  box-shadow:
-    -8px 18px 30px rgba(0, 0, 0, 0.94),
-    0 0 26px -8px color-mix(in srgb, var(--vol-hex, #cf7b34) 75%, transparent),
-    inset 0 1px 0 rgba(255, 244, 224, 0.24);
-  transform: perspective(700px) rotateY(-8deg);
-}
-
-/* Warm candle-lamp pool above selected / hovered book */
-.shelf-volume-lamp {
+/* Wet-Season Canton Rain (The Tainted Cup) */
+.eg-atmo-rain {
   position: absolute;
-  top: -18px;
-  left: 50%;
-  width: 96px;
-  height: 28px;
-  margin-left: -48px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(220, 168, 94, 0.34), transparent 72%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 260ms ease;
-}
-.shelf-volume:hover .shelf-volume-lamp,
-.shelf-volume[data-selected="true"] .shelf-volume-lamp {
-  opacity: 1;
-}
-
-/* Brass Shelf Plaque tacked beneath the book */
-.shelf-brass-plaque {
-  position: relative;
-  margin-top: 6px;
-  margin-bottom: -14px;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 2px 7px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #272118 0%, #16130e 100%);
-  border: 1px solid rgba(206, 174, 126, 0.34);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(248, 224, 182, 0.14);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
-  color: #e4d4b8;
-  white-space: nowrap;
+  inset: -40% -20%;
+  background-image:
+    repeating-linear-gradient(
+      106deg,
+      transparent 0 46px,
+      rgba(176, 196, 214, 0.07) 46px 47px,
+      transparent 47px 96px
+    ),
+    repeating-linear-gradient(
+      106deg,
+      transparent 0 82px,
+      rgba(198, 214, 232, 0.045) 82px 83px,
+      transparent 83px 168px
+    );
+  animation: eg-rain-fall 1.65s linear infinite;
+  mask-image: radial-gradient(ellipse 85% 75% at 55% 42%, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.18));
 }
 
-/* Embossed Crimson Wax Seal permanently stamped on Sealed books */
-.wax-seal-badge {
-  position: absolute;
-  top: -6px;
-  right: -4px;
-  z-index: 12;
-  width: 24px;
-  height: 24px;
-  border-radius: 999px;
-  background: radial-gradient(circle at 35% 30%, #bf404a, #7d1d26 68%, #470e13 100%);
-  border: 1px solid rgba(236, 194, 128, 0.55);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.9), inset 0 1px 2px rgba(255, 214, 194, 0.35);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display), serif;
-  font-size: 11px;
-  font-weight: 700;
-  color: #f6dcb0;
-  pointer-events: none;
-}
-
-/* Permanently Open Stitched-Leather Archivist's Casebook (Right Pane) */
-.casebook-desk-pane {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-  background:
-    radial-gradient(ellipse at 0% 0%, rgba(150, 43, 51, 0.1), transparent 45%),
-    radial-gradient(ellipse at 100% 100%, rgba(207, 123, 52, 0.07), transparent 48%),
-    linear-gradient(180deg, #171613 0%, #10100e 100%);
-  border-left: 4px solid #591b22;
-  box-shadow:
-    inset 18px 0 32px -18px rgba(0, 0, 0, 0.95),
-    inset 1px 0 0 rgba(216, 178, 120, 0.28),
-    -12px 0 36px rgba(0, 0, 0, 0.72);
-}
-
-.casebook-page-turn {
-  transform-origin: left center;
-  animation: casebook-turn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes casebook-turn {
-  0% {
-    opacity: 0.25;
-    transform: perspective(1200px) rotateY(10deg) translateX(10px);
+@keyframes eg-rain-fall {
+  from {
+    transform: translate3d(0, -140px, 0);
   }
-  100% {
+  to {
+    transform: translate3d(-44px, 140px, 0);
+  }
+}
+
+/* Hearth Embers (Legends & Lattes × GoT) */
+.eg-atmo-embers {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 14% 88%, rgba(226, 138, 62, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 31% 72%, rgba(242, 174, 96, 0.35), transparent),
+    radial-gradient(2px 2px at 58% 92%, rgba(196, 74, 48, 0.36), transparent),
+    radial-gradient(1.5px 1.5px at 78% 82%, rgba(235, 162, 86, 0.34), transparent),
+    radial-gradient(2px 2px at 91% 66%, rgba(212, 118, 56, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 44% 52%, rgba(238, 178, 108, 0.24), transparent);
+  background-size: 320px 320px;
+  animation: eg-embers-rise 16s linear infinite;
+}
+
+@keyframes eg-embers-rise {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
     opacity: 1;
-    transform: perspective(1200px) rotateY(0deg) translateX(0);
+  }
+  to {
+    transform: translate3d(18px, -320px, 0);
+    opacity: 0.72;
   }
 }
 
-.folio-dropcap::first-letter {
-  float: left;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 3rem;
-  line-height: 0.76;
-  font-weight: 700;
-  padding: 5px 9px 0 0;
-  color: #dca85e;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-}
-
-/* ================================================================== *
- * ROOM II: RECTANGULAR OCCULT DETECTIVE'S MURDER CASEBOARD
- * ================================================================== */
-.caseboard-stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background-color: #0b0d0c;
-  background-size: cover;
-  background-position: center;
-  user-select: none;
-  touch-action: none;
-}
-
-.caseboard-world {
+/* Abbey Moonlight (Poe × Dark Romantasy) */
+.eg-atmo-moonlight {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0;
-  height: 0;
-  will-change: transform;
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.caseboard-world[data-dragging="true"] {
-  transition: none;
-}
-
-.caseboard-frame {
-  position: absolute;
-  left: -620px;
-  top: -390px;
-  width: 1240px;
-  height: 780px;
-  border-radius: 4px;
-  border: 2px solid rgba(206, 174, 126, 0.28);
+  inset: 0;
   background:
-    radial-gradient(ellipse at 50% 50%, rgba(207, 123, 52, 0.05), transparent 68%),
-    rgba(11, 13, 12, 0.56);
-  box-shadow:
-    inset 0 0 0 8px rgba(15, 13, 11, 0.78),
-    inset 0 0 0 9px rgba(206, 174, 126, 0.16),
-    0 28px 80px rgba(0, 0, 0, 0.86);
+    radial-gradient(46rem 28rem at 82% 8%, rgba(186, 176, 206, 0.12), transparent 66%),
+    radial-gradient(38rem 26rem at 18% 90%, rgba(124, 134, 164, 0.08), transparent 70%);
+  animation: eg-moon-breathe 11s ease-in-out infinite;
 }
 
-.case-polaroid {
-  position: relative;
+@keyframes eg-moon-breathe {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ============================================================================
+ * 2. LEFT WROUGHT-IRON BOOKMARK RAIL
+ * ============================================================================ */
+
+.eg-iron-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--eg-rail-w);
+  z-index: 30;
   display: flex;
   flex-direction: column;
-  width: 112px;
-  padding: 7px 7px 9px;
-  border-radius: 2px;
-  background: linear-gradient(175deg, #211f1b 0%, #141412 100%);
-  border: 1px solid rgba(206, 174, 126, 0.3);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(244, 215, 168, 0.1);
-  cursor: pointer;
-  outline: none;
-  transform: rotate(var(--pin-tilt, 0deg));
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 220ms ease;
-}
-
-.case-polaroid:hover,
-.case-polaroid:focus-visible,
-.case-polaroid[data-active="true"] {
-  transform: rotate(0deg) scale(1.1) translateY(-4px);
-  border-color: var(--pin-hex, #cf7b34);
-  box-shadow:
-    0 18px 36px rgba(0, 0, 0, 0.94),
-    0 0 0 1px color-mix(in srgb, var(--pin-hex, #cf7b34) 48%, transparent),
-    0 0 24px -6px color-mix(in srgb, var(--pin-hex, #cf7b34) 65%, transparent);
-  z-index: 35;
-}
-
-.case-pin-head {
-  position: absolute;
-  top: -6px;
-  left: 50%;
-  width: 11px;
-  height: 11px;
-  margin-left: -5.5px;
-  border-radius: 999px;
-  background: radial-gradient(circle at 35% 30%, #f0c27d, #962b33 65%, #420e14 100%);
-  border: 1px solid rgba(248, 224, 182, 0.42);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.92);
-}
-
-.yarn-ember-pulse {
-  stroke-dasharray: 4 14;
-  animation: yarn-flow 2.8s linear infinite;
-}
-@keyframes yarn-flow {
-  from { stroke-dashoffset: 36; }
-  to { stroke-dashoffset: 0; }
-}
-
-/* ================================================================== *
- * ROOM III & IV: HEARTH VELVET DESK, TAROT PLATES & LEDGER
- * ================================================================== */
-.hearth-velvet-room {
-  height: 100%;
-  overflow-y: auto;
-  background:
-    radial-gradient(ellipse at 25% 15%, rgba(207, 123, 52, 0.1), transparent 52%),
-    radial-gradient(ellipse at 82% 80%, rgba(150, 43, 51, 0.09), transparent 50%),
-    linear-gradient(180deg, #0d100e 0%, #121412 52%, #0a0c0b 100%);
-}
-
-.tarot-plate {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(220, 168, 94, 0.15), transparent 72%),
-    linear-gradient(170deg, rgba(28, 27, 23, 0.96), rgba(14, 15, 14, 0.98));
-  border: 1px solid rgba(206, 174, 126, 0.3);
-  box-shadow:
-    inset 0 0 0 3px rgba(10, 11, 10, 0.85),
-    inset 0 0 0 4px rgba(206, 174, 126, 0.16),
-    0 12px 26px rgba(0, 0, 0, 0.82);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
-}
-.tarot-plate:hover {
-  transform: translateY(-3px);
-  border-color: rgba(207, 123, 52, 0.68);
-}
-
-/* Wax Seal Signet Button inside Case Folio */
-.boost-reactor-btn {
-  position: relative;
-  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  height: 56px;
-  padding: 4px 16px 4px 6px;
-  border-radius: 4px;
-  clip-path: none !important;
-  background: linear-gradient(160deg, #211f1b 0%, #111210 100%) !important;
-  border: 1px solid rgba(206, 174, 126, 0.32) !important;
-  color: var(--eg-bone) !important;
-  box-shadow: inset 0 1px 0 rgba(236, 227, 210, 0.1), 0 8px 20px -6px rgba(0, 0, 0, 0.88);
-  transition: transform 130ms ease, border-color 200ms ease, box-shadow 220ms ease;
-}
-.boost-reactor-btn:hover {
-  border-color: rgba(207, 123, 52, 0.68) !important;
-}
-.boost-reactor-btn[aria-pressed="true"],
-.boost-reactor-btn[data-pressed] {
-  border-color: rgba(186, 59, 69, 0.85) !important;
-  background: linear-gradient(160deg, #2d1417 0%, #140d0e 100%) !important;
-  box-shadow: inset 0 0 20px rgba(150, 43, 51, 0.32), 0 8px 22px -6px rgba(150, 43, 51, 0.48);
+  justify-content: space-between;
+  padding: 12px 0 10px;
+  background:
+    linear-gradient(90deg, #0b0a0c 0%, #141214 58%, #0c0b0d 100%);
+  border-right: 1px solid rgba(182, 152, 114, 0.22);
+  box-shadow:
+    inset -1px 0 0 rgba(0, 0, 0, 0.9),
+    inset 1px 0 0 rgba(255, 224, 180, 0.04),
+    8px 0 28px rgba(0, 0, 0, 0.65);
 }
 
-/* ================================================================== *
- * SMOKED-BRASS SCRYING LOUPE & 3-MOOD SANCTUM ATMOSPHERE
- * ================================================================== */
-.scrying-loupe {
-  position: fixed;
-  z-index: 55;
+/* Forged iron vertical spine rivets */
+.eg-iron-rail::before {
+  content: "";
+  position: absolute;
+  top: 86px;
+  bottom: 112px;
+  left: 5px;
+  width: 3px;
+  background-image: radial-gradient(circle, rgba(196, 158, 108, 0.28) 1px, transparent 1.4px);
+  background-size: 3px 38px;
   pointer-events: none;
-  width: 244px;
-  height: 244px;
-  margin-left: -122px;
-  margin-top: -122px;
-  border-radius: 999px;
-  border: 3px solid #7d623b;
-  box-shadow:
-    0 0 0 1px rgba(236, 204, 152, 0.45),
-    0 0 0 5px rgba(16, 15, 12, 0.94),
-    0 0 0 6px rgba(206, 174, 126, 0.3),
-    inset 0 0 28px rgba(0, 0, 0, 0.84),
-    inset 0 0 42px rgba(207, 123, 52, 0.14),
-    0 22px 54px rgba(0, 0, 0, 0.92);
-  background: radial-gradient(
-    circle at 38% 32%,
-    rgba(240, 210, 156, 0.1) 0%,
-    rgba(16, 16, 14, 0.88) 62%,
-    rgba(10, 11, 10, 0.95) 100%
-  );
-  backdrop-filter: blur(2px) contrast(1.08);
+}
+
+.eg-rail-bookmark {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  text-align: center;
+  gap: 3px;
+  width: 52px;
+  padding: 9px 4px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  color: var(--eg-ash);
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
 }
 
-.sanctum-atmos {
+.eg-rail-bookmark:hover {
+  color: var(--eg-vellum);
+  background: rgba(207, 161, 90, 0.08);
+  border-color: rgba(196, 158, 108, 0.22);
+}
+
+.eg-rail-bookmark[data-active="true"] {
+  color: #f4e6ce;
+  background: linear-gradient(135deg, rgba(140, 29, 40, 0.34), rgba(216, 134, 60, 0.14));
+  border-color: rgba(216, 134, 60, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 180, 0.16),
+    0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+.eg-rail-bookmark[data-active="true"]::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, var(--eg-crimson-bright), var(--eg-ember));
+  box-shadow: 0 0 10px rgba(216, 134, 60, 0.7);
+}
+
+.eg-wyrm-alcove {
+  position: relative;
+  width: 54px;
+  height: 44px;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(182, 152, 114, 0.24);
+  background: #000000;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.96),
+    0 4px 14px rgba(0, 0, 0, 0.65);
+  transition: border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.eg-wyrm-alcove[data-stirring="true"] {
+  border-color: rgba(216, 134, 60, 0.72);
+  box-shadow:
+    inset 0 0 12px rgba(216, 134, 60, 0.35),
+    0 0 18px rgba(184, 50, 64, 0.45);
+}
+
+@media (max-width: 767px) {
+  .eg-iron-rail {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 64px;
+    flex-direction: row;
+    padding: 0 10px;
+    border-right: none;
+    border-top: 1px solid rgba(182, 152, 114, 0.24);
+  }
+  .eg-iron-rail::before {
+    display: none;
+  }
+  .eg-rail-bookmark {
+    width: auto;
+    min-width: 54px;
+    padding: 6px 8px;
+  }
+  .eg-rail-bookmark[data-active="true"]::before {
+    left: 8px;
+    right: 8px;
+    top: -1px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+}
+
+/* ============================================================================
+ * 3. GREAT HOUSE ALCOVES COVER GALLERY & HEARTHLIGHT CURSOR
+ * ============================================================================ */
+
+.eg-gallery-stage {
+  position: relative;
+  --mx: 50%;
+  --my: 240px;
+}
+
+/* Warm chiaroscuro hearthlight pool tracking cursor */
+.eg-gallery-hearthlight {
   position: fixed;
   inset: 0;
+  left: var(--eg-rail-w);
   pointer-events: none;
-  z-index: 18;
-  overflow: hidden;
-}
-.sanctum-embers {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 16% 88%, rgba(207, 123, 52, 0.5) 50%, transparent 55%),
-    radial-gradient(1.2px 1.2px at 42% 76%, rgba(220, 168, 94, 0.36) 50%, transparent 55%),
-    radial-gradient(1.5px 1.5px at 68% 92%, rgba(184, 69, 51, 0.45) 50%, transparent 55%),
-    radial-gradient(1.2px 1.2px at 86% 80%, rgba(207, 123, 52, 0.4) 50%, transparent 55%);
-  background-size: 520px 360px;
-  opacity: 0.52;
-  animation: ember-drift 19s linear infinite;
-}
-@keyframes ember-drift {
-  from { background-position: 0 0; }
-  to { background-position: 28px -360px; }
-}
-.sanctum-rain {
-  position: absolute;
-  inset: -40px;
-  background-image:
-    repeating-linear-gradient(106deg, transparent 0 46px, rgba(176, 196, 208, 0.075) 46px 47px, transparent 47px 118px),
-    repeating-linear-gradient(106deg, transparent 0 74px, rgba(205, 220, 228, 0.048) 74px 75px, transparent 75px 164px);
-  background-size: 240px 260px, 340px 380px;
-  animation: rain-fall 1.35s linear infinite;
-  opacity: 0.72;
-}
-@keyframes rain-fall {
-  from { transform: translate3d(0, -120px, 0); }
-  to { transform: translate3d(-34px, 140px, 0); }
-}
-.sanctum-storm-flash {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 72% 12%, rgba(164, 194, 212, 0.12), transparent 58%);
-  opacity: 0;
-  animation: distant-lightning 17s ease-in-out infinite;
-}
-@keyframes distant-lightning {
-  0%, 91%, 95%, 100% { opacity: 0; }
-  92% { opacity: 0.9; }
-  93.2% { opacity: 0.2; }
-  94% { opacity: 0.65; }
-}
-.sanctum-moonlight {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 20% 8%, rgba(92, 128, 146, 0.14), transparent 54%),
-    radial-gradient(ellipse at 82% 88%, rgba(77, 124, 118, 0.09), transparent 52%);
+  z-index: 1;
+  background: radial-gradient(
+    460px circle at var(--mx, 50%) var(--my, 280px),
+    rgba(216, 134, 60, 0.085),
+    rgba(140, 29, 40, 0.03) 42%,
+    transparent 74%
+  );
+  transition: opacity 260ms ease;
 }
 
-[data-slot="toast-region"] {
-  top: auto !important;
-  bottom: 20px !important;
-  right: 20px !important;
-  left: auto !important;
-  transform: none !important;
-  align-items: flex-end !important;
-  z-index: 65 !important;
+@media (max-width: 767px) {
+  .eg-gallery-hearthlight {
+    left: 0;
+  }
+}
+
+.eg-alcove-header {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(182, 152, 114, 0.18);
+}
+
+.eg-alcove-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 112px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--house-accent, #cf7b34), transparent);
+}
+
+/* Giant breathing upright gallery book frame */
+.eg-cover-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eg-cover-card:hover {
+  transform: translateY(-6px);
+}
+
+.eg-cover-frame {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #0a090b;
+  border: 1px solid rgba(182, 152, 114, 0.24);
+  box-shadow:
+    0 20px 44px -18px rgba(0, 0, 0, 0.92),
+    0 2px 0 rgba(255, 224, 175, 0.05) inset;
+  transition:
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.eg-cover-card:hover .eg-cover-frame {
+  border-color: color-mix(in srgb, var(--house-accent, #d8863c) 72%, #ece3d2);
+  box-shadow:
+    0 26px 56px -14px rgba(0, 0, 0, 0.96),
+    0 0 36px -14px color-mix(in srgb, var(--house-accent, #d8863c) 55%, transparent),
+    inset 0 0 0 1px rgba(255, 228, 184, 0.12);
+}
+
+.eg-cover-frame img.eg-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.92) contrast(1.04) saturate(0.94);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
+}
+
+.eg-cover-card:hover .eg-cover-frame img.eg-cover-img {
+  transform: scale(1.035);
+  filter: brightness(1.02) contrast(1.05) saturate(1.02);
+}
+
+/* Warm candlelit vignette at bottom of cover */
+.eg-cover-hearth-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0%, transparent 24%, transparent 68%, rgba(7, 7, 9, 0.86) 100%);
+}
+
+/* Embossed permanent crimson wax seal stamped on sealed covers */
+.eg-wax-stamp-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 32% 30%, #c43d4c 0%, #8c1d28 52%, #4c0d14 100%);
+  border: 1.5px solid rgba(242, 178, 140, 0.34);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.78),
+    inset 0 2px 3px rgba(255, 198, 172, 0.28),
+    inset 0 -3px 5px rgba(28, 3, 7, 0.85);
+  display: grid;
+  place-items: center;
+  color: #f3d7c0;
+}
+
+/* Proportional Leather Spines Mode on blackened oak ledge */
+.eg-oak-shelf {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 28px 20px 18px;
+  border-radius: 6px;
+  border: 1px solid rgba(182, 152, 114, 0.2);
+  background-color: #0e0c0d;
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    inset 0 16px 32px rgba(0, 0, 0, 0.78),
+    inset 0 -18px 28px rgba(0, 0, 0, 0.86),
+    0 18px 36px -14px rgba(0, 0, 0, 0.9);
+}
+
+.eg-oak-shelf::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: linear-gradient(180deg, #241914 0%, #140e0b 55%, #090605 100%);
+  border-top: 1px solid rgba(207, 161, 90, 0.24);
+  pointer-events: none;
+}
+
+.eg-leather-spine {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 6px 12px;
+  border-radius: 3px 3px 1px 1px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.56) 0%,
+      rgba(255, 224, 180, 0.1) 18%,
+      transparent 44%,
+      rgba(0, 0, 0, 0.22) 78%,
+      rgba(0, 0, 0, 0.64) 100%
+    ),
+    var(--spine-color, #251b1a);
+  border: 1px solid rgba(207, 161, 90, 0.24);
+  box-shadow:
+    4px 0 12px rgba(0, 0, 0, 0.65),
+    inset 0 3px 0 rgba(216, 167, 92, 0.24),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.7);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.eg-leather-spine:hover {
+  transform: translateY(-14px);
+  border-color: rgba(216, 167, 92, 0.68);
+  box-shadow:
+    0 18px 32px rgba(0, 0, 0, 0.88),
+    0 0 22px -6px rgba(216, 134, 60, 0.45);
+}
+
+.eg-spine-title {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: 0.04em;
+  color: #f0e3cc;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/* ============================================================================
+ * 4. 3D HINGED TWO-PAGE 221B GRIMOIRE SPREAD
+ * ============================================================================ */
+
+.eg-spread-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 45%, rgba(24, 16, 14, 0.86), rgba(4, 4, 6, 0.96));
+  backdrop-filter: blur(6px);
+  perspective: 1800px;
+  animation: eg-fade-in 220ms ease-out;
+}
+
+@keyframes eg-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.eg-codex-spread {
+  position: relative;
+  width: min(96vw, 1180px);
+  max-height: 90dvh;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.92fr) minmax(360px, 1.08fr);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(196, 158, 108, 0.34);
+  background: #121010;
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.95),
+    0 0 0 6px rgba(17, 14, 13, 0.92),
+    0 0 0 7px rgba(182, 152, 114, 0.22);
+  transform-style: preserve-3d;
+  animation: eg-codex-open 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes eg-codex-open {
+  from {
+    opacity: 0;
+    transform: scale(0.95) rotateX(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotateX(0deg);
+  }
+}
+
+.eg-codex-page {
+  position: relative;
+  overflow-y: auto;
+  max-height: 90dvh;
+  padding: 32px 34px;
+}
+
+.eg-codex-page--left {
+  background:
+    radial-gradient(28rem 24rem at 50% 18%, rgba(207, 123, 52, 0.08), transparent 70%),
+    linear-gradient(90deg, #100e0f 0%, #151213 88%, #0a090a 100%);
+  border-right: 1px solid rgba(0, 0, 0, 0.9);
+  box-shadow: inset -22px 0 36px -14px rgba(0, 0, 0, 0.82);
+}
+
+.eg-codex-page--right {
+  background:
+    radial-gradient(30rem 26rem at 80% 12%, rgba(166, 77, 104, 0.06), transparent 72%),
+    linear-gradient(90deg, #0b0a0b 0%, #171413 10%, #151211 100%);
+  box-shadow: inset 22px 0 36px -14px rgba(0, 0, 0, 0.82);
+}
+
+/* Deep leather spine crease down the center */
+.eg-codex-gutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(46% - 1px);
+  width: 2px;
+  pointer-events: none;
+  z-index: 8;
+  background: linear-gradient(
+    180deg,
+    rgba(207, 161, 90, 0.22),
+    rgba(0, 0, 0, 0.9) 18%,
+    rgba(0, 0, 0, 0.95) 82%,
+    rgba(207, 161, 90, 0.22)
+  );
+}
+
+/* Poe Drop-Cap Synopsis */
+.eg-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 3.15rem;
+  line-height: 0.82;
+  padding: 4px 10px 0 0;
+  color: var(--eg-brass);
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(216, 134, 60, 0.24);
+}
+
+/* Rotated Nano Banana wrought-iron filigree corner clasps */
+.iron-corner {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0.72;
+  mix-blend-mode: screen;
+}
+.iron-corner--tl {
+  top: 4px;
+  left: 4px;
+}
+.iron-corner--tr {
+  top: 4px;
+  right: 4px;
+  transform: scaleX(-1);
+}
+.iron-corner--bl {
+  bottom: 4px;
+  left: 4px;
+  transform: scaleY(-1);
+}
+.iron-corner--br {
+  bottom: 4px;
+  right: 4px;
+  transform: scale(-1);
+}
+
+@media (max-width: 860px) {
+  .eg-codex-spread {
+    grid-template-columns: 1fr;
+    max-height: 92dvh;
+    overflow-y: auto;
+  }
+  .eg-codex-page {
+    max-height: none;
+    overflow-y: visible;
+    padding: 24px 20px;
+  }
+  .eg-codex-gutter {
+    display: none;
+  }
+}
+
+/* ============================================================================
+ * 5. FLIPPING THIEVES' GUILD COIN (Dance of Thieves)
+ * ============================================================================ */
+
+.eg-coin-wrap {
+  perspective: 520px;
+}
+
+.eg-coin-disc {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  transform-style: preserve-3d;
+  background:
+    radial-gradient(circle at 30% 26%, #d9b06c 0%, #8e6937 46%, #453118 82%, #24190c 100%);
+  border: 1.5px solid rgba(235, 198, 132, 0.56);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 232, 185, 0.35),
+    inset 0 -3px 6px rgba(18, 11, 5, 0.85),
+    0 5px 14px rgba(0, 0, 0, 0.72);
+  color: #1c130a;
+  transition: transform 240ms ease, box-shadow 220ms ease;
+}
+
+.eg-coin-disc[data-status="reading"] {
+  background:
+    radial-gradient(circle at 30% 26%, #df944f 0%, #9b4f21 48%, #471e0c 84%, #240e06 100%);
+  color: #f9ead4;
+  border-color: rgba(244, 178, 108, 0.65);
+}
+
+.eg-coin-disc[data-status="read"] {
+  background:
+    radial-gradient(circle at 30% 26%, #c8b6ce 0%, #7d6884 48%, #3a2e3f 84%, #1d1620 100%);
+  color: #f8f1fb;
+  border-color: rgba(218, 200, 224, 0.58);
+}
+
+.eg-coin-disc[data-status="dnf"] {
+  background:
+    radial-gradient(circle at 30% 26%, #94444a 0%, #571b22 52%, #290b0f 100%);
+  color: #f0d2d5;
+  border-color: rgba(186, 84, 96, 0.52);
+}
+
+.eg-coin-disc[data-flipping="true"] {
+  animation: eg-guild-coin-flip 480ms cubic-bezier(0.32, 1.24, 0.5, 1);
+}
+
+@keyframes eg-guild-coin-flip {
+  0% {
+    transform: rotateY(0deg) scale(1);
+  }
+  45% {
+    transform: rotateY(195deg) scale(1.12);
+  }
+  100% {
+    transform: rotateY(360deg) scale(1);
+  }
+}
+
+/* ============================================================================
+ * 6. RUNIC ASTROLABE BOND-MAP (Weathered Slate & Engraved Brass)
+ * ============================================================================ */
+
+.eg-astrolabe-plate {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(182, 152, 114, 0.26);
+  background-color: #090a0c;
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    inset 0 0 90px rgba(0, 0, 0, 0.85),
+    0 24px 60px rgba(0, 0, 0, 0.88);
+}
+
+.eg-astrolabe-portrait {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1.5px solid rgba(207, 161, 90, 0.42);
+  background: #0d0c0e;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.9);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    opacity 200ms ease;
+}
+
+.eg-astrolabe-portrait:hover,
+.eg-astrolabe-portrait[data-focused="true"] {
+  transform: translate(-50%, -50%) scale(1.18);
+  z-index: 20;
+  border-color: #e4b672;
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.96),
+    0 0 24px rgba(216, 134, 60, 0.42);
+}
+
+.eg-astrolabe-portrait[data-linked="true"] {
+  border-color: var(--eg-rose-silver);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.94),
+    0 0 18px rgba(185, 164, 188, 0.4);
+}
+
+.eg-astrolabe-portrait[data-dimmed="true"] {
+  opacity: 0.34;
+}
+
+/* ============================================================================
+ * 7. WAX-SEALED LETTER DUELS (Correspondence Table)
+ * ============================================================================ */
+
+.eg-letter-envelope {
+  position: relative;
+  perspective: 900px;
+  border-radius: 6px;
+  border: 1px solid rgba(196, 158, 108, 0.28);
+  background:
+    linear-gradient(165deg, #191514 0%, #100d0d 55%, #0c0a0b 100%);
+  box-shadow:
+    0 18px 40px -16px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(255, 224, 180, 0.08);
+  transition: border-color 240ms ease, transform 240ms ease, box-shadow 240ms ease;
+  overflow: hidden;
+}
+
+.eg-letter-envelope:hover {
+  transform: translateY(-4px);
+  border-color: rgba(216, 167, 92, 0.56);
+  box-shadow:
+    0 24px 48px -14px rgba(0, 0, 0, 0.96),
+    0 0 28px -10px rgba(216, 134, 60, 0.32);
+}
+
+.eg-letter-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  background: linear-gradient(180deg, #211b19 0%, #151110 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-bottom: 1px solid rgba(196, 158, 108, 0.22);
+  transform-origin: top center;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+  pointer-events: none;
+}
+
+.eg-letter-envelope:hover .eg-letter-flap,
+.eg-letter-envelope[data-picked="true"] .eg-letter-flap {
+  transform: rotateX(-52deg);
+  opacity: 0.45;
+}
+
+/* ============================================================================
+ * 8. ENGRAVED-MEMORY SCRYING LOUPE (Shift or Toggle)
+ * ============================================================================ */
+
+.scrying-loupe {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  width: 224px;
+  min-height: 224px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at 38% 30%, rgba(28, 22, 17, 0.94), rgba(8, 8, 10, 0.97) 72%);
+  border: 2px solid rgba(207, 161, 90, 0.72);
+  box-shadow:
+    0 0 0 4px rgba(12, 10, 10, 0.9),
+    0 0 0 5px rgba(156, 122, 76, 0.36),
+    inset 0 0 26px rgba(216, 134, 60, 0.16),
+    0 20px 44px rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+/* Candle-warmed iron-gall ink reveal */
+.ink-warming {
+  animation: eg-ink-bloom 340ms ease-out;
+}
+
+@keyframes eg-ink-bloom {
+  from {
+    opacity: 0.35;
+    filter: blur(1.2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+/* Launch sequence (release-day parcel) dark parchment polish */
+.launch-backdrop {
+  background: rgba(4, 4, 6, 0.86);
+  backdrop-filter: blur(6px);
+}
+.launch-sequence {
+  background: linear-gradient(175deg, #161211 0%, #0d0b0c 100%);
+  border-color: rgba(196, 158, 108, 0.34);
+  color: var(--eg-vellum);
+}
+.launch-kicker {
+  color: var(--eg-ember);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sanctum-embers,
-  .sanctum-rain,
-  .sanctum-storm-flash,
-  .yarn-ember-pulse,
-  .casebook-page-turn {
+  .eg-atmo-rain,
+  .eg-atmo-embers,
+  .eg-atmo-moonlight,
+  .eg-codex-spread,
+  .eg-coin-disc[data-flipping="true"],
+  .ink-warming {
     animation: none !important;
+    transition: none !important;
   }
 }

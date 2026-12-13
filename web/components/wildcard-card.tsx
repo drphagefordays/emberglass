@@ -11,7 +11,6 @@ import { pickWildcard } from "@/lib/wildcard"
 import { formatPrediction } from "@/lib/scoring"
 import { getPrimarySubgenre, getSubgenreStyle } from "@/lib/subgenres"
 import { curioEmblemPath, spritePath } from "@/lib/assets"
-import { playUnsealChime } from "@/lib/sanctum-audio"
 import { BookCover } from "./book-cover"
 import { SpriteAnimation } from "./sprite-animation"
 
@@ -100,7 +99,6 @@ export function WildcardCard({ books, model, taste, todayIso, onOpen }: Wildcard
 
   const handleUnseal = () => {
     if (breaking || unsealed) return
-    playUnsealChime()
     setBreaking(true)
     setBreakSeq((n) => n + 1)
     window.setTimeout(() => {
