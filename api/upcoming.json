@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-13T00:00:00+00:00",
-  "today": "2026-12-13",
-  "count": 40,
+  "generated_at": "2026-12-15T00:00:00+00:00",
+  "today": "2026-12-15",
+  "count": 42,
   "backlist_count": 17,
   "email_threshold": 73,
   "model": {
     "source": "replay",
     "reason": "no-saved-model",
     "events": 1,
-    "as_of": "2026-12-13",
+    "as_of": "2026-12-15",
     "fingerprint": "c8785b69"
   },
   "books": [
@@ -55,7 +55,7 @@
         0.0832
       ],
       "match_score": 54,
-      "days_until_release": -7474,
+      "days_until_release": -7476,
       "triggers_email": false,
       "matched_tags": [
         "arcane-heist-noir",
@@ -132,7 +132,7 @@
         0.2771
       ],
       "match_score": 56,
-      "days_until_release": -3323,
+      "days_until_release": -3325,
       "triggers_email": false,
       "matched_tags": [
         "epic-political-fantasy",
@@ -149,7 +149,7 @@
       },
       "prediction": {
         "rating": 3.894,
-        "sd": 0.958,
+        "sd": 0.959,
         "pLike": 0.56,
         "utility": -0.206,
         "contributions": {
@@ -208,7 +208,7 @@
         -0.1469
       ],
       "match_score": 52,
-      "days_until_release": -2357,
+      "days_until_release": -2359,
       "triggers_email": false,
       "matched_tags": [
         "folk-horror-haunting",
@@ -241,6 +241,365 @@
         }
       },
       "honor_alert": false
+    },
+    {
+      "id": "rachel-gillig-one-dark-window",
+      "author": "Rachel Gillig",
+      "author_id": "rachel-gillig",
+      "title": "One Dark Window",
+      "series": "The Shepherd King",
+      "series_number": 1,
+      "release_date": "2022-09-27",
+      "status": "Published",
+      "tags": [
+        "dark-romantasy",
+        "elemental-spellcraft",
+        "atmospheric-noir"
+      ],
+      "awards": [
+        "World Fantasy",
+        "Goodreads"
+      ],
+      "imprint": "Orbit",
+      "pages": 432,
+      "source_name": "Hachette Book Group / Orbit",
+      "synopsis": "In a mist-choked kingdom governed by enchanted Providence Cards, a woman harboring an ancient nightmare behind her ribs allies with a brooding highwayman to break a centuries-old curse before the fog claims them.",
+      "url": "https://www.hachettebookgroup.com/titles/rachel-gillig/one-dark-window/9780316312486",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/09/69/f2/0969f246-c75a-5ec4-7175-1e9fa076ede7/9780316312585.jpg/600x600bb.jpg",
+      "embedding": [
+        0.44,
+        0.0513,
+        -0.2173,
+        -0.1852,
+        -0.1625,
+        0.1098,
+        -0.2456,
+        -0.4185,
+        -0.1514,
+        0.115,
+        0.1808,
+        -0.0138,
+        0.0686,
+        -0.1888,
+        0.3235,
+        0.0953
+      ],
+      "isbn": "9780316312486",
+      "release_history": [
+        {
+          "date": "2027-01-12",
+          "changed_on": "2026-12-15"
+        }
+      ],
+      "match_score": 76,
+      "tier": "core",
+      "days_until_release": -1540,
+      "triggers_email": true,
+      "matched_tags": [
+        "dark-romantasy",
+        "elemental-spellcraft",
+        "atmospheric-noir"
+      ],
+      "breakdown": {
+        "tierBase": 69,
+        "affinityBonus": 0,
+        "tagScore": 1,
+        "awardScore": 5,
+        "imprintScore": 1,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.539,
+        "sd": 1.135,
+        "pLike": 0.756,
+        "utility": 0.439,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.039,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.151,
+          "imprint": 0.038,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "benjamin-stevenson-everyone-this-christmas-has-a-secret",
+      "author": "Benjamin Stevenson",
+      "author_id": "benjamin-stevenson",
+      "title": "Everyone This Christmas Has a Secret",
+      "series": "Ernest Cunningham",
+      "series_number": 3,
+      "release_date": "2024-10-22",
+      "status": "Published",
+      "tags": [
+        "locked-room-puzzle",
+        "cozy-whodunit"
+      ],
+      "awards": [
+        "Agatha",
+        "Edgar"
+      ],
+      "imprint": "Minotaur",
+      "pages": 288,
+      "source_name": "Mariner Books via Tertulia",
+      "synopsis": "Fair-play mystery writer Ernest Cunningham faces a snowbound Yuletide locked-room murder centered on a stage magician, an advent calendar of clues, and a murderer hiding in plain sight.",
+      "url": "https://tertulia.com/book/everyone-this-christmas-has-a-secret-a-festive-mystery-benjamin-stevenson/9780063412866",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/87/7b/c8/877bc8b7-26f2-c0a7-95c3-7ef227917128/9780063412835.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.2962,
+        -0.2143,
+        0.5844,
+        -0.2014,
+        0.0884,
+        0.4149,
+        -0.2101,
+        0.1708,
+        -0.0191,
+        0.0643,
+        0.0041,
+        -0.2751,
+        0.2097,
+        0.2192,
+        -0.1516,
+        0.0589
+      ],
+      "isbn": "9780063412866",
+      "release_history": [
+        {
+          "date": "2026-12-22",
+          "changed_on": "2026-12-15"
+        }
+      ],
+      "match_score": 76,
+      "tier": "core",
+      "days_until_release": -784,
+      "triggers_email": true,
+      "matched_tags": [
+        "locked-room-puzzle",
+        "cozy-whodunit",
+        "bibliomystery"
+      ],
+      "breakdown": {
+        "tierBase": 70,
+        "affinityBonus": 0,
+        "tagScore": 0,
+        "awardScore": 4,
+        "imprintScore": 2,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.516,
+        "sd": 1.095,
+        "pLike": 0.758,
+        "utility": 0.416,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.017,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.139,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "heather-fawcett-emily-wildes-compendium-of-lost-tales",
+      "author": "Heather Fawcett",
+      "author_id": "heather-fawcett",
+      "title": "Emily Wilde's Compendium of Lost Tales",
+      "series": "Emily Wilde",
+      "series_number": 3,
+      "release_date": "2025-02-11",
+      "status": "Published",
+      "tags": [
+        "whimsical-folklore",
+        "historical-mystery",
+        "gaslamp-manners"
+      ],
+      "awards": [
+        "Locus"
+      ],
+      "imprint": "Del Rey",
+      "pages": 352,
+      "source_name": "Del Rey hardcover via Tattered Cover",
+      "synopsis": "Dryadologist Emily Wilde accompanies Wendell Bambleby to reclaim a shadow-drenched faerie realm, where the royal court is cursed by an old murder and only meticulous field notes can keep them alive.",
+      "url": "https://www.tatteredcover.com/products/9780593500224",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://covers.openlibrary.org/b/id/14845206-L.jpg",
+      "embedding": [
+        -0.129,
+        -0.0301,
+        0.1843,
+        -0.0789,
+        -0.1221,
+        0.0876,
+        0.0055,
+        -0.3406,
+        -0.3564,
+        0.1012,
+        -0.217,
+        -0.4676,
+        -0.04,
+        -0.0595,
+        0.0914,
+        -0.2006
+      ],
+      "isbn": "9780593500224",
+      "release_history": [
+        {
+          "date": "2026-12-15",
+          "changed_on": "2026-12-15"
+        }
+      ],
+      "match_score": 70,
+      "tier": "core",
+      "days_until_release": -672,
+      "triggers_email": true,
+      "matched_tags": [
+        "whimsical-folklore",
+        "historical-mystery",
+        "gaslamp-manners",
+        "cozy-tavern-hearth"
+      ],
+      "breakdown": {
+        "tierBase": 69,
+        "affinityBonus": 0,
+        "tagScore": -4,
+        "awardScore": 3,
+        "imprintScore": 2,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.322,
+        "sd": 1.112,
+        "pLike": 0.696,
+        "utility": 0.222,
+        "contributions": {
+          "bias": -0.295,
+          "tag": -0.14,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.101,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "katherine-addison-the-tomb-of-dragons",
+      "author": "Katherine Addison",
+      "author_id": "katherine-addison",
+      "title": "The Tomb of Dragons",
+      "series": "The Cemeteries of Amalo",
+      "series_number": 3,
+      "release_date": "2025-03-11",
+      "status": "Published",
+      "tags": [
+        "arcane-mystery",
+        "dragons-mythic-beasts",
+        "gaslamp-manners"
+      ],
+      "awards": [
+        "Locus",
+        "World Fantasy"
+      ],
+      "honors": [
+        {
+          "award": "mythopoeic",
+          "category": "Adult Literature",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "finalist",
+          "announced": "2026-12-09",
+          "detected": "2026-12-11"
+        }
+      ],
+      "imprint": "Tor",
+      "pages": 368,
+      "source_name": "Readings (first-edition hardback)",
+      "synopsis": "Thara Celehar, Witness for the Dead, is stripped of his voice with the departed just as a subterranean dragon-crypt is unsealed beneath Amalo and old murders demand an accounting.",
+      "url": "https://readings.com.au/product/9781250816191/the-tomb-of-dragons--katherine-addison--2025--9781250816191",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/c1/f8/d8/c1f8d8e0-0391-75c4-8dba-81f394358ed4/9781250821010.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.3172,
+        -0.3443,
+        0.3463,
+        0.0164,
+        -0.4569,
+        -0.4527,
+        0.0161,
+        0.4451,
+        0.1654,
+        -0.2259,
+        -0.0735,
+        0.0966,
+        -0.2568,
+        -0.2123,
+        0.3707,
+        0.3478
+      ],
+      "isbn": "9781250816191",
+      "release_history": [
+        {
+          "date": "2026-12-18",
+          "changed_on": "2026-12-15"
+        }
+      ],
+      "match_score": 84,
+      "tier": "core",
+      "days_until_release": -644,
+      "triggers_email": true,
+      "matched_tags": [
+        "arcane-mystery",
+        "dragons-mythic-beasts",
+        "gaslamp-manners",
+        "cozy-tavern-hearth"
+      ],
+      "breakdown": {
+        "tierBase": 71,
+        "affinityBonus": 0,
+        "tagScore": 5,
+        "awardScore": 7,
+        "imprintScore": 1,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.794,
+        "sd": 1.035,
+        "pLike": 0.843,
+        "utility": 0.694,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.155,
+          "tier": 0.505,
+          "honor": 0.127,
+          "pedigree": 0.151,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": true
     },
     {
       "id": "r-f-kuang-katabasis",
@@ -284,7 +643,7 @@
         0.3658
       ],
       "match_score": 52,
-      "days_until_release": -474,
+      "days_until_release": -476,
       "triggers_email": false,
       "matched_tags": [
         "weird-surreal",
@@ -357,7 +716,7 @@
         0.1445
       ],
       "match_score": 48,
-      "days_until_release": -278,
+      "days_until_release": -280,
       "triggers_email": false,
       "matched_tags": [
         "mythic-retelling",
@@ -434,7 +793,7 @@
         -0.2651
       ],
       "match_score": 53,
-      "days_until_release": -215,
+      "days_until_release": -217,
       "triggers_email": false,
       "matched_tags": [
         "epic-political-fantasy",
@@ -451,7 +810,7 @@
       },
       "prediction": {
         "rating": 3.83,
-        "sd": 0.948,
+        "sd": 0.949,
         "pLike": 0.534,
         "utility": -0.27,
         "contributions": {
@@ -509,7 +868,7 @@
         -0.0499
       ],
       "match_score": 57,
-      "days_until_release": -180,
+      "days_until_release": -182,
       "triggers_email": false,
       "matched_tags": [
         "folk-horror-haunting",
@@ -584,7 +943,7 @@
         -0.3283
       ],
       "match_score": 58,
-      "days_until_release": -166,
+      "days_until_release": -168,
       "triggers_email": false,
       "matched_tags": [
         "arcane-heist-noir",
@@ -601,7 +960,7 @@
       },
       "prediction": {
         "rating": 3.952,
-        "sd": 0.955,
+        "sd": 0.956,
         "pLike": 0.584,
         "utility": -0.148,
         "contributions": {
@@ -613,6 +972,62 @@
           "imprint": 0.051,
           "series": 0.0,
           "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "robert-jackson-bennett-a-trade-of-blood",
+      "author": "Robert Jackson Bennett",
+      "author_id": "robert-jackson-bennett",
+      "title": "A Trade of Blood",
+      "series": "Shadow of the Leviathan",
+      "series_number": 3,
+      "release_date": "2026-08-04",
+      "status": "Published",
+      "tags": [
+        "arcane-mystery",
+        "locked-room-puzzle",
+        "dragons-mythic-beasts"
+      ],
+      "awards": [],
+      "source_name": "Hachette UK",
+      "synopsis": "Book 3 of Shadow of the Leviathan: investigator Ana Dolabra and her assistant Din unravel another deadly mystery in the leviathan-haunted Empire.",
+      "url": "https://www.hachette.co.uk/titles/robert-jackson-bennett-3/a-trade-of-blood/9781399725538",
+      "match_score": 86,
+      "tier": "core",
+      "days_until_release": -133,
+      "triggers_email": true,
+      "matched_tags": [
+        "arcane-mystery",
+        "locked-room-puzzle",
+        "dragons-mythic-beasts",
+        "elemental-spellcraft"
+      ],
+      "breakdown": {
+        "tierBase": 70,
+        "affinityBonus": 7,
+        "tagScore": 9,
+        "awardScore": 0,
+        "imprintScore": 0,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.9,
+        "sd": 1.052,
+        "pLike": 0.863,
+        "utility": 0.8,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.284,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.0,
+          "imprint": 0.0,
+          "series": 0.3,
+          "author": 0.005,
           "emb": 0.0
         }
       },
@@ -674,9 +1089,9 @@
         -0.203,
         -0.1627
       ],
-      "match_score": 89,
+      "match_score": 88,
       "tier": "core",
-      "days_until_release": -96,
+      "days_until_release": -98,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -686,7 +1101,7 @@
       ],
       "breakdown": {
         "tierBase": 71,
-        "affinityBonus": 1,
+        "affinityBonus": 0,
         "tagScore": 9,
         "awardScore": 7,
         "imprintScore": 1,
@@ -695,12 +1110,12 @@
       },
       "prediction": {
         "rating": 4.963,
-        "sd": 1.01,
+        "sd": 1.013,
         "pLike": 0.885,
         "utility": 0.863,
         "contributions": {
           "bias": -0.295,
-          "tag": 0.292,
+          "tag": 0.293,
           "tier": 0.505,
           "honor": 0.152,
           "pedigree": 0.151,
@@ -753,7 +1168,7 @@
         0.3236
       ],
       "match_score": 54,
-      "days_until_release": -75,
+      "days_until_release": -77,
       "triggers_email": false,
       "matched_tags": [
         "mythic-retelling",
@@ -770,8 +1185,8 @@
       },
       "prediction": {
         "rating": 3.836,
-        "sd": 0.941,
-        "pLike": 0.537,
+        "sd": 0.943,
+        "pLike": 0.536,
         "utility": -0.264,
         "contributions": {
           "bias": -0.295,
@@ -842,7 +1257,7 @@
       ],
       "match_score": 92,
       "tier": "core",
-      "days_until_release": -60,
+      "days_until_release": -62,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -861,8 +1276,8 @@
       },
       "prediction": {
         "rating": 5.0,
-        "sd": 1.092,
-        "pLike": 0.925,
+        "sd": 1.093,
+        "pLike": 0.924,
         "utility": 1.218,
         "contributions": {
           "bias": -0.295,
@@ -922,7 +1337,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -54,
+      "days_until_release": -56,
       "triggers_email": true,
       "matched_tags": [
         "cozy-whodunit",
@@ -940,7 +1355,7 @@
       "prediction": {
         "rating": 4.52,
         "sd": 1.093,
-        "pLike": 0.759,
+        "pLike": 0.76,
         "utility": 0.42,
         "contributions": {
           "bias": -0.295,
@@ -997,7 +1412,7 @@
         0.1579
       ],
       "match_score": 55,
-      "days_until_release": -54,
+      "days_until_release": -56,
       "triggers_email": false,
       "matched_tags": [
         "weird-surreal",
@@ -1076,7 +1491,7 @@
       ],
       "match_score": 78,
       "tier": "core",
-      "days_until_release": -32,
+      "days_until_release": -34,
       "triggers_email": true,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -1155,7 +1570,7 @@
       ],
       "match_score": 71,
       "tier": "core",
-      "days_until_release": -25,
+      "days_until_release": -27,
       "triggers_email": true,
       "matched_tags": [
         "bibliomystery",
@@ -1173,10 +1588,10 @@
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.381,
-        "sd": 1.122,
+        "rating": 4.382,
+        "sd": 1.121,
         "pLike": 0.713,
-        "utility": 0.281,
+        "utility": 0.282,
         "contributions": {
           "bias": -0.295,
           "tag": -0.093,
@@ -1236,7 +1651,7 @@
       ],
       "match_score": 78,
       "tier": "core",
-      "days_until_release": -19,
+      "days_until_release": -21,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -1253,267 +1668,16 @@
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.589,
+        "rating": 4.588,
         "sd": 1.085,
         "pLike": 0.78,
-        "utility": 0.489,
+        "utility": 0.488,
         "contributions": {
           "bias": -0.295,
           "tag": 0.101,
           "tier": 0.505,
           "honor": 0.0,
           "pedigree": 0.126,
-          "imprint": 0.051,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": false
-    },
-    {
-      "id": "heather-fawcett-emily-wildes-compendium-of-lost-tales",
-      "author": "Heather Fawcett",
-      "author_id": "heather-fawcett",
-      "title": "Emily Wilde's Compendium of Lost Tales",
-      "series": "Emily Wilde",
-      "series_number": 3,
-      "release_date": "2026-12-15",
-      "status": "Arriving Soon",
-      "tags": [
-        "whimsical-folklore",
-        "historical-mystery",
-        "gaslamp-manners"
-      ],
-      "awards": [
-        "Locus"
-      ],
-      "imprint": "Del Rey",
-      "pages": 352,
-      "source_name": "Del Rey Catalog",
-      "synopsis": "Dryadologist Emily Wilde accompanies Wendell Bambleby to reclaim a shadow-drenched faerie realm, where the royal court is cursed by an old murder and only meticulous field notes can keep them alive.",
-      "url": "https://www.penguinrandomhouse.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://covers.openlibrary.org/b/id/14845206-L.jpg",
-      "embedding": [
-        -0.129,
-        -0.0301,
-        0.1843,
-        -0.0789,
-        -0.1221,
-        0.0876,
-        0.0055,
-        -0.3406,
-        -0.3564,
-        0.1012,
-        -0.217,
-        -0.4676,
-        -0.04,
-        -0.0595,
-        0.0914,
-        -0.2006
-      ],
-      "match_score": 70,
-      "tier": "core",
-      "days_until_release": 2,
-      "triggers_email": true,
-      "matched_tags": [
-        "whimsical-folklore",
-        "historical-mystery",
-        "gaslamp-manners",
-        "cozy-tavern-hearth"
-      ],
-      "breakdown": {
-        "tierBase": 69,
-        "affinityBonus": 0,
-        "tagScore": -4,
-        "awardScore": 3,
-        "imprintScore": 2,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.322,
-        "sd": 1.112,
-        "pLike": 0.697,
-        "utility": 0.222,
-        "contributions": {
-          "bias": -0.295,
-          "tag": -0.14,
-          "tier": 0.505,
-          "honor": 0.0,
-          "pedigree": 0.101,
-          "imprint": 0.051,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": false
-    },
-    {
-      "id": "katherine-addison-the-tomb-of-dragons",
-      "author": "Katherine Addison",
-      "author_id": "katherine-addison",
-      "title": "The Tomb of Dragons",
-      "series": "The Cemeteries of Amalo",
-      "series_number": 3,
-      "release_date": "2026-12-18",
-      "status": "Arriving Soon",
-      "tags": [
-        "arcane-mystery",
-        "dragons-mythic-beasts",
-        "gaslamp-manners"
-      ],
-      "awards": [
-        "Locus",
-        "World Fantasy"
-      ],
-      "honors": [
-        {
-          "award": "mythopoeic",
-          "category": "Adult Literature",
-          "year": 2026,
-          "result": "nominated",
-          "stage": "finalist",
-          "announced": "2026-12-09",
-          "detected": "2026-12-11"
-        }
-      ],
-      "imprint": "Tor",
-      "pages": 368,
-      "source_name": "Tor Books",
-      "synopsis": "Thara Celehar, Witness for the Dead, is stripped of his voice with the departed just as a subterranean dragon-crypt is unsealed beneath Amalo and old murders demand an accounting.",
-      "url": "https://publishing.tor.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/c1/f8/d8/c1f8d8e0-0391-75c4-8dba-81f394358ed4/9781250821010.jpg/600x600bb.jpg",
-      "embedding": [
-        -0.3172,
-        -0.3443,
-        0.3463,
-        0.0164,
-        -0.4569,
-        -0.4527,
-        0.0161,
-        0.4451,
-        0.1654,
-        -0.2259,
-        -0.0735,
-        0.0966,
-        -0.2568,
-        -0.2123,
-        0.3707,
-        0.3478
-      ],
-      "match_score": 84,
-      "tier": "core",
-      "days_until_release": 5,
-      "triggers_email": true,
-      "matched_tags": [
-        "arcane-mystery",
-        "dragons-mythic-beasts",
-        "gaslamp-manners",
-        "cozy-tavern-hearth"
-      ],
-      "breakdown": {
-        "tierBase": 71,
-        "affinityBonus": 0,
-        "tagScore": 5,
-        "awardScore": 7,
-        "imprintScore": 1,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.794,
-        "sd": 1.035,
-        "pLike": 0.843,
-        "utility": 0.694,
-        "contributions": {
-          "bias": -0.295,
-          "tag": 0.155,
-          "tier": 0.505,
-          "honor": 0.127,
-          "pedigree": 0.151,
-          "imprint": 0.051,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": true
-    },
-    {
-      "id": "benjamin-stevenson-everyone-this-christmas-has-a-secret",
-      "author": "Benjamin Stevenson",
-      "author_id": "benjamin-stevenson",
-      "title": "Everyone This Christmas Has a Secret",
-      "series": "Ernest Cunningham",
-      "series_number": 3,
-      "release_date": "2026-12-22",
-      "status": "Arriving Soon",
-      "tags": [
-        "locked-room-puzzle",
-        "cozy-whodunit"
-      ],
-      "awards": [
-        "Agatha",
-        "Edgar"
-      ],
-      "imprint": "Minotaur",
-      "pages": 288,
-      "source_name": "Publisher Catalog",
-      "synopsis": "Fair-play mystery writer Ernest Cunningham faces a snowbound Yuletide locked-room murder centered on a stage magician, an advent calendar of clues, and a murderer hiding in plain sight.",
-      "url": "https://www.fantasticfiction.com/s/benjamin-stevenson/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/87/7b/c8/877bc8b7-26f2-c0a7-95c3-7ef227917128/9780063412835.jpg/600x600bb.jpg",
-      "embedding": [
-        -0.2962,
-        -0.2143,
-        0.5844,
-        -0.2014,
-        0.0884,
-        0.4149,
-        -0.2101,
-        0.1708,
-        -0.0191,
-        0.0643,
-        0.0041,
-        -0.2751,
-        0.2097,
-        0.2192,
-        -0.1516,
-        0.0589
-      ],
-      "match_score": 76,
-      "tier": "core",
-      "days_until_release": 9,
-      "triggers_email": true,
-      "matched_tags": [
-        "locked-room-puzzle",
-        "cozy-whodunit",
-        "bibliomystery"
-      ],
-      "breakdown": {
-        "tierBase": 70,
-        "affinityBonus": 0,
-        "tagScore": 0,
-        "awardScore": 4,
-        "imprintScore": 2,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.516,
-        "sd": 1.096,
-        "pLike": 0.758,
-        "utility": 0.416,
-        "contributions": {
-          "bias": -0.295,
-          "tag": 0.016,
-          "tier": 0.505,
-          "honor": 0.0,
-          "pedigree": 0.139,
           "imprint": 0.051,
           "series": 0.0,
           "author": 0.0,
@@ -1566,7 +1730,7 @@
       ],
       "match_score": 69,
       "tier": "core",
-      "days_until_release": 16,
+      "days_until_release": 14,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -1584,7 +1748,7 @@
       },
       "prediction": {
         "rating": 4.284,
-        "sd": 1.081,
+        "sd": 1.082,
         "pLike": 0.689,
         "utility": 0.184,
         "contributions": {
@@ -1636,7 +1800,7 @@
       },
       "prediction": {
         "rating": 4.301,
-        "sd": 1.023,
+        "sd": 1.024,
         "pLike": 0.705,
         "utility": 0.201,
         "contributions": {
@@ -1646,86 +1810,6 @@
           "honor": 0.0,
           "pedigree": 0.0,
           "imprint": 0.0,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": false
-    },
-    {
-      "id": "rachel-gillig-one-dark-window",
-      "author": "Rachel Gillig",
-      "author_id": "rachel-gillig",
-      "title": "One Dark Window",
-      "series": "The Shepherd King",
-      "series_number": 1,
-      "release_date": "2027-01-12",
-      "status": "Arriving Soon",
-      "tags": [
-        "dark-romantasy",
-        "elemental-spellcraft",
-        "atmospheric-noir"
-      ],
-      "awards": [
-        "World Fantasy",
-        "Goodreads"
-      ],
-      "imprint": "Orbit",
-      "pages": 432,
-      "source_name": "Orbit Catalog",
-      "synopsis": "In a mist-choked kingdom governed by enchanted Providence Cards, a woman harboring an ancient nightmare behind her ribs allies with a brooding highwayman to break a centuries-old curse before the fog claims them.",
-      "url": "https://www.orbitbooks.net/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/09/69/f2/0969f246-c75a-5ec4-7175-1e9fa076ede7/9780316312585.jpg/600x600bb.jpg",
-      "embedding": [
-        0.44,
-        0.0513,
-        -0.2173,
-        -0.1852,
-        -0.1625,
-        0.1098,
-        -0.2456,
-        -0.4185,
-        -0.1514,
-        0.115,
-        0.1808,
-        -0.0138,
-        0.0686,
-        -0.1888,
-        0.3235,
-        0.0953
-      ],
-      "match_score": 76,
-      "tier": "core",
-      "days_until_release": 30,
-      "triggers_email": true,
-      "matched_tags": [
-        "dark-romantasy",
-        "elemental-spellcraft",
-        "atmospheric-noir"
-      ],
-      "breakdown": {
-        "tierBase": 69,
-        "affinityBonus": 0,
-        "tagScore": 1,
-        "awardScore": 5,
-        "imprintScore": 1,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.539,
-        "sd": 1.136,
-        "pLike": 0.756,
-        "utility": 0.439,
-        "contributions": {
-          "bias": -0.295,
-          "tag": 0.039,
-          "tier": 0.505,
-          "honor": 0.0,
-          "pedigree": 0.151,
-          "imprint": 0.038,
           "series": 0.0,
           "author": 0.0,
           "emb": 0.0
@@ -1776,7 +1860,7 @@
       ],
       "match_score": 75,
       "tier": "core",
-      "days_until_release": 37,
+      "days_until_release": 35,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -1795,8 +1879,8 @@
       },
       "prediction": {
         "rating": 4.496,
-        "sd": 1.094,
-        "pLike": 0.752,
+        "sd": 1.093,
+        "pLike": 0.753,
         "utility": 0.396,
         "contributions": {
           "bias": -0.295,
@@ -1834,7 +1918,7 @@
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/dc/ae/ea/dcaeea4c-4dc9-6049-5d60-f6069ea65f52/9780593973875.d.jpg/600x600bb.jpg",
       "match_score": 69,
       "tier": "core",
-      "days_until_release": 37,
+      "days_until_release": 35,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -1852,10 +1936,10 @@
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.284,
+        "rating": 4.283,
         "sd": 1.062,
         "pLike": 0.692,
-        "utility": 0.184,
+        "utility": 0.183,
         "contributions": {
           "bias": -0.295,
           "tag": -0.077,
@@ -1926,7 +2010,7 @@
       ],
       "match_score": 67,
       "tier": "watchlist",
-      "days_until_release": 44,
+      "days_until_release": 42,
       "triggers_email": true,
       "matched_tags": [
         "bibliomystery",
@@ -1944,7 +2028,7 @@
       },
       "prediction": {
         "rating": 4.268,
-        "sd": 1.157,
+        "sd": 1.156,
         "pLike": 0.673,
         "utility": 0.168,
         "contributions": {
@@ -2004,7 +2088,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": 51,
+      "days_until_release": 49,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -2087,7 +2171,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": 58,
+      "days_until_release": 56,
       "triggers_email": true,
       "matched_tags": [
         "locked-room-puzzle",
@@ -2110,7 +2194,7 @@
         "utility": 0.404,
         "contributions": {
           "bias": -0.295,
-          "tag": 0.029,
+          "tag": 0.03,
           "tier": 0.505,
           "honor": 0.0,
           "pedigree": 0.126,
@@ -2166,7 +2250,7 @@
       ],
       "match_score": 67,
       "tier": "watchlist",
-      "days_until_release": 72,
+      "days_until_release": 70,
       "triggers_email": false,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -2184,7 +2268,7 @@
       },
       "prediction": {
         "rating": 4.261,
-        "sd": 1.147,
+        "sd": 1.148,
         "pLike": 0.672,
         "utility": 0.161,
         "contributions": {
@@ -2245,7 +2329,7 @@
       ],
       "match_score": 75,
       "tier": "core",
-      "days_until_release": 81,
+      "days_until_release": 79,
       "triggers_email": true,
       "matched_tags": [
         "dragons-mythic-beasts",
@@ -2299,7 +2383,7 @@
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/f5/da/0d/f5da0dd2-e818-56b6-8097-091cf1023a81/9781250342072.jpg/600x600bb.jpg",
       "match_score": 70,
       "tier": "core",
-      "days_until_release": 88,
+      "days_until_release": 86,
       "triggers_email": true,
       "matched_tags": [
         "cozy-whodunit",
@@ -2378,7 +2462,7 @@
       ],
       "match_score": 63,
       "tier": "watchlist",
-      "days_until_release": 93,
+      "days_until_release": 91,
       "triggers_email": false,
       "matched_tags": [
         "elemental-spellcraft",
@@ -2395,10 +2479,10 @@
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.108,
+        "rating": 4.107,
         "sd": 1.094,
         "pLike": 0.628,
-        "utility": 0.008,
+        "utility": 0.007,
         "contributions": {
           "bias": -0.295,
           "tag": -0.15,
@@ -2452,7 +2536,7 @@
         -0.0874
       ],
       "match_score": 50,
-      "days_until_release": 100,
+      "days_until_release": 98,
       "triggers_email": false,
       "matched_tags": [
         "epic-political-fantasy",
@@ -2524,12 +2608,12 @@
       },
       "prediction": {
         "rating": 4.026,
-        "sd": 1.092,
+        "sd": 1.091,
         "pLike": 0.6,
         "utility": -0.074,
         "contributions": {
           "bias": -0.295,
-          "tag": -0.03,
+          "tag": -0.029,
           "tier": 0.25,
           "honor": 0.0,
           "pedigree": 0.0,
@@ -2583,9 +2667,9 @@
         -0.1085,
         -0.1137
       ],
-      "match_score": 80,
+      "match_score": 79,
       "tier": "core",
-      "days_until_release": 114,
+      "days_until_release": 112,
       "triggers_email": true,
       "matched_tags": [
         "dragons-mythic-beasts",
@@ -2593,18 +2677,18 @@
         "whimsical-folklore"
       ],
       "breakdown": {
-        "tierBase": 70,
+        "tierBase": 69,
         "affinityBonus": 0,
-        "tagScore": 5,
+        "tagScore": 6,
         "awardScore": 3,
-        "imprintScore": 2,
+        "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
         "rating": 4.657,
-        "sd": 1.098,
-        "pLike": 0.796,
+        "sd": 1.101,
+        "pLike": 0.795,
         "utility": 0.557,
         "contributions": {
           "bias": -0.295,
@@ -2665,7 +2749,7 @@
       ],
       "match_score": 62,
       "tier": "watchlist",
-      "days_until_release": 135,
+      "days_until_release": 133,
       "triggers_email": false,
       "matched_tags": [
         "cozy-whodunit",
@@ -2683,7 +2767,7 @@
       "prediction": {
         "rating": 4.089,
         "sd": 1.105,
-        "pLike": 0.621,
+        "pLike": 0.62,
         "utility": -0.011,
         "contributions": {
           "bias": -0.295,
@@ -2744,7 +2828,7 @@
       ],
       "match_score": 60,
       "tier": "watchlist",
-      "days_until_release": 149,
+      "days_until_release": 147,
       "triggers_email": false,
       "matched_tags": [
         "historical-mystery",
@@ -2762,7 +2846,7 @@
       },
       "prediction": {
         "rating": 4.018,
-        "sd": 1.095,
+        "sd": 1.096,
         "pLike": 0.597,
         "utility": -0.082,
         "contributions": {
@@ -2820,7 +2904,7 @@
         0.0155
       ],
       "match_score": 51,
-      "days_until_release": 226,
+      "days_until_release": 224,
       "triggers_email": false,
       "matched_tags": [
         "weird-surreal",
@@ -2873,7 +2957,7 @@
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/01/30/15/01301536-9acb-e103-ba2d-64c0461471e1/9781250334923.jpg/600x600bb.jpg",
       "match_score": 71,
       "tier": "core",
-      "days_until_release": 242,
+      "days_until_release": 240,
       "triggers_email": true,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -2929,7 +3013,7 @@
       "cover_url": "https://covers.openlibrary.org/b/id/15262105-L.jpg",
       "match_score": 63,
       "tier": "watchlist",
-      "days_until_release": 249,
+      "days_until_release": 247,
       "triggers_email": false,
       "matched_tags": [
         "gaslamp-manners",
@@ -2954,6 +3038,62 @@
           "bias": -0.295,
           "tag": -0.007,
           "tier": 0.25,
+          "honor": 0.0,
+          "pedigree": 0.0,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "naomi-novik-the-lake-witch",
+      "author": "Naomi Novik",
+      "author_id": "naomi-novik",
+      "title": "The Lake Witch",
+      "release_date": "2027-08-24",
+      "status": "New Announcement",
+      "isbn": "9798217374632",
+      "tags": [
+        "whimsical-folklore",
+        "elemental-spellcraft",
+        "mythic-retelling"
+      ],
+      "awards": [],
+      "imprint": "Del Rey",
+      "source_name": "Penguin Random House / Del Rey",
+      "synopsis": "Novella expanded from Novik's short story: Marina, a mute young woman whom the villagers believe the water goblin king Vodnik chose as his bride, apprentices to a jealous witch to gain her own magic before he comes to collect.",
+      "url": "https://www.penguinrandomhouse.com/books/830130/the-lake-witch-by-naomi-novik/",
+      "match_score": 73,
+      "tier": "core",
+      "days_until_release": 252,
+      "triggers_email": true,
+      "matched_tags": [
+        "whimsical-folklore",
+        "elemental-spellcraft",
+        "mythic-retelling",
+        "dragons-mythic-beasts"
+      ],
+      "breakdown": {
+        "tierBase": 70,
+        "affinityBonus": 0,
+        "tagScore": 1,
+        "awardScore": 0,
+        "imprintScore": 2,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.413,
+        "sd": 1.092,
+        "pLike": 0.728,
+        "utility": 0.313,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.052,
+          "tier": 0.505,
           "honor": 0.0,
           "pedigree": 0.0,
           "imprint": 0.051,
@@ -3024,7 +3164,7 @@
       },
       "prediction": {
         "rating": 4.287,
-        "sd": 1.107,
+        "sd": 1.106,
         "pLike": 0.686,
         "utility": 0.187,
         "contributions": {
