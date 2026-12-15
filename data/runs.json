@@ -12,6 +12,12 @@
       "updates_found": 6,
       "email_sent": false,
       "notes": "First full weekly run, done locally. enrich.py --only-new --no-claude (no ANTHROPIC_API_KEY): Claude profiles skipped (51 pending); embeddings for 34 books, basis 8611344bd6c6; 17 backlist calibration books added from Open Library. Web scan added 6: Emily Wilde's History of Dark Faerie (Fawcett, 2027-01-19, penguinrandomhouse.com), A Devil of a Crime (Kingfisher, 2027-03-11 UK, panmacmillan.com; Book Riot gives US 2027-05-25), Four Bastards and a Baby (Baldree, 2027-08-12 UK, panmacmillan.com), Untitled Thursday Murder Club 6 (Osman, 2027, penguin.co.uk), The Vanishing Jury (Horowitz, 2027-04, penguin.com.au; editions 6 Apr to 8 May), Bodies of Magic (Marske, 2027-08-19, panmacmillan.com). Not added (aggregator or fan sites only): Rebecca Ross A Bittersweet Spell 2027-04-06, Novik The Lake Witch, Gillig Stonewater 3, Schwab Threads of Power 2, Bardugo Six of Crows 3, RJB Shadow of the Leviathan 4. No 2027 news for Addison, Hallett, Turton, Stevenson. Awards: fetch_awards.py rate-limited by Wikidata (0 changes); web check of World Fantasy 2026 winners and Le Guin Prize 2026 found no tracked books. fetch_covers.py: 8 covers added, 3 missing. Gmail: no Gmail access on this machine; the 4 core-author announcements qualify for a digest, drafted in latest_digest.md but not sent."
+    },
+    {
+      "date": "2026-12-15",
+      "updates_found": 6,
+      "email_sent": false,
+      "notes": "Cloud weekly run (Tue). Added: The Lake Witch (Novik novella, Del Rey 2027-08-24, ISBN 9798217374632, penguinrandomhouse.com); A Trade of Blood (Bennett, Shadow of the Leviathan 3, 2026-08-04, hachette.co.uk). Corrected seed records whose dates were later editions, to the first edition (status Published): The Tomb of Dragons 2025-03-11 (readings.com.au), Emily Wilde's Compendium of Lost Tales 2025-02-11 (tatteredcover.com), Everyone This Christmas Has a Secret 2024-10-22 (Mariner, tertulia.com), One Dark Window 2022-09-27 (hachettebookgroup.com). Not added: Guns and Sorcery (Tidhar, Bloomsbury 2027-02-04; looks like a Gorel omnibus, unconfirmed as new), The Intrigue (Moreno-Garcia, 2026-07-14, historical crime noir outside the 90-day window), Babel Collector's Edition (edition). Awards: Agatha/Edgar/Lefty 2027 nominations not out yet (due Jan); no honors added."
     }
   ]
 }

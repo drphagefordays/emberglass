@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "updated_at": "2026-12-13T19:09:30+01:00",
+  "schema_version": 2,
+  "updated_at": "2026-12-15T00:00:00+00:00",
   "books": [
     {
       "id": "robert-jackson-bennett-a-drop-of-corruption",
@@ -120,8 +120,8 @@
       "title": "The Tomb of Dragons",
       "series": "The Cemeteries of Amalo",
       "series_number": 3,
-      "release_date": "2026-12-18",
-      "status": "Arriving Soon",
+      "release_date": "2025-03-11",
+      "status": "Published",
       "tags": [
         "arcane-mystery",
         "dragons-mythic-beasts",
@@ -144,9 +144,9 @@
       ],
       "imprint": "Tor",
       "pages": 368,
-      "source_name": "Tor Books",
+      "source_name": "Readings (first-edition hardback)",
       "synopsis": "Thara Celehar, Witness for the Dead, is stripped of his voice with the departed just as a subterranean dragon-crypt is unsealed beneath Amalo and old murders demand an accounting.",
-      "url": "https://publishing.tor.com/",
+      "url": "https://readings.com.au/product/9781250816191/the-tomb-of-dragons--katherine-addison--2025--9781250816191",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/c1/f8/d8/c1f8d8e0-0391-75c4-8dba-81f394358ed4/9781250821010.jpg/600x600bb.jpg",
       "embedding": [
@@ -166,6 +166,13 @@
         -0.2123,
         0.3707,
         0.3478
+      ],
+      "isbn": "9781250816191",
+      "release_history": [
+        {
+          "date": "2026-12-18",
+          "changed_on": "2026-12-15"
+        }
       ]
     },
     {
@@ -261,8 +268,8 @@
       "title": "Emily Wilde's Compendium of Lost Tales",
       "series": "Emily Wilde",
       "series_number": 3,
-      "release_date": "2026-12-15",
-      "status": "Arriving Soon",
+      "release_date": "2025-02-11",
+      "status": "Published",
       "tags": [
         "whimsical-folklore",
         "historical-mystery",
@@ -273,9 +280,9 @@
       ],
       "imprint": "Del Rey",
       "pages": 352,
-      "source_name": "Del Rey Catalog",
+      "source_name": "Del Rey hardcover via Tattered Cover",
       "synopsis": "Dryadologist Emily Wilde accompanies Wendell Bambleby to reclaim a shadow-drenched faerie realm, where the royal court is cursed by an old murder and only meticulous field notes can keep them alive.",
-      "url": "https://www.penguinrandomhouse.com/",
+      "url": "https://www.tatteredcover.com/products/9780593500224",
       "last_reported": "2026-12-13",
       "cover_url": "https://covers.openlibrary.org/b/id/14845206-L.jpg",
       "embedding": [
@@ -295,6 +302,13 @@
         -0.0595,
         0.0914,
         -0.2006
+      ],
+      "isbn": "9780593500224",
+      "release_history": [
+        {
+          "date": "2026-12-15",
+          "changed_on": "2026-12-15"
+        }
       ]
     },
     {
@@ -359,8 +373,8 @@
       "title": "Everyone This Christmas Has a Secret",
       "series": "Ernest Cunningham",
       "series_number": 3,
-      "release_date": "2026-12-22",
-      "status": "Arriving Soon",
+      "release_date": "2024-10-22",
+      "status": "Published",
       "tags": [
         "locked-room-puzzle",
         "cozy-whodunit"
@@ -371,9 +385,9 @@
       ],
       "imprint": "Minotaur",
       "pages": 288,
-      "source_name": "Publisher Catalog",
+      "source_name": "Mariner Books via Tertulia",
       "synopsis": "Fair-play mystery writer Ernest Cunningham faces a snowbound Yuletide locked-room murder centered on a stage magician, an advent calendar of clues, and a murderer hiding in plain sight.",
-      "url": "https://www.fantasticfiction.com/s/benjamin-stevenson/",
+      "url": "https://tertulia.com/book/everyone-this-christmas-has-a-secret-a-festive-mystery-benjamin-stevenson/9780063412866",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/87/7b/c8/877bc8b7-26f2-c0a7-95c3-7ef227917128/9780063412835.jpg/600x600bb.jpg",
       "embedding": [
@@ -393,6 +407,13 @@
         0.2192,
         -0.1516,
         0.0589
+      ],
+      "isbn": "9780063412866",
+      "release_history": [
+        {
+          "date": "2026-12-22",
+          "changed_on": "2026-12-15"
+        }
       ]
     },
     {
@@ -876,8 +897,8 @@
       "title": "One Dark Window",
       "series": "The Shepherd King",
       "series_number": 1,
-      "release_date": "2027-01-12",
-      "status": "Arriving Soon",
+      "release_date": "2022-09-27",
+      "status": "Published",
       "tags": [
         "dark-romantasy",
         "elemental-spellcraft",
@@ -889,9 +910,9 @@
       ],
       "imprint": "Orbit",
       "pages": 432,
-      "source_name": "Orbit Catalog",
+      "source_name": "Hachette Book Group / Orbit",
       "synopsis": "In a mist-choked kingdom governed by enchanted Providence Cards, a woman harboring an ancient nightmare behind her ribs allies with a brooding highwayman to break a centuries-old curse before the fog claims them.",
-      "url": "https://www.orbitbooks.net/",
+      "url": "https://www.hachettebookgroup.com/titles/rachel-gillig/one-dark-window/9780316312486",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/09/69/f2/0969f246-c75a-5ec4-7175-1e9fa076ede7/9780316312585.jpg/600x600bb.jpg",
       "embedding": [
@@ -911,6 +932,13 @@
         -0.1888,
         0.3235,
         0.0953
+      ],
+      "isbn": "9780316312486",
+      "release_history": [
+        {
+          "date": "2027-01-12",
+          "changed_on": "2026-12-15"
+        }
       ]
     },
     {
@@ -1899,6 +1927,44 @@
       "synopsis": "The sixth Thursday Murder Club novel, with Elizabeth, Ibrahim, Joyce and Ron.",
       "url": "https://www.penguin.co.uk/books/453611/untitled-thursday-murder-club-6-by-osman-richard/9781405977265",
       "awards": []
+    },
+    {
+      "id": "naomi-novik-the-lake-witch",
+      "author": "Naomi Novik",
+      "author_id": "naomi-novik",
+      "title": "The Lake Witch",
+      "release_date": "2027-08-24",
+      "status": "New Announcement",
+      "isbn": "9798217374632",
+      "tags": [
+        "whimsical-folklore",
+        "elemental-spellcraft",
+        "mythic-retelling"
+      ],
+      "awards": [],
+      "imprint": "Del Rey",
+      "source_name": "Penguin Random House / Del Rey",
+      "synopsis": "Novella expanded from Novik's short story: Marina, a mute young woman whom the villagers believe the water goblin king Vodnik chose as his bride, apprentices to a jealous witch to gain her own magic before he comes to collect.",
+      "url": "https://www.penguinrandomhouse.com/books/830130/the-lake-witch-by-naomi-novik/"
+    },
+    {
+      "id": "robert-jackson-bennett-a-trade-of-blood",
+      "author": "Robert Jackson Bennett",
+      "author_id": "robert-jackson-bennett",
+      "title": "A Trade of Blood",
+      "series": "Shadow of the Leviathan",
+      "series_number": 3,
+      "release_date": "2026-08-04",
+      "status": "Published",
+      "tags": [
+        "arcane-mystery",
+        "locked-room-puzzle",
+        "dragons-mythic-beasts"
+      ],
+      "awards": [],
+      "source_name": "Hachette UK",
+      "synopsis": "Book 3 of Shadow of the Leviathan: investigator Ana Dolabra and her assistant Din unravel another deadly mystery in the leviathan-haunted Empire.",
+      "url": "https://www.hachette.co.uk/titles/robert-jackson-bennett-3/a-trade-of-blood/9781399725538"
     }
   ]
 }

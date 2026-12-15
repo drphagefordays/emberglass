@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-13T00:00:00+00:00",
-  "today": "2026-12-13",
+  "generated_at": "2026-12-15T00:00:00+00:00",
+  "today": "2026-12-15",
   "latest_run": {
-    "date": "2026-12-13",
+    "date": "2026-12-15",
     "updates_found": 6,
     "email_sent": false,
-    "notes": "First full weekly run, done locally. enrich.py --only-new --no-claude (no ANTHROPIC_API_KEY): Claude profiles skipped (51 pending); embeddings for 34 books, basis 8611344bd6c6; 17 backlist calibration books added from Open Library. Web scan added 6: Emily Wilde's History of Dark Faerie (Fawcett, 2027-01-19, penguinrandomhouse.com), A Devil of a Crime (Kingfisher, 2027-03-11 UK, panmacmillan.com; Book Riot gives US 2027-05-25), Four Bastards and a Baby (Baldree, 2027-08-12 UK, panmacmillan.com), Untitled Thursday Murder Club 6 (Osman, 2027, penguin.co.uk), The Vanishing Jury (Horowitz, 2027-04, penguin.com.au; editions 6 Apr to 8 May), Bodies of Magic (Marske, 2027-08-19, panmacmillan.com). Not added (aggregator or fan sites only): Rebecca Ross A Bittersweet Spell 2027-04-06, Novik The Lake Witch, Gillig Stonewater 3, Schwab Threads of Power 2, Bardugo Six of Crows 3, RJB Shadow of the Leviathan 4. No 2027 news for Addison, Hallett, Turton, Stevenson. Awards: fetch_awards.py rate-limited by Wikidata (0 changes); web check of World Fantasy 2026 winners and Le Guin Prize 2026 found no tracked books. fetch_covers.py: 8 covers added, 3 missing. Gmail: no Gmail access on this machine; the 4 core-author announcements qualify for a digest, drafted in latest_digest.md but not sent."
+    "notes": "Cloud weekly run (Tue). Added: The Lake Witch (Novik novella, Del Rey 2027-08-24, ISBN 9798217374632, penguinrandomhouse.com); A Trade of Blood (Bennett, Shadow of the Leviathan 3, 2026-08-04, hachette.co.uk). Corrected seed records whose dates were later editions, to the first edition (status Published): The Tomb of Dragons 2025-03-11 (readings.com.au), Emily Wilde's Compendium of Lost Tales 2025-02-11 (tatteredcover.com), Everyone This Christmas Has a Secret 2024-10-22 (Mariner, tertulia.com), One Dark Window 2022-09-27 (hachettebookgroup.com). Not added: Guns and Sorcery (Tidhar, Bloomsbury 2027-02-04; looks like a Gorel omnibus, unconfirmed as new), The Intrigue (Moreno-Garcia, 2026-07-14, historical crime noir outside the 90-day window), Babel Collector's Edition (edition). Awards: Agatha/Edgar/Lefty 2027 nominations not out yet (due Jan); no honors added."
   },
   "email_honor_alerts": true,
   "honor_alerts": [
@@ -76,6 +76,50 @@
   ],
   "release_changes": [
     {
+      "book_id": "rachel-gillig-one-dark-window",
+      "title": "One Dark Window",
+      "author": "Rachel Gillig",
+      "series": "The Shepherd King",
+      "from": "2027-01-12",
+      "to": "2022-09-27",
+      "slip_days": -1568,
+      "changed_on": "2026-12-15",
+      "url": "https://www.hachettebookgroup.com/titles/rachel-gillig/one-dark-window/9780316312486"
+    },
+    {
+      "book_id": "katherine-addison-the-tomb-of-dragons",
+      "title": "The Tomb of Dragons",
+      "author": "Katherine Addison",
+      "series": "The Cemeteries of Amalo",
+      "from": "2026-12-18",
+      "to": "2025-03-11",
+      "slip_days": -647,
+      "changed_on": "2026-12-15",
+      "url": "https://readings.com.au/product/9781250816191/the-tomb-of-dragons--katherine-addison--2025--9781250816191"
+    },
+    {
+      "book_id": "heather-fawcett-emily-wildes-compendium-of-lost-tales",
+      "title": "Emily Wilde's Compendium of Lost Tales",
+      "author": "Heather Fawcett",
+      "series": "Emily Wilde",
+      "from": "2026-12-15",
+      "to": "2025-02-11",
+      "slip_days": -672,
+      "changed_on": "2026-12-15",
+      "url": "https://www.tatteredcover.com/products/9780593500224"
+    },
+    {
+      "book_id": "benjamin-stevenson-everyone-this-christmas-has-a-secret",
+      "title": "Everyone This Christmas Has a Secret",
+      "author": "Benjamin Stevenson",
+      "series": "Ernest Cunningham",
+      "from": "2026-12-22",
+      "to": "2024-10-22",
+      "slip_days": -791,
+      "changed_on": "2026-12-15",
+      "url": "https://tertulia.com/book/everyone-this-christmas-has-a-secret-a-festive-mystery-benjamin-stevenson/9780063412866"
+    },
+    {
       "book_id": "stuart-turton-the-last-murder-at-the-end-of-the-world",
       "title": "The Last Murder at the End of the World",
       "author": "Stuart Turton",
@@ -91,7 +135,7 @@
     "source": "replay",
     "reason": "no-saved-model",
     "events": 1,
-    "as_of": "2026-12-13",
+    "as_of": "2026-12-15",
     "fingerprint": "c8785b69"
   },
   "top_upcoming": [
@@ -150,7 +194,7 @@
       ],
       "match_score": 92,
       "tier": "core",
-      "days_until_release": -60,
+      "days_until_release": -62,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -169,8 +213,8 @@
       },
       "prediction": {
         "rating": 5.0,
-        "sd": 1.092,
-        "pLike": 0.925,
+        "sd": 1.093,
+        "pLike": 0.924,
         "utility": 1.218,
         "contributions": {
           "bias": -0.295,
@@ -243,9 +287,9 @@
         -0.203,
         -0.1627
       ],
-      "match_score": 89,
+      "match_score": 88,
       "tier": "core",
-      "days_until_release": -96,
+      "days_until_release": -98,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -255,7 +299,7 @@
       ],
       "breakdown": {
         "tierBase": 71,
-        "affinityBonus": 1,
+        "affinityBonus": 0,
         "tagScore": 9,
         "awardScore": 7,
         "imprintScore": 1,
@@ -264,12 +308,12 @@
       },
       "prediction": {
         "rating": 4.963,
-        "sd": 1.01,
+        "sd": 1.013,
         "pLike": 0.885,
         "utility": 0.863,
         "contributions": {
           "bias": -0.295,
-          "tag": 0.292,
+          "tag": 0.293,
           "tier": 0.505,
           "honor": 0.152,
           "pedigree": 0.151,
@@ -283,14 +327,71 @@
       "prediction_text": "5.0★ ± 1.0"
     },
     {
+      "id": "robert-jackson-bennett-a-trade-of-blood",
+      "author": "Robert Jackson Bennett",
+      "author_id": "robert-jackson-bennett",
+      "title": "A Trade of Blood",
+      "series": "Shadow of the Leviathan",
+      "series_number": 3,
+      "release_date": "2026-08-04",
+      "status": "Published",
+      "tags": [
+        "arcane-mystery",
+        "locked-room-puzzle",
+        "dragons-mythic-beasts"
+      ],
+      "awards": [],
+      "source_name": "Hachette UK",
+      "synopsis": "Book 3 of Shadow of the Leviathan: investigator Ana Dolabra and her assistant Din unravel another deadly mystery in the leviathan-haunted Empire.",
+      "url": "https://www.hachette.co.uk/titles/robert-jackson-bennett-3/a-trade-of-blood/9781399725538",
+      "match_score": 86,
+      "tier": "core",
+      "days_until_release": -133,
+      "triggers_email": true,
+      "matched_tags": [
+        "arcane-mystery",
+        "locked-room-puzzle",
+        "dragons-mythic-beasts",
+        "elemental-spellcraft"
+      ],
+      "breakdown": {
+        "tierBase": 70,
+        "affinityBonus": 7,
+        "tagScore": 9,
+        "awardScore": 0,
+        "imprintScore": 0,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.9,
+        "sd": 1.052,
+        "pLike": 0.863,
+        "utility": 0.8,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.284,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.0,
+          "imprint": 0.0,
+          "series": 0.3,
+          "author": 0.005,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false,
+      "prediction_text": "4.9★ ± 1.1"
+    },
+    {
       "id": "katherine-addison-the-tomb-of-dragons",
       "author": "Katherine Addison",
       "author_id": "katherine-addison",
       "title": "The Tomb of Dragons",
       "series": "The Cemeteries of Amalo",
       "series_number": 3,
-      "release_date": "2026-12-18",
-      "status": "Arriving Soon",
+      "release_date": "2025-03-11",
+      "status": "Published",
       "tags": [
         "arcane-mystery",
         "dragons-mythic-beasts",
@@ -313,9 +414,9 @@
       ],
       "imprint": "Tor",
       "pages": 368,
-      "source_name": "Tor Books",
+      "source_name": "Readings (first-edition hardback)",
       "synopsis": "Thara Celehar, Witness for the Dead, is stripped of his voice with the departed just as a subterranean dragon-crypt is unsealed beneath Amalo and old murders demand an accounting.",
-      "url": "https://publishing.tor.com/",
+      "url": "https://readings.com.au/product/9781250816191/the-tomb-of-dragons--katherine-addison--2025--9781250816191",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/c1/f8/d8/c1f8d8e0-0391-75c4-8dba-81f394358ed4/9781250821010.jpg/600x600bb.jpg",
       "embedding": [
@@ -336,9 +437,16 @@
         0.3707,
         0.3478
       ],
+      "isbn": "9781250816191",
+      "release_history": [
+        {
+          "date": "2026-12-18",
+          "changed_on": "2026-12-15"
+        }
+      ],
       "match_score": 84,
       "tier": "core",
-      "days_until_release": 5,
+      "days_until_release": -644,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -417,9 +525,9 @@
         -0.1085,
         -0.1137
       ],
-      "match_score": 80,
+      "match_score": 79,
       "tier": "core",
-      "days_until_release": 114,
+      "days_until_release": 112,
       "triggers_email": true,
       "matched_tags": [
         "dragons-mythic-beasts",
@@ -427,18 +535,18 @@
         "whimsical-folklore"
       ],
       "breakdown": {
-        "tierBase": 70,
+        "tierBase": 69,
         "affinityBonus": 0,
-        "tagScore": 5,
+        "tagScore": 6,
         "awardScore": 3,
-        "imprintScore": 2,
+        "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
         "rating": 4.657,
-        "sd": 1.098,
-        "pLike": 0.796,
+        "sd": 1.101,
+        "pLike": 0.795,
         "utility": 0.557,
         "contributions": {
           "bias": -0.295,
@@ -500,7 +608,7 @@
       ],
       "match_score": 78,
       "tier": "core",
-      "days_until_release": -19,
+      "days_until_release": -21,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -517,10 +625,10 @@
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.589,
+        "rating": 4.588,
         "sd": 1.085,
         "pLike": 0.78,
-        "utility": 0.489,
+        "utility": 0.488,
         "contributions": {
           "bias": -0.295,
           "tag": 0.101,
@@ -581,7 +689,7 @@
       ],
       "match_score": 78,
       "tier": "core",
-      "days_until_release": -32,
+      "days_until_release": -34,
       "triggers_email": true,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -625,8 +733,8 @@
       "title": "Everyone This Christmas Has a Secret",
       "series": "Ernest Cunningham",
       "series_number": 3,
-      "release_date": "2026-12-22",
-      "status": "Arriving Soon",
+      "release_date": "2024-10-22",
+      "status": "Published",
       "tags": [
         "locked-room-puzzle",
         "cozy-whodunit"
@@ -637,9 +745,9 @@
       ],
       "imprint": "Minotaur",
       "pages": 288,
-      "source_name": "Publisher Catalog",
+      "source_name": "Mariner Books via Tertulia",
       "synopsis": "Fair-play mystery writer Ernest Cunningham faces a snowbound Yuletide locked-room murder centered on a stage magician, an advent calendar of clues, and a murderer hiding in plain sight.",
-      "url": "https://www.fantasticfiction.com/s/benjamin-stevenson/",
+      "url": "https://tertulia.com/book/everyone-this-christmas-has-a-secret-a-festive-mystery-benjamin-stevenson/9780063412866",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/87/7b/c8/877bc8b7-26f2-c0a7-95c3-7ef227917128/9780063412835.jpg/600x600bb.jpg",
       "embedding": [
@@ -660,9 +768,16 @@
         -0.1516,
         0.0589
       ],
+      "isbn": "9780063412866",
+      "release_history": [
+        {
+          "date": "2026-12-22",
+          "changed_on": "2026-12-15"
+        }
+      ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": 9,
+      "days_until_release": -784,
       "triggers_email": true,
       "matched_tags": [
         "locked-room-puzzle",
@@ -680,12 +795,12 @@
       },
       "prediction": {
         "rating": 4.516,
-        "sd": 1.096,
+        "sd": 1.095,
         "pLike": 0.758,
         "utility": 0.416,
         "contributions": {
           "bias": -0.295,
-          "tag": 0.016,
+          "tag": 0.017,
           "tier": 0.505,
           "honor": 0.0,
           "pedigree": 0.139,
@@ -741,7 +856,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": 51,
+      "days_until_release": 49,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -784,8 +899,8 @@
       "title": "One Dark Window",
       "series": "The Shepherd King",
       "series_number": 1,
-      "release_date": "2027-01-12",
-      "status": "Arriving Soon",
+      "release_date": "2022-09-27",
+      "status": "Published",
       "tags": [
         "dark-romantasy",
         "elemental-spellcraft",
@@ -797,9 +912,9 @@
       ],
       "imprint": "Orbit",
       "pages": 432,
-      "source_name": "Orbit Catalog",
+      "source_name": "Hachette Book Group / Orbit",
       "synopsis": "In a mist-choked kingdom governed by enchanted Providence Cards, a woman harboring an ancient nightmare behind her ribs allies with a brooding highwayman to break a centuries-old curse before the fog claims them.",
-      "url": "https://www.orbitbooks.net/",
+      "url": "https://www.hachettebookgroup.com/titles/rachel-gillig/one-dark-window/9780316312486",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/09/69/f2/0969f246-c75a-5ec4-7175-1e9fa076ede7/9780316312585.jpg/600x600bb.jpg",
       "embedding": [
@@ -820,9 +935,16 @@
         0.3235,
         0.0953
       ],
+      "isbn": "9780316312486",
+      "release_history": [
+        {
+          "date": "2027-01-12",
+          "changed_on": "2026-12-15"
+        }
+      ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": 30,
+      "days_until_release": -1540,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -840,7 +962,7 @@
       },
       "prediction": {
         "rating": 4.539,
-        "sd": 1.136,
+        "sd": 1.135,
         "pLike": 0.756,
         "utility": 0.439,
         "contributions": {
@@ -850,85 +972,6 @@
           "honor": 0.0,
           "pedigree": 0.151,
           "imprint": 0.038,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": false,
-      "prediction_text": "4.5★ ± 1.1"
-    },
-    {
-      "id": "richard-osman-we-solve-murders",
-      "author": "Richard Osman",
-      "author_id": "richard-osman",
-      "title": "We Solve Murders",
-      "series": "We Solve Murders",
-      "series_number": 1,
-      "release_date": "2026-10-20",
-      "status": "Recently Released",
-      "tags": [
-        "cozy-whodunit",
-        "locked-room-puzzle"
-      ],
-      "awards": [
-        "Agatha",
-        "Edgar"
-      ],
-      "imprint": "Minotaur",
-      "pages": 400,
-      "source_name": "Publisher Catalog",
-      "synopsis": "Retired village detective Steve Wheeler prefers pub quizzes and his cat, until his bodyguard daughter-in-law calls from a private island with a dead body and a frame-up.",
-      "url": "https://www.penguinrandomhouse.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/5b/48/89/5b4889a8-c813-936a-59ad-147b09a345e6/9780593653234.d.jpg/600x600bb.jpg",
-      "embedding": [
-        -0.6831,
-        -0.2351,
-        -0.458,
-        0.6949,
-        0.0381,
-        0.2626,
-        -0.1316,
-        -0.0024,
-        0.0194,
-        0.3921,
-        -0.0093,
-        -0.2578,
-        -0.1753,
-        -0.0675,
-        -0.1265,
-        -0.0806
-      ],
-      "match_score": 76,
-      "tier": "core",
-      "days_until_release": -54,
-      "triggers_email": true,
-      "matched_tags": [
-        "cozy-whodunit",
-        "locked-room-puzzle"
-      ],
-      "breakdown": {
-        "tierBase": 70,
-        "affinityBonus": 0,
-        "tagScore": 0,
-        "awardScore": 4,
-        "imprintScore": 2,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.52,
-        "sd": 1.093,
-        "pLike": 0.759,
-        "utility": 0.42,
-        "contributions": {
-          "bias": -0.295,
-          "tag": 0.02,
-          "tier": 0.505,
-          "honor": 0.0,
-          "pedigree": 0.139,
-          "imprint": 0.051,
           "series": 0.0,
           "author": 0.0,
           "emb": 0.0
