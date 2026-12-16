@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T00:00:00+00:00",
-  "today": "2026-12-15",
+  "generated_at": "2026-12-16T00:00:00+00:00",
+  "today": "2026-12-16",
   "latest_run": {
     "date": "2026-12-15",
     "updates_found": 6,
@@ -135,7 +135,7 @@
     "source": "replay",
     "reason": "no-saved-model",
     "events": 1,
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "fingerprint": "c8785b69"
   },
   "top_upcoming": [
@@ -194,7 +194,7 @@
       ],
       "match_score": 92,
       "tier": "core",
-      "days_until_release": -62,
+      "days_until_release": -63,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -289,7 +289,7 @@
       ],
       "match_score": 88,
       "tier": "core",
-      "days_until_release": -98,
+      "days_until_release": -99,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -309,7 +309,7 @@
       "prediction": {
         "rating": 4.963,
         "sd": 1.013,
-        "pLike": 0.885,
+        "pLike": 0.884,
         "utility": 0.863,
         "contributions": {
           "bias": -0.295,
@@ -344,9 +344,28 @@
       "source_name": "Hachette UK",
       "synopsis": "Book 3 of Shadow of the Leviathan: investigator Ana Dolabra and her assistant Din unravel another deadly mystery in the leviathan-haunted Empire.",
       "url": "https://www.hachette.co.uk/titles/robert-jackson-bennett-3/a-trade-of-blood/9781399725538",
+      "embedding": [
+        -0.0957,
+        -0.2373,
+        -0.0019,
+        -0.1532,
+        -0.0084,
+        -0.0618,
+        0.2636,
+        0.1786,
+        -0.0493,
+        0.0901,
+        0.0951,
+        0.0808,
+        0.0019,
+        -0.0667,
+        0.1987,
+        0.0241
+      ],
+      "cover_url": "https://covers.openlibrary.org/b/id/15249591-L.jpg",
       "match_score": 86,
       "tier": "core",
-      "days_until_release": -133,
+      "days_until_release": -134,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -365,8 +384,8 @@
       },
       "prediction": {
         "rating": 4.9,
-        "sd": 1.052,
-        "pLike": 0.863,
+        "sd": 1.056,
+        "pLike": 0.862,
         "utility": 0.8,
         "contributions": {
           "bias": -0.295,
@@ -446,7 +465,7 @@
       ],
       "match_score": 84,
       "tier": "core",
-      "days_until_release": -644,
+      "days_until_release": -645,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -465,7 +484,7 @@
       },
       "prediction": {
         "rating": 4.794,
-        "sd": 1.035,
+        "sd": 1.036,
         "pLike": 0.843,
         "utility": 0.694,
         "contributions": {
@@ -525,9 +544,9 @@
         -0.1085,
         -0.1137
       ],
-      "match_score": 79,
+      "match_score": 80,
       "tier": "core",
-      "days_until_release": 112,
+      "days_until_release": 111,
       "triggers_email": true,
       "matched_tags": [
         "dragons-mythic-beasts",
@@ -539,13 +558,13 @@
         "affinityBonus": 0,
         "tagScore": 6,
         "awardScore": 3,
-        "imprintScore": 1,
+        "imprintScore": 2,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
         "rating": 4.657,
-        "sd": 1.101,
+        "sd": 1.1,
         "pLike": 0.795,
         "utility": 0.557,
         "contributions": {
@@ -608,7 +627,7 @@
       ],
       "match_score": 78,
       "tier": "core",
-      "days_until_release": -21,
+      "days_until_release": -22,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -626,7 +645,7 @@
       },
       "prediction": {
         "rating": 4.588,
-        "sd": 1.085,
+        "sd": 1.087,
         "pLike": 0.78,
         "utility": 0.488,
         "contributions": {
@@ -689,7 +708,7 @@
       ],
       "match_score": 78,
       "tier": "core",
-      "days_until_release": -34,
+      "days_until_release": -35,
       "triggers_email": true,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -777,7 +796,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -784,
+      "days_until_release": -785,
       "triggers_email": true,
       "matched_tags": [
         "locked-room-puzzle",
@@ -856,7 +875,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": 49,
+      "days_until_release": 48,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -874,8 +893,8 @@
       },
       "prediction": {
         "rating": 4.556,
-        "sd": 1.132,
-        "pLike": 0.762,
+        "sd": 1.134,
+        "pLike": 0.761,
         "utility": 0.456,
         "contributions": {
           "bias": -0.295,
@@ -944,7 +963,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -1540,
+      "days_until_release": -1541,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -962,7 +981,7 @@
       },
       "prediction": {
         "rating": 4.539,
-        "sd": 1.135,
+        "sd": 1.137,
         "pLike": 0.756,
         "utility": 0.439,
         "contributions": {

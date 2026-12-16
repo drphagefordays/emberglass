@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-15T00:00:00+00:00",
+  "updated_at": "2026-12-16T14:52:51+00:00",
   "books": [
     {
       "id": "robert-jackson-bennett-a-drop-of-corruption",
@@ -1835,7 +1835,25 @@
       "synopsis": "Emily Wilde braves the haunted Black Forest to open a portal to a long-lost eldritch realm the Folk dread; told by Emily, Wendell and Ariadne.",
       "url": "https://www.penguinrandomhouse.com/books/770051/emily-wildes-history-of-dark-faerie-by-heather-fawcett/9780593973868",
       "awards": [],
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/dc/ae/ea/dcaeea4c-4dc9-6049-5d60-f6069ea65f52/9780593973875.d.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/dc/ae/ea/dcaeea4c-4dc9-6049-5d60-f6069ea65f52/9780593973875.d.jpg/600x600bb.jpg",
+      "embedding": [
+        0.0489,
+        -0.0426,
+        0.1708,
+        -0.0437,
+        0.0022,
+        0.2154,
+        0.0961,
+        -0.2661,
+        -0.1203,
+        0.0783,
+        0.088,
+        -0.1809,
+        0.1583,
+        0.0397,
+        0.1697,
+        -0.1231
+      ]
     },
     {
       "id": "t-kingfisher-a-devil-of-a-crime",
@@ -1853,7 +1871,25 @@
       "synopsis": "A retired devil and a retired angel investigate a murder.",
       "url": "https://www.panmacmillan.com/authors/t-kingfisher/a-devil-of-a-crime/9781037421563",
       "awards": [],
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/f5/da/0d/f5da0dd2-e818-56b6-8097-091cf1023a81/9781250342072.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/f5/da/0d/f5da0dd2-e818-56b6-8097-091cf1023a81/9781250342072.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.4443,
+        0.1691,
+        -0.0811,
+        0.0201,
+        -0.1373,
+        -0.0041,
+        0.0289,
+        -0.0139,
+        0.0596,
+        0.055,
+        -0.0401,
+        -0.1138,
+        0.0027,
+        -0.0251,
+        -0.0566,
+        0.1369
+      ]
     },
     {
       "id": "travis-baldree-four-bastards-and-a-baby",
@@ -1871,7 +1907,25 @@
       "synopsis": "The half-devil Brindle must carry an egg up twelve lethal dungeon floors, and the egg hatches into a human baby.",
       "url": "https://www.panmacmillan.com/authors/travis-baldree/four-bastards-and-a-baby/9781035035991",
       "awards": [],
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/01/30/15/01301536-9acb-e103-ba2d-64c0461471e1/9781250334923.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/01/30/15/01301536-9acb-e103-ba2d-64c0461471e1/9781250334923.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.0451,
+        -0.0403,
+        -0.0131,
+        0.0899,
+        -0.0865,
+        0.0871,
+        0.0064,
+        0.0053,
+        0.0618,
+        0.0482,
+        0.0795,
+        -0.0909,
+        0.1798,
+        0.0343,
+        -0.0849,
+        0.1299
+      ]
     },
     {
       "id": "anthony-horowitz-the-vanishing-jury",
@@ -1890,7 +1944,25 @@
       "synopsis": "Anthony is called for jury service, and Hawthorne takes an interest in the case.",
       "url": "https://www.penguin.com.au/books/the-vanishing-jury-9781529984118",
       "awards": [],
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/ef/15/1f/ef151f8e-07e5-2622-30b5-deffdc867d2e/coverArt.80ba95.png/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/ef/15/1f/ef151f8e-07e5-2622-30b5-deffdc867d2e/coverArt.80ba95.png/600x600bb.jpg",
+      "embedding": [
+        -0.3154,
+        -0.1332,
+        0.0372,
+        0.2979,
+        -0.0663,
+        0.019,
+        0.0959,
+        0.1829,
+        0.0031,
+        0.1256,
+        -0.0916,
+        0.1828,
+        -0.0173,
+        0.1397,
+        0.0794,
+        -0.1315
+      ]
     },
     {
       "id": "freya-marske-bodies-of-magic",
@@ -1909,7 +1981,25 @@
       "synopsis": "Dark academia fantasy at a healing-magic academy where students face a high-stakes final exam.",
       "url": "https://www.panmacmillan.com/authors/freya-marske/bodies-of-magic/9781035039357",
       "awards": [],
-      "cover_url": "https://covers.openlibrary.org/b/id/15262105-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/15262105-L.jpg",
+      "embedding": [
+        -0.1625,
+        0.0482,
+        -0.0415,
+        -0.0779,
+        0.1674,
+        -0.2795,
+        -0.3459,
+        -0.161,
+        0.0659,
+        0.1561,
+        0.0072,
+        -0.1593,
+        -0.089,
+        0.0898,
+        -0.1154,
+        0.0767
+      ]
     },
     {
       "id": "richard-osman-untitled-thursday-murder-club-6",
@@ -1926,7 +2016,25 @@
       "source_name": "Penguin UK",
       "synopsis": "The sixth Thursday Murder Club novel, with Elizabeth, Ibrahim, Joyce and Ron.",
       "url": "https://www.penguin.co.uk/books/453611/untitled-thursday-murder-club-6-by-osman-richard/9781405977265",
-      "awards": []
+      "awards": [],
+      "embedding": [
+        -0.2138,
+        0.1292,
+        0.3191,
+        0.0939,
+        0.1894,
+        0.2054,
+        0.0196,
+        0.0421,
+        0.096,
+        0.0283,
+        -0.1424,
+        0.0378,
+        0.0038,
+        -0.0237,
+        0.0727,
+        -0.0912
+      ]
     },
     {
       "id": "naomi-novik-the-lake-witch",
@@ -1945,7 +2053,26 @@
       "imprint": "Del Rey",
       "source_name": "Penguin Random House / Del Rey",
       "synopsis": "Novella expanded from Novik's short story: Marina, a mute young woman whom the villagers believe the water goblin king Vodnik chose as his bride, apprentices to a jealous witch to gain her own magic before he comes to collect.",
-      "url": "https://www.penguinrandomhouse.com/books/830130/the-lake-witch-by-naomi-novik/"
+      "url": "https://www.penguinrandomhouse.com/books/830130/the-lake-witch-by-naomi-novik/",
+      "embedding": [
+        0.2047,
+        -0.056,
+        0.0739,
+        -0.0593,
+        -0.0217,
+        0.0465,
+        0.0221,
+        -0.1039,
+        -0.037,
+        0.0913,
+        -0.2325,
+        -0.0344,
+        -0.1636,
+        -0.0474,
+        0.0753,
+        0.1059
+      ],
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/35/e8/61/35e8618d-ccb7-1b5b-136f-88e1746cfd19/coverArt.da2fd4.png/600x600bb.jpg"
     },
     {
       "id": "robert-jackson-bennett-a-trade-of-blood",
@@ -1964,7 +2091,85 @@
       "awards": [],
       "source_name": "Hachette UK",
       "synopsis": "Book 3 of Shadow of the Leviathan: investigator Ana Dolabra and her assistant Din unravel another deadly mystery in the leviathan-haunted Empire.",
-      "url": "https://www.hachette.co.uk/titles/robert-jackson-bennett-3/a-trade-of-blood/9781399725538"
+      "url": "https://www.hachette.co.uk/titles/robert-jackson-bennett-3/a-trade-of-blood/9781399725538",
+      "embedding": [
+        -0.0957,
+        -0.2373,
+        -0.0019,
+        -0.1532,
+        -0.0084,
+        -0.0618,
+        0.2636,
+        0.1786,
+        -0.0493,
+        0.0901,
+        0.0951,
+        0.0808,
+        0.0019,
+        -0.0667,
+        0.1987,
+        0.0241
+      ],
+      "cover_url": "https://covers.openlibrary.org/b/id/15249591-L.jpg"
+    },
+    {
+      "id": "alex-aster-starside",
+      "author": "Alex Aster",
+      "author_id": "alex-aster",
+      "title": "Starside",
+      "release_date": "2026-03-24",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [
+        "dark-romantasy",
+        "elemental-spellcraft"
+      ],
+      "awards": [],
+      "source_name": "Open Library fantasy/mystery subject",
+      "url": "https://openlibrary.org/works/OL45084051W",
+      "last_reported": "2026-12-16",
+      "ol_work": "OL45084051W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15248355-L.jpg",
+      "pages": 512
+    },
+    {
+      "id": "devney-perry-rites-of-the-starling",
+      "author": "Devney Perry",
+      "author_id": "devney-perry",
+      "title": "Rites of the Starling",
+      "release_date": "2026-04-06",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [
+        "dark-romantasy",
+        "elemental-spellcraft"
+      ],
+      "awards": [],
+      "source_name": "Open Library fantasy/mystery subject",
+      "url": "https://openlibrary.org/works/OL45101987W",
+      "last_reported": "2026-12-16",
+      "ol_work": "OL45101987W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15239383-L.jpg",
+      "pages": 450
+    },
+    {
+      "id": "rick-riordan-the-wild-zone",
+      "author": "Rick Riordan",
+      "author_id": "rick-riordan",
+      "title": "The Wild Zone",
+      "release_date": "2026",
+      "status": "Backlist",
+      "origin": "backlist",
+      "tags": [
+        "whimsical-folklore"
+      ],
+      "awards": [],
+      "source_name": "Open Library fantasy/mystery subject",
+      "url": "https://openlibrary.org/works/OL45607440W",
+      "last_reported": "2026-12-16",
+      "ol_work": "OL45607440W",
+      "cover_url": "https://covers.openlibrary.org/b/id/15261949-L.jpg",
+      "pages": 304
     }
   ]
 }

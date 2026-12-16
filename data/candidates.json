@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-13",
+  "generated": "2026-12-16",
   "method": "personalized-pagerank",
   "params": {
     "restart": 0.3,
@@ -14,8 +14,8 @@
     }
   },
   "graph": {
-    "nodes": 114,
-    "edges": 161
+    "nodes": 130,
+    "edges": 176
   },
   "seeds": [
     {
@@ -86,29 +86,29 @@
   "books": [
     {
       "id": "robert-jackson-bennett-a-drop-of-corruption",
-      "score": 0.015748,
+      "score": 0.012723,
       "rank": 1,
       "provenance": [
         {
           "via": "author:robert-jackson-bennett",
           "edge": "wrote",
-          "share": 0.451
+          "share": 0.473
         },
         {
           "via": "series:shadow-of-the-leviathan",
           "edge": "has_book",
-          "share": 0.394
+          "share": 0.367
         },
         {
           "via": "award:hugo",
           "edge": "winner",
-          "share": 0.155
+          "share": 0.16
         }
       ]
     },
     {
       "id": "mary-e-pearson-dance-of-thieves",
-      "score": 0.011441,
+      "score": 0.011389,
       "rank": 2,
       "provenance": [
         {
@@ -124,9 +124,26 @@
       ]
     },
     {
-      "id": "rebecca-ross-divine-rivals",
-      "score": 0.009847,
+      "id": "robert-jackson-bennett-a-trade-of-blood",
+      "score": 0.010681,
       "rank": 3,
+      "provenance": [
+        {
+          "via": "author:robert-jackson-bennett",
+          "edge": "wrote",
+          "share": 0.563
+        },
+        {
+          "via": "series:shadow-of-the-leviathan",
+          "edge": "has_book",
+          "share": 0.437
+        }
+      ]
+    },
+    {
+      "id": "rebecca-ross-divine-rivals",
+      "score": 0.009696,
+      "rank": 4,
       "provenance": [
         {
           "via": "author:rebecca-ross",
@@ -142,8 +159,8 @@
     },
     {
       "id": "marie-brennan-the-night-parade-of-100-demons",
-      "score": 0.00855,
-      "rank": 4,
+      "score": 0.008264,
+      "rank": 5,
       "provenance": [
         {
           "via": "author:marie-brennan",
@@ -159,13 +176,13 @@
     },
     {
       "id": "katherine-addison-the-tomb-of-dragons",
-      "score": 0.008369,
-      "rank": 5,
+      "score": 0.007924,
+      "rank": 6,
       "provenance": [
         {
           "via": "author:katherine-addison",
           "edge": "wrote",
-          "share": 0.635
+          "share": 0.638
         },
         {
           "via": "series:the-cemeteries-of-amalo",
@@ -175,14 +192,14 @@
         {
           "via": "award:mythopoeic",
           "edge": "nominee",
-          "share": 0.169
+          "share": 0.166
         }
       ]
     },
     {
       "id": "rachel-gillig-one-dark-window",
-      "score": 0.007858,
-      "rank": 6,
+      "score": 0.00777,
+      "rank": 7,
       "provenance": [
         {
           "via": "author:rachel-gillig",
@@ -198,8 +215,8 @@
     },
     {
       "id": "stuart-turton-the-last-murder-at-the-end-of-the-world",
-      "score": 0.0067,
-      "rank": 7,
+      "score": 0.006485,
+      "rank": 8,
       "provenance": [
         {
           "via": "author:stuart-turton",
@@ -209,25 +226,8 @@
       ]
     },
     {
-      "id": "travis-baldree-brigands-and-breadknives",
-      "score": 0.00639,
-      "rank": 8,
-      "provenance": [
-        {
-          "via": "author:travis-baldree",
-          "edge": "wrote",
-          "share": 0.755
-        },
-        {
-          "via": "series:legends-lattes",
-          "edge": "has_book",
-          "share": 0.245
-        }
-      ]
-    },
-    {
       "id": "rachel-gillig-the-knave-and-the-moon",
-      "score": 0.005933,
+      "score": 0.005867,
       "rank": 9,
       "provenance": [
         {
@@ -238,26 +238,9 @@
       ]
     },
     {
-      "id": "richard-osman-we-solve-murders",
-      "score": 0.005719,
-      "rank": 10,
-      "provenance": [
-        {
-          "via": "author:richard-osman",
-          "edge": "wrote",
-          "share": 0.755
-        },
-        {
-          "via": "series:we-solve-murders",
-          "edge": "has_book",
-          "share": 0.245
-        }
-      ]
-    },
-    {
       "id": "benjamin-stevenson-everyone-this-christmas-has-a-secret",
-      "score": 0.005658,
-      "rank": 11,
+      "score": 0.005469,
+      "rank": 10,
       "provenance": [
         {
           "via": "author:benjamin-stevenson",
@@ -272,9 +255,120 @@
       ]
     },
     {
-      "id": "heather-fawcett-emily-wildes-compendium-of-lost-tales",
-      "score": 0.00549,
+      "id": "travis-baldree-brigands-and-breadknives",
+      "score": 0.005426,
+      "rank": 11,
+      "provenance": [
+        {
+          "via": "author:travis-baldree",
+          "edge": "wrote",
+          "share": 0.755
+        },
+        {
+          "via": "series:legends-lattes",
+          "edge": "has_book",
+          "share": 0.245
+        }
+      ]
+    },
+    {
+      "id": "leigh-bardugo-better-pets",
+      "score": 0.004966,
       "rank": 12,
+      "provenance": [
+        {
+          "via": "author:leigh-bardugo",
+          "edge": "wrote",
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "id": "leigh-bardugo-dead-beat",
+      "score": 0.004966,
+      "rank": 13,
+      "provenance": [
+        {
+          "via": "author:leigh-bardugo",
+          "edge": "wrote",
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "id": "leigh-bardugo-the-familiar",
+      "score": 0.004966,
+      "rank": 14,
+      "provenance": [
+        {
+          "via": "author:leigh-bardugo",
+          "edge": "wrote",
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "id": "janice-hallett-death-at-the-museum",
+      "score": 0.004825,
+      "rank": 15,
+      "provenance": [
+        {
+          "via": "author:janice-hallett",
+          "edge": "wrote",
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "id": "janice-hallett-the-examiner",
+      "score": 0.004825,
+      "rank": 16,
+      "provenance": [
+        {
+          "via": "author:janice-hallett",
+          "edge": "wrote",
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "id": "richard-osman-untitled-thursday-murder-club-6",
+      "score": 0.004801,
+      "rank": 17,
+      "provenance": [
+        {
+          "via": "author:richard-osman",
+          "edge": "wrote",
+          "share": 0.755
+        },
+        {
+          "via": "series:the-thursday-murder-club",
+          "edge": "has_book",
+          "share": 0.245
+        }
+      ]
+    },
+    {
+      "id": "richard-osman-we-solve-murders",
+      "score": 0.004801,
+      "rank": 18,
+      "provenance": [
+        {
+          "via": "author:richard-osman",
+          "edge": "wrote",
+          "share": 0.755
+        },
+        {
+          "via": "series:we-solve-murders",
+          "edge": "has_book",
+          "share": 0.245
+        }
+      ]
+    },
+    {
+      "id": "heather-fawcett-emily-wildes-compendium-of-lost-tales",
+      "score": 0.004733,
+      "rank": 19,
       "provenance": [
         {
           "via": "author:heather-fawcett",
@@ -289,60 +383,29 @@
       ]
     },
     {
-      "id": "leigh-bardugo-better-pets",
-      "score": 0.005027,
-      "rank": 13,
+      "id": "heather-fawcett-emily-wildes-history-of-dark-faerie",
+      "score": 0.004733,
+      "rank": 20,
       "provenance": [
         {
-          "via": "author:leigh-bardugo",
+          "via": "author:heather-fawcett",
           "edge": "wrote",
-          "share": 1.0
+          "share": 0.755
+        },
+        {
+          "via": "series:emily-wilde",
+          "edge": "has_book",
+          "share": 0.245
         }
       ]
     },
     {
-      "id": "leigh-bardugo-dead-beat",
-      "score": 0.005027,
-      "rank": 14,
+      "id": "naomi-novik-the-lake-witch",
+      "score": 0.004185,
+      "rank": 21,
       "provenance": [
         {
-          "via": "author:leigh-bardugo",
-          "edge": "wrote",
-          "share": 1.0
-        }
-      ]
-    },
-    {
-      "id": "leigh-bardugo-the-familiar",
-      "score": 0.005027,
-      "rank": 15,
-      "provenance": [
-        {
-          "via": "author:leigh-bardugo",
-          "edge": "wrote",
-          "share": 1.0
-        }
-      ]
-    },
-    {
-      "id": "janice-hallett-death-at-the-museum",
-      "score": 0.004976,
-      "rank": 16,
-      "provenance": [
-        {
-          "via": "author:janice-hallett",
-          "edge": "wrote",
-          "share": 1.0
-        }
-      ]
-    },
-    {
-      "id": "janice-hallett-the-examiner",
-      "score": 0.004976,
-      "rank": 17,
-      "provenance": [
-        {
-          "via": "author:janice-hallett",
+          "via": "author:naomi-novik",
           "edge": "wrote",
           "share": 1.0
         }
@@ -350,8 +413,8 @@
     },
     {
       "id": "naomi-novik-the-summer-war",
-      "score": 0.004883,
-      "rank": 18,
+      "score": 0.004185,
+      "rank": 22,
       "provenance": [
         {
           "via": "author:naomi-novik",
@@ -362,8 +425,8 @@
     },
     {
       "id": "naomi-novik-uprooted-by-naomi-novik-s-press",
-      "score": 0.004883,
-      "rank": 19,
+      "score": 0.004185,
+      "rank": 23,
       "provenance": [
         {
           "via": "author:naomi-novik",
@@ -373,33 +436,9 @@
       ]
     },
     {
-      "id": "travis-baldree-tales-of-the-territory",
-      "score": 0.004825,
-      "rank": 20,
-      "provenance": [
-        {
-          "via": "author:travis-baldree",
-          "edge": "wrote",
-          "share": 1.0
-        }
-      ]
-    },
-    {
-      "id": "richard-osman-we-chase-shadows",
-      "score": 0.004317,
-      "rank": 21,
-      "provenance": [
-        {
-          "via": "author:richard-osman",
-          "edge": "wrote",
-          "share": 1.0
-        }
-      ]
-    },
-    {
       "id": "benjamin-stevenson-everyone-in-this-bank-is-a-thief",
-      "score": 0.004272,
-      "rank": 22,
+      "score": 0.004129,
+      "rank": 24,
       "provenance": [
         {
           "via": "author:benjamin-stevenson",
@@ -410,8 +449,8 @@
     },
     {
       "id": "benjamin-stevenson-what-s-your-name-who-d-you-kill",
-      "score": 0.004272,
-      "rank": 23,
+      "score": 0.004129,
+      "rank": 25,
       "provenance": [
         {
           "via": "author:benjamin-stevenson",
@@ -421,9 +460,45 @@
       ]
     },
     {
+      "id": "travis-baldree-four-bastards-and-a-baby",
+      "score": 0.004096,
+      "rank": 26,
+      "provenance": [
+        {
+          "via": "author:travis-baldree",
+          "edge": "wrote",
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "id": "travis-baldree-tales-of-the-territory",
+      "score": 0.004096,
+      "rank": 27,
+      "provenance": [
+        {
+          "via": "author:travis-baldree",
+          "edge": "wrote",
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "id": "richard-osman-we-chase-shadows",
+      "score": 0.003625,
+      "rank": 28,
+      "provenance": [
+        {
+          "via": "author:richard-osman",
+          "edge": "wrote",
+          "share": 1.0
+        }
+      ]
+    },
+    {
       "id": "heather-fawcett-agnes-aubert-s-mystical-cat-shelter",
-      "score": 0.004145,
-      "rank": 24,
+      "score": 0.003573,
+      "rank": 29,
       "provenance": [
         {
           "via": "author:heather-fawcett",
@@ -434,8 +509,8 @@
     },
     {
       "id": "heather-fawcett-wondrous",
-      "score": 0.004145,
-      "rank": 25,
+      "score": 0.003573,
+      "rank": 30,
       "provenance": [
         {
           "via": "author:heather-fawcett",
@@ -446,18 +521,18 @@
     },
     {
       "id": "anthony-horowitz-marble-hall-murders",
-      "score": 0.003941,
-      "rank": 26,
+      "score": 0.003323,
+      "rank": 31,
       "provenance": [
         {
           "via": "author:anthony-horowitz",
           "edge": "wrote",
-          "share": 0.478
+          "share": 0.443
         },
         {
           "via": "award:cwa-dagger",
           "edge": "nominee",
-          "share": 0.326
+          "share": 0.361
         },
         {
           "via": "series:susan-ryeland",
@@ -467,9 +542,21 @@
       ]
     },
     {
+      "id": "t-kingfisher-a-devil-of-a-crime",
+      "score": 0.003277,
+      "rank": 32,
+      "provenance": [
+        {
+          "via": "author:t-kingfisher",
+          "edge": "wrote",
+          "share": 1.0
+        }
+      ]
+    },
+    {
       "id": "t-kingfisher-astarion",
-      "score": 0.003775,
-      "rank": 27,
+      "score": 0.003277,
+      "rank": 33,
       "provenance": [
         {
           "via": "author:t-kingfisher",
@@ -480,8 +567,8 @@
     },
     {
       "id": "t-kingfisher-daggerbound",
-      "score": 0.003775,
-      "rank": 28,
+      "score": 0.003277,
+      "rank": 34,
       "provenance": [
         {
           "via": "author:t-kingfisher",
@@ -492,8 +579,8 @@
     },
     {
       "id": "t-kingfisher-hemlock-and-silver",
-      "score": 0.003775,
-      "rank": 29,
+      "score": 0.003277,
+      "rank": 35,
       "provenance": [
         {
           "via": "author:t-kingfisher",
@@ -504,8 +591,8 @@
     },
     {
       "id": "t-kingfisher-wolf-worm",
-      "score": 0.003775,
-      "rank": 30,
+      "score": 0.003277,
+      "rank": 36,
       "provenance": [
         {
           "via": "author:t-kingfisher",
@@ -516,8 +603,8 @@
     },
     {
       "id": "v-e-schwab-bury-our-bones-in-the-midnight-soil",
-      "score": 0.002796,
-      "rank": 31,
+      "score": 0.002544,
+      "rank": 37,
       "provenance": [
         {
           "via": "author:v-e-schwab",
@@ -528,8 +615,8 @@
     },
     {
       "id": "deanna-raybourn-a-grave-robbery",
-      "score": 0.002307,
-      "rank": 32,
+      "score": 0.002108,
+      "rank": 38,
       "provenance": [
         {
           "via": "author:deanna-raybourn",
@@ -544,9 +631,26 @@
       ]
     },
     {
+      "id": "anthony-horowitz-the-vanishing-jury",
+      "score": 0.00195,
+      "rank": 39,
+      "provenance": [
+        {
+          "via": "author:anthony-horowitz",
+          "edge": "wrote",
+          "share": 0.755
+        },
+        {
+          "via": "series:hawthorne-and-horowitz",
+          "edge": "has_book",
+          "share": 0.245
+        }
+      ]
+    },
+    {
       "id": "sarah-beth-durst-the-enchanted-greenhouse",
-      "score": 0.001953,
-      "rank": 33,
+      "score": 0.001703,
+      "rank": 40,
       "provenance": [
         {
           "via": "author:sarah-beth-durst",
@@ -561,21 +665,9 @@
       ]
     },
     {
-      "id": "freya-marske-untitled-arcane-folio",
-      "score": 0.001819,
-      "rank": 34,
-      "provenance": [
-        {
-          "via": "author:freya-marske",
-          "edge": "wrote",
-          "share": 1.0
-        }
-      ]
-    },
-    {
       "id": "c-l-polk-the-feywild-job",
-      "score": 0.001814,
-      "rank": 35,
+      "score": 0.001661,
+      "rank": 41,
       "provenance": [
         {
           "via": "author:c-l-polk",
@@ -585,9 +677,33 @@
       ]
     },
     {
+      "id": "freya-marske-bodies-of-magic",
+      "score": 0.001427,
+      "rank": 42,
+      "provenance": [
+        {
+          "via": "author:freya-marske",
+          "edge": "wrote",
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "id": "freya-marske-untitled-arcane-folio",
+      "score": 0.001427,
+      "rank": 43,
+      "provenance": [
+        {
+          "via": "author:freya-marske",
+          "edge": "wrote",
+          "share": 1.0
+        }
+      ]
+    },
+    {
       "id": "sarah-beth-durst-sea-of-charms",
-      "score": 0.001474,
-      "rank": 36,
+      "score": 0.001286,
+      "rank": 44,
       "provenance": [
         {
           "via": "author:sarah-beth-durst",
@@ -598,8 +714,8 @@
     },
     {
       "id": "sarah-beth-durst-the-faraway-inn",
-      "score": 0.001474,
-      "rank": 37,
+      "score": 0.001286,
+      "rank": 45,
       "provenance": [
         {
           "via": "author:sarah-beth-durst",
@@ -610,8 +726,8 @@
     },
     {
       "id": "louise-penny-the-black-wolf",
-      "score": 0.001418,
-      "rank": 38,
+      "score": 0.001236,
+      "rank": 46,
       "provenance": [
         {
           "via": "author:louise-penny",
@@ -627,8 +743,8 @@
     },
     {
       "id": "fonda-lee-jade-city",
-      "score": 0.001293,
-      "rank": 39,
+      "score": 0.001204,
+      "rank": 47,
       "provenance": [
         {
           "via": "author:fonda-lee",
@@ -644,8 +760,8 @@
     },
     {
       "id": "lavie-tidhar-the-three-coffin-problem",
-      "score": 0.001136,
-      "rank": 40,
+      "score": 0.001058,
+      "rank": 48,
       "provenance": [
         {
           "via": "author:lavie-tidhar",
@@ -656,8 +772,8 @@
     },
     {
       "id": "louise-penny-miss-wolcott-s-ghost",
-      "score": 0.001071,
-      "rank": 41,
+      "score": 0.000933,
+      "rank": 49,
       "provenance": [
         {
           "via": "author:louise-penny",
@@ -668,83 +784,13 @@
     },
     {
       "id": "r-f-kuang-katabasis",
-      "score": 0.001032,
-      "rank": 42,
+      "score": 0.00092,
+      "rank": 50,
       "provenance": [
         {
           "via": "author:r-f-kuang",
           "edge": "wrote",
           "share": 1.0
-        }
-      ]
-    },
-    {
-      "id": "shannon-chakraborty-the-tapestry-of-fate",
-      "score": 0.000961,
-      "rank": 43,
-      "provenance": [
-        {
-          "via": "author:shannon-chakraborty",
-          "edge": "wrote",
-          "share": 0.755
-        },
-        {
-          "via": "series:amina-al-sirafi",
-          "edge": "has_book",
-          "share": 0.245
-        }
-      ]
-    },
-    {
-      "id": "alix-e-harrow-the-slantwise-histories",
-      "score": 0.000844,
-      "rank": 44,
-      "provenance": [
-        {
-          "via": "author:alix-e-harrow",
-          "edge": "wrote",
-          "share": 1.0
-        }
-      ]
-    },
-    {
-      "id": "tamsyn-muir-floralinda",
-      "score": 0.000675,
-      "rank": 45,
-      "provenance": [
-        {
-          "via": "author:tamsyn-muir",
-          "edge": "wrote",
-          "share": 1.0
-        }
-      ]
-    },
-    {
-      "id": "silvia-moreno-garcia-mexican-gothic",
-      "score": 0.000496,
-      "rank": 46,
-      "provenance": [
-        {
-          "via": "author:silvia-moreno-garcia",
-          "edge": "wrote",
-          "share": 1.0
-        }
-      ]
-    },
-    {
-      "id": "scott-lynch-the-lies-of-locke-lamora",
-      "score": 7.6e-05,
-      "rank": 47,
-      "provenance": [
-        {
-          "via": "author:scott-lynch",
-          "edge": "wrote",
-          "share": 0.755
-        },
-        {
-          "via": "series:gentleman-bastard",
-          "edge": "has_book",
-          "share": 0.245
         }
       ]
     }
@@ -753,7 +799,7 @@
     {
       "id": "v-e-schwab",
       "name": "V. E. Schwab",
-      "score": 0.015979,
+      "score": 0.014535,
       "tracked": true,
       "tier": "watchlist",
       "rank": 1,
@@ -761,24 +807,24 @@
         {
           "via": "author:robert-jackson-bennett",
           "edge": "similar_to",
-          "share": 0.222
+          "share": 0.207
         },
         {
           "via": "author:rachel-gillig",
           "edge": "similar_to",
-          "share": 0.186
+          "share": 0.202
         },
         {
           "via": "author:leigh-bardugo",
           "edge": "similar_to",
-          "share": 0.157
+          "share": 0.171
         }
       ]
     },
     {
       "id": "anthony-horowitz",
       "name": "Anthony Horowitz",
-      "score": 0.010773,
+      "score": 0.010515,
       "tracked": true,
       "tier": "watchlist",
       "rank": 2,
@@ -786,24 +832,24 @@
         {
           "via": "author:janice-hallett",
           "edge": "similar_to",
-          "share": 0.231
-        },
-        {
-          "via": "author:richard-osman",
-          "edge": "similar_to",
-          "share": 0.2
+          "share": 0.229
         },
         {
           "via": "author:benjamin-stevenson",
           "edge": "similar_to",
-          "share": 0.198
+          "share": 0.196
+        },
+        {
+          "via": "author:richard-osman",
+          "edge": "similar_to",
+          "share": 0.172
         }
       ]
     },
     {
       "id": "sarah-beth-durst",
       "name": "Sarah Beth Durst",
-      "score": 0.010532,
+      "score": 0.009182,
       "tracked": true,
       "tier": "watchlist",
       "rank": 3,
@@ -811,24 +857,24 @@
         {
           "via": "author:travis-baldree",
           "edge": "similar_to",
-          "share": 0.229
+          "share": 0.223
         },
         {
           "via": "author:heather-fawcett",
           "edge": "similar_to",
-          "share": 0.197
+          "share": 0.195
         },
         {
           "via": "author:t-kingfisher",
           "edge": "similar_to",
-          "share": 0.179
+          "share": 0.178
         }
       ]
     },
     {
       "id": "freya-marske",
       "name": "Freya Marske",
-      "score": 0.009095,
+      "score": 0.009176,
       "tracked": true,
       "tier": "watchlist",
       "rank": 4,
@@ -836,24 +882,24 @@
         {
           "via": "author:katherine-addison",
           "edge": "similar_to",
-          "share": 0.292
+          "share": 0.276
         },
         {
           "via": "award:world-fantasy",
           "edge": "pedigree_of",
-          "share": 0.18
+          "share": 0.166
         },
         {
           "via": "author:v-e-schwab",
           "edge": "similar_to",
-          "share": 0.154
+          "share": 0.139
         }
       ]
     },
     {
       "id": "deanna-raybourn",
       "name": "Deanna Raybourn",
-      "score": 0.00871,
+      "score": 0.007956,
       "tracked": true,
       "tier": "watchlist",
       "rank": 5,
@@ -861,74 +907,74 @@
         {
           "via": "author:marie-brennan",
           "edge": "similar_to",
-          "share": 0.371
+          "share": 0.392
         },
         {
           "via": "author:heather-fawcett",
           "edge": "similar_to",
-          "share": 0.238
+          "share": 0.225
         },
         {
           "via": "award:edgar",
           "edge": "pedigree_of",
-          "share": 0.123
-        }
-      ]
-    },
-    {
-      "id": "louise-penny",
-      "name": "Louise Penny",
-      "score": 0.007649,
-      "tracked": true,
-      "tier": "watchlist",
-      "rank": 6,
-      "provenance": [
-        {
-          "via": "author:richard-osman",
-          "edge": "similar_to",
-          "share": 0.282
-        },
-        {
-          "via": "award:anthony",
-          "edge": "pedigree_of",
-          "share": 0.138
-        },
-        {
-          "via": "award:agatha",
-          "edge": "pedigree_of",
-          "share": 0.13
+          "share": 0.119
         }
       ]
     },
     {
       "id": "susanna-clarke",
       "name": "Susanna Clarke",
-      "score": 0.00731,
+      "score": 0.006668,
+      "tracked": true,
+      "tier": "watchlist",
+      "rank": 6,
+      "provenance": [
+        {
+          "via": "author:stuart-turton",
+          "edge": "similar_to",
+          "share": 0.486
+        },
+        {
+          "via": "author:heather-fawcett",
+          "edge": "similar_to",
+          "share": 0.268
+        },
+        {
+          "via": "author:t-kingfisher",
+          "edge": "similar_to",
+          "share": 0.246
+        }
+      ]
+    },
+    {
+      "id": "louise-penny",
+      "name": "Louise Penny",
+      "score": 0.006663,
       "tracked": true,
       "tier": "watchlist",
       "rank": 7,
       "provenance": [
         {
-          "via": "author:stuart-turton",
+          "via": "author:richard-osman",
           "edge": "similar_to",
-          "share": 0.458
+          "share": 0.272
         },
         {
-          "via": "author:heather-fawcett",
-          "edge": "similar_to",
-          "share": 0.284
+          "via": "award:anthony",
+          "edge": "pedigree_of",
+          "share": 0.151
         },
         {
-          "via": "author:t-kingfisher",
-          "edge": "similar_to",
-          "share": 0.258
+          "via": "award:agatha",
+          "edge": "pedigree_of",
+          "share": 0.135
         }
       ]
     },
     {
       "id": "c-l-polk",
       "name": "C. L. Polk",
-      "score": 0.006477,
+      "score": 0.005931,
       "tracked": false,
       "tier": null,
       "rank": 8,
@@ -936,12 +982,12 @@
         {
           "via": "author:katherine-addison",
           "edge": "similar_to",
-          "share": 0.41
+          "share": 0.426
         },
         {
           "via": "award:world-fantasy",
           "edge": "pedigree_of",
-          "share": 0.253
+          "share": 0.257
         },
         {
           "via": "book:c-l-polk-the-feywild-job",
@@ -953,7 +999,7 @@
     {
       "id": "r-f-kuang",
       "name": "R. F. Kuang",
-      "score": 0.002949,
+      "score": 0.002628,
       "tracked": false,
       "tier": null,
       "rank": 9,
@@ -961,12 +1007,12 @@
         {
           "via": "award:nebula",
           "edge": "pedigree_of",
-          "share": 0.425
+          "share": 0.408
         },
         {
           "via": "award:locus",
           "edge": "pedigree_of",
-          "share": 0.33
+          "share": 0.347
         },
         {
           "via": "book:r-f-kuang-katabasis",
@@ -978,7 +1024,7 @@
     {
       "id": "lavie-tidhar",
       "name": "Lavie Tidhar",
-      "score": 0.002435,
+      "score": 0.002266,
       "tracked": false,
       "tier": null,
       "rank": 10,
@@ -998,7 +1044,7 @@
     {
       "id": "fonda-lee",
       "name": "Fonda Lee",
-      "score": 0.002092,
+      "score": 0.001947,
       "tracked": false,
       "tier": null,
       "rank": 11,
@@ -1018,7 +1064,7 @@
     {
       "id": "alix-e-harrow",
       "name": "Alix E. Harrow",
-      "score": 0.001809,
+      "score": 0.001516,
       "tracked": false,
       "tier": null,
       "rank": 12,
@@ -1036,32 +1082,12 @@
       ]
     },
     {
-      "id": "shannon-chakraborty",
-      "name": "Shannon Chakraborty",
-      "score": 0.001554,
+      "id": "tamsyn-muir",
+      "name": "Tamsyn Muir",
+      "score": 0.001353,
       "tracked": false,
       "tier": null,
       "rank": 13,
-      "provenance": [
-        {
-          "via": "award:hugo",
-          "edge": "pedigree_of",
-          "share": 0.784
-        },
-        {
-          "via": "book:shannon-chakraborty-the-tapestry-of-fate",
-          "edge": "written_by",
-          "share": 0.216
-        }
-      ]
-    },
-    {
-      "id": "tamsyn-muir",
-      "name": "Tamsyn Muir",
-      "score": 0.001446,
-      "tracked": false,
-      "tier": null,
-      "rank": 14,
       "provenance": [
         {
           "via": "award:locus",
@@ -1078,10 +1104,10 @@
     {
       "id": "silvia-moreno-garcia",
       "name": "Silvia Moreno-Garcia",
-      "score": 0.001418,
+      "score": 0.001326,
       "tracked": false,
       "tier": null,
-      "rank": 15,
+      "rank": 14,
       "provenance": [
         {
           "via": "award:locus",
@@ -1101,9 +1127,29 @@
       ]
     },
     {
+      "id": "shannon-chakraborty",
+      "name": "Shannon Chakraborty",
+      "score": 0.001303,
+      "tracked": false,
+      "tier": null,
+      "rank": 15,
+      "provenance": [
+        {
+          "via": "award:hugo",
+          "edge": "pedigree_of",
+          "share": 0.784
+        },
+        {
+          "via": "book:shannon-chakraborty-the-tapestry-of-fate",
+          "edge": "written_by",
+          "share": 0.216
+        }
+      ]
+    },
+    {
       "id": "scott-lynch",
       "name": "Scott Lynch",
-      "score": 0.000124,
+      "score": 0.000116,
       "tracked": false,
       "tier": null,
       "rank": 16,
@@ -1145,8 +1191,16 @@
         ]
       },
       {
-        "id": "anthony-horowitz-marble-hall-murders",
+        "id": "richard-osman-untitled-thursday-murder-club-6",
         "rank": 3,
+        "score": 0.475409,
+        "via": [
+          "robert-jackson-bennett-a-blade-so-black-ledger"
+        ]
+      },
+      {
+        "id": "anthony-horowitz-marble-hall-murders",
+        "rank": 4,
         "score": 0.410972,
         "via": [
           "robert-jackson-bennett-a-blade-so-black-ledger"
@@ -1154,16 +1208,8 @@
       },
       {
         "id": "lavie-tidhar-the-three-coffin-problem",
-        "rank": 4,
-        "score": 0.407837,
-        "via": [
-          "robert-jackson-bennett-a-blade-so-black-ledger"
-        ]
-      },
-      {
-        "id": "t-kingfisher-hemlock-and-silver",
         "rank": 5,
-        "score": 0.400689,
+        "score": 0.407837,
         "via": [
           "robert-jackson-bennett-a-blade-so-black-ledger"
         ]

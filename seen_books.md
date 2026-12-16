@@ -65,11 +65,14 @@ Published in the last year; added by `scripts/enrich.py --backlist` so the deck 
 | 4.3★ ± 1.0 | Janice Hallett | Death at the Museum | 2026-06-09 | [Link](https://openlibrary.org/works/OL45018345W) |
 | 4.3★ ± 1.0 | Leigh Bardugo | Better Pets | 2026-06-02 | [Link](https://openlibrary.org/works/OL45588910W) |
 | 4.1★ ± 1.0 | Sarah Beth Durst | The Faraway Inn | 2026-04-09 | [Link](https://openlibrary.org/works/OL45588963W) |
+| 3.9★ ± 0.9 | Devney Perry | Rites of the Starling | 2026-04-06 | [Link](https://openlibrary.org/works/OL45101987W) |
+| 3.9★ ± 0.9 | Alex Aster | Starside | 2026-03-24 | [Link](https://openlibrary.org/works/OL45084051W) |
 | 4.3★ ± 1.0 | Benjamin Stevenson | Everyone in This Bank Is a Thief | 2026-03-17 | [Link](https://openlibrary.org/works/OL44721319W) |
 | 4.3★ ± 1.0 | Heather Fawcett | Agnes Aubert's Mystical Cat Shelter | 2026-02-17 | [Link](https://openlibrary.org/works/OL44983631W) |
 | 4.3★ ± 1.0 | T. Kingfisher | Wolf Worm | 2026 | [Link](https://openlibrary.org/works/OL45032616W) |
 | 4.3★ ± 1.0 | T. Kingfisher | Daggerbound | 2026 | [Link](https://openlibrary.org/works/OL45032727W) |
 | 4.1★ ± 1.0 | Sarah Beth Durst | Sea of Charms | 2026 | [Link](https://openlibrary.org/works/OL45346208W) |
+| 3.8★ ± 0.9 | Rick Riordan | The Wild Zone | 2026 | [Link](https://openlibrary.org/works/OL45607440W) |
 | 4.4★ ± 1.0 | Naomi Novik | Uprooted by Naomi Novik S Press | 2026 | [Link](https://openlibrary.org/works/OL45628262W) |
 | 4.3★ ± 1.0 | Heather Fawcett | Wondrous | 2026 | [Link](https://openlibrary.org/works/OL46001212W) |
 
