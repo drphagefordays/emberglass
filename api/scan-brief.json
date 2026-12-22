@@ -1,34 +1,16 @@
 {
   "schema_version": 2,
-  "today": "2026-12-16",
+  "today": "2026-12-22",
   "model": {
     "source": "replay",
     "reason": "no-saved-model",
     "events": 1,
-    "as_of": "2026-12-16",
-    "fingerprint": "c8785b69",
+    "as_of": "2026-12-22",
+    "fingerprint": "30acdade",
     "rating_mean": 4.1
   },
   "data_gaps": {
     "books": [
-      {
-        "id": "robert-jackson-bennett-a-drop-of-corruption",
-        "title": "A Drop of Corruption",
-        "author": "Robert Jackson Bennett",
-        "match_score": 92,
-        "missing": [
-          "isbn"
-        ]
-      },
-      {
-        "id": "robert-jackson-bennett-a-blade-so-black-ledger",
-        "title": "The Tainted Cup",
-        "author": "Robert Jackson Bennett",
-        "match_score": 88,
-        "missing": [
-          "isbn"
-        ]
-      },
       {
         "id": "robert-jackson-bennett-a-trade-of-blood",
         "title": "A Trade of Blood",
@@ -40,21 +22,14 @@
         ]
       },
       {
-        "id": "naomi-novik-the-summer-war",
-        "title": "The Summer War",
-        "author": "Naomi Novik",
-        "match_score": 80,
+        "id": "rachel-gillig-the-sprite-and-the-gargoyle",
+        "title": "The Sprite and the Gargoyle",
+        "author": "Rachel Gillig",
+        "match_score": 79,
         "missing": [
-          "isbn"
-        ]
-      },
-      {
-        "id": "rebecca-ross-divine-rivals",
-        "title": "Divine Rivals",
-        "author": "Rebecca Ross",
-        "match_score": 78,
-        "missing": [
-          "isbn"
+          "pages",
+          "isbn",
+          "cover"
         ]
       },
       {
@@ -67,46 +42,37 @@
         ]
       },
       {
-        "id": "leigh-bardugo-the-familiar",
-        "title": "The Familiar",
-        "author": "Leigh Bardugo",
-        "match_score": 76,
+        "id": "rebecca-ross-divine-rivals",
+        "title": "Divine Rivals",
+        "author": "Rebecca Ross",
+        "match_score": 77,
         "missing": [
           "isbn"
         ]
       },
       {
-        "id": "richard-osman-we-solve-murders",
-        "title": "We Solve Murders",
-        "author": "Richard Osman",
+        "id": "rebecca-ross-a-bittersweet-spell",
+        "title": "A Bittersweet Spell",
+        "author": "Rebecca Ross",
         "match_score": 76,
         "missing": [
-          "isbn"
+          "cover"
         ]
       },
       {
-        "id": "stuart-turton-the-last-murder-at-the-end-of-the-world",
-        "title": "The Last Murder at the End of the World",
-        "author": "Stuart Turton",
-        "match_score": 76,
+        "id": "marie-brennan-the-worst-monk-in-omnu",
+        "title": "The Worst Monk in Omnu",
+        "author": "Marie Brennan",
+        "match_score": 75,
         "missing": [
-          "isbn"
+          "cover"
         ]
       },
       {
         "id": "marie-brennan-the-night-parade-of-100-demons",
         "title": "A Natural History of Dragons: Folio Edition",
         "author": "Marie Brennan",
-        "match_score": 75,
-        "missing": [
-          "isbn"
-        ]
-      },
-      {
-        "id": "t-kingfisher-hemlock-and-silver",
-        "title": "Hemlock & Silver",
-        "author": "T. Kingfisher",
-        "match_score": 75,
+        "match_score": 74,
         "missing": [
           "isbn"
         ]
@@ -121,44 +87,12 @@
         ]
       },
       {
-        "id": "janice-hallett-the-examiner",
-        "title": "The Examiner",
-        "author": "Janice Hallett",
-        "match_score": 71,
-        "missing": [
-          "isbn"
-        ]
-      },
-      {
-        "id": "travis-baldree-four-bastards-and-a-baby",
-        "title": "Four Bastards and a Baby",
-        "author": "Travis Baldree",
-        "match_score": 71,
-        "missing": [
-          "pages",
-          "isbn"
-        ]
-      },
-      {
         "id": "richard-osman-untitled-thursday-murder-club-6",
         "title": "Untitled Thursday Murder Club 6",
         "author": "Richard Osman",
         "match_score": 70,
         "missing": [
-          "pages",
-          "isbn",
           "cover"
-        ]
-      },
-      {
-        "id": "t-kingfisher-a-devil-of-a-crime",
-        "title": "A Devil of a Crime",
-        "author": "T. Kingfisher",
-        "match_score": 70,
-        "missing": [
-          "pages",
-          "isbn",
-          "synopsis"
         ]
       },
       {
@@ -191,21 +125,33 @@
         ]
       },
       {
-        "id": "anthony-horowitz-marble-hall-murders",
-        "title": "Marble Hall Murders",
-        "author": "Anthony Horowitz",
-        "match_score": 67,
+        "id": "t-kingfisher-a-devil-of-a-crime",
+        "title": "A Devil of a Crime",
+        "author": "T. Kingfisher",
+        "match_score": 68,
         "missing": [
-          "isbn"
+          "synopsis"
         ]
       },
       {
-        "id": "sarah-beth-durst-the-enchanted-greenhouse",
-        "title": "The Enchanted Greenhouse",
+        "id": "sarah-beth-durst-the-magical-cheese-emporium",
+        "title": "The Magical Cheese Emporium",
         "author": "Sarah Beth Durst",
         "match_score": 67,
         "missing": [
-          "isbn"
+          "pages",
+          "cover"
+        ]
+      },
+      {
+        "id": "v-e-schwab-victorious",
+        "title": "Victorious",
+        "author": "V. E. Schwab",
+        "match_score": 65,
+        "missing": [
+          "pages",
+          "isbn",
+          "cover"
         ]
       },
       {
@@ -218,40 +164,12 @@
         ]
       },
       {
-        "id": "v-e-schwab-bury-our-bones-in-the-midnight-soil",
-        "title": "Bury Our Bones in the Midnight Soil",
-        "author": "V. E. Schwab",
-        "match_score": 63,
-        "missing": [
-          "isbn"
-        ]
-      },
-      {
-        "id": "louise-penny-the-black-wolf",
-        "title": "The Black Wolf",
-        "author": "Louise Penny",
-        "match_score": 62,
-        "missing": [
-          "isbn"
-        ]
-      },
-      {
         "id": "anthony-horowitz-the-vanishing-jury",
         "title": "The Vanishing Jury",
         "author": "Anthony Horowitz",
         "match_score": 60,
         "missing": [
-          "pages",
-          "isbn"
-        ]
-      },
-      {
-        "id": "deanna-raybourn-a-grave-robbery",
-        "title": "A Grave Robbery",
-        "author": "Deanna Raybourn",
-        "match_score": 60,
-        "missing": [
-          "isbn"
+          "pages"
         ]
       },
       {
@@ -261,6 +179,25 @@
         "match_score": 58,
         "missing": [
           "isbn"
+        ]
+      },
+      {
+        "id": "silvia-moreno-garcia-sorceress",
+        "title": "Sorceress: Novellas",
+        "author": "Silvia Moreno-Garcia",
+        "match_score": 58,
+        "missing": [
+          "cover"
+        ]
+      },
+      {
+        "id": "susanna-clarke-the-bishop-of-durham-attempts-to-surrender-the-city",
+        "title": "The Bishop of Durham Attempts to Surrender the City",
+        "author": "Susanna Clarke",
+        "match_score": 58,
+        "missing": [
+          "isbn",
+          "cover"
         ]
       },
       {
@@ -288,6 +225,15 @@
         "match_score": 55,
         "missing": [
           "isbn"
+        ]
+      },
+      {
+        "id": "lavie-tidhar-guns-and-sorcery",
+        "title": "Guns and Sorcery",
+        "author": "Lavie Tidhar",
+        "match_score": 54,
+        "missing": [
+          "cover"
         ]
       },
       {
@@ -565,324 +511,338 @@
     ],
     "counts": {
       "pages": 7,
-      "isbn": 37,
+      "isbn": 23,
       "synopsis": 1,
       "tags": 0,
-      "cover": 2,
+      "cover": 10,
       "author_aliases": 22,
       "author_wikidata": 22
     }
   },
   "look_for": {
-    "week": "2026-W51",
-    "seed": "brief:2026-W51",
+    "week": "2026-W52",
+    "seed": "brief:2026-W52",
     "method": "thompson",
     "bits": "triage-ordinal-probit",
     "subgenres": [
       {
         "tag": "dragons-mythic-beasts",
         "label": "Dragons & Mythic Beasts",
-        "draw": -0.1153,
+        "draw": 0.383,
         "p_like": 0.5646,
         "utility": -0.2061,
-        "utility_sd": 0.377,
-        "bits": 0.0701,
+        "utility_sd": 0.3789,
+        "bits": 0.0707,
+        "catalogue_books": 13
+      },
+      {
+        "tag": "dark-romantasy",
+        "label": "Dark Romantasy & Vows",
+        "draw": 0.2505,
+        "p_like": 0.5616,
+        "utility": -0.2111,
+        "utility_sd": 0.4029,
+        "bits": 0.0791,
         "catalogue_books": 11
       },
       {
-        "tag": "whimsical-folklore",
-        "label": "Dark Folklore & Fae",
-        "draw": -0.197,
-        "p_like": 0.5286,
-        "utility": -0.2857,
-        "utility_sd": 0.3999,
-        "bits": 0.0771,
-        "catalogue_books": 19
+        "tag": "locked-room-puzzle",
+        "label": "Locked-Room & Fair-Play",
+        "draw": 0.2463,
+        "p_like": 0.5411,
+        "utility": -0.2581,
+        "utility_sd": 0.3903,
+        "bits": 0.0741,
+        "catalogue_books": 15
       },
       {
-        "tag": "historical-speculative",
-        "label": "Historical Speculative & Time-Slip",
-        "draw": -0.235,
-        "p_like": 0.4971,
-        "utility": -0.3565,
-        "utility_sd": 0.4024,
-        "bits": 0.077,
-        "catalogue_books": 3
-      },
-      {
-        "tag": "elemental-spellcraft",
-        "label": "Elemental & Arcane Magic",
-        "draw": -0.2661,
-        "p_like": 0.5407,
-        "utility": -0.259,
-        "utility_sd": 0.393,
-        "bits": 0.075,
-        "catalogue_books": 23
-      },
-      {
-        "tag": "cozy-tavern-hearth",
-        "label": "Cozy Hearth & Found Family",
-        "draw": -0.2774,
-        "p_like": 0.5175,
-        "utility": -0.3107,
-        "utility_sd": 0.3997,
-        "bits": 0.0767,
+        "tag": "atmospheric-noir",
+        "label": "Atmospheric & Gothic Mystery",
+        "draw": 0.1964,
+        "p_like": 0.473,
+        "utility": -0.4107,
+        "utility_sd": 0.4014,
+        "bits": 0.0757,
         "catalogue_books": 16
       },
       {
-        "tag": "arcane-heist-noir",
-        "label": "Arcane Heist & Underworld",
-        "draw": -0.292,
-        "p_like": 0.4971,
-        "utility": -0.3564,
-        "utility_sd": 0.4022,
-        "bits": 0.0769,
+        "tag": "arcane-mystery",
+        "label": "Arcane & Fantasy Mystery",
+        "draw": 0.1796,
+        "p_like": 0.5762,
+        "utility": -0.1804,
+        "utility_sd": 0.3739,
+        "bits": 0.0693,
+        "catalogue_books": 8
+      },
+      {
+        "tag": "gaslamp-manners",
+        "label": "Gaslamp & Arcane Courts",
+        "draw": 0.1496,
+        "p_like": 0.4954,
+        "utility": -0.3603,
+        "utility_sd": 0.4001,
+        "bits": 0.0761,
+        "catalogue_books": 13
+      },
+      {
+        "tag": "folk-horror-haunting",
+        "label": "Folk Horror & Haunted Estates",
+        "draw": 0.0726,
+        "p_like": 0.4927,
+        "utility": -0.3664,
+        "utility_sd": 0.4036,
+        "bits": 0.0772,
+        "catalogue_books": 3
+      },
+      {
+        "tag": "historical-mystery",
+        "label": "Historical & Golden Age",
+        "draw": 0.0268,
+        "p_like": 0.484,
+        "utility": -0.386,
+        "utility_sd": 0.4023,
+        "bits": 0.0764,
+        "catalogue_books": 12
+      },
+      {
+        "tag": "mythic-retelling",
+        "label": "Mythic & Classical Retellings",
+        "draw": -0.0371,
+        "p_like": 0.5016,
+        "utility": -0.3463,
+        "utility_sd": 0.4035,
+        "bits": 0.0775,
         "catalogue_books": 5
       },
       {
         "tag": "cozy-whodunit",
         "label": "Cozy Village Whodunit",
-        "draw": -0.2935,
+        "draw": -0.054,
         "p_like": 0.5173,
         "utility": -0.3111,
-        "utility_sd": 0.4012,
-        "bits": 0.0772,
+        "utility_sd": 0.4027,
+        "bits": 0.0778,
         "catalogue_books": 12
-      },
-      {
-        "tag": "locked-room-puzzle",
-        "label": "Locked-Room & Fair-Play",
-        "draw": -0.3137,
-        "p_like": 0.5411,
-        "utility": -0.2581,
-        "utility_sd": 0.3887,
-        "bits": 0.0736,
-        "catalogue_books": 15
-      },
-      {
-        "tag": "epic-political-fantasy",
-        "label": "Silk-Road & Political Epic",
-        "draw": -0.3586,
-        "p_like": 0.5016,
-        "utility": -0.3465,
-        "utility_sd": 0.4024,
-        "bits": 0.0771,
-        "catalogue_books": 3
       },
       {
         "tag": "weird-surreal",
         "label": "Weird & Labyrinthine Speculative",
-        "draw": -0.3995,
+        "draw": -0.087,
         "p_like": 0.4949,
         "utility": -0.3615,
-        "utility_sd": 0.4024,
-        "bits": 0.0769,
-        "catalogue_books": 3
-      },
-      {
-        "tag": "mythic-retelling",
-        "label": "Mythic & Classical Retellings",
-        "draw": -0.4243,
-        "p_like": 0.5016,
-        "utility": -0.3464,
-        "utility_sd": 0.4021,
-        "bits": 0.077,
+        "utility_sd": 0.404,
+        "bits": 0.0774,
         "catalogue_books": 4
       },
       {
-        "tag": "arcane-mystery",
-        "label": "Arcane & Fantasy Mystery",
-        "draw": -0.5365,
-        "p_like": 0.5762,
-        "utility": -0.1803,
-        "utility_sd": 0.372,
-        "bits": 0.0686,
-        "catalogue_books": 8
-      },
-      {
-        "tag": "historical-mystery",
-        "label": "Historical & Golden Age",
-        "draw": -0.5807,
-        "p_like": 0.484,
-        "utility": -0.386,
-        "utility_sd": 0.4008,
-        "bits": 0.0759,
-        "catalogue_books": 11
-      },
-      {
-        "tag": "dark-romantasy",
-        "label": "Dark Romantasy & Vows",
-        "draw": -0.6112,
-        "p_like": 0.5616,
-        "utility": -0.2112,
-        "utility_sd": 0.4016,
-        "bits": 0.0786,
-        "catalogue_books": 9
-      },
-      {
-        "tag": "folk-horror-haunting",
-        "label": "Folk Horror & Haunted Estates",
-        "draw": -0.6391,
-        "p_like": 0.4927,
-        "utility": -0.3664,
-        "utility_sd": 0.4021,
-        "bits": 0.0767,
+        "tag": "epic-political-fantasy",
+        "label": "Silk-Road & Political Epic",
+        "draw": -0.1354,
+        "p_like": 0.5016,
+        "utility": -0.3465,
+        "utility_sd": 0.404,
+        "bits": 0.0776,
         "catalogue_books": 3
       },
       {
-        "tag": "atmospheric-noir",
-        "label": "Atmospheric & Gothic Mystery",
-        "draw": -0.7133,
-        "p_like": 0.4729,
-        "utility": -0.4107,
-        "utility_sd": 0.4,
-        "bits": 0.0752,
-        "catalogue_books": 14
+        "tag": "historical-speculative",
+        "label": "Historical Speculative & Time-Slip",
+        "draw": -0.1636,
+        "p_like": 0.4971,
+        "utility": -0.3565,
+        "utility_sd": 0.404,
+        "bits": 0.0775,
+        "catalogue_books": 4
+      },
+      {
+        "tag": "whimsical-folklore",
+        "label": "Dark Folklore & Fae",
+        "draw": -0.2328,
+        "p_like": 0.5287,
+        "utility": -0.2856,
+        "utility_sd": 0.4013,
+        "bits": 0.0776,
+        "catalogue_books": 23
+      },
+      {
+        "tag": "elemental-spellcraft",
+        "label": "Elemental & Arcane Magic",
+        "draw": -0.2338,
+        "p_like": 0.5406,
+        "utility": -0.259,
+        "utility_sd": 0.3949,
+        "bits": 0.0757,
+        "catalogue_books": 28
       },
       {
         "tag": "bibliomystery",
         "label": "Bookshop & Literary Mystery",
-        "draw": -0.8573,
+        "draw": -0.2764,
         "p_like": 0.5064,
         "utility": -0.3357,
-        "utility_sd": 0.3999,
-        "bits": 0.0764,
-        "catalogue_books": 9
+        "utility_sd": 0.4014,
+        "bits": 0.0769,
+        "catalogue_books": 11
       },
       {
-        "tag": "gaslamp-manners",
-        "label": "Gaslamp & Arcane Courts",
-        "draw": -0.9075,
-        "p_like": 0.4954,
-        "utility": -0.3603,
-        "utility_sd": 0.3985,
-        "bits": 0.0755,
-        "catalogue_books": 10
+        "tag": "cozy-tavern-hearth",
+        "label": "Cozy Hearth & Found Family",
+        "draw": -0.4689,
+        "p_like": 0.5175,
+        "utility": -0.3107,
+        "utility_sd": 0.4016,
+        "bits": 0.0773,
+        "catalogue_books": 17
+      },
+      {
+        "tag": "arcane-heist-noir",
+        "label": "Arcane Heist & Underworld",
+        "draw": -0.6234,
+        "p_like": 0.4972,
+        "utility": -0.3564,
+        "utility_sd": 0.4037,
+        "bits": 0.0774,
+        "catalogue_books": 7
       }
     ],
     "authors": [
       {
-        "id": "naomi-novik",
-        "name": "Naomi Novik",
+        "id": "marie-brennan",
+        "name": "Marie Brennan",
         "tier": "core",
-        "draw": 1.0731,
-        "p_like": 0.7492,
-        "utility": 0.3804,
-        "utility_sd": 0.7357,
-        "bits": 0.2143,
-        "tracked_books": 3
+        "draw": 0.9177,
+        "p_like": 0.6812,
+        "utility": 0.1646,
+        "utility_sd": 0.7441,
+        "bits": 0.2224,
+        "tracked_books": 2
       },
       {
-        "id": "travis-baldree",
-        "name": "Travis Baldree",
+        "id": "stuart-turton",
+        "name": "Stuart Turton",
         "tier": "core",
-        "draw": 0.9859,
-        "p_like": 0.7323,
-        "utility": 0.3265,
-        "utility_sd": 0.743,
-        "bits": 0.219,
-        "tracked_books": 3
+        "draw": 0.9033,
+        "p_like": 0.7157,
+        "utility": 0.24,
+        "utility_sd": 0.6563,
+        "bits": 0.1828,
+        "tracked_books": 1
+      },
+      {
+        "id": "mary-e-pearson",
+        "name": "Mary E. Pearson",
+        "tier": "core",
+        "draw": 0.8718,
+        "p_like": 0.6752,
+        "utility": 0.1333,
+        "utility_sd": 0.7017,
+        "bits": 0.204,
+        "tracked_books": 1
       },
       {
         "id": "robert-jackson-bennett",
         "name": "Robert Jackson Bennett",
         "tier": "core",
-        "draw": 0.6994,
-        "p_like": 0.7954,
-        "utility": 0.4992,
-        "utility_sd": 0.6472,
-        "bits": 0.1723,
+        "draw": 0.787,
+        "p_like": 0.795,
+        "utility": 0.499,
+        "utility_sd": 0.6495,
+        "bits": 0.1733,
         "tracked_books": 3
       },
       {
-        "id": "sarah-beth-durst",
-        "name": "Sarah Beth Durst",
+        "id": "anthony-horowitz",
+        "name": "Anthony Horowitz",
         "tier": "watchlist",
-        "draw": 0.5083,
-        "p_like": 0.6163,
-        "utility": -0.016,
-        "utility_sd": 0.7966,
-        "bits": 0.2461,
-        "tracked_books": 3
-      },
-      {
-        "id": "t-kingfisher",
-        "name": "T. Kingfisher",
-        "tier": "core",
-        "draw": 0.5072,
-        "p_like": 0.6535,
-        "utility": 0.0897,
-        "utility_sd": 0.775,
-        "bits": 0.2367,
-        "tracked_books": 5
-      },
-      {
-        "id": "louise-penny",
-        "name": "Louise Penny",
-        "tier": "watchlist",
-        "draw": 0.4784,
-        "p_like": 0.5553,
-        "utility": -0.2001,
-        "utility_sd": 0.724,
-        "bits": 0.2113,
+        "draw": 0.5102,
+        "p_like": 0.5712,
+        "utility": -0.148,
+        "utility_sd": 0.7931,
+        "bits": 0.2428,
         "tracked_books": 2
+      },
+      {
+        "id": "benjamin-stevenson",
+        "name": "Benjamin Stevenson",
+        "tier": "core",
+        "draw": 0.4794,
+        "p_like": 0.6892,
+        "utility": 0.2008,
+        "utility_sd": 0.7783,
+        "bits": 0.2371,
+        "tracked_books": 3
+      },
+      {
+        "id": "deanna-raybourn",
+        "name": "Deanna Raybourn",
+        "tier": "watchlist",
+        "draw": 0.4435,
+        "p_like": 0.5335,
+        "utility": -0.2593,
+        "utility_sd": 0.7233,
+        "bits": 0.2095,
+        "tracked_books": 1
       },
       {
         "id": "richard-osman",
         "name": "Richard Osman",
         "tier": "core",
-        "draw": 0.3478,
-        "p_like": 0.7069,
+        "draw": 0.3063,
+        "p_like": 0.7066,
         "utility": 0.2306,
-        "utility_sd": 0.7054,
-        "bits": 0.2045,
+        "utility_sd": 0.7081,
+        "bits": 0.2057,
         "tracked_books": 3
-      },
-      {
-        "id": "heather-fawcett",
-        "name": "Heather Fawcett",
-        "tier": "core",
-        "draw": 0.2514,
-        "p_like": 0.6575,
-        "utility": 0.1021,
-        "utility_sd": 0.7756,
-        "bits": 0.2369,
-        "tracked_books": 4
       }
     ]
   },
   "frontier": {
-    "week": "2026-W51",
-    "seed": "brief:2026-W51",
+    "week": "2026-W52",
+    "seed": "brief:2026-W52",
     "max_rated": 3,
     "rows": [
       {
         "kind": "author",
-        "key": "naomi-novik",
-        "label": "Naomi Novik",
+        "key": "marie-brennan",
+        "label": "Marie Brennan",
         "parent": null,
         "rated": 0,
         "catalogue_books": null,
         "why": "new author for you",
-        "draw": 1.0731,
-        "p_like": 0.7492,
-        "utility": 0.3804,
-        "utility_sd": 0.7357,
-        "bits": 0.2143
+        "draw": 0.9177,
+        "p_like": 0.6812,
+        "utility": 0.1646,
+        "utility_sd": 0.7441,
+        "bits": 0.2224
       },
       {
         "kind": "author",
-        "key": "travis-baldree",
-        "label": "Travis Baldree",
+        "key": "stuart-turton",
+        "label": "Stuart Turton",
         "parent": null,
         "rated": 0,
         "catalogue_books": null,
         "why": "new author for you",
-        "draw": 0.9859,
-        "p_like": 0.7323,
-        "utility": 0.3265,
-        "utility_sd": 0.743,
-        "bits": 0.219
+        "draw": 0.9033,
+        "p_like": 0.7157,
+        "utility": 0.24,
+        "utility_sd": 0.6563,
+        "bits": 0.1828
+      },
+      {
+        "kind": "author",
+        "key": "mary-e-pearson",
+        "label": "Mary E. Pearson",
+        "parent": null,
+        "rated": 0,
+        "catalogue_books": null,
+        "why": "new author for you",
+        "draw": 0.8718,
+        "p_like": 0.6752,
+        "utility": 0.1333,
+        "utility_sd": 0.7017,
+        "bits": 0.204
       },
       {
         "kind": "author",
@@ -892,53 +852,53 @@
         "rated": 1,
         "catalogue_books": null,
         "why": "only 1 rated",
-        "draw": 0.6994,
-        "p_like": 0.7954,
-        "utility": 0.4992,
-        "utility_sd": 0.6472,
-        "bits": 0.1723
+        "draw": 0.787,
+        "p_like": 0.795,
+        "utility": 0.499,
+        "utility_sd": 0.6495,
+        "bits": 0.1733
       },
       {
         "kind": "author",
-        "key": "sarah-beth-durst",
-        "label": "Sarah Beth Durst",
+        "key": "anthony-horowitz",
+        "label": "Anthony Horowitz",
         "parent": null,
         "rated": 0,
         "catalogue_books": null,
         "why": "new author for you",
-        "draw": 0.5083,
-        "p_like": 0.6163,
-        "utility": -0.016,
-        "utility_sd": 0.7966,
-        "bits": 0.2461
+        "draw": 0.5102,
+        "p_like": 0.5712,
+        "utility": -0.148,
+        "utility_sd": 0.7931,
+        "bits": 0.2428
       },
       {
         "kind": "author",
-        "key": "t-kingfisher",
-        "label": "T. Kingfisher",
+        "key": "benjamin-stevenson",
+        "label": "Benjamin Stevenson",
         "parent": null,
         "rated": 0,
         "catalogue_books": null,
         "why": "new author for you",
-        "draw": 0.5072,
-        "p_like": 0.6535,
-        "utility": 0.0897,
-        "utility_sd": 0.775,
-        "bits": 0.2367
+        "draw": 0.4794,
+        "p_like": 0.6892,
+        "utility": 0.2008,
+        "utility_sd": 0.7783,
+        "bits": 0.2371
       },
       {
         "kind": "author",
-        "key": "louise-penny",
-        "label": "Louise Penny",
+        "key": "deanna-raybourn",
+        "label": "Deanna Raybourn",
         "parent": null,
         "rated": 0,
         "catalogue_books": null,
         "why": "new author for you",
-        "draw": 0.4784,
-        "p_like": 0.5553,
-        "utility": -0.2001,
-        "utility_sd": 0.724,
-        "bits": 0.2113
+        "draw": 0.4435,
+        "p_like": 0.5335,
+        "utility": -0.2593,
+        "utility_sd": 0.7233,
+        "bits": 0.2095
       },
       {
         "kind": "author",
@@ -948,25 +908,11 @@
         "rated": 0,
         "catalogue_books": null,
         "why": "new author for you",
-        "draw": 0.3478,
-        "p_like": 0.7069,
+        "draw": 0.3063,
+        "p_like": 0.7066,
         "utility": 0.2306,
-        "utility_sd": 0.7054,
-        "bits": 0.2045
-      },
-      {
-        "kind": "author",
-        "key": "heather-fawcett",
-        "label": "Heather Fawcett",
-        "parent": null,
-        "rated": 0,
-        "catalogue_books": null,
-        "why": "new author for you",
-        "draw": 0.2514,
-        "p_like": 0.6575,
-        "utility": 0.1021,
-        "utility_sd": 0.7756,
-        "bits": 0.2369
+        "utility_sd": 0.7081,
+        "bits": 0.2057
       }
     ],
     "themes_considered": 6
@@ -1295,7 +1241,7 @@
   ],
   "announced_untracked": {
     "generated": "2026-12-16",
-    "age_days": 0,
+    "age_days": 6,
     "source": "openlibrary",
     "authors_checked": 31,
     "books": [
@@ -1317,7 +1263,7 @@
         "isbn13": "9781035928996",
         "ol_work": "OL45608427W",
         "source_url": "https://openlibrary.org/works/OL45608427W",
-        "p_like": 0.5257
+        "p_like": 0.5241
       },
       {
         "title": "The Intrigue",
@@ -1327,7 +1273,7 @@
         "isbn13": "9780593874356",
         "ol_work": "OL45907326W",
         "source_url": "https://openlibrary.org/works/OL45907326W",
-        "p_like": 0.5257
+        "p_like": 0.5241
       }
     ]
   },
@@ -1341,6 +1287,10 @@
         {
           "kind": "shortlist",
           "month": "2027-01"
+        },
+        {
+          "kind": "shortlist",
+          "month": "2027-02"
         }
       ],
       "tracked_nominees": []
@@ -1368,9 +1318,64 @@
         }
       ],
       "tracked_nominees": []
+    },
+    {
+      "key": "barry",
+      "label": "Barry Award",
+      "short": "Barry",
+      "events": [
+        {
+          "kind": "shortlist",
+          "month": "2027-02"
+        }
+      ],
+      "tracked_nominees": []
+    },
+    {
+      "key": "international-booker",
+      "label": "International Booker Prize",
+      "short": "Intl Booker",
+      "events": [
+        {
+          "kind": "longlist",
+          "month": "2027-02"
+        }
+      ],
+      "tracked_nominees": []
     }
   ],
   "stale": [
+    {
+      "id": "rachel-gillig-the-sprite-and-the-gargoyle",
+      "title": "The Sprite and the Gargoyle",
+      "author": "Rachel Gillig",
+      "release_date": "2027-03",
+      "match_score": 79,
+      "reasons": [
+        "never re-reported",
+        "only a partial release date (2027-03)"
+      ]
+    },
+    {
+      "id": "rebecca-ross-a-bittersweet-spell",
+      "title": "A Bittersweet Spell",
+      "author": "Rebecca Ross",
+      "release_date": "2027-04-06",
+      "match_score": 76,
+      "reasons": [
+        "never re-reported"
+      ]
+    },
+    {
+      "id": "marie-brennan-the-worst-monk-in-omnu",
+      "title": "The Worst Monk in Omnu",
+      "author": "Marie Brennan",
+      "release_date": "2027-05-04",
+      "match_score": 75,
+      "reasons": [
+        "never re-reported"
+      ]
+    },
     {
       "id": "naomi-novik-the-lake-witch",
       "title": "The Lake Witch",
@@ -1395,18 +1400,7 @@
       "id": "richard-osman-untitled-thursday-murder-club-6",
       "title": "Untitled Thursday Murder Club 6",
       "author": "Richard Osman",
-      "release_date": "2027",
-      "match_score": 70,
-      "reasons": [
-        "never re-reported",
-        "only a partial release date (2027)"
-      ]
-    },
-    {
-      "id": "t-kingfisher-a-devil-of-a-crime",
-      "title": "A Devil of a Crime",
-      "author": "T. Kingfisher",
-      "release_date": "2027-03-11",
+      "release_date": "2027-09-09",
       "match_score": 70,
       "reasons": [
         "never re-reported"
@@ -1433,6 +1427,36 @@
       ]
     },
     {
+      "id": "t-kingfisher-a-devil-of-a-crime",
+      "title": "A Devil of a Crime",
+      "author": "T. Kingfisher",
+      "release_date": "2027-05-25",
+      "match_score": 68,
+      "reasons": [
+        "never re-reported"
+      ]
+    },
+    {
+      "id": "sarah-beth-durst-the-magical-cheese-emporium",
+      "title": "The Magical Cheese Emporium",
+      "author": "Sarah Beth Durst",
+      "release_date": "2027-01-19",
+      "match_score": 67,
+      "reasons": [
+        "never re-reported"
+      ]
+    },
+    {
+      "id": "v-e-schwab-victorious",
+      "title": "Victorious",
+      "author": "V. E. Schwab",
+      "release_date": "2026-10-06",
+      "match_score": 65,
+      "reasons": [
+        "never re-reported"
+      ]
+    },
+    {
       "id": "freya-marske-bodies-of-magic",
       "title": "Bodies of Magic",
       "author": "Freya Marske",
@@ -1446,11 +1470,40 @@
       "id": "anthony-horowitz-the-vanishing-jury",
       "title": "The Vanishing Jury",
       "author": "Anthony Horowitz",
-      "release_date": "2027-04",
+      "release_date": "2027-04-08",
       "match_score": 60,
       "reasons": [
-        "never re-reported",
-        "only a partial release date (2027-04)"
+        "never re-reported"
+      ]
+    },
+    {
+      "id": "silvia-moreno-garcia-sorceress",
+      "title": "Sorceress: Novellas",
+      "author": "Silvia Moreno-Garcia",
+      "release_date": "2027-06-01",
+      "match_score": 58,
+      "reasons": [
+        "never re-reported"
+      ]
+    },
+    {
+      "id": "susanna-clarke-the-bishop-of-durham-attempts-to-surrender-the-city",
+      "title": "The Bishop of Durham Attempts to Surrender the City",
+      "author": "Susanna Clarke",
+      "release_date": "2026-10-20",
+      "match_score": 58,
+      "reasons": [
+        "never re-reported"
+      ]
+    },
+    {
+      "id": "lavie-tidhar-guns-and-sorcery",
+      "title": "Guns and Sorcery",
+      "author": "Lavie Tidhar",
+      "release_date": "2027-02-04",
+      "match_score": 54,
+      "reasons": [
+        "never re-reported"
       ]
     }
   ],
@@ -1539,7 +1592,7 @@
       "rated": 0,
       "engaged": false,
       "core_author": true,
-      "best_match": 78,
+      "best_match": 77,
       "missing_numbers": [],
       "state": "watch",
       "look_for_number": 2,
@@ -1609,6 +1662,90 @@
       "finale_known": false
     },
     {
+      "key": "chief-inspector-gamache",
+      "name": "Chief Inspector Gamache",
+      "source": "explicit",
+      "confidence": 1,
+      "author": "Louise Penny",
+      "books": [
+        "louise-penny-the-black-wolf"
+      ],
+      "latest_number": 20,
+      "size": null,
+      "finished": 0,
+      "rated": 0,
+      "engaged": false,
+      "core_author": false,
+      "best_match": 69,
+      "missing_numbers": [],
+      "state": "watch",
+      "look_for_number": 21,
+      "finale_known": false
+    },
+    {
+      "key": "susan-ryeland",
+      "name": "Susan Ryeland",
+      "source": "explicit",
+      "confidence": 1,
+      "author": "Anthony Horowitz",
+      "books": [
+        "anthony-horowitz-marble-hall-murders"
+      ],
+      "latest_number": 3,
+      "size": null,
+      "finished": 0,
+      "rated": 0,
+      "engaged": false,
+      "core_author": false,
+      "best_match": 67,
+      "missing_numbers": [],
+      "state": "watch",
+      "look_for_number": 4,
+      "finale_known": false
+    },
+    {
+      "key": "villains",
+      "name": "Villains",
+      "source": "explicit",
+      "confidence": 1,
+      "author": "V. E. Schwab",
+      "books": [
+        "v-e-schwab-victorious"
+      ],
+      "latest_number": 3,
+      "size": null,
+      "finished": 0,
+      "rated": 0,
+      "engaged": false,
+      "core_author": false,
+      "best_match": 65,
+      "missing_numbers": [],
+      "state": "watch",
+      "look_for_number": 4,
+      "finale_known": false
+    },
+    {
+      "key": "veronica-speedwell",
+      "name": "Veronica Speedwell",
+      "source": "explicit",
+      "confidence": 1,
+      "author": "Deanna Raybourn",
+      "books": [
+        "deanna-raybourn-a-grave-robbery"
+      ],
+      "latest_number": 9,
+      "size": null,
+      "finished": 0,
+      "rated": 0,
+      "engaged": false,
+      "core_author": false,
+      "best_match": 60,
+      "missing_numbers": [],
+      "state": "watch",
+      "look_for_number": 10,
+      "finale_known": false
+    },
+    {
       "key": "the-green-bone-saga",
       "name": "The Green Bone Saga",
       "source": "explicit",
@@ -1672,6 +1809,58 @@
       "finale_known": false
     },
     {
+      "key": "the-stonewater-kingdom",
+      "name": "The Stonewater Kingdom",
+      "source": "explicit",
+      "confidence": 1,
+      "author": "Rachel Gillig",
+      "books": [
+        "rachel-gillig-the-sprite-and-the-gargoyle"
+      ],
+      "latest_number": null,
+      "size": null,
+      "finished": 0,
+      "rated": 0,
+      "engaged": false,
+      "core_author": true,
+      "best_match": 79,
+      "missing_numbers": [],
+      "state": "next-announced",
+      "next": {
+        "id": "rachel-gillig-the-sprite-and-the-gargoyle",
+        "title": "The Sprite and the Gargoyle",
+        "number": null,
+        "release_date": "2027-03",
+        "final": false
+      }
+    },
+    {
+      "key": "the-omnu-trilogy",
+      "name": "The Omnu Trilogy",
+      "source": "explicit",
+      "confidence": 1,
+      "author": "Marie Brennan",
+      "books": [
+        "marie-brennan-the-worst-monk-in-omnu"
+      ],
+      "latest_number": 1,
+      "size": null,
+      "finished": 0,
+      "rated": 0,
+      "engaged": false,
+      "core_author": true,
+      "best_match": 75,
+      "missing_numbers": [],
+      "state": "next-announced",
+      "next": {
+        "id": "marie-brennan-the-worst-monk-in-omnu",
+        "title": "The Worst Monk in Omnu",
+        "number": 1,
+        "release_date": "2027-05-04",
+        "final": false
+      }
+    },
+    {
       "key": "the-memoirs-of-lady-trent",
       "name": "The Memoirs of Lady Trent",
       "source": "explicit",
@@ -1686,7 +1875,7 @@
       "rated": 0,
       "engaged": false,
       "core_author": true,
-      "best_match": 75,
+      "best_match": 74,
       "missing_numbers": [],
       "state": "next-announced",
       "next": {
@@ -1746,7 +1935,7 @@
         "id": "richard-osman-untitled-thursday-murder-club-6",
         "title": "Untitled Thursday Murder Club 6",
         "number": 6,
-        "release_date": "2027",
+        "release_date": "2027-09-09",
         "final": false
       }
     },
@@ -1777,41 +1966,16 @@
       }
     },
     {
-      "key": "susan-ryeland",
-      "name": "Susan Ryeland",
-      "source": "explicit",
-      "confidence": 1,
-      "author": "Anthony Horowitz",
-      "books": [
-        "anthony-horowitz-marble-hall-murders"
-      ],
-      "latest_number": 3,
-      "size": null,
-      "finished": 0,
-      "rated": 0,
-      "engaged": false,
-      "core_author": false,
-      "best_match": 67,
-      "missing_numbers": [],
-      "state": "next-announced",
-      "next": {
-        "id": "anthony-horowitz-marble-hall-murders",
-        "title": "Marble Hall Murders",
-        "number": 3,
-        "release_date": "2027-01-26",
-        "final": false
-      }
-    },
-    {
       "key": "the-spellshop",
       "name": "The Spellshop",
       "source": "explicit",
       "confidence": 1,
       "author": "Sarah Beth Durst",
       "books": [
-        "sarah-beth-durst-the-enchanted-greenhouse"
+        "sarah-beth-durst-the-enchanted-greenhouse",
+        "sarah-beth-durst-the-magical-cheese-emporium"
       ],
-      "latest_number": 2,
+      "latest_number": 4,
       "size": null,
       "finished": 0,
       "rated": 0,
@@ -1821,36 +1985,10 @@
       "missing_numbers": [],
       "state": "next-announced",
       "next": {
-        "id": "sarah-beth-durst-the-enchanted-greenhouse",
-        "title": "The Enchanted Greenhouse",
-        "number": 2,
-        "release_date": "2027-02-23",
-        "final": false
-      }
-    },
-    {
-      "key": "chief-inspector-gamache",
-      "name": "Chief Inspector Gamache",
-      "source": "explicit",
-      "confidence": 1,
-      "author": "Louise Penny",
-      "books": [
-        "louise-penny-the-black-wolf"
-      ],
-      "latest_number": 20,
-      "size": null,
-      "finished": 0,
-      "rated": 0,
-      "engaged": false,
-      "core_author": false,
-      "best_match": 62,
-      "missing_numbers": [],
-      "state": "next-announced",
-      "next": {
-        "id": "louise-penny-the-black-wolf",
-        "title": "The Black Wolf",
-        "number": 20,
-        "release_date": "2027-04-27",
+        "id": "sarah-beth-durst-the-magical-cheese-emporium",
+        "title": "The Magical Cheese Emporium",
+        "number": 4,
+        "release_date": "2027-01-19",
         "final": false
       }
     },
@@ -1876,33 +2014,7 @@
         "id": "anthony-horowitz-the-vanishing-jury",
         "title": "The Vanishing Jury",
         "number": 7,
-        "release_date": "2027-04",
-        "final": false
-      }
-    },
-    {
-      "key": "veronica-speedwell",
-      "name": "Veronica Speedwell",
-      "source": "explicit",
-      "confidence": 1,
-      "author": "Deanna Raybourn",
-      "books": [
-        "deanna-raybourn-a-grave-robbery"
-      ],
-      "latest_number": 9,
-      "size": null,
-      "finished": 0,
-      "rated": 0,
-      "engaged": false,
-      "core_author": false,
-      "best_match": 60,
-      "missing_numbers": [],
-      "state": "next-announced",
-      "next": {
-        "id": "deanna-raybourn-a-grave-robbery",
-        "title": "A Grave Robbery",
-        "number": 9,
-        "release_date": "2027-05-11",
+        "release_date": "2027-04-08",
         "final": false
       }
     }

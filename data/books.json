@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T14:52:51+00:00",
+  "updated_at": "2026-12-22T18:14:45+00:00",
   "books": [
     {
       "id": "robert-jackson-bennett-a-drop-of-corruption",
@@ -9,8 +9,8 @@
       "title": "A Drop of Corruption",
       "series": "Shadow of the Leviathan",
       "series_number": 2,
-      "release_date": "2026-10-14",
-      "status": "Recently Released",
+      "release_date": "2025-04-01",
+      "status": "Published",
       "tags": [
         "arcane-mystery",
         "elemental-spellcraft",
@@ -32,9 +32,9 @@
       ],
       "imprint": "Del Rey",
       "pages": 464,
-      "source_name": "Del Rey Catalog",
+      "source_name": "Penguin Random House (first-edition hardcover)",
       "synopsis": "Investigator Ana Dolabra and her engraved assistant Dinios Kol are summoned to a remote imperial tributary where a treasury officer vanishes from a locked, magically warded chamber—and every clue leads back to leviathan blood alchemy.",
-      "url": "https://www.penguinrandomhouse.com/",
+      "url": "https://www.penguinrandomhouse.com/books/735559/a-drop-of-corruption-by-robert-jackson-bennett/hardcover",
       "last_reported": "2026-12-13",
       "cover_url": "https://covers.openlibrary.org/b/id/14870214-L.jpg",
       "embedding": [
@@ -54,6 +54,13 @@
         0.2574,
         0.0759,
         -0.0792
+      ],
+      "isbn": "9780593723821",
+      "release_history": [
+        {
+          "date": "2026-10-14",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -63,8 +70,8 @@
       "title": "The Tainted Cup",
       "series": "Shadow of the Leviathan",
       "series_number": 1,
-      "release_date": "2026-09-08",
-      "status": "Recently Released",
+      "release_date": "2024-02-06",
+      "status": "Published",
       "reading_status": "read",
       "rating": 5,
       "read_date": "2026-10-02",
@@ -89,9 +96,9 @@
       ],
       "imprint": "Del Rey",
       "pages": 432,
-      "source_name": "Del Rey Catalog",
+      "source_name": "Tertulia (first-edition hardcover)",
       "synopsis": "At the edge of a storm-battered empire defended against sea-beasts, an eccentric recluse detective and her memory-altered clerk investigate an impossible botanical murder inside a fortified canton.",
-      "url": "https://www.penguinrandomhouse.com/",
+      "url": "https://tertulia.com/book/the-tainted-cup-robert-jackson-bennett/9781984820709",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/0b/25/02/0b25023d-f58c-3935-a1d8-82ba032277b2/9781984820723.d.jpg/600x600bb.jpg",
       "embedding": [
@@ -111,6 +118,13 @@
         0.0047,
         -0.203,
         -0.1627
+      ],
+      "isbn": "9781984820709",
+      "release_history": [
+        {
+          "date": "2026-09-08",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -224,8 +238,8 @@
       "author": "T. Kingfisher",
       "author_id": "t-kingfisher",
       "title": "Hemlock & Silver",
-      "release_date": "2027-01-19",
-      "status": "New Announcement",
+      "release_date": "2025-08-19",
+      "status": "Published",
       "tags": [
         "whimsical-folklore",
         "arcane-mystery",
@@ -237,9 +251,9 @@
       ],
       "imprint": "Tor",
       "pages": 336,
-      "source_name": "Tor Books",
+      "source_name": "MIT Press Bookstore (first-edition hardcover)",
       "synopsis": "A reluctant poison-researcher is summoned to a grim mountain palace to cure a dying princess, only to uncover mirrored magic, lethal courtly lies, and a creature watching from inside the silvered glass.",
-      "url": "https://publishing.tor.com/",
+      "url": "https://mitpressbookstore.mit.edu/book/9781250342034",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/cf/a3/7b/cfa37b16-5c69-dd96-fc20-e129413d9725/9781250342041.jpg/600x600bb.jpg",
       "embedding": [
@@ -259,6 +273,13 @@
         0.0789,
         -0.3523,
         -0.0255
+      ],
+      "isbn": "9781250342034",
+      "release_history": [
+        {
+          "date": "2027-01-19",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -318,8 +339,8 @@
       "title": "Marble Hall Murders",
       "series": "Susan Ryeland",
       "series_number": 3,
-      "release_date": "2027-01-26",
-      "status": "New Announcement",
+      "release_date": "2025-04-10",
+      "status": "Published",
       "tags": [
         "bibliomystery",
         "locked-room-puzzle",
@@ -342,9 +363,9 @@
       ],
       "imprint": "Minotaur",
       "pages": 448,
-      "source_name": "Publisher Catalog",
+      "source_name": "Topping & Company (first-edition hardback)",
       "synopsis": "Returning to London editing, Susan Ryeland takes on an Atticus Pünd continuation novel set in a 1955 French château—until the manuscript's hidden clues begin mirroring a real murder.",
-      "url": "https://www.fantasticfiction.com/h/anthony-horowitz/",
+      "url": "https://www.toppingbooks.co.uk/books/anthony-horowitz/marble-hall-murders/9781529904345",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/2a/2d/f6/2a2df631-3cd9-2f7d-3f2a-c62e9fb31507/9780063305717.jpg/600x600bb.jpg",
       "embedding": [
@@ -364,6 +385,13 @@
         0.1365,
         -0.0462,
         -0.059
+      ],
+      "isbn": "9781529904345",
+      "release_history": [
+        {
+          "date": "2027-01-26",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -423,8 +451,8 @@
       "title": "We Solve Murders",
       "series": "We Solve Murders",
       "series_number": 1,
-      "release_date": "2026-10-20",
-      "status": "Recently Released",
+      "release_date": "2024-09-17",
+      "status": "Published",
       "tags": [
         "cozy-whodunit",
         "locked-room-puzzle"
@@ -435,9 +463,9 @@
       ],
       "imprint": "Minotaur",
       "pages": 400,
-      "source_name": "Publisher Catalog",
+      "source_name": "Penguin Random House (first US hardcover)",
       "synopsis": "Retired village detective Steve Wheeler prefers pub quizzes and his cat, until his bodyguard daughter-in-law calls from a private island with a dead body and a frame-up.",
-      "url": "https://www.penguinrandomhouse.com/",
+      "url": "https://www.penguinrandomhouse.com/books/719827/we-solve-murders-by-richard-osman/hardcover",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/5b/48/89/5b4889a8-c813-936a-59ad-147b09a345e6/9780593653234.d.jpg/600x600bb.jpg",
       "embedding": [
@@ -457,6 +485,13 @@
         -0.0675,
         -0.1265,
         -0.0806
+      ],
+      "isbn": "9780593653227",
+      "release_history": [
+        {
+          "date": "2026-10-20",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -464,8 +499,8 @@
       "author": "Janice Hallett",
       "author_id": "janice-hallett",
       "title": "The Examiner",
-      "release_date": "2026-11-18",
-      "status": "Recently Released",
+      "release_date": "2024-08-29",
+      "status": "Published",
       "tags": [
         "bibliomystery",
         "locked-room-puzzle",
@@ -477,9 +512,9 @@
       ],
       "imprint": "Mysterious Press",
       "pages": 432,
-      "source_name": "Publisher Catalog",
+      "source_name": "Mr B's Emporium (first-edition hardback)",
       "synopsis": "An external examiner reviewing the message logs, essays, and studio notes of a fractured multimedia arts course realizes one of the six students never made it out alive.",
-      "url": "https://www.fantasticfiction.com/h/janice-hallett/",
+      "url": "https://mrbsemporium.com/shop/books/the-examiner/",
       "last_reported": "2026-12-13",
       "cover_url": "https://covers.openlibrary.org/b/id/15511439-L.jpg",
       "embedding": [
@@ -499,6 +534,13 @@
         0.0139,
         0.0395,
         0.0444
+      ],
+      "isbn": "9781800810457",
+      "release_history": [
+        {
+          "date": "2026-11-18",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -506,8 +548,8 @@
       "author": "Stuart Turton",
       "author_id": "stuart-turton",
       "title": "The Last Murder at the End of the World",
-      "release_date": "2027-02-09",
-      "status": "Date Updated",
+      "release_date": "2024-03-28",
+      "status": "Published",
       "tags": [
         "locked-room-puzzle",
         "atmospheric-noir",
@@ -518,14 +560,18 @@
       ],
       "imprint": "Poisoned Pen",
       "pages": 352,
-      "source_name": "Sourcebooks Catalog",
+      "source_name": "Topping & Company (first-edition hardback)",
       "synopsis": "On an idyllic island shielded from a lethal black fog encircling the earth, a beloved elder is murdered—shutting down the barrier and giving the villagers ninety hours to solve the crime before the dark rolls in.",
-      "url": "https://www.fantasticfiction.com/t/stuart-turton/",
+      "url": "https://www.toppingbooks.co.uk/books/stuart-turton/the-last-murder-at-the-end-of-the-world/9781526634955",
       "last_reported": "2026-12-13",
       "release_history": [
         {
           "date": "2027-01-20",
           "changed_on": "2026-12-09"
+        },
+        {
+          "date": "2027-02-09",
+          "changed_on": "2026-12-22"
         }
       ],
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/eb/cb/df/ebcbdf5b-f083-a4d3-b92e-3ea476343ad7/9781728254678.jpg/600x600bb.jpg",
@@ -546,7 +592,8 @@
         -0.0105,
         0.4538,
         -0.1386
-      ]
+      ],
+      "isbn": "9781526634955"
     },
     {
       "id": "sarah-beth-durst-the-enchanted-greenhouse",
@@ -555,8 +602,8 @@
       "title": "The Enchanted Greenhouse",
       "series": "The Spellshop",
       "series_number": 2,
-      "release_date": "2027-02-23",
-      "status": "New Announcement",
+      "release_date": "2025-07",
+      "status": "Published",
       "tags": [
         "cozy-tavern-hearth",
         "elemental-spellcraft",
@@ -567,9 +614,9 @@
       ],
       "imprint": "Bramble",
       "pages": 416,
-      "source_name": "Tor / Bramble",
+      "source_name": "FictionDB (first-edition hardcover)",
       "synopsis": "Awakened from a century-long enchantment as a wooden statue, a disgraced librarian finds refuge on a storm-girt island tending a magical greenhouse of sentient roses and brewing contraband elixirs.",
-      "url": "https://publishing.tor.com/",
+      "url": "https://fictiondb.com/title/the-enchanted-greenhouse~sarah-beth-durst~3501927.htm",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/27/f1/6b/27f16b09-682b-1dcb-e4ee-530dd37cb27d/9781250324634.jpg/600x600bb.jpg",
       "embedding": [
@@ -589,6 +636,13 @@
         0.3775,
         -0.2195,
         0.2032
+      ],
+      "isbn": "9781250333988",
+      "release_history": [
+        {
+          "date": "2027-02-23",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -596,8 +650,8 @@
       "author": "V. E. Schwab",
       "author_id": "v-e-schwab",
       "title": "Bury Our Bones in the Midnight Soil",
-      "release_date": "2027-03-16",
-      "status": "New Announcement",
+      "release_date": "2025-06-10",
+      "status": "Published",
       "tags": [
         "elemental-spellcraft",
         "atmospheric-noir",
@@ -609,9 +663,9 @@
       ],
       "imprint": "Tor",
       "pages": 544,
-      "source_name": "Tor Books",
+      "source_name": "MIT Press Bookstore (first-edition hardcover)",
       "synopsis": "Across 1532 Spain, 1837 London, and modern Boston, three women bound by dark hunger and older magic collide in a lush, sharp-toothed gothic tale of vengeance and survival.",
-      "url": "https://publishing.tor.com/",
+      "url": "https://mitpressbookstore.mit.edu/book/9781250320520",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/fa/fa/62/fafa6217-956f-365b-b408-76a930806f10/9781250320537.jpg/600x600bb.jpg",
       "embedding": [
@@ -631,6 +685,13 @@
         -0.006,
         0.0674,
         -0.1018
+      ],
+      "isbn": "9781250320520",
+      "release_history": [
+        {
+          "date": "2027-03-16",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -638,8 +699,8 @@
       "author": "Naomi Novik",
       "author_id": "naomi-novik",
       "title": "The Summer War",
-      "release_date": "2027-04-06",
-      "status": "New Announcement",
+      "release_date": "2025-09-16",
+      "status": "Published",
       "tags": [
         "dragons-mythic-beasts",
         "elemental-spellcraft",
@@ -652,9 +713,9 @@
       ],
       "imprint": "Del Rey",
       "pages": 240,
-      "source_name": "Del Rey Catalog",
+      "source_name": "Penguin Random House (first-edition hardcover)",
       "synopsis": "A fierce young sorceress who accidentally cursed her own brother into exile with the Winter Court must unravel a generations-old faerie blood feud before the borders burn.",
-      "url": "https://www.penguinrandomhouse.com/",
+      "url": "https://www.penguinrandomhouse.com/books/788200/the-summer-war-by-naomi-novik/9780593984703",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/2f/40/ad/2f40ad07-965a-d194-2d75-282b8fb5f882/9780593984710.d.jpg/600x600bb.jpg",
       "embedding": [
@@ -674,6 +735,13 @@
         0.1252,
         -0.1085,
         -0.1137
+      ],
+      "isbn": "9780593984703",
+      "release_history": [
+        {
+          "date": "2027-04-06",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -726,8 +794,8 @@
       "title": "A Grave Robbery",
       "series": "Veronica Speedwell",
       "series_number": 9,
-      "release_date": "2027-05-11",
-      "status": "New Announcement",
+      "release_date": "2024-03-12",
+      "status": "Published",
       "tags": [
         "historical-mystery",
         "gaslamp-manners",
@@ -739,9 +807,9 @@
       ],
       "imprint": "Berkley",
       "pages": 336,
-      "source_name": "Berkley Prime Crime",
+      "source_name": "Penguin Random House (first-edition hardcover)",
       "synopsis": "Lepidopterist Veronica Speedwell and natural historian Stoker investigate a sinister waxworks museum where an exhibit appears to be an all-too-real victim of Victorian murder.",
-      "url": "https://www.penguinrandomhouse.com/",
+      "url": "https://www.penguinrandomhouse.com/books/705703/a-grave-robbery-by-deanna-raybourn/9780593545959",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/37/03/8c/37038cfa-702a-8d2d-3313-94ba90cee207/9780593545973.d.jpg/600x600bb.jpg",
       "embedding": [
@@ -761,6 +829,13 @@
         -0.1451,
         -0.1338,
         0.1079
+      ],
+      "isbn": "9780593545959",
+      "release_history": [
+        {
+          "date": "2027-05-11",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -770,8 +845,8 @@
       "title": "The Black Wolf",
       "series": "Chief Inspector Gamache",
       "series_number": 20,
-      "release_date": "2027-04-27",
-      "status": "New Announcement",
+      "release_date": "2025-10-28",
+      "status": "Published",
       "tags": [
         "cozy-whodunit",
         "atmospheric-noir"
@@ -783,9 +858,9 @@
       ],
       "imprint": "Minotaur",
       "pages": 416,
-      "source_name": "Minotaur Books",
+      "source_name": "Kirkus Reviews (first edition)",
       "synopsis": "In snow-cloaked Three Pines, Armand Gamache discovers that the dark conspiracy from The Grey Wolf was only the opening gambit—and a lethal predator is circling far closer to home.",
-      "url": "https://us.macmillan.com/",
+      "url": "https://www.kirkusreviews.com/book-reviews/louise-penny/the-black-wolf/",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/ef/89/6c/ef896c99-50de-61e0-4891-adc8ec67c15c/9781250328182.jpg/600x600bb.jpg",
       "embedding": [
@@ -805,6 +880,23 @@
         0.3341,
         0.2789,
         -0.1322
+      ],
+      "isbn": "9781250328175",
+      "honors": [
+        {
+          "award": "anthony",
+          "category": "Best Hardcover Novel",
+          "year": 2026,
+          "result": "won",
+          "source": "https://www.fantasticfiction.com/awards/anthony-awards/anthony-award-for-best-hardcover-novel/2026.htm",
+          "detected": "2026-12-22"
+        }
+      ],
+      "release_history": [
+        {
+          "date": "2027-04-27",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -990,8 +1082,8 @@
       "author": "Leigh Bardugo",
       "author_id": "leigh-bardugo",
       "title": "The Familiar",
-      "release_date": "2027-02-02",
-      "status": "New Announcement",
+      "release_date": "2024-04-09",
+      "status": "Published",
       "tags": [
         "dark-romantasy",
         "historical-mystery",
@@ -1003,9 +1095,9 @@
       ],
       "imprint": "Tor",
       "pages": 400,
-      "source_name": "Flatiron / Tor",
+      "source_name": "Kirkus Reviews (first edition)",
       "synopsis": "In candlelit Golden Age Madrid, a scullion hiding forbidden household miracles is drawn into a lethal tournament of alchemists and immortals under the watchful gaze of a ruined familiar.",
-      "url": "https://us.macmillan.com/",
+      "url": "https://kirkusreviews.com/book-reviews/leigh-bardugo/the-familiar-2/",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/40/da/1d40daaf-9b0b-b90a-7700-987aaace33af/9781250884268.jpg/600x600bb.jpg",
       "embedding": [
@@ -1025,6 +1117,13 @@
         0.2054,
         -0.1779,
         -0.331
+      ],
+      "isbn": "9781250884251",
+      "release_history": [
+        {
+          "date": "2027-02-02",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -1860,16 +1959,16 @@
       "author": "T. Kingfisher",
       "author_id": "t-kingfisher",
       "title": "A Devil of a Crime",
-      "release_date": "2027-03-11",
-      "status": "New Announcement",
+      "release_date": "2027-05-25",
+      "status": "Date Updated",
       "tags": [
         "cozy-whodunit",
         "whimsical-folklore"
       ],
-      "imprint": "Tor",
-      "source_name": "Pan Macmillan",
+      "imprint": "Wildthorn",
+      "source_name": "Massive Bookshop / Wildthorn",
       "synopsis": "A retired devil and a retired angel investigate a murder.",
-      "url": "https://www.panmacmillan.com/authors/t-kingfisher/a-devil-of-a-crime/9781037421563",
+      "url": "https://massivebookshop.com/products/9781250342065",
       "awards": [],
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/f5/da/0d/f5da0dd2-e818-56b6-8097-091cf1023a81/9781250342072.jpg/600x600bb.jpg",
       "embedding": [
@@ -1889,6 +1988,14 @@
         -0.0251,
         -0.0566,
         0.1369
+      ],
+      "isbn": "9781250342065",
+      "pages": 224,
+      "release_history": [
+        {
+          "date": "2027-03-11",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -1925,7 +2032,9 @@
         0.0343,
         -0.0849,
         0.1299
-      ]
+      ],
+      "isbn": "9781035035991",
+      "pages": 320
     },
     {
       "id": "anthony-horowitz-the-vanishing-jury",
@@ -1934,15 +2043,15 @@
       "title": "The Vanishing Jury",
       "series": "Hawthorne and Horowitz",
       "series_number": 7,
-      "release_date": "2027-04",
-      "status": "New Announcement",
+      "release_date": "2027-04-08",
+      "status": "Date Updated",
       "tags": [
         "locked-room-puzzle",
         "bibliomystery"
       ],
-      "source_name": "Penguin Australia",
+      "source_name": "Penguin UK",
       "synopsis": "Anthony is called for jury service, and Hawthorne takes an interest in the case.",
-      "url": "https://www.penguin.com.au/books/the-vanishing-jury-9781529984118",
+      "url": "https://www.penguin.co.uk/books/480117/the-vanishing-jury-by-horowitz-anthony/9781804964286",
       "awards": [],
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/ef/15/1f/ef151f8e-07e5-2622-30b5-deffdc867d2e/coverArt.80ba95.png/600x600bb.jpg",
       "embedding": [
@@ -1962,6 +2071,13 @@
         0.1397,
         0.0794,
         -0.1315
+      ],
+      "isbn": "9781529984118",
+      "release_history": [
+        {
+          "date": "2027-04",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -2008,14 +2124,14 @@
       "title": "Untitled Thursday Murder Club 6",
       "series": "The Thursday Murder Club",
       "series_number": 6,
-      "release_date": "2027",
-      "status": "New Announcement",
+      "release_date": "2027-09-09",
+      "status": "Date Updated",
       "tags": [
         "cozy-whodunit"
       ],
-      "source_name": "Penguin UK",
+      "source_name": "Penguin UK / Viking",
       "synopsis": "The sixth Thursday Murder Club novel, with Elizabeth, Ibrahim, Joyce and Ron.",
-      "url": "https://www.penguin.co.uk/books/453611/untitled-thursday-murder-club-6-by-osman-richard/9781405977265",
+      "url": "https://www.penguin.co.uk/books/453611/untitled-thursday-murder-club-6-by-osman-richard/9780241745908",
       "awards": [],
       "embedding": [
         -0.2138,
@@ -2034,6 +2150,15 @@
         -0.0237,
         0.0727,
         -0.0912
+      ],
+      "isbn": "9780241745908",
+      "pages": 432,
+      "imprint": "Viking",
+      "release_history": [
+        {
+          "date": "2027",
+          "changed_on": "2026-12-22"
+        }
       ]
     },
     {
@@ -2170,6 +2295,178 @@
       "ol_work": "OL45607440W",
       "cover_url": "https://covers.openlibrary.org/b/id/15261949-L.jpg",
       "pages": 304
+    },
+    {
+      "id": "rebecca-ross-a-bittersweet-spell",
+      "author": "Rebecca Ross",
+      "author_id": "rebecca-ross",
+      "title": "A Bittersweet Spell",
+      "release_date": "2027-04-06",
+      "status": "New Announcement",
+      "tags": [
+        "dark-romantasy",
+        "elemental-spellcraft",
+        "bibliomystery"
+      ],
+      "awards": [
+        "Goodreads",
+        "Mythopoeic"
+      ],
+      "imprint": "Harper Voyager",
+      "isbn": "9780063392731",
+      "pages": 576,
+      "source_name": "NetGalley / Harper Voyager",
+      "synopsis": "Lorne St. Clair, keeper of a shop of magical antiques, is ordered by an anonymous note to transcribe a cursed manuscript, and turns to Avalene Vale, a mage everyone believes died ten years ago.",
+      "url": "https://www.netgalley.com/catalog/book/887298"
+    },
+    {
+      "id": "sarah-beth-durst-the-magical-cheese-emporium",
+      "author": "Sarah Beth Durst",
+      "author_id": "sarah-beth-durst",
+      "title": "The Magical Cheese Emporium",
+      "release_date": "2027-01-19",
+      "status": "New Announcement",
+      "tags": [
+        "cozy-tavern-hearth",
+        "whimsical-folklore"
+      ],
+      "awards": [
+        "Mythopoeic"
+      ],
+      "series": "The Spellshop",
+      "series_number": 4,
+      "imprint": "Bramble",
+      "isbn": "9781250400710",
+      "source_name": "Massive Bookshop / Bramble",
+      "synopsis": "A librarian who lost her post when the Great Library burned returns to her grandmother's cheese shop and, with a childhood friend turned inventor, defends her island town from a governor's crushing taxes.",
+      "url": "https://massivebookshop.com/products/9781250400710"
+    },
+    {
+      "id": "marie-brennan-the-worst-monk-in-omnu",
+      "author": "Marie Brennan",
+      "author_id": "marie-brennan",
+      "title": "The Worst Monk in Omnu",
+      "release_date": "2027-05-04",
+      "status": "New Announcement",
+      "tags": [
+        "whimsical-folklore"
+      ],
+      "awards": [
+        "World Fantasy"
+      ],
+      "series": "The Omnu Trilogy",
+      "series_number": 1,
+      "imprint": "Angry Robot",
+      "isbn": "9781836730491",
+      "pages": 400,
+      "source_name": "Penguin Random House / Angry Robot",
+      "synopsis": "Diligence, a monk who bungles every duty, must complete a hard pilgrimage or be sent to a stricter temple, and meets restless spirits, bandits and fellow pilgrims on the road.",
+      "url": "https://www.penguinrandomhouse.com/books/842310/the-worst-monk-in-omnu-by-marie-brennan/"
+    },
+    {
+      "id": "rachel-gillig-the-sprite-and-the-gargoyle",
+      "author": "Rachel Gillig",
+      "author_id": "rachel-gillig",
+      "title": "The Sprite and the Gargoyle",
+      "release_date": "2027-03",
+      "status": "New Announcement",
+      "tags": [
+        "whimsical-folklore",
+        "dragons-mythic-beasts"
+      ],
+      "awards": [
+        "World Fantasy",
+        "Goodreads"
+      ],
+      "series": "The Stonewater Kingdom",
+      "imprint": "Orbit",
+      "source_name": "Orbit Books",
+      "synopsis": "Standalone novella set a hundred years after the Stonewater Kingdom duology: the gargoyle Bartholomew becomes a squire again when young King August rides out after a sprite with ungodly powers.",
+      "url": "https://www.hachettebookgroup.com/orbit-books/cover-launch-the-sprite-and-the-gargoyle-by-rachel-gillig/"
+    },
+    {
+      "id": "susanna-clarke-the-bishop-of-durham-attempts-to-surrender-the-city",
+      "author": "Susanna Clarke",
+      "author_id": "susanna-clarke",
+      "title": "The Bishop of Durham Attempts to Surrender the City",
+      "release_date": "2026-10-20",
+      "status": "Recently Released",
+      "tags": [
+        "historical-speculative",
+        "whimsical-folklore"
+      ],
+      "awards": [],
+      "imprint": "Bloomsbury",
+      "pages": 96,
+      "source_name": "Books of Brilliance / Bloomsbury",
+      "synopsis": "An illustrated short story published as a standalone hardback, with an afterword by Clarke.",
+      "url": "https://booksofbrilliance.com/2026/10/19/susanna-clarke-new-book-bishop-of-durham/"
+    },
+    {
+      "id": "v-e-schwab-victorious",
+      "author": "V. E. Schwab",
+      "author_id": "v-e-schwab",
+      "title": "Victorious",
+      "release_date": "2026-10-06",
+      "status": "Recently Released",
+      "tags": [
+        "arcane-heist-noir"
+      ],
+      "awards": [
+        "Goodreads",
+        "World Fantasy"
+      ],
+      "series": "Villains",
+      "series_number": 3,
+      "imprint": "Tor",
+      "source_name": "Winter Is Coming / Tor Books",
+      "synopsis": "The conclusion of the Villains trilogy: Victor, Sydney and Mitch infiltrate the headquarters of EON, now under a new director, ahead of a last meeting between Victor and Eli.",
+      "url": "https://winteriscoming.net/v-e-schwab-villains-trilogy-finale-cover-reveal-bonus-epilogue-victorious"
+    },
+    {
+      "id": "silvia-moreno-garcia-sorceress",
+      "author": "Silvia Moreno-Garcia",
+      "author_id": "silvia-moreno-garcia",
+      "title": "Sorceress: Novellas",
+      "release_date": "2027-06-01",
+      "status": "New Announcement",
+      "tags": [
+        "elemental-spellcraft",
+        "mythic-retelling"
+      ],
+      "awards": [
+        "British Fantasy",
+        "Locus"
+      ],
+      "tier": "discovered",
+      "imprint": "Del Rey",
+      "isbn": "9780593874400",
+      "pages": 304,
+      "source_name": "Penguin Random House / Del Rey",
+      "synopsis": "Three linked sword-and-sorcery novellas about Yalxi, a ruthless sorceress whose pearl ring holds a nahual, an animal spirit that shares its power, on a quest for redemption.",
+      "url": "https://www.penguinrandomhouse.com/books/761101/sorceress-by-silvia-moreno-garcia/"
+    },
+    {
+      "id": "lavie-tidhar-guns-and-sorcery",
+      "author": "Lavie Tidhar",
+      "author_id": "lavie-tidhar",
+      "title": "Guns and Sorcery",
+      "release_date": "2027-02-04",
+      "status": "New Announcement",
+      "tags": [
+        "arcane-heist-noir",
+        "weird-surreal"
+      ],
+      "awards": [
+        "World Fantasy"
+      ],
+      "tier": "discovered",
+      "imprint": "Head of Zeus",
+      "isbn": "9781035928996",
+      "pages": 336,
+      "source_name": "NetGalley / Head of Zeus",
+      "synopsis": "Gorel of Goliris, an exiled prince turned mercenary and addict of a drug made from gods' blood, searches a violent, magic-filled world for the way home. Collects the Gorel stories.",
+      "url": "https://www.netgalley.com/catalog/book/931841"
     }
   ]
 }
