@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-16T00:00:00+00:00",
-  "today": "2026-12-16",
-  "count": 42,
+  "generated_at": "2026-12-22T00:00:00+00:00",
+  "today": "2026-12-22",
+  "count": 50,
   "backlist_count": 20,
   "email_threshold": 73,
   "model": {
     "source": "replay",
     "reason": "no-saved-model",
     "events": 1,
-    "as_of": "2026-12-16",
-    "fingerprint": "c8785b69"
+    "as_of": "2026-12-22",
+    "fingerprint": "30acdade"
   },
   "books": [
     {
@@ -55,7 +55,7 @@
         0.0832
       ],
       "match_score": 54,
-      "days_until_release": -7477,
+      "days_until_release": -7483,
       "triggers_email": false,
       "matched_tags": [
         "arcane-heist-noir",
@@ -72,7 +72,7 @@
       },
       "prediction": {
         "rating": 3.843,
-        "sd": 0.938,
+        "sd": 0.939,
         "pLike": 0.539,
         "utility": -0.257,
         "contributions": {
@@ -132,7 +132,7 @@
         0.2771
       ],
       "match_score": 56,
-      "days_until_release": -3326,
+      "days_until_release": -3332,
       "triggers_email": false,
       "matched_tags": [
         "epic-political-fantasy",
@@ -208,7 +208,7 @@
         -0.1469
       ],
       "match_score": 52,
-      "days_until_release": -2360,
+      "days_until_release": -2366,
       "triggers_email": false,
       "matched_tags": [
         "folk-horror-haunting",
@@ -217,16 +217,16 @@
       "breakdown": {
         "tierBase": 52,
         "affinityBonus": 0,
-        "tagScore": -7,
-        "awardScore": 5,
+        "tagScore": -6,
+        "awardScore": 4,
         "imprintScore": 2,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
         "rating": 3.792,
-        "sd": 0.942,
-        "pLike": 0.518,
+        "sd": 0.994,
+        "pLike": 0.517,
         "utility": -0.308,
         "contributions": {
           "bias": -0.295,
@@ -294,12 +294,373 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -1541,
+      "days_until_release": -1547,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
         "elemental-spellcraft",
         "atmospheric-noir"
+      ],
+      "breakdown": {
+        "tierBase": 69,
+        "affinityBonus": 0,
+        "tagScore": 1,
+        "awardScore": 4,
+        "imprintScore": 2,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.539,
+        "sd": 1.141,
+        "pLike": 0.755,
+        "utility": 0.439,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.039,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.151,
+          "imprint": 0.038,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "robert-jackson-bennett-a-blade-so-black-ledger",
+      "author": "Robert Jackson Bennett",
+      "author_id": "robert-jackson-bennett",
+      "title": "The Tainted Cup",
+      "series": "Shadow of the Leviathan",
+      "series_number": 1,
+      "release_date": "2024-02-06",
+      "status": "Published",
+      "reading_status": "read",
+      "rating": 5,
+      "read_date": "2026-10-02",
+      "tags": [
+        "arcane-mystery",
+        "dragons-mythic-beasts",
+        "locked-room-puzzle"
+      ],
+      "awards": [
+        "World Fantasy"
+      ],
+      "honors": [
+        {
+          "award": "world-fantasy",
+          "category": "Novel",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "finalist",
+          "announced": "2026-07-24",
+          "detected": "2026-12-10"
+        }
+      ],
+      "imprint": "Del Rey",
+      "pages": 432,
+      "source_name": "Tertulia (first-edition hardcover)",
+      "synopsis": "At the edge of a storm-battered empire defended against sea-beasts, an eccentric recluse detective and her memory-altered clerk investigate an impossible botanical murder inside a fortified canton.",
+      "url": "https://tertulia.com/book/the-tainted-cup-robert-jackson-bennett/9781984820709",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/0b/25/02/0b25023d-f58c-3935-a1d8-82ba032277b2/9781984820723.d.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.2879,
+        0.0692,
+        -0.2438,
+        -0.2075,
+        0.2658,
+        0.3532,
+        0.2461,
+        -0.0009,
+        -0.1962,
+        -0.2461,
+        -0.186,
+        0.1931,
+        -0.1046,
+        0.0047,
+        -0.203,
+        -0.1627
+      ],
+      "isbn": "9781984820709",
+      "release_history": [
+        {
+          "date": "2026-09-08",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 88,
+      "tier": "core",
+      "days_until_release": -1050,
+      "triggers_email": true,
+      "matched_tags": [
+        "arcane-mystery",
+        "dragons-mythic-beasts",
+        "locked-room-puzzle",
+        "elemental-spellcraft"
+      ],
+      "breakdown": {
+        "tierBase": 71,
+        "affinityBonus": 0,
+        "tagScore": 9,
+        "awardScore": 7,
+        "imprintScore": 1,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.963,
+        "sd": 1.015,
+        "pLike": 0.884,
+        "utility": 0.863,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.293,
+          "tier": 0.505,
+          "honor": 0.152,
+          "pedigree": 0.151,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.005,
+          "emb": 0.001
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "deanna-raybourn-a-grave-robbery",
+      "author": "Deanna Raybourn",
+      "author_id": "deanna-raybourn",
+      "title": "A Grave Robbery",
+      "series": "Veronica Speedwell",
+      "series_number": 9,
+      "release_date": "2024-03-12",
+      "status": "Published",
+      "tags": [
+        "historical-mystery",
+        "gaslamp-manners",
+        "cozy-whodunit"
+      ],
+      "awards": [
+        "Edgar",
+        "Agatha"
+      ],
+      "imprint": "Berkley",
+      "pages": 336,
+      "source_name": "Penguin Random House (first-edition hardcover)",
+      "synopsis": "Lepidopterist Veronica Speedwell and natural historian Stoker investigate a sinister waxworks museum where an exhibit appears to be an all-too-real victim of Victorian murder.",
+      "url": "https://www.penguinrandomhouse.com/books/705703/a-grave-robbery-by-deanna-raybourn/9780593545959",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/37/03/8c/37038cfa-702a-8d2d-3313-94ba90cee207/9780593545973.d.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.6256,
+        0.0751,
+        -0.0843,
+        -0.3349,
+        0.2307,
+        -0.087,
+        0.2904,
+        -0.2394,
+        -0.0961,
+        -0.1429,
+        0.2917,
+        0.2898,
+        0.1623,
+        -0.1451,
+        -0.1338,
+        0.1079
+      ],
+      "isbn": "9780593545959",
+      "release_history": [
+        {
+          "date": "2027-05-11",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 60,
+      "tier": "watchlist",
+      "days_until_release": -1015,
+      "triggers_email": false,
+      "matched_tags": [
+        "historical-mystery",
+        "gaslamp-manners",
+        "cozy-whodunit"
+      ],
+      "breakdown": {
+        "tierBase": 61,
+        "affinityBonus": 0,
+        "tagScore": -8,
+        "awardScore": 5,
+        "imprintScore": 2,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.018,
+        "sd": 1.098,
+        "pLike": 0.596,
+        "utility": -0.082,
+        "contributions": {
+          "bias": -0.295,
+          "tag": -0.214,
+          "tier": 0.25,
+          "honor": 0.0,
+          "pedigree": 0.139,
+          "imprint": 0.038,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.001
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "stuart-turton-the-last-murder-at-the-end-of-the-world",
+      "author": "Stuart Turton",
+      "author_id": "stuart-turton",
+      "title": "The Last Murder at the End of the World",
+      "release_date": "2024-03-28",
+      "status": "Published",
+      "tags": [
+        "locked-room-puzzle",
+        "atmospheric-noir",
+        "arcane-mystery"
+      ],
+      "awards": [
+        "CWA Dagger"
+      ],
+      "imprint": "Poisoned Pen",
+      "pages": 352,
+      "source_name": "Topping & Company (first-edition hardback)",
+      "synopsis": "On an idyllic island shielded from a lethal black fog encircling the earth, a beloved elder is murdered—shutting down the barrier and giving the villagers ninety hours to solve the crime before the dark rolls in.",
+      "url": "https://www.toppingbooks.co.uk/books/stuart-turton/the-last-murder-at-the-end-of-the-world/9781526634955",
+      "last_reported": "2026-12-13",
+      "release_history": [
+        {
+          "date": "2027-01-20",
+          "changed_on": "2026-12-09"
+        },
+        {
+          "date": "2027-02-09",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/eb/cb/df/ebcbdf5b-f083-a4d3-b92e-3ea476343ad7/9781728254678.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.2178,
+        0.2561,
+        -0.4049,
+        -0.1966,
+        -0.1732,
+        0.3634,
+        -0.0746,
+        -0.0368,
+        0.2947,
+        -0.2772,
+        -0.1925,
+        -0.0444,
+        0.3491,
+        -0.0105,
+        0.4538,
+        -0.1386
+      ],
+      "isbn": "9781526634955",
+      "match_score": 76,
+      "tier": "core",
+      "days_until_release": -999,
+      "triggers_email": true,
+      "matched_tags": [
+        "locked-room-puzzle",
+        "atmospheric-noir",
+        "arcane-mystery"
+      ],
+      "breakdown": {
+        "tierBase": 70,
+        "affinityBonus": 0,
+        "tagScore": 1,
+        "awardScore": 4,
+        "imprintScore": 1,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.504,
+        "sd": 1.049,
+        "pLike": 0.764,
+        "utility": 0.404,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.03,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.126,
+          "imprint": 0.038,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "leigh-bardugo-the-familiar",
+      "author": "Leigh Bardugo",
+      "author_id": "leigh-bardugo",
+      "title": "The Familiar",
+      "release_date": "2024-04-09",
+      "status": "Published",
+      "tags": [
+        "dark-romantasy",
+        "historical-mystery",
+        "elemental-spellcraft"
+      ],
+      "awards": [
+        "World Fantasy",
+        "Locus"
+      ],
+      "imprint": "Tor",
+      "pages": 400,
+      "source_name": "Kirkus Reviews (first edition)",
+      "synopsis": "In candlelit Golden Age Madrid, a scullion hiding forbidden household miracles is drawn into a lethal tournament of alchemists and immortals under the watchful gaze of a ruined familiar.",
+      "url": "https://kirkusreviews.com/book-reviews/leigh-bardugo/the-familiar-2/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/40/da/1d40daaf-9b0b-b90a-7700-987aaace33af/9781250884268.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.0579,
+        0.3831,
+        -0.0266,
+        -0.4332,
+        -0.1629,
+        -0.4724,
+        -0.0532,
+        0.1807,
+        0.2908,
+        0.0279,
+        0.0596,
+        -0.0391,
+        0.1372,
+        0.2054,
+        -0.1779,
+        -0.331
+      ],
+      "isbn": "9781250884251",
+      "release_history": [
+        {
+          "date": "2027-02-02",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 76,
+      "tier": "core",
+      "days_until_release": -987,
+      "triggers_email": true,
+      "matched_tags": [
+        "dark-romantasy",
+        "historical-mystery",
+        "elemental-spellcraft"
       ],
       "breakdown": {
         "tierBase": 69,
@@ -311,17 +672,188 @@
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.539,
+        "rating": 4.556,
         "sd": 1.137,
-        "pLike": 0.756,
-        "utility": 0.439,
+        "pLike": 0.761,
+        "utility": 0.456,
         "contributions": {
           "bias": -0.295,
-          "tag": 0.039,
+          "tag": 0.044,
           "tier": 0.505,
           "honor": 0.0,
           "pedigree": 0.151,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "janice-hallett-the-examiner",
+      "author": "Janice Hallett",
+      "author_id": "janice-hallett",
+      "title": "The Examiner",
+      "release_date": "2024-08-29",
+      "status": "Published",
+      "tags": [
+        "bibliomystery",
+        "locked-room-puzzle",
+        "atmospheric-noir"
+      ],
+      "awards": [
+        "CWA Dagger",
+        "Anthony"
+      ],
+      "imprint": "Mysterious Press",
+      "pages": 432,
+      "source_name": "Mr B's Emporium (first-edition hardback)",
+      "synopsis": "An external examiner reviewing the message logs, essays, and studio notes of a fractured multimedia arts course realizes one of the six students never made it out alive.",
+      "url": "https://mrbsemporium.com/shop/books/the-examiner/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://covers.openlibrary.org/b/id/15511439-L.jpg",
+      "embedding": [
+        -0.8239,
+        -0.2039,
+        0.068,
+        0.0569,
+        0.1943,
+        -0.4933,
+        -0.4949,
+        -0.3707,
+        0.1027,
+        -0.2851,
+        -0.0635,
+        0.1195,
+        0.2567,
+        0.0139,
+        0.0395,
+        0.0444
+      ],
+      "isbn": "9781800810457",
+      "release_history": [
+        {
+          "date": "2026-11-18",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 71,
+      "tier": "core",
+      "days_until_release": -845,
+      "triggers_email": true,
+      "matched_tags": [
+        "bibliomystery",
+        "locked-room-puzzle",
+        "atmospheric-noir",
+        "cozy-whodunit"
+      ],
+      "breakdown": {
+        "tierBase": 69,
+        "affinityBonus": 0,
+        "tagScore": -3,
+        "awardScore": 4,
+        "imprintScore": 1,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.382,
+        "sd": 1.122,
+        "pLike": 0.713,
+        "utility": 0.282,
+        "contributions": {
+          "bias": -0.295,
+          "tag": -0.093,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.126,
           "imprint": 0.038,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "richard-osman-we-solve-murders",
+      "author": "Richard Osman",
+      "author_id": "richard-osman",
+      "title": "We Solve Murders",
+      "series": "We Solve Murders",
+      "series_number": 1,
+      "release_date": "2024-09-17",
+      "status": "Published",
+      "tags": [
+        "cozy-whodunit",
+        "locked-room-puzzle"
+      ],
+      "awards": [
+        "Agatha",
+        "Edgar"
+      ],
+      "imprint": "Minotaur",
+      "pages": 400,
+      "source_name": "Penguin Random House (first US hardcover)",
+      "synopsis": "Retired village detective Steve Wheeler prefers pub quizzes and his cat, until his bodyguard daughter-in-law calls from a private island with a dead body and a frame-up.",
+      "url": "https://www.penguinrandomhouse.com/books/719827/we-solve-murders-by-richard-osman/hardcover",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/5b/48/89/5b4889a8-c813-936a-59ad-147b09a345e6/9780593653234.d.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.6831,
+        -0.2351,
+        -0.458,
+        0.6949,
+        0.0381,
+        0.2626,
+        -0.1316,
+        -0.0024,
+        0.0194,
+        0.3921,
+        -0.0093,
+        -0.2578,
+        -0.1753,
+        -0.0675,
+        -0.1265,
+        -0.0806
+      ],
+      "isbn": "9780593653227",
+      "release_history": [
+        {
+          "date": "2026-10-20",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 76,
+      "tier": "core",
+      "days_until_release": -826,
+      "triggers_email": true,
+      "matched_tags": [
+        "cozy-whodunit",
+        "locked-room-puzzle"
+      ],
+      "breakdown": {
+        "tierBase": 70,
+        "affinityBonus": 0,
+        "tagScore": 0,
+        "awardScore": 4,
+        "imprintScore": 2,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.52,
+        "sd": 1.095,
+        "pLike": 0.759,
+        "utility": 0.42,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.02,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.139,
+          "imprint": 0.051,
           "series": 0.0,
           "author": 0.0,
           "emb": 0.0
@@ -380,7 +912,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -785,
+      "days_until_release": -791,
       "triggers_email": true,
       "matched_tags": [
         "locked-room-puzzle",
@@ -398,7 +930,7 @@
       },
       "prediction": {
         "rating": 4.516,
-        "sd": 1.095,
+        "sd": 1.097,
         "pLike": 0.758,
         "utility": 0.416,
         "contributions": {
@@ -466,7 +998,7 @@
       ],
       "match_score": 70,
       "tier": "core",
-      "days_until_release": -673,
+      "days_until_release": -679,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -485,7 +1017,7 @@
       },
       "prediction": {
         "rating": 4.322,
-        "sd": 1.112,
+        "sd": 1.115,
         "pLike": 0.696,
         "utility": 0.222,
         "contributions": {
@@ -565,7 +1097,7 @@
       ],
       "match_score": 84,
       "tier": "core",
-      "days_until_release": -645,
+      "days_until_release": -651,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -576,15 +1108,15 @@
       "breakdown": {
         "tierBase": 71,
         "affinityBonus": 0,
-        "tagScore": 5,
-        "awardScore": 7,
+        "tagScore": 4,
+        "awardScore": 8,
         "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
         "rating": 4.794,
-        "sd": 1.036,
+        "sd": 1.037,
         "pLike": 0.843,
         "utility": 0.694,
         "contributions": {
@@ -599,7 +1131,460 @@
           "emb": 0.0
         }
       },
-      "honor_alert": true
+      "honor_alert": false
+    },
+    {
+      "id": "robert-jackson-bennett-a-drop-of-corruption",
+      "author": "Robert Jackson Bennett",
+      "author_id": "robert-jackson-bennett",
+      "title": "A Drop of Corruption",
+      "series": "Shadow of the Leviathan",
+      "series_number": 2,
+      "release_date": "2025-04-01",
+      "status": "Published",
+      "tags": [
+        "arcane-mystery",
+        "elemental-spellcraft",
+        "locked-room-puzzle"
+      ],
+      "awards": [
+        "Hugo",
+        "World Fantasy"
+      ],
+      "honors": [
+        {
+          "award": "hugo",
+          "category": "Best Novel",
+          "year": 2026,
+          "result": "won",
+          "announced": "2026-08-18",
+          "detected": "2026-12-10"
+        }
+      ],
+      "imprint": "Del Rey",
+      "pages": 464,
+      "source_name": "Penguin Random House (first-edition hardcover)",
+      "synopsis": "Investigator Ana Dolabra and her engraved assistant Dinios Kol are summoned to a remote imperial tributary where a treasury officer vanishes from a locked, magically warded chamber—and every clue leads back to leviathan blood alchemy.",
+      "url": "https://www.penguinrandomhouse.com/books/735559/a-drop-of-corruption-by-robert-jackson-bennett/hardcover",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://covers.openlibrary.org/b/id/14870214-L.jpg",
+      "embedding": [
+        -0.1866,
+        -0.3496,
+        -0.2165,
+        -0.1311,
+        -0.199,
+        -0.3833,
+        0.2755,
+        0.4065,
+        -0.37,
+        0.1505,
+        -0.0885,
+        0.1307,
+        -0.0307,
+        0.2574,
+        0.0759,
+        -0.0792
+      ],
+      "isbn": "9780593723821",
+      "release_history": [
+        {
+          "date": "2026-10-14",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 92,
+      "tier": "core",
+      "days_until_release": -630,
+      "triggers_email": true,
+      "matched_tags": [
+        "arcane-mystery",
+        "elemental-spellcraft",
+        "locked-room-puzzle",
+        "dragons-mythic-beasts"
+      ],
+      "breakdown": {
+        "tierBase": 70,
+        "affinityBonus": 4,
+        "tagScore": 7,
+        "awardScore": 10,
+        "imprintScore": 1,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 5.0,
+        "sd": 1.095,
+        "pLike": 0.924,
+        "utility": 1.218,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.25,
+          "tier": 0.505,
+          "honor": 0.25,
+          "pedigree": 0.151,
+          "imprint": 0.051,
+          "series": 0.3,
+          "author": 0.005,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "anthony-horowitz-marble-hall-murders",
+      "author": "Anthony Horowitz",
+      "author_id": "anthony-horowitz",
+      "title": "Marble Hall Murders",
+      "series": "Susan Ryeland",
+      "series_number": 3,
+      "release_date": "2025-04-10",
+      "status": "Published",
+      "tags": [
+        "bibliomystery",
+        "locked-room-puzzle",
+        "historical-mystery"
+      ],
+      "awards": [
+        "CWA Dagger",
+        "Edgar"
+      ],
+      "honors": [
+        {
+          "award": "cwa-dagger",
+          "category": "Gold Dagger",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "shortlist",
+          "announced": "2026-12-08",
+          "detected": "2026-12-12"
+        }
+      ],
+      "imprint": "Minotaur",
+      "pages": 448,
+      "source_name": "Topping & Company (first-edition hardback)",
+      "synopsis": "Returning to London editing, Susan Ryeland takes on an Atticus Pünd continuation novel set in a 1955 French château—until the manuscript's hidden clues begin mirroring a real murder.",
+      "url": "https://www.toppingbooks.co.uk/books/anthony-horowitz/marble-hall-murders/9781529904345",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/2a/2d/f6/2a2df631-3cd9-2f7d-3f2a-c62e9fb31507/9780063305717.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.1972,
+        -0.0309,
+        0.4216,
+        0.1894,
+        0.2823,
+        0.4694,
+        0.0682,
+        0.088,
+        0.3092,
+        0.3505,
+        -0.1171,
+        0.6128,
+        -0.0465,
+        0.1365,
+        -0.0462,
+        -0.059
+      ],
+      "isbn": "9781529904345",
+      "release_history": [
+        {
+          "date": "2027-01-26",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 67,
+      "tier": "watchlist",
+      "days_until_release": -621,
+      "triggers_email": false,
+      "matched_tags": [
+        "bibliomystery",
+        "locked-room-puzzle",
+        "historical-mystery"
+      ],
+      "breakdown": {
+        "tierBase": 60,
+        "affinityBonus": 0,
+        "tagScore": -3,
+        "awardScore": 9,
+        "imprintScore": 1,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.268,
+        "sd": 1.157,
+        "pLike": 0.673,
+        "utility": 0.168,
+        "contributions": {
+          "bias": -0.295,
+          "tag": -0.103,
+          "tier": 0.25,
+          "honor": 0.127,
+          "pedigree": 0.139,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "v-e-schwab-bury-our-bones-in-the-midnight-soil",
+      "author": "V. E. Schwab",
+      "author_id": "v-e-schwab",
+      "title": "Bury Our Bones in the Midnight Soil",
+      "release_date": "2025-06-10",
+      "status": "Published",
+      "tags": [
+        "elemental-spellcraft",
+        "atmospheric-noir",
+        "gaslamp-manners"
+      ],
+      "awards": [
+        "Goodreads",
+        "World Fantasy"
+      ],
+      "imprint": "Tor",
+      "pages": 544,
+      "source_name": "MIT Press Bookstore (first-edition hardcover)",
+      "synopsis": "Across 1532 Spain, 1837 London, and modern Boston, three women bound by dark hunger and older magic collide in a lush, sharp-toothed gothic tale of vengeance and survival.",
+      "url": "https://mitpressbookstore.mit.edu/book/9781250320520",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/fa/fa/62/fafa6217-956f-365b-b408-76a930806f10/9781250320537.jpg/600x600bb.jpg",
+      "embedding": [
+        0.3178,
+        0.5254,
+        0.0645,
+        -0.1837,
+        0.2944,
+        -0.1618,
+        0.2329,
+        -0.2256,
+        0.219,
+        0.0714,
+        0.1441,
+        -0.0199,
+        -0.3169,
+        -0.006,
+        0.0674,
+        -0.1018
+      ],
+      "isbn": "9781250320520",
+      "release_history": [
+        {
+          "date": "2027-03-16",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 62,
+      "tier": "watchlist",
+      "days_until_release": -560,
+      "triggers_email": false,
+      "matched_tags": [
+        "elemental-spellcraft",
+        "atmospheric-noir",
+        "gaslamp-manners"
+      ],
+      "breakdown": {
+        "tierBase": 61,
+        "affinityBonus": 0,
+        "tagScore": -6,
+        "awardScore": 6,
+        "imprintScore": 1,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.107,
+        "sd": 1.14,
+        "pLike": 0.623,
+        "utility": 0.007,
+        "contributions": {
+          "bias": -0.295,
+          "tag": -0.15,
+          "tier": 0.25,
+          "honor": 0.0,
+          "pedigree": 0.151,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "sarah-beth-durst-the-enchanted-greenhouse",
+      "author": "Sarah Beth Durst",
+      "author_id": "sarah-beth-durst",
+      "title": "The Enchanted Greenhouse",
+      "series": "The Spellshop",
+      "series_number": 2,
+      "release_date": "2025-07",
+      "status": "Published",
+      "tags": [
+        "cozy-tavern-hearth",
+        "elemental-spellcraft",
+        "whimsical-folklore"
+      ],
+      "awards": [
+        "Mythopoeic"
+      ],
+      "imprint": "Bramble",
+      "pages": 416,
+      "source_name": "FictionDB (first-edition hardcover)",
+      "synopsis": "Awakened from a century-long enchantment as a wooden statue, a disgraced librarian finds refuge on a storm-girt island tending a magical greenhouse of sentient roses and brewing contraband elixirs.",
+      "url": "https://fictiondb.com/title/the-enchanted-greenhouse~sarah-beth-durst~3501927.htm",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/27/f1/6b/27f16b09-682b-1dcb-e4ee-530dd37cb27d/9781250324634.jpg/600x600bb.jpg",
+      "embedding": [
+        0.3508,
+        -0.3309,
+        -0.4184,
+        -0.2763,
+        0.0519,
+        0.2097,
+        -0.286,
+        -0.1074,
+        -0.0723,
+        -0.2483,
+        0.1022,
+        0.0463,
+        0.0257,
+        0.3775,
+        -0.2195,
+        0.2032
+      ],
+      "isbn": "9781250333988",
+      "release_history": [
+        {
+          "date": "2027-02-23",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 67,
+      "tier": "watchlist",
+      "days_until_release": null,
+      "triggers_email": false,
+      "matched_tags": [
+        "cozy-tavern-hearth",
+        "elemental-spellcraft",
+        "whimsical-folklore"
+      ],
+      "breakdown": {
+        "tierBase": 60,
+        "affinityBonus": 0,
+        "tagScore": 1,
+        "awardScore": 5,
+        "imprintScore": 1,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.261,
+        "sd": 1.15,
+        "pLike": 0.671,
+        "utility": 0.161,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.029,
+          "tier": 0.25,
+          "honor": 0.0,
+          "pedigree": 0.126,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "t-kingfisher-hemlock-and-silver",
+      "author": "T. Kingfisher",
+      "author_id": "t-kingfisher",
+      "title": "Hemlock & Silver",
+      "release_date": "2025-08-19",
+      "status": "Published",
+      "tags": [
+        "whimsical-folklore",
+        "arcane-mystery",
+        "atmospheric-noir"
+      ],
+      "awards": [
+        "Hugo",
+        "World Fantasy"
+      ],
+      "imprint": "Tor",
+      "pages": 336,
+      "source_name": "MIT Press Bookstore (first-edition hardcover)",
+      "synopsis": "A reluctant poison-researcher is summoned to a grim mountain palace to cure a dying princess, only to uncover mirrored magic, lethal courtly lies, and a creature watching from inside the silvered glass.",
+      "url": "https://mitpressbookstore.mit.edu/book/9781250342034",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/cf/a3/7b/cfa37b16-5c69-dd96-fc20-e129413d9725/9781250342041.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.1155,
+        -0.3079,
+        -0.1865,
+        -0.4897,
+        -0.1754,
+        -0.1297,
+        0.2928,
+        0.0306,
+        0.2061,
+        0.2659,
+        -0.2438,
+        -0.0825,
+        -0.1521,
+        0.0789,
+        -0.3523,
+        -0.0255
+      ],
+      "isbn": "9781250342034",
+      "release_history": [
+        {
+          "date": "2027-01-19",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 75,
+      "tier": "core",
+      "days_until_release": -490,
+      "triggers_email": true,
+      "matched_tags": [
+        "whimsical-folklore",
+        "arcane-mystery",
+        "atmospheric-noir",
+        "cozy-tavern-hearth"
+      ],
+      "breakdown": {
+        "tierBase": 70,
+        "affinityBonus": 0,
+        "tagScore": -1,
+        "awardScore": 5,
+        "imprintScore": 1,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.496,
+        "sd": 1.095,
+        "pLike": 0.752,
+        "utility": 0.396,
+        "contributions": {
+          "bias": -0.295,
+          "tag": -0.016,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.151,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
     },
     {
       "id": "r-f-kuang-katabasis",
@@ -643,7 +1628,7 @@
         0.3658
       ],
       "match_score": 52,
-      "days_until_release": -477,
+      "days_until_release": -483,
       "triggers_email": false,
       "matched_tags": [
         "weird-surreal",
@@ -676,6 +1661,188 @@
         }
       },
       "honor_alert": false
+    },
+    {
+      "id": "naomi-novik-the-summer-war",
+      "author": "Naomi Novik",
+      "author_id": "naomi-novik",
+      "title": "The Summer War",
+      "release_date": "2025-09-16",
+      "status": "Published",
+      "tags": [
+        "dragons-mythic-beasts",
+        "elemental-spellcraft",
+        "whimsical-folklore"
+      ],
+      "awards": [
+        "Hugo",
+        "Nebula",
+        "Mythopoeic"
+      ],
+      "imprint": "Del Rey",
+      "pages": 240,
+      "source_name": "Penguin Random House (first-edition hardcover)",
+      "synopsis": "A fierce young sorceress who accidentally cursed her own brother into exile with the Winter Court must unravel a generations-old faerie blood feud before the borders burn.",
+      "url": "https://www.penguinrandomhouse.com/books/788200/the-summer-war-by-naomi-novik/9780593984703",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/2f/40/ad/2f40ad07-965a-d194-2d75-282b8fb5f882/9780593984710.d.jpg/600x600bb.jpg",
+      "embedding": [
+        0.2523,
+        0.129,
+        0.0569,
+        0.0958,
+        -0.3224,
+        -0.1665,
+        -0.0395,
+        -0.2282,
+        -0.0407,
+        0.0469,
+        -0.3857,
+        -0.2906,
+        0.2233,
+        0.1252,
+        -0.1085,
+        -0.1137
+      ],
+      "isbn": "9780593984703",
+      "release_history": [
+        {
+          "date": "2027-04-06",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 79,
+      "tier": "core",
+      "days_until_release": -462,
+      "triggers_email": true,
+      "matched_tags": [
+        "dragons-mythic-beasts",
+        "elemental-spellcraft",
+        "whimsical-folklore"
+      ],
+      "breakdown": {
+        "tierBase": 69,
+        "affinityBonus": 0,
+        "tagScore": 6,
+        "awardScore": 3,
+        "imprintScore": 1,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.657,
+        "sd": 1.103,
+        "pLike": 0.794,
+        "utility": 0.557,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.17,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.126,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "louise-penny-the-black-wolf",
+      "author": "Louise Penny",
+      "author_id": "louise-penny",
+      "title": "The Black Wolf",
+      "series": "Chief Inspector Gamache",
+      "series_number": 20,
+      "release_date": "2025-10-28",
+      "status": "Published",
+      "tags": [
+        "cozy-whodunit",
+        "atmospheric-noir"
+      ],
+      "awards": [
+        "Agatha",
+        "Anthony",
+        "Barry"
+      ],
+      "imprint": "Minotaur",
+      "pages": 416,
+      "source_name": "Kirkus Reviews (first edition)",
+      "synopsis": "In snow-cloaked Three Pines, Armand Gamache discovers that the dark conspiracy from The Grey Wolf was only the opening gambit—and a lethal predator is circling far closer to home.",
+      "url": "https://www.kirkusreviews.com/book-reviews/louise-penny/the-black-wolf/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/ef/89/6c/ef896c99-50de-61e0-4891-adc8ec67c15c/9781250328182.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.036,
+        0.0407,
+        0.1034,
+        0.2039,
+        0.0647,
+        0.1844,
+        0.2769,
+        0.4247,
+        0.3573,
+        -0.1112,
+        0.5954,
+        -0.4194,
+        0.2447,
+        0.3341,
+        0.2789,
+        -0.1322
+      ],
+      "isbn": "9781250328175",
+      "honors": [
+        {
+          "award": "anthony",
+          "category": "Best Hardcover Novel",
+          "year": 2026,
+          "result": "won",
+          "source": "https://www.fantasticfiction.com/awards/anthony-awards/anthony-award-for-best-hardcover-novel/2026.htm",
+          "detected": "2026-12-22"
+        }
+      ],
+      "release_history": [
+        {
+          "date": "2027-04-27",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 69,
+      "tier": "watchlist",
+      "days_until_release": -420,
+      "triggers_email": true,
+      "matched_tags": [
+        "cozy-whodunit",
+        "atmospheric-noir"
+      ],
+      "breakdown": {
+        "tierBase": 61,
+        "affinityBonus": 0,
+        "tagScore": -6,
+        "awardScore": 12,
+        "imprintScore": 2,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.289,
+        "sd": 1.116,
+        "pLike": 0.685,
+        "utility": 0.189,
+        "contributions": {
+          "bias": -0.295,
+          "tag": -0.155,
+          "tier": 0.25,
+          "honor": 0.2,
+          "pedigree": 0.139,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": true
     },
     {
       "id": "natalie-haynes-no-friend-to-this-house",
@@ -716,7 +1883,7 @@
         0.1445
       ],
       "match_score": 48,
-      "days_until_release": -281,
+      "days_until_release": -287,
       "triggers_email": false,
       "matched_tags": [
         "mythic-retelling",
@@ -793,7 +1960,7 @@
         -0.2651
       ],
       "match_score": 53,
-      "days_until_release": -218,
+      "days_until_release": -224,
       "triggers_email": false,
       "matched_tags": [
         "epic-political-fantasy",
@@ -868,7 +2035,7 @@
         -0.0499
       ],
       "match_score": 57,
-      "days_until_release": -183,
+      "days_until_release": -189,
       "triggers_email": false,
       "matched_tags": [
         "folk-horror-haunting",
@@ -885,8 +2052,8 @@
       },
       "prediction": {
         "rating": 3.914,
-        "sd": 0.937,
-        "pLike": 0.57,
+        "sd": 0.99,
+        "pLike": 0.566,
         "utility": -0.186,
         "contributions": {
           "bias": -0.295,
@@ -943,7 +2110,7 @@
         -0.3283
       ],
       "match_score": 58,
-      "days_until_release": -169,
+      "days_until_release": -175,
       "triggers_email": false,
       "matched_tags": [
         "arcane-heist-noir",
@@ -1016,7 +2183,7 @@
       "cover_url": "https://covers.openlibrary.org/b/id/15249591-L.jpg",
       "match_score": 86,
       "tier": "core",
-      "days_until_release": -134,
+      "days_until_release": -140,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -1035,7 +2202,7 @@
       },
       "prediction": {
         "rating": 4.9,
-        "sd": 1.056,
+        "sd": 1.058,
         "pLike": 0.862,
         "utility": 0.8,
         "contributions": {
@@ -1051,100 +2218,6 @@
         }
       },
       "honor_alert": false
-    },
-    {
-      "id": "robert-jackson-bennett-a-blade-so-black-ledger",
-      "author": "Robert Jackson Bennett",
-      "author_id": "robert-jackson-bennett",
-      "title": "The Tainted Cup",
-      "series": "Shadow of the Leviathan",
-      "series_number": 1,
-      "release_date": "2026-09-08",
-      "status": "Recently Released",
-      "reading_status": "read",
-      "rating": 5,
-      "read_date": "2026-10-02",
-      "tags": [
-        "arcane-mystery",
-        "dragons-mythic-beasts",
-        "locked-room-puzzle"
-      ],
-      "awards": [
-        "World Fantasy"
-      ],
-      "honors": [
-        {
-          "award": "world-fantasy",
-          "category": "Novel",
-          "year": 2026,
-          "result": "nominated",
-          "stage": "finalist",
-          "announced": "2026-07-24",
-          "detected": "2026-12-10"
-        }
-      ],
-      "imprint": "Del Rey",
-      "pages": 432,
-      "source_name": "Del Rey Catalog",
-      "synopsis": "At the edge of a storm-battered empire defended against sea-beasts, an eccentric recluse detective and her memory-altered clerk investigate an impossible botanical murder inside a fortified canton.",
-      "url": "https://www.penguinrandomhouse.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/0b/25/02/0b25023d-f58c-3935-a1d8-82ba032277b2/9781984820723.d.jpg/600x600bb.jpg",
-      "embedding": [
-        -0.2879,
-        0.0692,
-        -0.2438,
-        -0.2075,
-        0.2658,
-        0.3532,
-        0.2461,
-        -0.0009,
-        -0.1962,
-        -0.2461,
-        -0.186,
-        0.1931,
-        -0.1046,
-        0.0047,
-        -0.203,
-        -0.1627
-      ],
-      "match_score": 88,
-      "tier": "core",
-      "days_until_release": -99,
-      "triggers_email": true,
-      "matched_tags": [
-        "arcane-mystery",
-        "dragons-mythic-beasts",
-        "locked-room-puzzle",
-        "elemental-spellcraft"
-      ],
-      "breakdown": {
-        "tierBase": 71,
-        "affinityBonus": 0,
-        "tagScore": 9,
-        "awardScore": 7,
-        "imprintScore": 1,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.963,
-        "sd": 1.013,
-        "pLike": 0.884,
-        "utility": 0.863,
-        "contributions": {
-          "bias": -0.295,
-          "tag": 0.293,
-          "tier": 0.505,
-          "honor": 0.152,
-          "pedigree": 0.151,
-          "imprint": 0.051,
-          "series": 0.0,
-          "author": 0.005,
-          "emb": 0.001
-        }
-      },
-      "honor_alert": true
     },
     {
       "id": "madeline-miller-mestra",
@@ -1187,7 +2260,7 @@
         0.3236
       ],
       "match_score": 54,
-      "days_until_release": -78,
+      "days_until_release": -84,
       "triggers_email": false,
       "matched_tags": [
         "mythic-retelling",
@@ -1222,167 +2295,111 @@
       "honor_alert": false
     },
     {
-      "id": "robert-jackson-bennett-a-drop-of-corruption",
-      "author": "Robert Jackson Bennett",
-      "author_id": "robert-jackson-bennett",
-      "title": "A Drop of Corruption",
-      "series": "Shadow of the Leviathan",
-      "series_number": 2,
-      "release_date": "2026-10-14",
+      "id": "v-e-schwab-victorious",
+      "author": "V. E. Schwab",
+      "author_id": "v-e-schwab",
+      "title": "Victorious",
+      "release_date": "2026-10-06",
       "status": "Recently Released",
       "tags": [
-        "arcane-mystery",
-        "elemental-spellcraft",
-        "locked-room-puzzle"
+        "arcane-heist-noir"
       ],
       "awards": [
-        "Hugo",
+        "Goodreads",
         "World Fantasy"
       ],
-      "honors": [
-        {
-          "award": "hugo",
-          "category": "Best Novel",
-          "year": 2026,
-          "result": "won",
-          "announced": "2026-08-18",
-          "detected": "2026-12-10"
-        }
-      ],
-      "imprint": "Del Rey",
-      "pages": 464,
-      "source_name": "Del Rey Catalog",
-      "synopsis": "Investigator Ana Dolabra and her engraved assistant Dinios Kol are summoned to a remote imperial tributary where a treasury officer vanishes from a locked, magically warded chamber—and every clue leads back to leviathan blood alchemy.",
-      "url": "https://www.penguinrandomhouse.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://covers.openlibrary.org/b/id/14870214-L.jpg",
-      "embedding": [
-        -0.1866,
-        -0.3496,
-        -0.2165,
-        -0.1311,
-        -0.199,
-        -0.3833,
-        0.2755,
-        0.4065,
-        -0.37,
-        0.1505,
-        -0.0885,
-        0.1307,
-        -0.0307,
-        0.2574,
-        0.0759,
-        -0.0792
-      ],
-      "match_score": 92,
-      "tier": "core",
-      "days_until_release": -63,
-      "triggers_email": true,
+      "series": "Villains",
+      "series_number": 3,
+      "imprint": "Tor",
+      "source_name": "Winter Is Coming / Tor Books",
+      "synopsis": "The conclusion of the Villains trilogy: Victor, Sydney and Mitch infiltrate the headquarters of EON, now under a new director, ahead of a last meeting between Victor and Eli.",
+      "url": "https://winteriscoming.net/v-e-schwab-villains-trilogy-finale-cover-reveal-bonus-epilogue-victorious",
+      "match_score": 65,
+      "tier": "watchlist",
+      "days_until_release": -77,
+      "triggers_email": false,
       "matched_tags": [
-        "arcane-mystery",
+        "arcane-heist-noir",
         "elemental-spellcraft",
-        "locked-room-puzzle",
-        "dragons-mythic-beasts"
+        "gaslamp-manners",
+        "atmospheric-noir"
       ],
       "breakdown": {
-        "tierBase": 70,
-        "affinityBonus": 4,
-        "tagScore": 7,
-        "awardScore": 10,
-        "imprintScore": 1,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 5.0,
-        "sd": 1.093,
-        "pLike": 0.924,
-        "utility": 1.218,
-        "contributions": {
-          "bias": -0.295,
-          "tag": 0.25,
-          "tier": 0.505,
-          "honor": 0.25,
-          "pedigree": 0.151,
-          "imprint": 0.051,
-          "series": 0.3,
-          "author": 0.005,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": true
-    },
-    {
-      "id": "richard-osman-we-solve-murders",
-      "author": "Richard Osman",
-      "author_id": "richard-osman",
-      "title": "We Solve Murders",
-      "series": "We Solve Murders",
-      "series_number": 1,
-      "release_date": "2026-10-20",
-      "status": "Recently Released",
-      "tags": [
-        "cozy-whodunit",
-        "locked-room-puzzle"
-      ],
-      "awards": [
-        "Agatha",
-        "Edgar"
-      ],
-      "imprint": "Minotaur",
-      "pages": 400,
-      "source_name": "Publisher Catalog",
-      "synopsis": "Retired village detective Steve Wheeler prefers pub quizzes and his cat, until his bodyguard daughter-in-law calls from a private island with a dead body and a frame-up.",
-      "url": "https://www.penguinrandomhouse.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/5b/48/89/5b4889a8-c813-936a-59ad-147b09a345e6/9780593653234.d.jpg/600x600bb.jpg",
-      "embedding": [
-        -0.6831,
-        -0.2351,
-        -0.458,
-        0.6949,
-        0.0381,
-        0.2626,
-        -0.1316,
-        -0.0024,
-        0.0194,
-        0.3921,
-        -0.0093,
-        -0.2578,
-        -0.1753,
-        -0.0675,
-        -0.1265,
-        -0.0806
-      ],
-      "match_score": 76,
-      "tier": "core",
-      "days_until_release": -57,
-      "triggers_email": true,
-      "matched_tags": [
-        "cozy-whodunit",
-        "locked-room-puzzle"
-      ],
-      "breakdown": {
-        "tierBase": 70,
+        "tierBase": 62,
         "affinityBonus": 0,
-        "tagScore": 0,
-        "awardScore": 4,
+        "tagScore": -5,
+        "awardScore": 6,
         "imprintScore": 2,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.52,
-        "sd": 1.093,
-        "pLike": 0.759,
-        "utility": 0.42,
+        "rating": 4.145,
+        "sd": 1.031,
+        "pLike": 0.649,
+        "utility": 0.045,
         "contributions": {
           "bias": -0.295,
-          "tag": 0.02,
-          "tier": 0.505,
+          "tag": -0.113,
+          "tier": 0.25,
           "honor": 0.0,
-          "pedigree": 0.139,
+          "pedigree": 0.151,
           "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "susanna-clarke-the-bishop-of-durham-attempts-to-surrender-the-city",
+      "author": "Susanna Clarke",
+      "author_id": "susanna-clarke",
+      "title": "The Bishop of Durham Attempts to Surrender the City",
+      "release_date": "2026-10-20",
+      "status": "Recently Released",
+      "tags": [
+        "historical-speculative",
+        "whimsical-folklore"
+      ],
+      "awards": [],
+      "imprint": "Bloomsbury",
+      "pages": 96,
+      "source_name": "Books of Brilliance / Bloomsbury",
+      "synopsis": "An illustrated short story published as a standalone hardback, with an afterword by Clarke.",
+      "url": "https://booksofbrilliance.com/2026/10/19/susanna-clarke-new-book-bishop-of-durham/",
+      "match_score": 58,
+      "tier": "watchlist",
+      "days_until_release": -63,
+      "triggers_email": false,
+      "matched_tags": [
+        "historical-speculative",
+        "whimsical-folklore",
+        "gaslamp-manners",
+        "bibliomystery"
+      ],
+      "breakdown": {
+        "tierBase": 62,
+        "affinityBonus": 0,
+        "tagScore": -4,
+        "awardScore": 0,
+        "imprintScore": 0,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 3.967,
+        "sd": 1.011,
+        "pLike": 0.585,
+        "utility": -0.133,
+        "contributions": {
+          "bias": -0.295,
+          "tag": -0.088,
+          "tier": 0.25,
+          "honor": 0.0,
+          "pedigree": 0.0,
+          "imprint": 0.0,
           "series": 0.0,
           "author": 0.0,
           "emb": 0.0
@@ -1431,7 +2448,7 @@
         0.1579
       ],
       "match_score": 55,
-      "days_until_release": -57,
+      "days_until_release": -63,
       "triggers_email": false,
       "matched_tags": [
         "weird-surreal",
@@ -1510,7 +2527,7 @@
       ],
       "match_score": 78,
       "tier": "core",
-      "days_until_release": -35,
+      "days_until_release": -41,
       "triggers_email": true,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -1521,16 +2538,16 @@
       "breakdown": {
         "tierBase": 69,
         "affinityBonus": 0,
-        "tagScore": 4,
-        "awardScore": 3,
+        "tagScore": 3,
+        "awardScore": 4,
         "imprintScore": 2,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
         "rating": 4.586,
-        "sd": 1.102,
-        "pLike": 0.776,
+        "sd": 1.104,
+        "pLike": 0.775,
         "utility": 0.486,
         "contributions": {
           "bias": -0.295,
@@ -1539,85 +2556,6 @@
           "honor": 0.0,
           "pedigree": 0.126,
           "imprint": 0.051,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": false
-    },
-    {
-      "id": "janice-hallett-the-examiner",
-      "author": "Janice Hallett",
-      "author_id": "janice-hallett",
-      "title": "The Examiner",
-      "release_date": "2026-11-18",
-      "status": "Recently Released",
-      "tags": [
-        "bibliomystery",
-        "locked-room-puzzle",
-        "atmospheric-noir"
-      ],
-      "awards": [
-        "CWA Dagger",
-        "Anthony"
-      ],
-      "imprint": "Mysterious Press",
-      "pages": 432,
-      "source_name": "Publisher Catalog",
-      "synopsis": "An external examiner reviewing the message logs, essays, and studio notes of a fractured multimedia arts course realizes one of the six students never made it out alive.",
-      "url": "https://www.fantasticfiction.com/h/janice-hallett/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://covers.openlibrary.org/b/id/15511439-L.jpg",
-      "embedding": [
-        -0.8239,
-        -0.2039,
-        0.068,
-        0.0569,
-        0.1943,
-        -0.4933,
-        -0.4949,
-        -0.3707,
-        0.1027,
-        -0.2851,
-        -0.0635,
-        0.1195,
-        0.2567,
-        0.0139,
-        0.0395,
-        0.0444
-      ],
-      "match_score": 71,
-      "tier": "core",
-      "days_until_release": -28,
-      "triggers_email": true,
-      "matched_tags": [
-        "bibliomystery",
-        "locked-room-puzzle",
-        "atmospheric-noir",
-        "cozy-whodunit"
-      ],
-      "breakdown": {
-        "tierBase": 69,
-        "affinityBonus": 0,
-        "tagScore": -3,
-        "awardScore": 4,
-        "imprintScore": 1,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.382,
-        "sd": 1.122,
-        "pLike": 0.713,
-        "utility": 0.282,
-        "contributions": {
-          "bias": -0.295,
-          "tag": -0.093,
-          "tier": 0.505,
-          "honor": 0.0,
-          "pedigree": 0.126,
-          "imprint": 0.038,
           "series": 0.0,
           "author": 0.0,
           "emb": 0.0
@@ -1668,9 +2606,9 @@
         0.1493,
         -0.3578
       ],
-      "match_score": 78,
+      "match_score": 77,
       "tier": "core",
-      "days_until_release": -22,
+      "days_until_release": -28,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -1678,7 +2616,7 @@
         "elemental-spellcraft"
       ],
       "breakdown": {
-        "tierBase": 70,
+        "tierBase": 69,
         "affinityBonus": 0,
         "tagScore": 3,
         "awardScore": 4,
@@ -1688,8 +2626,8 @@
       },
       "prediction": {
         "rating": 4.588,
-        "sd": 1.087,
-        "pLike": 0.78,
+        "sd": 1.141,
+        "pLike": 0.769,
         "utility": 0.488,
         "contributions": {
           "bias": -0.295,
@@ -1749,7 +2687,7 @@
       ],
       "match_score": 69,
       "tier": "core",
-      "days_until_release": 13,
+      "days_until_release": 7,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -1776,155 +2714,6 @@
           "tier": 0.505,
           "honor": 0.0,
           "pedigree": 0.0,
-          "imprint": 0.051,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": false
-    },
-    {
-      "id": "richard-osman-untitled-thursday-murder-club-6",
-      "author": "Richard Osman",
-      "author_id": "richard-osman",
-      "title": "Untitled Thursday Murder Club 6",
-      "series": "The Thursday Murder Club",
-      "series_number": 6,
-      "release_date": "2027",
-      "status": "New Announcement",
-      "tags": [
-        "cozy-whodunit"
-      ],
-      "source_name": "Penguin UK",
-      "synopsis": "The sixth Thursday Murder Club novel, with Elizabeth, Ibrahim, Joyce and Ron.",
-      "url": "https://www.penguin.co.uk/books/453611/untitled-thursday-murder-club-6-by-osman-richard/9781405977265",
-      "awards": [],
-      "embedding": [
-        -0.2138,
-        0.1292,
-        0.3191,
-        0.0939,
-        0.1894,
-        0.2054,
-        0.0196,
-        0.0421,
-        0.096,
-        0.0283,
-        -0.1424,
-        0.0378,
-        0.0038,
-        -0.0237,
-        0.0727,
-        -0.0912
-      ],
-      "match_score": 70,
-      "tier": "core",
-      "days_until_release": null,
-      "triggers_email": true,
-      "matched_tags": [
-        "cozy-whodunit",
-        "locked-room-puzzle"
-      ],
-      "breakdown": {
-        "tierBase": 71,
-        "affinityBonus": 0,
-        "tagScore": -1,
-        "awardScore": 0,
-        "imprintScore": 0,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.301,
-        "sd": 1.027,
-        "pLike": 0.704,
-        "utility": 0.201,
-        "contributions": {
-          "bias": -0.295,
-          "tag": -0.009,
-          "tier": 0.505,
-          "honor": 0.0,
-          "pedigree": 0.0,
-          "imprint": 0.0,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": false
-    },
-    {
-      "id": "t-kingfisher-hemlock-and-silver",
-      "author": "T. Kingfisher",
-      "author_id": "t-kingfisher",
-      "title": "Hemlock & Silver",
-      "release_date": "2027-01-19",
-      "status": "New Announcement",
-      "tags": [
-        "whimsical-folklore",
-        "arcane-mystery",
-        "atmospheric-noir"
-      ],
-      "awards": [
-        "Hugo",
-        "World Fantasy"
-      ],
-      "imprint": "Tor",
-      "pages": 336,
-      "source_name": "Tor Books",
-      "synopsis": "A reluctant poison-researcher is summoned to a grim mountain palace to cure a dying princess, only to uncover mirrored magic, lethal courtly lies, and a creature watching from inside the silvered glass.",
-      "url": "https://publishing.tor.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/cf/a3/7b/cfa37b16-5c69-dd96-fc20-e129413d9725/9781250342041.jpg/600x600bb.jpg",
-      "embedding": [
-        -0.1155,
-        -0.3079,
-        -0.1865,
-        -0.4897,
-        -0.1754,
-        -0.1297,
-        0.2928,
-        0.0306,
-        0.2061,
-        0.2659,
-        -0.2438,
-        -0.0825,
-        -0.1521,
-        0.0789,
-        -0.3523,
-        -0.0255
-      ],
-      "match_score": 75,
-      "tier": "core",
-      "days_until_release": 34,
-      "triggers_email": true,
-      "matched_tags": [
-        "whimsical-folklore",
-        "arcane-mystery",
-        "atmospheric-noir",
-        "cozy-tavern-hearth"
-      ],
-      "breakdown": {
-        "tierBase": 70,
-        "affinityBonus": 0,
-        "tagScore": -1,
-        "awardScore": 5,
-        "imprintScore": 1,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.496,
-        "sd": 1.093,
-        "pLike": 0.753,
-        "utility": 0.396,
-        "contributions": {
-          "bias": -0.295,
-          "tag": -0.016,
-          "tier": 0.505,
-          "honor": 0.0,
-          "pedigree": 0.151,
           "imprint": 0.051,
           "series": 0.0,
           "author": 0.0,
@@ -1973,7 +2762,7 @@
       ],
       "match_score": 69,
       "tier": "core",
-      "days_until_release": 34,
+      "days_until_release": 28,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -1992,12 +2781,12 @@
       },
       "prediction": {
         "rating": 4.283,
-        "sd": 1.066,
-        "pLike": 0.692,
+        "sd": 1.068,
+        "pLike": 0.691,
         "utility": 0.183,
         "contributions": {
           "bias": -0.295,
-          "tag": -0.078,
+          "tag": -0.077,
           "tier": 0.505,
           "honor": 0.0,
           "pedigree": 0.0,
@@ -2010,329 +2799,171 @@
       "honor_alert": false
     },
     {
-      "id": "anthony-horowitz-marble-hall-murders",
-      "author": "Anthony Horowitz",
-      "author_id": "anthony-horowitz",
-      "title": "Marble Hall Murders",
-      "series": "Susan Ryeland",
-      "series_number": 3,
-      "release_date": "2027-01-26",
-      "status": "New Announcement",
-      "tags": [
-        "bibliomystery",
-        "locked-room-puzzle",
-        "historical-mystery"
-      ],
-      "awards": [
-        "CWA Dagger",
-        "Edgar"
-      ],
-      "honors": [
-        {
-          "award": "cwa-dagger",
-          "category": "Gold Dagger",
-          "year": 2026,
-          "result": "nominated",
-          "stage": "shortlist",
-          "announced": "2026-12-08",
-          "detected": "2026-12-12"
-        }
-      ],
-      "imprint": "Minotaur",
-      "pages": 448,
-      "source_name": "Publisher Catalog",
-      "synopsis": "Returning to London editing, Susan Ryeland takes on an Atticus Pünd continuation novel set in a 1955 French château—until the manuscript's hidden clues begin mirroring a real murder.",
-      "url": "https://www.fantasticfiction.com/h/anthony-horowitz/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/2a/2d/f6/2a2df631-3cd9-2f7d-3f2a-c62e9fb31507/9780063305717.jpg/600x600bb.jpg",
-      "embedding": [
-        -0.1972,
-        -0.0309,
-        0.4216,
-        0.1894,
-        0.2823,
-        0.4694,
-        0.0682,
-        0.088,
-        0.3092,
-        0.3505,
-        -0.1171,
-        0.6128,
-        -0.0465,
-        0.1365,
-        -0.0462,
-        -0.059
-      ],
-      "match_score": 67,
-      "tier": "watchlist",
-      "days_until_release": 41,
-      "triggers_email": true,
-      "matched_tags": [
-        "bibliomystery",
-        "locked-room-puzzle",
-        "historical-mystery"
-      ],
-      "breakdown": {
-        "tierBase": 60,
-        "affinityBonus": 0,
-        "tagScore": -3,
-        "awardScore": 9,
-        "imprintScore": 1,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.268,
-        "sd": 1.157,
-        "pLike": 0.673,
-        "utility": 0.168,
-        "contributions": {
-          "bias": -0.295,
-          "tag": -0.103,
-          "tier": 0.25,
-          "honor": 0.127,
-          "pedigree": 0.139,
-          "imprint": 0.051,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": true
-    },
-    {
-      "id": "leigh-bardugo-the-familiar",
-      "author": "Leigh Bardugo",
-      "author_id": "leigh-bardugo",
-      "title": "The Familiar",
-      "release_date": "2027-02-02",
-      "status": "New Announcement",
-      "tags": [
-        "dark-romantasy",
-        "historical-mystery",
-        "elemental-spellcraft"
-      ],
-      "awards": [
-        "World Fantasy",
-        "Locus"
-      ],
-      "imprint": "Tor",
-      "pages": 400,
-      "source_name": "Flatiron / Tor",
-      "synopsis": "In candlelit Golden Age Madrid, a scullion hiding forbidden household miracles is drawn into a lethal tournament of alchemists and immortals under the watchful gaze of a ruined familiar.",
-      "url": "https://us.macmillan.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/40/da/1d40daaf-9b0b-b90a-7700-987aaace33af/9781250884268.jpg/600x600bb.jpg",
-      "embedding": [
-        -0.0579,
-        0.3831,
-        -0.0266,
-        -0.4332,
-        -0.1629,
-        -0.4724,
-        -0.0532,
-        0.1807,
-        0.2908,
-        0.0279,
-        0.0596,
-        -0.0391,
-        0.1372,
-        0.2054,
-        -0.1779,
-        -0.331
-      ],
-      "match_score": 76,
-      "tier": "core",
-      "days_until_release": 48,
-      "triggers_email": true,
-      "matched_tags": [
-        "dark-romantasy",
-        "historical-mystery",
-        "elemental-spellcraft"
-      ],
-      "breakdown": {
-        "tierBase": 69,
-        "affinityBonus": 0,
-        "tagScore": 1,
-        "awardScore": 5,
-        "imprintScore": 1,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.556,
-        "sd": 1.134,
-        "pLike": 0.761,
-        "utility": 0.456,
-        "contributions": {
-          "bias": -0.295,
-          "tag": 0.044,
-          "tier": 0.505,
-          "honor": 0.0,
-          "pedigree": 0.151,
-          "imprint": 0.051,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": false
-    },
-    {
-      "id": "stuart-turton-the-last-murder-at-the-end-of-the-world",
-      "author": "Stuart Turton",
-      "author_id": "stuart-turton",
-      "title": "The Last Murder at the End of the World",
-      "release_date": "2027-02-09",
-      "status": "Date Updated",
-      "tags": [
-        "locked-room-puzzle",
-        "atmospheric-noir",
-        "arcane-mystery"
-      ],
-      "awards": [
-        "CWA Dagger"
-      ],
-      "imprint": "Poisoned Pen",
-      "pages": 352,
-      "source_name": "Sourcebooks Catalog",
-      "synopsis": "On an idyllic island shielded from a lethal black fog encircling the earth, a beloved elder is murdered—shutting down the barrier and giving the villagers ninety hours to solve the crime before the dark rolls in.",
-      "url": "https://www.fantasticfiction.com/t/stuart-turton/",
-      "last_reported": "2026-12-13",
-      "release_history": [
-        {
-          "date": "2027-01-20",
-          "changed_on": "2026-12-09"
-        }
-      ],
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/eb/cb/df/ebcbdf5b-f083-a4d3-b92e-3ea476343ad7/9781728254678.jpg/600x600bb.jpg",
-      "embedding": [
-        -0.2178,
-        0.2561,
-        -0.4049,
-        -0.1966,
-        -0.1732,
-        0.3634,
-        -0.0746,
-        -0.0368,
-        0.2947,
-        -0.2772,
-        -0.1925,
-        -0.0444,
-        0.3491,
-        -0.0105,
-        0.4538,
-        -0.1386
-      ],
-      "match_score": 76,
-      "tier": "core",
-      "days_until_release": 55,
-      "triggers_email": true,
-      "matched_tags": [
-        "locked-room-puzzle",
-        "atmospheric-noir",
-        "arcane-mystery"
-      ],
-      "breakdown": {
-        "tierBase": 70,
-        "affinityBonus": 0,
-        "tagScore": 1,
-        "awardScore": 4,
-        "imprintScore": 1,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.504,
-        "sd": 1.048,
-        "pLike": 0.764,
-        "utility": 0.404,
-        "contributions": {
-          "bias": -0.295,
-          "tag": 0.03,
-          "tier": 0.505,
-          "honor": 0.0,
-          "pedigree": 0.126,
-          "imprint": 0.038,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": false
-    },
-    {
-      "id": "sarah-beth-durst-the-enchanted-greenhouse",
+      "id": "sarah-beth-durst-the-magical-cheese-emporium",
       "author": "Sarah Beth Durst",
       "author_id": "sarah-beth-durst",
-      "title": "The Enchanted Greenhouse",
-      "series": "The Spellshop",
-      "series_number": 2,
-      "release_date": "2027-02-23",
+      "title": "The Magical Cheese Emporium",
+      "release_date": "2027-01-19",
       "status": "New Announcement",
       "tags": [
         "cozy-tavern-hearth",
-        "elemental-spellcraft",
         "whimsical-folklore"
       ],
       "awards": [
         "Mythopoeic"
       ],
+      "series": "The Spellshop",
+      "series_number": 4,
       "imprint": "Bramble",
-      "pages": 416,
-      "source_name": "Tor / Bramble",
-      "synopsis": "Awakened from a century-long enchantment as a wooden statue, a disgraced librarian finds refuge on a storm-girt island tending a magical greenhouse of sentient roses and brewing contraband elixirs.",
-      "url": "https://publishing.tor.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/27/f1/6b/27f16b09-682b-1dcb-e4ee-530dd37cb27d/9781250324634.jpg/600x600bb.jpg",
-      "embedding": [
-        0.3508,
-        -0.3309,
-        -0.4184,
-        -0.2763,
-        0.0519,
-        0.2097,
-        -0.286,
-        -0.1074,
-        -0.0723,
-        -0.2483,
-        0.1022,
-        0.0463,
-        0.0257,
-        0.3775,
-        -0.2195,
-        0.2032
-      ],
+      "isbn": "9781250400710",
+      "source_name": "Massive Bookshop / Bramble",
+      "synopsis": "A librarian who lost her post when the Great Library burned returns to her grandmother's cheese shop and, with a childhood friend turned inventor, defends her island town from a governor's crushing taxes.",
+      "url": "https://massivebookshop.com/products/9781250400710",
       "match_score": 67,
       "tier": "watchlist",
-      "days_until_release": 69,
+      "days_until_release": 28,
       "triggers_email": false,
       "matched_tags": [
         "cozy-tavern-hearth",
-        "elemental-spellcraft",
-        "whimsical-folklore"
+        "whimsical-folklore",
+        "elemental-spellcraft"
       ],
       "breakdown": {
-        "tierBase": 60,
+        "tierBase": 61,
         "affinityBonus": 0,
-        "tagScore": 1,
+        "tagScore": 0,
+        "awardScore": 4,
+        "imprintScore": 2,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.233,
+        "sd": 1.108,
+        "pLike": 0.669,
+        "utility": 0.133,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.002,
+          "tier": 0.25,
+          "honor": 0.0,
+          "pedigree": 0.126,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "lavie-tidhar-guns-and-sorcery",
+      "author": "Lavie Tidhar",
+      "author_id": "lavie-tidhar",
+      "title": "Guns and Sorcery",
+      "release_date": "2027-02-04",
+      "status": "New Announcement",
+      "tags": [
+        "arcane-heist-noir",
+        "weird-surreal"
+      ],
+      "awards": [
+        "World Fantasy"
+      ],
+      "tier": "discovered",
+      "imprint": "Head of Zeus",
+      "isbn": "9781035928996",
+      "pages": 336,
+      "source_name": "NetGalley / Head of Zeus",
+      "synopsis": "Gorel of Goliris, an exiled prince turned mercenary and addict of a drug made from gods' blood, searches a violent, magic-filled world for the way home. Collects the Gorel stories.",
+      "url": "https://www.netgalley.com/catalog/book/931841",
+      "match_score": 54,
+      "days_until_release": 44,
+      "triggers_email": false,
+      "matched_tags": [
+        "arcane-heist-noir",
+        "weird-surreal"
+      ],
+      "breakdown": {
+        "tierBase": 52,
+        "affinityBonus": 0,
+        "tagScore": -4,
+        "awardScore": 6,
+        "imprintScore": 0,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 3.842,
+        "sd": 0.987,
+        "pLike": 0.537,
+        "utility": -0.258,
+        "contributions": {
+          "bias": -0.295,
+          "tag": -0.115,
+          "tier": 0.0,
+          "honor": 0.0,
+          "pedigree": 0.151,
+          "imprint": 0.0,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "rachel-gillig-the-sprite-and-the-gargoyle",
+      "author": "Rachel Gillig",
+      "author_id": "rachel-gillig",
+      "title": "The Sprite and the Gargoyle",
+      "release_date": "2027-03",
+      "status": "New Announcement",
+      "tags": [
+        "whimsical-folklore",
+        "dragons-mythic-beasts"
+      ],
+      "awards": [
+        "World Fantasy",
+        "Goodreads"
+      ],
+      "series": "The Stonewater Kingdom",
+      "imprint": "Orbit",
+      "source_name": "Orbit Books",
+      "synopsis": "Standalone novella set a hundred years after the Stonewater Kingdom duology: the gargoyle Bartholomew becomes a squire again when young King August rides out after a sprite with ungodly powers.",
+      "url": "https://www.hachettebookgroup.com/orbit-books/cover-launch-the-sprite-and-the-gargoyle-by-rachel-gillig/",
+      "match_score": 79,
+      "tier": "core",
+      "days_until_release": null,
+      "triggers_email": true,
+      "matched_tags": [
+        "whimsical-folklore",
+        "dragons-mythic-beasts",
+        "dark-romantasy",
+        "elemental-spellcraft",
+        "atmospheric-noir"
+      ],
+      "breakdown": {
+        "tierBase": 71,
+        "affinityBonus": 0,
+        "tagScore": 2,
         "awardScore": 5,
         "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.261,
-        "sd": 1.148,
-        "pLike": 0.672,
-        "utility": 0.161,
+        "rating": 4.581,
+        "sd": 1.033,
+        "pLike": 0.79,
+        "utility": 0.481,
         "contributions": {
           "bias": -0.295,
-          "tag": 0.029,
-          "tier": 0.25,
+          "tag": 0.081,
+          "tier": 0.505,
           "honor": 0.0,
-          "pedigree": 0.126,
-          "imprint": 0.051,
+          "pedigree": 0.151,
+          "imprint": 0.038,
           "series": 0.0,
           "author": 0.0,
           "emb": 0.0
@@ -2382,9 +3013,9 @@
         0.063,
         -0.1534
       ],
-      "match_score": 75,
+      "match_score": 74,
       "tier": "core",
-      "days_until_release": 78,
+      "days_until_release": 72,
       "triggers_email": true,
       "matched_tags": [
         "dragons-mythic-beasts",
@@ -2392,7 +3023,7 @@
         "historical-mystery"
       ],
       "breakdown": {
-        "tierBase": 70,
+        "tierBase": 69,
         "affinityBonus": 0,
         "tagScore": -1,
         "awardScore": 4,
@@ -2402,164 +3033,13 @@
       },
       "prediction": {
         "rating": 4.467,
-        "sd": 1.067,
-        "pLike": 0.749,
+        "sd": 1.115,
+        "pLike": 0.74,
         "utility": 0.367,
         "contributions": {
           "bias": -0.295,
           "tag": -0.046,
           "tier": 0.505,
-          "honor": 0.0,
-          "pedigree": 0.151,
-          "imprint": 0.051,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": false
-    },
-    {
-      "id": "t-kingfisher-a-devil-of-a-crime",
-      "author": "T. Kingfisher",
-      "author_id": "t-kingfisher",
-      "title": "A Devil of a Crime",
-      "release_date": "2027-03-11",
-      "status": "New Announcement",
-      "tags": [
-        "cozy-whodunit",
-        "whimsical-folklore"
-      ],
-      "imprint": "Tor",
-      "source_name": "Pan Macmillan",
-      "synopsis": "A retired devil and a retired angel investigate a murder.",
-      "url": "https://www.panmacmillan.com/authors/t-kingfisher/a-devil-of-a-crime/9781037421563",
-      "awards": [],
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/f5/da/0d/f5da0dd2-e818-56b6-8097-091cf1023a81/9781250342072.jpg/600x600bb.jpg",
-      "embedding": [
-        -0.4443,
-        0.1691,
-        -0.0811,
-        0.0201,
-        -0.1373,
-        -0.0041,
-        0.0289,
-        -0.0139,
-        0.0596,
-        0.055,
-        -0.0401,
-        -0.1138,
-        0.0027,
-        -0.0251,
-        -0.0566,
-        0.1369
-      ],
-      "match_score": 70,
-      "tier": "core",
-      "days_until_release": 85,
-      "triggers_email": true,
-      "matched_tags": [
-        "cozy-whodunit",
-        "whimsical-folklore",
-        "cozy-tavern-hearth",
-        "atmospheric-noir"
-      ],
-      "breakdown": {
-        "tierBase": 70,
-        "affinityBonus": 0,
-        "tagScore": -2,
-        "awardScore": 0,
-        "imprintScore": 2,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.309,
-        "sd": 1.059,
-        "pLike": 0.701,
-        "utility": 0.209,
-        "contributions": {
-          "bias": -0.295,
-          "tag": -0.052,
-          "tier": 0.505,
-          "honor": 0.0,
-          "pedigree": 0.0,
-          "imprint": 0.051,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": false
-    },
-    {
-      "id": "v-e-schwab-bury-our-bones-in-the-midnight-soil",
-      "author": "V. E. Schwab",
-      "author_id": "v-e-schwab",
-      "title": "Bury Our Bones in the Midnight Soil",
-      "release_date": "2027-03-16",
-      "status": "New Announcement",
-      "tags": [
-        "elemental-spellcraft",
-        "atmospheric-noir",
-        "gaslamp-manners"
-      ],
-      "awards": [
-        "Goodreads",
-        "World Fantasy"
-      ],
-      "imprint": "Tor",
-      "pages": 544,
-      "source_name": "Tor Books",
-      "synopsis": "Across 1532 Spain, 1837 London, and modern Boston, three women bound by dark hunger and older magic collide in a lush, sharp-toothed gothic tale of vengeance and survival.",
-      "url": "https://publishing.tor.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/fa/fa/62/fafa6217-956f-365b-b408-76a930806f10/9781250320537.jpg/600x600bb.jpg",
-      "embedding": [
-        0.3178,
-        0.5254,
-        0.0645,
-        -0.1837,
-        0.2944,
-        -0.1618,
-        0.2329,
-        -0.2256,
-        0.219,
-        0.0714,
-        0.1441,
-        -0.0199,
-        -0.3169,
-        -0.006,
-        0.0674,
-        -0.1018
-      ],
-      "match_score": 63,
-      "tier": "watchlist",
-      "days_until_release": 90,
-      "triggers_email": false,
-      "matched_tags": [
-        "elemental-spellcraft",
-        "atmospheric-noir",
-        "gaslamp-manners"
-      ],
-      "breakdown": {
-        "tierBase": 61,
-        "affinityBonus": 0,
-        "tagScore": -5,
-        "awardScore": 5,
-        "imprintScore": 2,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.107,
-        "sd": 1.094,
-        "pLike": 0.628,
-        "utility": 0.007,
-        "contributions": {
-          "bias": -0.295,
-          "tag": -0.15,
-          "tier": 0.25,
           "honor": 0.0,
           "pedigree": 0.151,
           "imprint": 0.051,
@@ -2609,7 +3089,7 @@
         -0.0874
       ],
       "match_score": 50,
-      "days_until_release": 97,
+      "days_until_release": 91,
       "triggers_email": false,
       "matched_tags": [
         "epic-political-fantasy",
@@ -2626,7 +3106,7 @@
       },
       "prediction": {
         "rating": 3.75,
-        "sd": 0.943,
+        "sd": 0.944,
         "pLike": 0.5,
         "utility": -0.35,
         "contributions": {
@@ -2644,21 +3124,80 @@
       "honor_alert": false
     },
     {
+      "id": "rebecca-ross-a-bittersweet-spell",
+      "author": "Rebecca Ross",
+      "author_id": "rebecca-ross",
+      "title": "A Bittersweet Spell",
+      "release_date": "2027-04-06",
+      "status": "New Announcement",
+      "tags": [
+        "dark-romantasy",
+        "elemental-spellcraft",
+        "bibliomystery"
+      ],
+      "awards": [
+        "Goodreads",
+        "Mythopoeic"
+      ],
+      "imprint": "Harper Voyager",
+      "isbn": "9780063392731",
+      "pages": 576,
+      "source_name": "NetGalley / Harper Voyager",
+      "synopsis": "Lorne St. Clair, keeper of a shop of magical antiques, is ordered by an anonymous note to transcribe a cursed manuscript, and turns to Avalene Vale, a mage everyone believes died ten years ago.",
+      "url": "https://www.netgalley.com/catalog/book/887298",
+      "match_score": 76,
+      "tier": "core",
+      "days_until_release": 105,
+      "triggers_email": true,
+      "matched_tags": [
+        "dark-romantasy",
+        "elemental-spellcraft",
+        "bibliomystery"
+      ],
+      "breakdown": {
+        "tierBase": 69,
+        "affinityBonus": 0,
+        "tagScore": 4,
+        "awardScore": 3,
+        "imprintScore": 0,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.55,
+        "sd": 1.126,
+        "pLike": 0.761,
+        "utility": 0.45,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.114,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.126,
+          "imprint": 0.0,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
       "id": "anthony-horowitz-the-vanishing-jury",
       "author": "Anthony Horowitz",
       "author_id": "anthony-horowitz",
       "title": "The Vanishing Jury",
       "series": "Hawthorne and Horowitz",
       "series_number": 7,
-      "release_date": "2027-04",
-      "status": "New Announcement",
+      "release_date": "2027-04-08",
+      "status": "Date Updated",
       "tags": [
         "locked-room-puzzle",
         "bibliomystery"
       ],
-      "source_name": "Penguin Australia",
+      "source_name": "Penguin UK",
       "synopsis": "Anthony is called for jury service, and Hawthorne takes an interest in the case.",
-      "url": "https://www.penguin.com.au/books/the-vanishing-jury-9781529984118",
+      "url": "https://www.penguin.co.uk/books/480117/the-vanishing-jury-by-horowitz-anthony/9781804964286",
       "awards": [],
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/ef/15/1f/ef151f8e-07e5-2622-30b5-deffdc867d2e/coverArt.80ba95.png/600x600bb.jpg",
       "embedding": [
@@ -2679,9 +3218,16 @@
         0.0794,
         -0.1315
       ],
+      "isbn": "9781529984118",
+      "release_history": [
+        {
+          "date": "2027-04",
+          "changed_on": "2026-12-22"
+        }
+      ],
       "match_score": 60,
       "tier": "watchlist",
-      "days_until_release": null,
+      "days_until_release": 107,
       "triggers_email": false,
       "matched_tags": [
         "locked-room-puzzle",
@@ -2699,7 +3245,7 @@
       },
       "prediction": {
         "rating": 4.026,
-        "sd": 1.095,
+        "sd": 1.096,
         "pLike": 0.599,
         "utility": -0.074,
         "contributions": {
@@ -2717,77 +3263,57 @@
       "honor_alert": false
     },
     {
-      "id": "naomi-novik-the-summer-war",
-      "author": "Naomi Novik",
-      "author_id": "naomi-novik",
-      "title": "The Summer War",
-      "release_date": "2027-04-06",
+      "id": "marie-brennan-the-worst-monk-in-omnu",
+      "author": "Marie Brennan",
+      "author_id": "marie-brennan",
+      "title": "The Worst Monk in Omnu",
+      "release_date": "2027-05-04",
       "status": "New Announcement",
       "tags": [
-        "dragons-mythic-beasts",
-        "elemental-spellcraft",
         "whimsical-folklore"
       ],
       "awards": [
-        "Hugo",
-        "Nebula",
-        "Mythopoeic"
+        "World Fantasy"
       ],
-      "imprint": "Del Rey",
-      "pages": 240,
-      "source_name": "Del Rey Catalog",
-      "synopsis": "A fierce young sorceress who accidentally cursed her own brother into exile with the Winter Court must unravel a generations-old faerie blood feud before the borders burn.",
-      "url": "https://www.penguinrandomhouse.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/2f/40/ad/2f40ad07-965a-d194-2d75-282b8fb5f882/9780593984710.d.jpg/600x600bb.jpg",
-      "embedding": [
-        0.2523,
-        0.129,
-        0.0569,
-        0.0958,
-        -0.3224,
-        -0.1665,
-        -0.0395,
-        -0.2282,
-        -0.0407,
-        0.0469,
-        -0.3857,
-        -0.2906,
-        0.2233,
-        0.1252,
-        -0.1085,
-        -0.1137
-      ],
-      "match_score": 80,
+      "series": "The Omnu Trilogy",
+      "series_number": 1,
+      "imprint": "Angry Robot",
+      "isbn": "9781836730491",
+      "pages": 400,
+      "source_name": "Penguin Random House / Angry Robot",
+      "synopsis": "Diligence, a monk who bungles every duty, must complete a hard pilgrimage or be sent to a stricter temple, and meets restless spirits, bandits and fellow pilgrims on the road.",
+      "url": "https://www.penguinrandomhouse.com/books/842310/the-worst-monk-in-omnu-by-marie-brennan/",
+      "match_score": 75,
       "tier": "core",
-      "days_until_release": 111,
+      "days_until_release": 133,
       "triggers_email": true,
       "matched_tags": [
+        "whimsical-folklore",
         "dragons-mythic-beasts",
-        "elemental-spellcraft",
-        "whimsical-folklore"
+        "gaslamp-manners",
+        "historical-mystery"
       ],
       "breakdown": {
-        "tierBase": 69,
+        "tierBase": 71,
         "affinityBonus": 0,
-        "tagScore": 6,
-        "awardScore": 3,
-        "imprintScore": 2,
+        "tagScore": -1,
+        "awardScore": 5,
+        "imprintScore": 0,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.657,
-        "sd": 1.1,
-        "pLike": 0.795,
-        "utility": 0.557,
+        "rating": 4.447,
+        "sd": 1.013,
+        "pLike": 0.754,
+        "utility": 0.347,
         "contributions": {
           "bias": -0.295,
-          "tag": 0.17,
+          "tag": -0.015,
           "tier": 0.505,
           "honor": 0.0,
-          "pedigree": 0.126,
-          "imprint": 0.051,
+          "pedigree": 0.151,
+          "imprint": 0.0,
           "series": 0.0,
           "author": 0.0,
           "emb": 0.0
@@ -2796,77 +3322,79 @@
       "honor_alert": false
     },
     {
-      "id": "louise-penny-the-black-wolf",
-      "author": "Louise Penny",
-      "author_id": "louise-penny",
-      "title": "The Black Wolf",
-      "series": "Chief Inspector Gamache",
-      "series_number": 20,
-      "release_date": "2027-04-27",
-      "status": "New Announcement",
+      "id": "t-kingfisher-a-devil-of-a-crime",
+      "author": "T. Kingfisher",
+      "author_id": "t-kingfisher",
+      "title": "A Devil of a Crime",
+      "release_date": "2027-05-25",
+      "status": "Date Updated",
       "tags": [
         "cozy-whodunit",
-        "atmospheric-noir"
+        "whimsical-folklore"
       ],
-      "awards": [
-        "Agatha",
-        "Anthony",
-        "Barry"
-      ],
-      "imprint": "Minotaur",
-      "pages": 416,
-      "source_name": "Minotaur Books",
-      "synopsis": "In snow-cloaked Three Pines, Armand Gamache discovers that the dark conspiracy from The Grey Wolf was only the opening gambit—and a lethal predator is circling far closer to home.",
-      "url": "https://us.macmillan.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/ef/89/6c/ef896c99-50de-61e0-4891-adc8ec67c15c/9781250328182.jpg/600x600bb.jpg",
+      "imprint": "Wildthorn",
+      "source_name": "Massive Bookshop / Wildthorn",
+      "synopsis": "A retired devil and a retired angel investigate a murder.",
+      "url": "https://massivebookshop.com/products/9781250342065",
+      "awards": [],
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/f5/da/0d/f5da0dd2-e818-56b6-8097-091cf1023a81/9781250342072.jpg/600x600bb.jpg",
       "embedding": [
-        -0.036,
-        0.0407,
-        0.1034,
-        0.2039,
-        0.0647,
-        0.1844,
-        0.2769,
-        0.4247,
-        0.3573,
-        -0.1112,
-        0.5954,
-        -0.4194,
-        0.2447,
-        0.3341,
-        0.2789,
-        -0.1322
+        -0.4443,
+        0.1691,
+        -0.0811,
+        0.0201,
+        -0.1373,
+        -0.0041,
+        0.0289,
+        -0.0139,
+        0.0596,
+        0.055,
+        -0.0401,
+        -0.1138,
+        0.0027,
+        -0.0251,
+        -0.0566,
+        0.1369
       ],
-      "match_score": 62,
-      "tier": "watchlist",
-      "days_until_release": 132,
-      "triggers_email": false,
+      "isbn": "9781250342065",
+      "pages": 224,
+      "release_history": [
+        {
+          "date": "2027-03-11",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 68,
+      "tier": "core",
+      "days_until_release": 154,
+      "triggers_email": true,
       "matched_tags": [
         "cozy-whodunit",
+        "whimsical-folklore",
+        "cozy-tavern-hearth",
         "atmospheric-noir"
       ],
       "breakdown": {
-        "tierBase": 61,
+        "tierBase": 70,
         "affinityBonus": 0,
-        "tagScore": -6,
-        "awardScore": 5,
-        "imprintScore": 2,
+        "tagScore": -2,
+        "awardScore": 0,
+        "imprintScore": 0,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.089,
-        "sd": 1.106,
-        "pLike": 0.62,
-        "utility": -0.011,
+        "rating": 4.259,
+        "sd": 1.056,
+        "pLike": 0.685,
+        "utility": 0.159,
         "contributions": {
           "bias": -0.295,
-          "tag": -0.155,
-          "tier": 0.25,
+          "tag": -0.052,
+          "tier": 0.505,
           "honor": 0.0,
-          "pedigree": 0.139,
-          "imprint": 0.051,
+          "pedigree": 0.0,
+          "imprint": 0.0,
           "series": 0.0,
           "author": 0.0,
           "emb": 0.0
@@ -2875,81 +3403,58 @@
       "honor_alert": false
     },
     {
-      "id": "deanna-raybourn-a-grave-robbery",
-      "author": "Deanna Raybourn",
-      "author_id": "deanna-raybourn",
-      "title": "A Grave Robbery",
-      "series": "Veronica Speedwell",
-      "series_number": 9,
-      "release_date": "2027-05-11",
+      "id": "silvia-moreno-garcia-sorceress",
+      "author": "Silvia Moreno-Garcia",
+      "author_id": "silvia-moreno-garcia",
+      "title": "Sorceress: Novellas",
+      "release_date": "2027-06-01",
       "status": "New Announcement",
       "tags": [
-        "historical-mystery",
-        "gaslamp-manners",
-        "cozy-whodunit"
+        "elemental-spellcraft",
+        "mythic-retelling"
       ],
       "awards": [
-        "Edgar",
-        "Agatha"
+        "British Fantasy",
+        "Locus"
       ],
-      "imprint": "Berkley",
-      "pages": 336,
-      "source_name": "Berkley Prime Crime",
-      "synopsis": "Lepidopterist Veronica Speedwell and natural historian Stoker investigate a sinister waxworks museum where an exhibit appears to be an all-too-real victim of Victorian murder.",
-      "url": "https://www.penguinrandomhouse.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/37/03/8c/37038cfa-702a-8d2d-3313-94ba90cee207/9780593545973.d.jpg/600x600bb.jpg",
-      "embedding": [
-        -0.6256,
-        0.0751,
-        -0.0843,
-        -0.3349,
-        0.2307,
-        -0.087,
-        0.2904,
-        -0.2394,
-        -0.0961,
-        -0.1429,
-        0.2917,
-        0.2898,
-        0.1623,
-        -0.1451,
-        -0.1338,
-        0.1079
-      ],
-      "match_score": 60,
-      "tier": "watchlist",
-      "days_until_release": 146,
+      "tier": "discovered",
+      "imprint": "Del Rey",
+      "isbn": "9780593874400",
+      "pages": 304,
+      "source_name": "Penguin Random House / Del Rey",
+      "synopsis": "Three linked sword-and-sorcery novellas about Yalxi, a ruthless sorceress whose pearl ring holds a nahual, an animal spirit that shares its power, on a quest for redemption.",
+      "url": "https://www.penguinrandomhouse.com/books/761101/sorceress-by-silvia-moreno-garcia/",
+      "match_score": 58,
+      "days_until_release": 161,
       "triggers_email": false,
       "matched_tags": [
-        "historical-mystery",
-        "gaslamp-manners",
-        "cozy-whodunit"
+        "elemental-spellcraft",
+        "mythic-retelling"
       ],
       "breakdown": {
-        "tierBase": 61,
+        "tierBase": 52,
         "affinityBonus": 0,
-        "tagScore": -8,
-        "awardScore": 5,
+        "tagScore": 0,
+        "awardScore": 4,
         "imprintScore": 2,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.018,
-        "sd": 1.096,
-        "pLike": 0.597,
-        "utility": -0.082,
+        "rating": 3.951,
+        "sd": 0.982,
+        "pLike": 0.581,
+        "utility": -0.149,
         "contributions": {
           "bias": -0.295,
-          "tag": -0.214,
-          "tier": 0.25,
+          "tag": -0.005,
+          "tier": 0.0,
           "honor": 0.0,
-          "pedigree": 0.139,
-          "imprint": 0.038,
+          "pedigree": 0.101,
+          "imprint": 0.051,
           "series": 0.0,
           "author": 0.0,
-          "emb": 0.001
+          "emb": 0.0
         }
       },
       "honor_alert": false
@@ -2995,7 +3500,7 @@
         0.0155
       ],
       "match_score": 51,
-      "days_until_release": 223,
+      "days_until_release": 217,
       "triggers_email": false,
       "matched_tags": [
         "weird-surreal",
@@ -3012,7 +3517,7 @@
       },
       "prediction": {
         "rating": 3.782,
-        "sd": 0.944,
+        "sd": 0.945,
         "pLike": 0.513,
         "utility": -0.318,
         "contributions": {
@@ -3064,9 +3569,11 @@
         -0.0849,
         0.1299
       ],
+      "isbn": "9781035035991",
+      "pages": 320,
       "match_score": 71,
       "tier": "core",
-      "days_until_release": 239,
+      "days_until_release": 233,
       "triggers_email": true,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -3085,7 +3592,7 @@
       },
       "prediction": {
         "rating": 4.334,
-        "sd": 1.056,
+        "sd": 1.057,
         "pLike": 0.71,
         "utility": 0.234,
         "contributions": {
@@ -3140,7 +3647,7 @@
       ],
       "match_score": 63,
       "tier": "watchlist",
-      "days_until_release": 246,
+      "days_until_release": 240,
       "triggers_email": false,
       "matched_tags": [
         "gaslamp-manners",
@@ -3158,8 +3665,8 @@
       },
       "prediction": {
         "rating": 4.098,
-        "sd": 1.088,
-        "pLike": 0.626,
+        "sd": 1.09,
+        "pLike": 0.625,
         "utility": -0.002,
         "contributions": {
           "bias": -0.295,
@@ -3214,7 +3721,7 @@
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/35/e8/61/35e8618d-ccb7-1b5b-136f-88e1746cfd19/coverArt.da2fd4.png/600x600bb.jpg",
       "match_score": 73,
       "tier": "core",
-      "days_until_release": 251,
+      "days_until_release": 245,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -3233,8 +3740,8 @@
       },
       "prediction": {
         "rating": 4.412,
-        "sd": 1.093,
-        "pLike": 0.728,
+        "sd": 1.096,
+        "pLike": 0.727,
         "utility": 0.312,
         "contributions": {
           "bias": -0.295,
@@ -3243,6 +3750,85 @@
           "honor": 0.0,
           "pedigree": 0.0,
           "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false
+    },
+    {
+      "id": "richard-osman-untitled-thursday-murder-club-6",
+      "author": "Richard Osman",
+      "author_id": "richard-osman",
+      "title": "Untitled Thursday Murder Club 6",
+      "series": "The Thursday Murder Club",
+      "series_number": 6,
+      "release_date": "2027-09-09",
+      "status": "Date Updated",
+      "tags": [
+        "cozy-whodunit"
+      ],
+      "source_name": "Penguin UK / Viking",
+      "synopsis": "The sixth Thursday Murder Club novel, with Elizabeth, Ibrahim, Joyce and Ron.",
+      "url": "https://www.penguin.co.uk/books/453611/untitled-thursday-murder-club-6-by-osman-richard/9780241745908",
+      "awards": [],
+      "embedding": [
+        -0.2138,
+        0.1292,
+        0.3191,
+        0.0939,
+        0.1894,
+        0.2054,
+        0.0196,
+        0.0421,
+        0.096,
+        0.0283,
+        -0.1424,
+        0.0378,
+        0.0038,
+        -0.0237,
+        0.0727,
+        -0.0912
+      ],
+      "isbn": "9780241745908",
+      "pages": 432,
+      "imprint": "Viking",
+      "release_history": [
+        {
+          "date": "2027",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 70,
+      "tier": "core",
+      "days_until_release": 261,
+      "triggers_email": true,
+      "matched_tags": [
+        "cozy-whodunit",
+        "locked-room-puzzle"
+      ],
+      "breakdown": {
+        "tierBase": 71,
+        "affinityBonus": 0,
+        "tagScore": -1,
+        "awardScore": 0,
+        "imprintScore": 0,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.301,
+        "sd": 1.029,
+        "pLike": 0.704,
+        "utility": 0.201,
+        "contributions": {
+          "bias": -0.295,
+          "tag": -0.009,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.0,
+          "imprint": 0.0,
           "series": 0.0,
           "author": 0.0,
           "emb": 0.0
@@ -3309,10 +3895,10 @@
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.287,
-        "sd": 1.106,
+        "rating": 4.286,
+        "sd": 1.108,
         "pLike": 0.686,
-        "utility": 0.187,
+        "utility": 0.186,
         "contributions": {
           "bias": -0.295,
           "tag": 0.03,

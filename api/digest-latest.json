@@ -1,80 +1,208 @@
 {
-  "generated_at": "2026-12-16T00:00:00+00:00",
-  "today": "2026-12-16",
+  "generated_at": "2026-12-22T00:00:00+00:00",
+  "today": "2026-12-22",
   "latest_run": {
-    "date": "2026-12-15",
-    "updates_found": 6,
+    "date": "2026-12-22",
+    "updates_found": 25,
     "email_sent": false,
-    "notes": "Cloud weekly run (Tue). Added: The Lake Witch (Novik novella, Del Rey 2027-08-24, ISBN 9798217374632, penguinrandomhouse.com); A Trade of Blood (Bennett, Shadow of the Leviathan 3, 2026-08-04, hachette.co.uk). Corrected seed records whose dates were later editions, to the first edition (status Published): The Tomb of Dragons 2025-03-11 (readings.com.au), Emily Wilde's Compendium of Lost Tales 2025-02-11 (tatteredcover.com), Everyone This Christmas Has a Secret 2024-10-22 (Mariner, tertulia.com), One Dark Window 2022-09-27 (hachettebookgroup.com). Not added: Guns and Sorcery (Tidhar, Bloomsbury 2027-02-04; looks like a Gorel omnibus, unconfirmed as new), The Intrigue (Moreno-Garcia, 2026-07-14, historical crime noir outside the 90-day window), Babel Collector's Edition (edition). Awards: Agatha/Edgar/Lefty 2027 nominations not out yet (due Jan); no honors added."
+    "notes": "Cloud weekly run (Tue). Added 8: A Bittersweet Spell (Ross, 2027-04-06, netgalley.com), The Magical Cheese Emporium (Durst, Spellshop 4, 2027-01-19, massivebookshop.com), The Worst Monk in Omnu (Brennan, 2027-05-04, penguinrandomhouse.com), The Sprite and the Gargoyle (Gillig novella, 2027-03, hachettebookgroup.com), Victorious (Schwab, 2026-10-06, winteriscoming.net), The Bishop of Durham Attempts to Surrender the City (Clarke, 2026-10-20, booksofbrilliance.com); discovered: Sorceress: Novellas (Moreno-Garcia, 2027-06-01, penguinrandomhouse.com), Guns and Sorcery (Tidhar, 2027-02-04, netgalley.com). Dates: A Devil of a Crime 2027-03-11 -> 2027-05-25, The Vanishing Jury 2027-04 -> 2027-04-08, Thursday Murder Club 6 2027 -> 2027-09-09. 13 seed records dated by later editions corrected to first editions (status Published; source url on each record). Honor: The Black Wolf won the 2026 Anthony Award, Best Hardcover Novel (fantasticfiction.com). Not corrected (source not reachable this run): Divine Rivals, Brigands & Breadknives. Unconfirmed editions: Dance of Thieves collector edition, A Natural History of Dragons Folio Edition. Existing honors that award records contradict are left for David: see the PR."
   },
   "email_honor_alerts": true,
   "honor_alerts": [
     {
-      "key": "robert-jackson-bennett-a-drop-of-corruption|hugo|Best Novel|2026|won",
-      "book_id": "robert-jackson-bennett-a-drop-of-corruption",
-      "title": "A Drop of Corruption",
-      "author": "Robert Jackson Bennett",
-      "award": "hugo",
-      "award_label": "Hugo Award",
-      "category": "Best Novel",
+      "key": "louise-penny-the-black-wolf|anthony|Best Hardcover Novel|2026|won",
+      "book_id": "louise-penny-the-black-wolf",
+      "title": "The Black Wolf",
+      "author": "Louise Penny",
+      "award": "anthony",
+      "award_label": "Anthony Award",
+      "category": "Best Hardcover Novel",
       "year": 2026,
       "result": "won",
       "stage": null,
-      "headline": "Won: A Drop of Corruption — Hugo Award · Best Novel · 2026",
-      "source": null,
-      "detected": "2026-12-10",
-      "alerted": "2026-12-13"
-    },
-    {
-      "key": "robert-jackson-bennett-a-blade-so-black-ledger|world-fantasy|Novel|2026|nominated",
-      "book_id": "robert-jackson-bennett-a-blade-so-black-ledger",
-      "title": "The Tainted Cup",
-      "author": "Robert Jackson Bennett",
-      "award": "world-fantasy",
-      "award_label": "World Fantasy Award",
-      "category": "Novel",
-      "year": 2026,
-      "result": "nominated",
-      "stage": "finalist",
-      "headline": "Finalist: The Tainted Cup — World Fantasy Award · Novel · 2026",
-      "source": null,
-      "detected": "2026-12-10",
-      "alerted": "2026-12-13"
-    },
-    {
-      "key": "katherine-addison-the-tomb-of-dragons|mythopoeic|Adult Literature|2026|nominated",
-      "book_id": "katherine-addison-the-tomb-of-dragons",
-      "title": "The Tomb of Dragons",
-      "author": "Katherine Addison",
-      "award": "mythopoeic",
-      "award_label": "Mythopoeic Fantasy Award",
-      "category": "Adult Literature",
-      "year": 2026,
-      "result": "nominated",
-      "stage": "finalist",
-      "headline": "Finalist: The Tomb of Dragons — Mythopoeic Fantasy Award · Adult Literature · 2026",
-      "source": null,
-      "detected": "2026-12-11",
-      "alerted": "2026-12-13"
-    },
-    {
-      "key": "anthony-horowitz-marble-hall-murders|cwa-dagger|Gold Dagger|2026|nominated",
-      "book_id": "anthony-horowitz-marble-hall-murders",
-      "title": "Marble Hall Murders",
-      "author": "Anthony Horowitz",
-      "award": "cwa-dagger",
-      "award_label": "CWA Dagger Award",
-      "category": "Gold Dagger",
-      "year": 2026,
-      "result": "nominated",
-      "stage": "shortlist",
-      "headline": "Shortlist: Marble Hall Murders — CWA Dagger Award · Gold Dagger · 2026",
-      "source": null,
-      "detected": "2026-12-12",
-      "alerted": "2026-12-13"
+      "headline": "Won: The Black Wolf — Anthony Award · Best Hardcover Novel · 2026",
+      "source": "https://www.fantasticfiction.com/awards/anthony-awards/anthony-award-for-best-hardcover-novel/2026.htm",
+      "detected": "2026-12-22",
+      "alerted": "2026-12-22"
     }
   ],
   "release_changes": [
+    {
+      "book_id": "v-e-schwab-bury-our-bones-in-the-midnight-soil",
+      "title": "Bury Our Bones in the Midnight Soil",
+      "author": "V. E. Schwab",
+      "series": null,
+      "from": "2027-03-16",
+      "to": "2025-06-10",
+      "slip_days": -644,
+      "changed_on": "2026-12-22",
+      "url": "https://mitpressbookstore.mit.edu/book/9781250320520"
+    },
+    {
+      "book_id": "t-kingfisher-hemlock-and-silver",
+      "title": "Hemlock & Silver",
+      "author": "T. Kingfisher",
+      "series": null,
+      "from": "2027-01-19",
+      "to": "2025-08-19",
+      "slip_days": -518,
+      "changed_on": "2026-12-22",
+      "url": "https://mitpressbookstore.mit.edu/book/9781250342034"
+    },
+    {
+      "book_id": "t-kingfisher-a-devil-of-a-crime",
+      "title": "A Devil of a Crime",
+      "author": "T. Kingfisher",
+      "series": null,
+      "from": "2027-03-11",
+      "to": "2027-05-25",
+      "slip_days": 75,
+      "changed_on": "2026-12-22",
+      "url": "https://massivebookshop.com/products/9781250342065"
+    },
+    {
+      "book_id": "stuart-turton-the-last-murder-at-the-end-of-the-world",
+      "title": "The Last Murder at the End of the World",
+      "author": "Stuart Turton",
+      "series": null,
+      "from": "2027-02-09",
+      "to": "2024-03-28",
+      "slip_days": -1048,
+      "changed_on": "2026-12-22",
+      "url": "https://www.toppingbooks.co.uk/books/stuart-turton/the-last-murder-at-the-end-of-the-world/9781526634955"
+    },
+    {
+      "book_id": "sarah-beth-durst-the-enchanted-greenhouse",
+      "title": "The Enchanted Greenhouse",
+      "author": "Sarah Beth Durst",
+      "series": "The Spellshop",
+      "from": "2027-02-23",
+      "to": "2025-07",
+      "slip_days": null,
+      "changed_on": "2026-12-22",
+      "url": "https://fictiondb.com/title/the-enchanted-greenhouse~sarah-beth-durst~3501927.htm"
+    },
+    {
+      "book_id": "robert-jackson-bennett-a-drop-of-corruption",
+      "title": "A Drop of Corruption",
+      "author": "Robert Jackson Bennett",
+      "series": "Shadow of the Leviathan",
+      "from": "2026-10-14",
+      "to": "2025-04-01",
+      "slip_days": -561,
+      "changed_on": "2026-12-22",
+      "url": "https://www.penguinrandomhouse.com/books/735559/a-drop-of-corruption-by-robert-jackson-bennett/hardcover"
+    },
+    {
+      "book_id": "robert-jackson-bennett-a-blade-so-black-ledger",
+      "title": "The Tainted Cup",
+      "author": "Robert Jackson Bennett",
+      "series": "Shadow of the Leviathan",
+      "from": "2026-09-08",
+      "to": "2024-02-06",
+      "slip_days": -945,
+      "changed_on": "2026-12-22",
+      "url": "https://tertulia.com/book/the-tainted-cup-robert-jackson-bennett/9781984820709"
+    },
+    {
+      "book_id": "richard-osman-we-solve-murders",
+      "title": "We Solve Murders",
+      "author": "Richard Osman",
+      "series": "We Solve Murders",
+      "from": "2026-10-20",
+      "to": "2024-09-17",
+      "slip_days": -763,
+      "changed_on": "2026-12-22",
+      "url": "https://www.penguinrandomhouse.com/books/719827/we-solve-murders-by-richard-osman/hardcover"
+    },
+    {
+      "book_id": "richard-osman-untitled-thursday-murder-club-6",
+      "title": "Untitled Thursday Murder Club 6",
+      "author": "Richard Osman",
+      "series": "The Thursday Murder Club",
+      "from": "2027",
+      "to": "2027-09-09",
+      "slip_days": null,
+      "changed_on": "2026-12-22",
+      "url": "https://www.penguin.co.uk/books/453611/untitled-thursday-murder-club-6-by-osman-richard/9780241745908"
+    },
+    {
+      "book_id": "naomi-novik-the-summer-war",
+      "title": "The Summer War",
+      "author": "Naomi Novik",
+      "series": null,
+      "from": "2027-04-06",
+      "to": "2025-09-16",
+      "slip_days": -567,
+      "changed_on": "2026-12-22",
+      "url": "https://www.penguinrandomhouse.com/books/788200/the-summer-war-by-naomi-novik/9780593984703"
+    },
+    {
+      "book_id": "louise-penny-the-black-wolf",
+      "title": "The Black Wolf",
+      "author": "Louise Penny",
+      "series": "Chief Inspector Gamache",
+      "from": "2027-04-27",
+      "to": "2025-10-28",
+      "slip_days": -546,
+      "changed_on": "2026-12-22",
+      "url": "https://www.kirkusreviews.com/book-reviews/louise-penny/the-black-wolf/"
+    },
+    {
+      "book_id": "leigh-bardugo-the-familiar",
+      "title": "The Familiar",
+      "author": "Leigh Bardugo",
+      "series": null,
+      "from": "2027-02-02",
+      "to": "2024-04-09",
+      "slip_days": -1029,
+      "changed_on": "2026-12-22",
+      "url": "https://kirkusreviews.com/book-reviews/leigh-bardugo/the-familiar-2/"
+    },
+    {
+      "book_id": "janice-hallett-the-examiner",
+      "title": "The Examiner",
+      "author": "Janice Hallett",
+      "series": null,
+      "from": "2026-11-18",
+      "to": "2024-08-29",
+      "slip_days": -811,
+      "changed_on": "2026-12-22",
+      "url": "https://mrbsemporium.com/shop/books/the-examiner/"
+    },
+    {
+      "book_id": "deanna-raybourn-a-grave-robbery",
+      "title": "A Grave Robbery",
+      "author": "Deanna Raybourn",
+      "series": "Veronica Speedwell",
+      "from": "2027-05-11",
+      "to": "2024-03-12",
+      "slip_days": -1155,
+      "changed_on": "2026-12-22",
+      "url": "https://www.penguinrandomhouse.com/books/705703/a-grave-robbery-by-deanna-raybourn/9780593545959"
+    },
+    {
+      "book_id": "anthony-horowitz-the-vanishing-jury",
+      "title": "The Vanishing Jury",
+      "author": "Anthony Horowitz",
+      "series": "Hawthorne and Horowitz",
+      "from": "2027-04",
+      "to": "2027-04-08",
+      "slip_days": null,
+      "changed_on": "2026-12-22",
+      "url": "https://www.penguin.co.uk/books/480117/the-vanishing-jury-by-horowitz-anthony/9781804964286"
+    },
+    {
+      "book_id": "anthony-horowitz-marble-hall-murders",
+      "title": "Marble Hall Murders",
+      "author": "Anthony Horowitz",
+      "series": "Susan Ryeland",
+      "from": "2027-01-26",
+      "to": "2025-04-10",
+      "slip_days": -656,
+      "changed_on": "2026-12-22",
+      "url": "https://www.toppingbooks.co.uk/books/anthony-horowitz/marble-hall-murders/9781529904345"
+    },
     {
       "book_id": "rachel-gillig-one-dark-window",
       "title": "One Dark Window",
@@ -128,15 +256,15 @@
       "to": "2027-02-09",
       "slip_days": 20,
       "changed_on": "2026-12-09",
-      "url": "https://www.fantasticfiction.com/t/stuart-turton/"
+      "url": "https://www.toppingbooks.co.uk/books/stuart-turton/the-last-murder-at-the-end-of-the-world/9781526634955"
     }
   ],
   "model": {
     "source": "replay",
     "reason": "no-saved-model",
     "events": 1,
-    "as_of": "2026-12-16",
-    "fingerprint": "c8785b69"
+    "as_of": "2026-12-22",
+    "fingerprint": "30acdade"
   },
   "top_upcoming": [
     {
@@ -146,8 +274,8 @@
       "title": "A Drop of Corruption",
       "series": "Shadow of the Leviathan",
       "series_number": 2,
-      "release_date": "2026-10-14",
-      "status": "Recently Released",
+      "release_date": "2025-04-01",
+      "status": "Published",
       "tags": [
         "arcane-mystery",
         "elemental-spellcraft",
@@ -169,9 +297,9 @@
       ],
       "imprint": "Del Rey",
       "pages": 464,
-      "source_name": "Del Rey Catalog",
+      "source_name": "Penguin Random House (first-edition hardcover)",
       "synopsis": "Investigator Ana Dolabra and her engraved assistant Dinios Kol are summoned to a remote imperial tributary where a treasury officer vanishes from a locked, magically warded chamber—and every clue leads back to leviathan blood alchemy.",
-      "url": "https://www.penguinrandomhouse.com/",
+      "url": "https://www.penguinrandomhouse.com/books/735559/a-drop-of-corruption-by-robert-jackson-bennett/hardcover",
       "last_reported": "2026-12-13",
       "cover_url": "https://covers.openlibrary.org/b/id/14870214-L.jpg",
       "embedding": [
@@ -192,9 +320,16 @@
         0.0759,
         -0.0792
       ],
+      "isbn": "9780593723821",
+      "release_history": [
+        {
+          "date": "2026-10-14",
+          "changed_on": "2026-12-22"
+        }
+      ],
       "match_score": 92,
       "tier": "core",
-      "days_until_release": -63,
+      "days_until_release": -630,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -213,7 +348,7 @@
       },
       "prediction": {
         "rating": 5.0,
-        "sd": 1.093,
+        "sd": 1.095,
         "pLike": 0.924,
         "utility": 1.218,
         "contributions": {
@@ -228,7 +363,7 @@
           "emb": 0.0
         }
       },
-      "honor_alert": true,
+      "honor_alert": false,
       "prediction_text": "5.0★ ± 1.1"
     },
     {
@@ -238,8 +373,8 @@
       "title": "The Tainted Cup",
       "series": "Shadow of the Leviathan",
       "series_number": 1,
-      "release_date": "2026-09-08",
-      "status": "Recently Released",
+      "release_date": "2024-02-06",
+      "status": "Published",
       "reading_status": "read",
       "rating": 5,
       "read_date": "2026-10-02",
@@ -264,9 +399,9 @@
       ],
       "imprint": "Del Rey",
       "pages": 432,
-      "source_name": "Del Rey Catalog",
+      "source_name": "Tertulia (first-edition hardcover)",
       "synopsis": "At the edge of a storm-battered empire defended against sea-beasts, an eccentric recluse detective and her memory-altered clerk investigate an impossible botanical murder inside a fortified canton.",
-      "url": "https://www.penguinrandomhouse.com/",
+      "url": "https://tertulia.com/book/the-tainted-cup-robert-jackson-bennett/9781984820709",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/0b/25/02/0b25023d-f58c-3935-a1d8-82ba032277b2/9781984820723.d.jpg/600x600bb.jpg",
       "embedding": [
@@ -287,9 +422,16 @@
         -0.203,
         -0.1627
       ],
+      "isbn": "9781984820709",
+      "release_history": [
+        {
+          "date": "2026-09-08",
+          "changed_on": "2026-12-22"
+        }
+      ],
       "match_score": 88,
       "tier": "core",
-      "days_until_release": -99,
+      "days_until_release": -1050,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -308,7 +450,7 @@
       },
       "prediction": {
         "rating": 4.963,
-        "sd": 1.013,
+        "sd": 1.015,
         "pLike": 0.884,
         "utility": 0.863,
         "contributions": {
@@ -323,7 +465,7 @@
           "emb": 0.001
         }
       },
-      "honor_alert": true,
+      "honor_alert": false,
       "prediction_text": "5.0★ ± 1.0"
     },
     {
@@ -365,7 +507,7 @@
       "cover_url": "https://covers.openlibrary.org/b/id/15249591-L.jpg",
       "match_score": 86,
       "tier": "core",
-      "days_until_release": -134,
+      "days_until_release": -140,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -384,7 +526,7 @@
       },
       "prediction": {
         "rating": 4.9,
-        "sd": 1.056,
+        "sd": 1.058,
         "pLike": 0.862,
         "utility": 0.8,
         "contributions": {
@@ -465,7 +607,7 @@
       ],
       "match_score": 84,
       "tier": "core",
-      "days_until_release": -645,
+      "days_until_release": -651,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -476,15 +618,15 @@
       "breakdown": {
         "tierBase": 71,
         "affinityBonus": 0,
-        "tagScore": 5,
-        "awardScore": 7,
+        "tagScore": 4,
+        "awardScore": 8,
         "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
         "rating": 4.794,
-        "sd": 1.036,
+        "sd": 1.037,
         "pLike": 0.843,
         "utility": 0.694,
         "contributions": {
@@ -499,7 +641,7 @@
           "emb": 0.0
         }
       },
-      "honor_alert": true,
+      "honor_alert": false,
       "prediction_text": "4.8★ ± 1.0"
     },
     {
@@ -507,8 +649,8 @@
       "author": "Naomi Novik",
       "author_id": "naomi-novik",
       "title": "The Summer War",
-      "release_date": "2027-04-06",
-      "status": "New Announcement",
+      "release_date": "2025-09-16",
+      "status": "Published",
       "tags": [
         "dragons-mythic-beasts",
         "elemental-spellcraft",
@@ -521,9 +663,9 @@
       ],
       "imprint": "Del Rey",
       "pages": 240,
-      "source_name": "Del Rey Catalog",
+      "source_name": "Penguin Random House (first-edition hardcover)",
       "synopsis": "A fierce young sorceress who accidentally cursed her own brother into exile with the Winter Court must unravel a generations-old faerie blood feud before the borders burn.",
-      "url": "https://www.penguinrandomhouse.com/",
+      "url": "https://www.penguinrandomhouse.com/books/788200/the-summer-war-by-naomi-novik/9780593984703",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/2f/40/ad/2f40ad07-965a-d194-2d75-282b8fb5f882/9780593984710.d.jpg/600x600bb.jpg",
       "embedding": [
@@ -544,9 +686,16 @@
         -0.1085,
         -0.1137
       ],
-      "match_score": 80,
+      "isbn": "9780593984703",
+      "release_history": [
+        {
+          "date": "2027-04-06",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "match_score": 79,
       "tier": "core",
-      "days_until_release": 111,
+      "days_until_release": -462,
       "triggers_email": true,
       "matched_tags": [
         "dragons-mythic-beasts",
@@ -558,14 +707,14 @@
         "affinityBonus": 0,
         "tagScore": 6,
         "awardScore": 3,
-        "imprintScore": 2,
+        "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
         "rating": 4.657,
-        "sd": 1.1,
-        "pLike": 0.795,
+        "sd": 1.103,
+        "pLike": 0.794,
         "utility": 0.557,
         "contributions": {
           "bias": -0.295,
@@ -583,85 +732,64 @@
       "prediction_text": "4.7★ ± 1.1"
     },
     {
-      "id": "rebecca-ross-divine-rivals",
-      "author": "Rebecca Ross",
-      "author_id": "rebecca-ross",
-      "title": "Divine Rivals",
-      "series": "Letters of Enchantment",
-      "series_number": 1,
-      "release_date": "2026-11-24",
-      "status": "Recently Released",
+      "id": "rachel-gillig-the-sprite-and-the-gargoyle",
+      "author": "Rachel Gillig",
+      "author_id": "rachel-gillig",
+      "title": "The Sprite and the Gargoyle",
+      "release_date": "2027-03",
+      "status": "New Announcement",
       "tags": [
-        "dark-romantasy",
-        "bibliomystery",
-        "elemental-spellcraft"
+        "whimsical-folklore",
+        "dragons-mythic-beasts"
       ],
       "awards": [
-        "Goodreads",
-        "Mythopoeic"
+        "World Fantasy",
+        "Goodreads"
       ],
-      "imprint": "Bramble",
-      "pages": 368,
-      "source_name": "Tor / Bramble",
-      "synopsis": "As ancient gods wake to wage war across rain-lashed trenches, two rival columnists forge an anonymous bond through enchanted warded typewriters whose letters slip beneath a wardrobe door.",
-      "url": "https://us.macmillan.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/36/75/3d/36753dc3-8b41-d66a-66c2-1ca94c59bece/9781250857446.jpg/600x600bb.jpg",
-      "embedding": [
-        0.306,
-        0.0255,
-        0.1663,
-        0.138,
-        0.145,
-        0.0208,
-        -0.5704,
-        0.226,
-        -0.422,
-        -0.3098,
-        -0.1561,
-        0.213,
-        -0.2239,
-        0.2531,
-        0.1493,
-        -0.3578
-      ],
-      "match_score": 78,
+      "series": "The Stonewater Kingdom",
+      "imprint": "Orbit",
+      "source_name": "Orbit Books",
+      "synopsis": "Standalone novella set a hundred years after the Stonewater Kingdom duology: the gargoyle Bartholomew becomes a squire again when young King August rides out after a sprite with ungodly powers.",
+      "url": "https://www.hachettebookgroup.com/orbit-books/cover-launch-the-sprite-and-the-gargoyle-by-rachel-gillig/",
+      "match_score": 79,
       "tier": "core",
-      "days_until_release": -22,
+      "days_until_release": null,
       "triggers_email": true,
       "matched_tags": [
+        "whimsical-folklore",
+        "dragons-mythic-beasts",
         "dark-romantasy",
-        "bibliomystery",
-        "elemental-spellcraft"
+        "elemental-spellcraft",
+        "atmospheric-noir"
       ],
       "breakdown": {
-        "tierBase": 70,
+        "tierBase": 71,
         "affinityBonus": 0,
-        "tagScore": 3,
-        "awardScore": 4,
+        "tagScore": 2,
+        "awardScore": 5,
         "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.588,
-        "sd": 1.087,
-        "pLike": 0.78,
-        "utility": 0.488,
+        "rating": 4.581,
+        "sd": 1.033,
+        "pLike": 0.79,
+        "utility": 0.481,
         "contributions": {
           "bias": -0.295,
-          "tag": 0.101,
+          "tag": 0.081,
           "tier": 0.505,
           "honor": 0.0,
-          "pedigree": 0.126,
-          "imprint": 0.051,
+          "pedigree": 0.151,
+          "imprint": 0.038,
           "series": 0.0,
           "author": 0.0,
           "emb": 0.0
         }
       },
       "honor_alert": false,
-      "prediction_text": "4.6★ ± 1.1"
+      "prediction_text": "4.6★ ± 1.0"
     },
     {
       "id": "travis-baldree-brigands-and-breadknives",
@@ -708,7 +836,7 @@
       ],
       "match_score": 78,
       "tier": "core",
-      "days_until_release": -35,
+      "days_until_release": -41,
       "triggers_email": true,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -719,20 +847,101 @@
       "breakdown": {
         "tierBase": 69,
         "affinityBonus": 0,
-        "tagScore": 4,
-        "awardScore": 3,
+        "tagScore": 3,
+        "awardScore": 4,
         "imprintScore": 2,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
         "rating": 4.586,
-        "sd": 1.102,
-        "pLike": 0.776,
+        "sd": 1.104,
+        "pLike": 0.775,
         "utility": 0.486,
         "contributions": {
           "bias": -0.295,
           "tag": 0.099,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.126,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false,
+      "prediction_text": "4.6★ ± 1.1"
+    },
+    {
+      "id": "rebecca-ross-divine-rivals",
+      "author": "Rebecca Ross",
+      "author_id": "rebecca-ross",
+      "title": "Divine Rivals",
+      "series": "Letters of Enchantment",
+      "series_number": 1,
+      "release_date": "2026-11-24",
+      "status": "Recently Released",
+      "tags": [
+        "dark-romantasy",
+        "bibliomystery",
+        "elemental-spellcraft"
+      ],
+      "awards": [
+        "Goodreads",
+        "Mythopoeic"
+      ],
+      "imprint": "Bramble",
+      "pages": 368,
+      "source_name": "Tor / Bramble",
+      "synopsis": "As ancient gods wake to wage war across rain-lashed trenches, two rival columnists forge an anonymous bond through enchanted warded typewriters whose letters slip beneath a wardrobe door.",
+      "url": "https://us.macmillan.com/",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/36/75/3d/36753dc3-8b41-d66a-66c2-1ca94c59bece/9781250857446.jpg/600x600bb.jpg",
+      "embedding": [
+        0.306,
+        0.0255,
+        0.1663,
+        0.138,
+        0.145,
+        0.0208,
+        -0.5704,
+        0.226,
+        -0.422,
+        -0.3098,
+        -0.1561,
+        0.213,
+        -0.2239,
+        0.2531,
+        0.1493,
+        -0.3578
+      ],
+      "match_score": 77,
+      "tier": "core",
+      "days_until_release": -28,
+      "triggers_email": true,
+      "matched_tags": [
+        "dark-romantasy",
+        "bibliomystery",
+        "elemental-spellcraft"
+      ],
+      "breakdown": {
+        "tierBase": 69,
+        "affinityBonus": 0,
+        "tagScore": 3,
+        "awardScore": 4,
+        "imprintScore": 1,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.588,
+        "sd": 1.141,
+        "pLike": 0.769,
+        "utility": 0.488,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.101,
           "tier": 0.505,
           "honor": 0.0,
           "pedigree": 0.126,
@@ -796,7 +1005,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -785,
+      "days_until_release": -791,
       "triggers_email": true,
       "matched_tags": [
         "locked-room-puzzle",
@@ -814,7 +1023,7 @@
       },
       "prediction": {
         "rating": 4.516,
-        "sd": 1.095,
+        "sd": 1.097,
         "pLike": 0.758,
         "utility": 0.416,
         "contributions": {
@@ -837,8 +1046,8 @@
       "author": "Leigh Bardugo",
       "author_id": "leigh-bardugo",
       "title": "The Familiar",
-      "release_date": "2027-02-02",
-      "status": "New Announcement",
+      "release_date": "2024-04-09",
+      "status": "Published",
       "tags": [
         "dark-romantasy",
         "historical-mystery",
@@ -850,9 +1059,9 @@
       ],
       "imprint": "Tor",
       "pages": 400,
-      "source_name": "Flatiron / Tor",
+      "source_name": "Kirkus Reviews (first edition)",
       "synopsis": "In candlelit Golden Age Madrid, a scullion hiding forbidden household miracles is drawn into a lethal tournament of alchemists and immortals under the watchful gaze of a ruined familiar.",
-      "url": "https://us.macmillan.com/",
+      "url": "https://kirkusreviews.com/book-reviews/leigh-bardugo/the-familiar-2/",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/40/da/1d40daaf-9b0b-b90a-7700-987aaace33af/9781250884268.jpg/600x600bb.jpg",
       "embedding": [
@@ -873,9 +1082,16 @@
         -0.1779,
         -0.331
       ],
+      "isbn": "9781250884251",
+      "release_history": [
+        {
+          "date": "2027-02-02",
+          "changed_on": "2026-12-22"
+        }
+      ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": 48,
+      "days_until_release": -987,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -893,7 +1109,7 @@
       },
       "prediction": {
         "rating": 4.556,
-        "sd": 1.134,
+        "sd": 1.137,
         "pLike": 0.761,
         "utility": 0.456,
         "contributions": {
@@ -910,94 +1126,6 @@
       },
       "honor_alert": false,
       "prediction_text": "4.6★ ± 1.1"
-    },
-    {
-      "id": "rachel-gillig-one-dark-window",
-      "author": "Rachel Gillig",
-      "author_id": "rachel-gillig",
-      "title": "One Dark Window",
-      "series": "The Shepherd King",
-      "series_number": 1,
-      "release_date": "2022-09-27",
-      "status": "Published",
-      "tags": [
-        "dark-romantasy",
-        "elemental-spellcraft",
-        "atmospheric-noir"
-      ],
-      "awards": [
-        "World Fantasy",
-        "Goodreads"
-      ],
-      "imprint": "Orbit",
-      "pages": 432,
-      "source_name": "Hachette Book Group / Orbit",
-      "synopsis": "In a mist-choked kingdom governed by enchanted Providence Cards, a woman harboring an ancient nightmare behind her ribs allies with a brooding highwayman to break a centuries-old curse before the fog claims them.",
-      "url": "https://www.hachettebookgroup.com/titles/rachel-gillig/one-dark-window/9780316312486",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/09/69/f2/0969f246-c75a-5ec4-7175-1e9fa076ede7/9780316312585.jpg/600x600bb.jpg",
-      "embedding": [
-        0.44,
-        0.0513,
-        -0.2173,
-        -0.1852,
-        -0.1625,
-        0.1098,
-        -0.2456,
-        -0.4185,
-        -0.1514,
-        0.115,
-        0.1808,
-        -0.0138,
-        0.0686,
-        -0.1888,
-        0.3235,
-        0.0953
-      ],
-      "isbn": "9780316312486",
-      "release_history": [
-        {
-          "date": "2027-01-12",
-          "changed_on": "2026-12-15"
-        }
-      ],
-      "match_score": 76,
-      "tier": "core",
-      "days_until_release": -1541,
-      "triggers_email": true,
-      "matched_tags": [
-        "dark-romantasy",
-        "elemental-spellcraft",
-        "atmospheric-noir"
-      ],
-      "breakdown": {
-        "tierBase": 69,
-        "affinityBonus": 0,
-        "tagScore": 1,
-        "awardScore": 5,
-        "imprintScore": 1,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.539,
-        "sd": 1.137,
-        "pLike": 0.756,
-        "utility": 0.439,
-        "contributions": {
-          "bias": -0.295,
-          "tag": 0.039,
-          "tier": 0.505,
-          "honor": 0.0,
-          "pedigree": 0.151,
-          "imprint": 0.038,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": false,
-      "prediction_text": "4.5★ ± 1.1"
     }
   ]
 }

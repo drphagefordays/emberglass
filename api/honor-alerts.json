@@ -1,7 +1,23 @@
 {
-  "generated_at": "2026-12-16T00:00:00+00:00",
+  "generated_at": "2026-12-22T00:00:00+00:00",
   "schema_version": 1,
   "alerts": [
+    {
+      "key": "louise-penny-the-black-wolf|anthony|Best Hardcover Novel|2026|won",
+      "book_id": "louise-penny-the-black-wolf",
+      "title": "The Black Wolf",
+      "author": "Louise Penny",
+      "award": "anthony",
+      "award_label": "Anthony Award",
+      "category": "Best Hardcover Novel",
+      "year": 2026,
+      "result": "won",
+      "stage": null,
+      "headline": "Won: The Black Wolf — Anthony Award · Best Hardcover Novel · 2026",
+      "source": "https://www.fantasticfiction.com/awards/anthony-awards/anthony-award-for-best-hardcover-novel/2026.htm",
+      "detected": "2026-12-22",
+      "alerted": "2026-12-22"
+    },
     {
       "key": "robert-jackson-bennett-a-drop-of-corruption|hugo|Best Novel|2026|won",
       "book_id": "robert-jackson-bennett-a-drop-of-corruption",
