@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T00:00:00+00:00",
-  "today": "2026-12-22",
+  "generated_at": "2026-12-23T00:00:00+00:00",
+  "today": "2026-12-23",
   "latest_run": {
     "date": "2026-12-22",
     "updates_found": 25,
@@ -263,7 +263,7 @@
     "source": "replay",
     "reason": "no-saved-model",
     "events": 1,
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "fingerprint": "30acdade"
   },
   "top_upcoming": [
@@ -329,7 +329,7 @@
       ],
       "match_score": 92,
       "tier": "core",
-      "days_until_release": -630,
+      "days_until_release": -631,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -348,7 +348,7 @@
       },
       "prediction": {
         "rating": 5.0,
-        "sd": 1.095,
+        "sd": 1.096,
         "pLike": 0.924,
         "utility": 1.218,
         "contributions": {
@@ -431,7 +431,7 @@
       ],
       "match_score": 88,
       "tier": "core",
-      "days_until_release": -1050,
+      "days_until_release": -1051,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -450,7 +450,7 @@
       },
       "prediction": {
         "rating": 4.963,
-        "sd": 1.015,
+        "sd": 1.016,
         "pLike": 0.884,
         "utility": 0.863,
         "contributions": {
@@ -507,7 +507,7 @@
       "cover_url": "https://covers.openlibrary.org/b/id/15249591-L.jpg",
       "match_score": 86,
       "tier": "core",
-      "days_until_release": -140,
+      "days_until_release": -141,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -527,7 +527,7 @@
       "prediction": {
         "rating": 4.9,
         "sd": 1.058,
-        "pLike": 0.862,
+        "pLike": 0.861,
         "utility": 0.8,
         "contributions": {
           "bias": -0.295,
@@ -607,7 +607,7 @@
       ],
       "match_score": 84,
       "tier": "core",
-      "days_until_release": -651,
+      "days_until_release": -652,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -626,7 +626,7 @@
       },
       "prediction": {
         "rating": 4.794,
-        "sd": 1.037,
+        "sd": 1.038,
         "pLike": 0.843,
         "utility": 0.694,
         "contributions": {
@@ -695,7 +695,7 @@
       ],
       "match_score": 79,
       "tier": "core",
-      "days_until_release": -462,
+      "days_until_release": -463,
       "triggers_email": true,
       "matched_tags": [
         "dragons-mythic-beasts",
@@ -713,7 +713,7 @@
       },
       "prediction": {
         "rating": 4.657,
-        "sd": 1.103,
+        "sd": 1.104,
         "pLike": 0.794,
         "utility": 0.557,
         "contributions": {
@@ -751,6 +751,25 @@
       "source_name": "Orbit Books",
       "synopsis": "Standalone novella set a hundred years after the Stonewater Kingdom duology: the gargoyle Bartholomew becomes a squire again when young King August rides out after a sprite with ungodly powers.",
       "url": "https://www.hachettebookgroup.com/orbit-books/cover-launch-the-sprite-and-the-gargoyle-by-rachel-gillig/",
+      "embedding": [
+        0.1211,
+        0.0537,
+        -0.0952,
+        0.0585,
+        0.0626,
+        0.001,
+        -0.0012,
+        0.1035,
+        0.0137,
+        -0.0129,
+        -0.0035,
+        -0.1061,
+        0.0312,
+        0.0557,
+        0.0056,
+        0.1797
+      ],
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/b4/ec/d6/b4ecd650-a44f-0d46-5bfc-52e245ba5679/9780316615860.jpg/600x600bb.jpg",
       "match_score": 79,
       "tier": "core",
       "days_until_release": null,
@@ -773,8 +792,8 @@
       },
       "prediction": {
         "rating": 4.581,
-        "sd": 1.033,
-        "pLike": 0.79,
+        "sd": 1.034,
+        "pLike": 0.789,
         "utility": 0.481,
         "contributions": {
           "bias": -0.295,
@@ -836,7 +855,7 @@
       ],
       "match_score": 78,
       "tier": "core",
-      "days_until_release": -41,
+      "days_until_release": -42,
       "triggers_email": true,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -855,7 +874,7 @@
       },
       "prediction": {
         "rating": 4.586,
-        "sd": 1.104,
+        "sd": 1.105,
         "pLike": 0.775,
         "utility": 0.486,
         "contributions": {
@@ -918,7 +937,7 @@
       ],
       "match_score": 77,
       "tier": "core",
-      "days_until_release": -28,
+      "days_until_release": -29,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -929,8 +948,8 @@
         "tierBase": 69,
         "affinityBonus": 0,
         "tagScore": 3,
-        "awardScore": 4,
-        "imprintScore": 1,
+        "awardScore": 3,
+        "imprintScore": 2,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
@@ -1005,7 +1024,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -791,
+      "days_until_release": -792,
       "triggers_email": true,
       "matched_tags": [
         "locked-room-puzzle",
@@ -1091,7 +1110,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -987,
+      "days_until_release": -988,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",

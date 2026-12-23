@@ -12,7 +12,7 @@ Automatically synced from `data/books.json` and `data/runs.json`.
 | 4.5★ ± 1.1 | core | Rachel Gillig | One Dark Window | 2022-09-27 | Published | — | 2026-12-13 | [Link](https://www.hachettebookgroup.com/titles/rachel-gillig/one-dark-window/9780316312486) |
 | 5.0★ ± 1.0 | core | Robert Jackson Bennett | The Tainted Cup | 2024-02-06 | Published | Finalist World Fantasy Award 2026 | 2026-12-13 | [Link](https://tertulia.com/book/the-tainted-cup-robert-jackson-bennett/9781984820709) |
 | 4.0★ ± 1.1 | watchlist | Deanna Raybourn | A Grave Robbery | 2024-03-12 | Published | — | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/books/705703/a-grave-robbery-by-deanna-raybourn/9780593545959) |
-| 4.5★ ± 1.0 | core | Stuart Turton | The Last Murder at the End of the World | 2024-03-28 | Published | — | 2026-12-13 | [Link](https://www.toppingbooks.co.uk/books/stuart-turton/the-last-murder-at-the-end-of-the-world/9781526634955) |
+| 4.5★ ± 1.1 | core | Stuart Turton | The Last Murder at the End of the World | 2024-03-28 | Published | — | 2026-12-13 | [Link](https://www.toppingbooks.co.uk/books/stuart-turton/the-last-murder-at-the-end-of-the-world/9781526634955) |
 | 4.6★ ± 1.1 | core | Leigh Bardugo | The Familiar | 2024-04-09 | Published | — | 2026-12-13 | [Link](https://kirkusreviews.com/book-reviews/leigh-bardugo/the-familiar-2/) |
 | 4.4★ ± 1.1 | core | Janice Hallett | The Examiner | 2024-08-29 | Published | — | 2026-12-13 | [Link](https://mrbsemporium.com/shop/books/the-examiner/) |
 | 4.5★ ± 1.1 | core | Richard Osman | We Solve Murders | 2024-09-17 | Published | — | 2026-12-13 | [Link](https://www.penguinrandomhouse.com/books/719827/we-solve-murders-by-richard-osman/hardcover) |

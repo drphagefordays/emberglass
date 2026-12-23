@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-16",
+  "generated": "2026-12-23",
   "source": "openlibrary",
   "window": {
-    "from": "2026-11-16",
-    "to": "2028-06-16"
+    "from": "2026-11-23",
+    "to": "2028-06-23"
   },
   "authors_checked": 31,
   "authors_failed": [],
@@ -32,7 +32,8 @@
       "release_date": "2026",
       "ol_work": "OL45608427W",
       "source_url": "https://openlibrary.org/works/OL45608427W",
-      "isbn13": "9781035928996"
+      "isbn13": "9781035928996",
+      "matched_existing_id": "lavie-tidhar-guns-and-sorcery"
     },
     {
       "title": "Uprooted by Naomi Novik S Press",
@@ -102,5 +103,10 @@
       "matched_existing_id": "benjamin-stevenson-what-s-your-name-who-d-you-kill"
     }
   ],
-  "gaps": []
+  "gaps": [
+    {
+      "id": "lavie-tidhar-guns-and-sorcery",
+      "ol_work": "OL45608427W"
+    }
+  ]
 }

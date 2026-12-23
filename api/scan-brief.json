@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "today": "2026-12-22",
+  "today": "2026-12-23",
   "model": {
     "source": "replay",
     "reason": "no-saved-model",
     "events": 1,
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "fingerprint": "30acdade",
     "rating_mean": 4.1
   },
@@ -28,8 +28,7 @@
         "match_score": 79,
         "missing": [
           "pages",
-          "isbn",
-          "cover"
+          "isbn"
         ]
       },
       {
@@ -48,24 +47,6 @@
         "match_score": 77,
         "missing": [
           "isbn"
-        ]
-      },
-      {
-        "id": "rebecca-ross-a-bittersweet-spell",
-        "title": "A Bittersweet Spell",
-        "author": "Rebecca Ross",
-        "match_score": 76,
-        "missing": [
-          "cover"
-        ]
-      },
-      {
-        "id": "marie-brennan-the-worst-monk-in-omnu",
-        "title": "The Worst Monk in Omnu",
-        "author": "Marie Brennan",
-        "match_score": 75,
-        "missing": [
-          "cover"
         ]
       },
       {
@@ -139,8 +120,7 @@
         "author": "Sarah Beth Durst",
         "match_score": 67,
         "missing": [
-          "pages",
-          "cover"
+          "pages"
         ]
       },
       {
@@ -150,8 +130,7 @@
         "match_score": 65,
         "missing": [
           "pages",
-          "isbn",
-          "cover"
+          "isbn"
         ]
       },
       {
@@ -182,22 +161,12 @@
         ]
       },
       {
-        "id": "silvia-moreno-garcia-sorceress",
-        "title": "Sorceress: Novellas",
-        "author": "Silvia Moreno-Garcia",
-        "match_score": 58,
-        "missing": [
-          "cover"
-        ]
-      },
-      {
         "id": "susanna-clarke-the-bishop-of-durham-attempts-to-surrender-the-city",
         "title": "The Bishop of Durham Attempts to Surrender the City",
         "author": "Susanna Clarke",
         "match_score": 58,
         "missing": [
-          "isbn",
-          "cover"
+          "isbn"
         ]
       },
       {
@@ -514,7 +483,7 @@
       "isbn": 23,
       "synopsis": 1,
       "tags": 0,
-      "cover": 10,
+      "cover": 3,
       "author_aliases": 22,
       "author_wikidata": 22
     }
@@ -528,141 +497,141 @@
       {
         "tag": "dragons-mythic-beasts",
         "label": "Dragons & Mythic Beasts",
-        "draw": 0.383,
+        "draw": 0.3834,
         "p_like": 0.5646,
         "utility": -0.2061,
-        "utility_sd": 0.3789,
-        "bits": 0.0707,
+        "utility_sd": 0.3791,
+        "bits": 0.0708,
         "catalogue_books": 13
       },
       {
         "tag": "dark-romantasy",
         "label": "Dark Romantasy & Vows",
-        "draw": 0.2505,
+        "draw": 0.2508,
         "p_like": 0.5616,
         "utility": -0.2111,
-        "utility_sd": 0.4029,
-        "bits": 0.0791,
+        "utility_sd": 0.4032,
+        "bits": 0.0792,
         "catalogue_books": 11
       },
       {
         "tag": "locked-room-puzzle",
         "label": "Locked-Room & Fair-Play",
-        "draw": 0.2463,
+        "draw": 0.2466,
         "p_like": 0.5411,
         "utility": -0.2581,
-        "utility_sd": 0.3903,
-        "bits": 0.0741,
+        "utility_sd": 0.3906,
+        "bits": 0.0742,
         "catalogue_books": 15
       },
       {
         "tag": "atmospheric-noir",
         "label": "Atmospheric & Gothic Mystery",
-        "draw": 0.1964,
+        "draw": 0.1968,
         "p_like": 0.473,
         "utility": -0.4107,
-        "utility_sd": 0.4014,
-        "bits": 0.0757,
+        "utility_sd": 0.4017,
+        "bits": 0.0758,
         "catalogue_books": 16
       },
       {
         "tag": "arcane-mystery",
         "label": "Arcane & Fantasy Mystery",
-        "draw": 0.1796,
+        "draw": 0.1799,
         "p_like": 0.5762,
         "utility": -0.1804,
-        "utility_sd": 0.3739,
-        "bits": 0.0693,
+        "utility_sd": 0.3741,
+        "bits": 0.0694,
         "catalogue_books": 8
       },
       {
         "tag": "gaslamp-manners",
         "label": "Gaslamp & Arcane Courts",
-        "draw": 0.1496,
+        "draw": 0.1499,
         "p_like": 0.4954,
         "utility": -0.3603,
-        "utility_sd": 0.4001,
-        "bits": 0.0761,
+        "utility_sd": 0.4003,
+        "bits": 0.0762,
         "catalogue_books": 13
       },
       {
         "tag": "folk-horror-haunting",
         "label": "Folk Horror & Haunted Estates",
-        "draw": 0.0726,
+        "draw": 0.0728,
         "p_like": 0.4927,
         "utility": -0.3664,
-        "utility_sd": 0.4036,
-        "bits": 0.0772,
+        "utility_sd": 0.4039,
+        "bits": 0.0773,
         "catalogue_books": 3
       },
       {
         "tag": "historical-mystery",
         "label": "Historical & Golden Age",
-        "draw": 0.0268,
+        "draw": 0.027,
         "p_like": 0.484,
         "utility": -0.386,
-        "utility_sd": 0.4023,
-        "bits": 0.0764,
+        "utility_sd": 0.4026,
+        "bits": 0.0765,
         "catalogue_books": 12
       },
       {
         "tag": "mythic-retelling",
         "label": "Mythic & Classical Retellings",
-        "draw": -0.0371,
+        "draw": -0.0368,
         "p_like": 0.5016,
         "utility": -0.3463,
-        "utility_sd": 0.4035,
-        "bits": 0.0775,
+        "utility_sd": 0.4038,
+        "bits": 0.0776,
         "catalogue_books": 5
       },
       {
         "tag": "cozy-whodunit",
         "label": "Cozy Village Whodunit",
-        "draw": -0.054,
+        "draw": -0.0539,
         "p_like": 0.5173,
         "utility": -0.3111,
-        "utility_sd": 0.4027,
+        "utility_sd": 0.403,
         "bits": 0.0778,
         "catalogue_books": 12
       },
       {
         "tag": "weird-surreal",
         "label": "Weird & Labyrinthine Speculative",
-        "draw": -0.087,
+        "draw": -0.0868,
         "p_like": 0.4949,
         "utility": -0.3615,
-        "utility_sd": 0.404,
-        "bits": 0.0774,
+        "utility_sd": 0.4042,
+        "bits": 0.0775,
         "catalogue_books": 4
       },
       {
         "tag": "epic-political-fantasy",
         "label": "Silk-Road & Political Epic",
-        "draw": -0.1354,
+        "draw": -0.1351,
         "p_like": 0.5016,
         "utility": -0.3465,
-        "utility_sd": 0.404,
-        "bits": 0.0776,
+        "utility_sd": 0.4042,
+        "bits": 0.0777,
         "catalogue_books": 3
       },
       {
         "tag": "historical-speculative",
         "label": "Historical Speculative & Time-Slip",
-        "draw": -0.1636,
+        "draw": -0.1635,
         "p_like": 0.4971,
         "utility": -0.3565,
-        "utility_sd": 0.404,
-        "bits": 0.0775,
+        "utility_sd": 0.4042,
+        "bits": 0.0776,
         "catalogue_books": 4
       },
       {
         "tag": "whimsical-folklore",
         "label": "Dark Folklore & Fae",
-        "draw": -0.2328,
+        "draw": -0.2327,
         "p_like": 0.5287,
         "utility": -0.2856,
-        "utility_sd": 0.4013,
-        "bits": 0.0776,
+        "utility_sd": 0.4015,
+        "bits": 0.0777,
         "catalogue_books": 23
       },
       {
@@ -671,8 +640,8 @@
         "draw": -0.2338,
         "p_like": 0.5406,
         "utility": -0.259,
-        "utility_sd": 0.3949,
-        "bits": 0.0757,
+        "utility_sd": 0.3951,
+        "bits": 0.0758,
         "catalogue_books": 28
       },
       {
@@ -681,28 +650,28 @@
         "draw": -0.2764,
         "p_like": 0.5064,
         "utility": -0.3357,
-        "utility_sd": 0.4014,
-        "bits": 0.0769,
+        "utility_sd": 0.4017,
+        "bits": 0.077,
         "catalogue_books": 11
       },
       {
         "tag": "cozy-tavern-hearth",
         "label": "Cozy Hearth & Found Family",
-        "draw": -0.4689,
+        "draw": -0.469,
         "p_like": 0.5175,
         "utility": -0.3107,
-        "utility_sd": 0.4016,
-        "bits": 0.0773,
+        "utility_sd": 0.4018,
+        "bits": 0.0774,
         "catalogue_books": 17
       },
       {
         "tag": "arcane-heist-noir",
         "label": "Arcane Heist & Underworld",
-        "draw": -0.6234,
+        "draw": -0.6235,
         "p_like": 0.4972,
         "utility": -0.3564,
-        "utility_sd": 0.4037,
-        "bits": 0.0774,
+        "utility_sd": 0.404,
+        "bits": 0.0775,
         "catalogue_books": 7
       }
     ],
@@ -711,88 +680,88 @@
         "id": "marie-brennan",
         "name": "Marie Brennan",
         "tier": "core",
-        "draw": 0.9177,
-        "p_like": 0.6812,
+        "draw": 0.9183,
+        "p_like": 0.6811,
         "utility": 0.1646,
-        "utility_sd": 0.7441,
-        "bits": 0.2224,
+        "utility_sd": 0.7446,
+        "bits": 0.2227,
         "tracked_books": 2
       },
       {
         "id": "stuart-turton",
         "name": "Stuart Turton",
         "tier": "core",
-        "draw": 0.9033,
+        "draw": 0.9039,
         "p_like": 0.7157,
         "utility": 0.24,
-        "utility_sd": 0.6563,
-        "bits": 0.1828,
+        "utility_sd": 0.6567,
+        "bits": 0.183,
         "tracked_books": 1
       },
       {
         "id": "mary-e-pearson",
         "name": "Mary E. Pearson",
         "tier": "core",
-        "draw": 0.8718,
-        "p_like": 0.6752,
+        "draw": 0.8723,
+        "p_like": 0.6751,
         "utility": 0.1333,
-        "utility_sd": 0.7017,
-        "bits": 0.204,
+        "utility_sd": 0.7021,
+        "bits": 0.2042,
         "tracked_books": 1
       },
       {
         "id": "robert-jackson-bennett",
         "name": "Robert Jackson Bennett",
         "tier": "core",
-        "draw": 0.787,
-        "p_like": 0.795,
+        "draw": 0.7873,
+        "p_like": 0.7949,
         "utility": 0.499,
-        "utility_sd": 0.6495,
-        "bits": 0.1733,
+        "utility_sd": 0.65,
+        "bits": 0.1735,
         "tracked_books": 3
       },
       {
         "id": "anthony-horowitz",
         "name": "Anthony Horowitz",
         "tier": "watchlist",
-        "draw": 0.5102,
-        "p_like": 0.5712,
+        "draw": 0.5106,
+        "p_like": 0.5711,
         "utility": -0.148,
-        "utility_sd": 0.7931,
-        "bits": 0.2428,
+        "utility_sd": 0.7936,
+        "bits": 0.243,
         "tracked_books": 2
       },
       {
         "id": "benjamin-stevenson",
         "name": "Benjamin Stevenson",
         "tier": "core",
-        "draw": 0.4794,
-        "p_like": 0.6892,
+        "draw": 0.4797,
+        "p_like": 0.6891,
         "utility": 0.2008,
-        "utility_sd": 0.7783,
-        "bits": 0.2371,
+        "utility_sd": 0.7788,
+        "bits": 0.2373,
         "tracked_books": 3
       },
       {
         "id": "deanna-raybourn",
         "name": "Deanna Raybourn",
         "tier": "watchlist",
-        "draw": 0.4435,
+        "draw": 0.4439,
         "p_like": 0.5335,
         "utility": -0.2593,
-        "utility_sd": 0.7233,
-        "bits": 0.2095,
+        "utility_sd": 0.7237,
+        "bits": 0.2097,
         "tracked_books": 1
       },
       {
         "id": "richard-osman",
         "name": "Richard Osman",
         "tier": "core",
-        "draw": 0.3063,
-        "p_like": 0.7066,
+        "draw": 0.3065,
+        "p_like": 0.7065,
         "utility": 0.2306,
-        "utility_sd": 0.7081,
-        "bits": 0.2057,
+        "utility_sd": 0.7086,
+        "bits": 0.2059,
         "tracked_books": 3
       }
     ]
@@ -810,11 +779,11 @@
         "rated": 0,
         "catalogue_books": null,
         "why": "new author for you",
-        "draw": 0.9177,
-        "p_like": 0.6812,
+        "draw": 0.9183,
+        "p_like": 0.6811,
         "utility": 0.1646,
-        "utility_sd": 0.7441,
-        "bits": 0.2224
+        "utility_sd": 0.7446,
+        "bits": 0.2227
       },
       {
         "kind": "author",
@@ -824,11 +793,11 @@
         "rated": 0,
         "catalogue_books": null,
         "why": "new author for you",
-        "draw": 0.9033,
+        "draw": 0.9039,
         "p_like": 0.7157,
         "utility": 0.24,
-        "utility_sd": 0.6563,
-        "bits": 0.1828
+        "utility_sd": 0.6567,
+        "bits": 0.183
       },
       {
         "kind": "author",
@@ -838,11 +807,11 @@
         "rated": 0,
         "catalogue_books": null,
         "why": "new author for you",
-        "draw": 0.8718,
-        "p_like": 0.6752,
+        "draw": 0.8723,
+        "p_like": 0.6751,
         "utility": 0.1333,
-        "utility_sd": 0.7017,
-        "bits": 0.204
+        "utility_sd": 0.7021,
+        "bits": 0.2042
       },
       {
         "kind": "author",
@@ -852,11 +821,11 @@
         "rated": 1,
         "catalogue_books": null,
         "why": "only 1 rated",
-        "draw": 0.787,
-        "p_like": 0.795,
+        "draw": 0.7873,
+        "p_like": 0.7949,
         "utility": 0.499,
-        "utility_sd": 0.6495,
-        "bits": 0.1733
+        "utility_sd": 0.65,
+        "bits": 0.1735
       },
       {
         "kind": "author",
@@ -866,11 +835,11 @@
         "rated": 0,
         "catalogue_books": null,
         "why": "new author for you",
-        "draw": 0.5102,
-        "p_like": 0.5712,
+        "draw": 0.5106,
+        "p_like": 0.5711,
         "utility": -0.148,
-        "utility_sd": 0.7931,
-        "bits": 0.2428
+        "utility_sd": 0.7936,
+        "bits": 0.243
       },
       {
         "kind": "author",
@@ -880,11 +849,11 @@
         "rated": 0,
         "catalogue_books": null,
         "why": "new author for you",
-        "draw": 0.4794,
-        "p_like": 0.6892,
+        "draw": 0.4797,
+        "p_like": 0.6891,
         "utility": 0.2008,
-        "utility_sd": 0.7783,
-        "bits": 0.2371
+        "utility_sd": 0.7788,
+        "bits": 0.2373
       },
       {
         "kind": "author",
@@ -894,11 +863,11 @@
         "rated": 0,
         "catalogue_books": null,
         "why": "new author for you",
-        "draw": 0.4435,
+        "draw": 0.4439,
         "p_like": 0.5335,
         "utility": -0.2593,
-        "utility_sd": 0.7233,
-        "bits": 0.2095
+        "utility_sd": 0.7237,
+        "bits": 0.2097
       },
       {
         "kind": "author",
@@ -908,11 +877,11 @@
         "rated": 0,
         "catalogue_books": null,
         "why": "new author for you",
-        "draw": 0.3063,
-        "p_like": 0.7066,
+        "draw": 0.3065,
+        "p_like": 0.7065,
         "utility": 0.2306,
-        "utility_sd": 0.7081,
-        "bits": 0.2057
+        "utility_sd": 0.7086,
+        "bits": 0.2059
       }
     ],
     "themes_considered": 6
@@ -1044,19 +1013,19 @@
       "id": "c-l-polk",
       "name": "C L Polk",
       "rank": 8,
-      "score": 0.005931,
+      "score": 0.005667,
       "provenance": [
         {
           "via": "author:katherine-addison",
           "label": "Katherine Addison",
           "edge": "similar_to",
-          "share": 0.426
+          "share": 0.44
         },
         {
           "via": "award:world-fantasy",
           "label": "award world-fantasy",
           "edge": "pedigree_of",
-          "share": 0.257
+          "share": 0.247
         },
         {
           "via": "book:c-l-polk-the-feywild-job",
@@ -1070,19 +1039,19 @@
       "id": "r-f-kuang",
       "name": "R F Kuang",
       "rank": 9,
-      "score": 0.002628,
+      "score": 0.002527,
       "provenance": [
         {
           "via": "award:nebula",
           "label": "award nebula",
           "edge": "pedigree_of",
-          "share": 0.408
+          "share": 0.412
         },
         {
           "via": "award:locus",
           "label": "award locus",
           "edge": "pedigree_of",
-          "share": 0.347
+          "share": 0.343
         },
         {
           "via": "book:r-f-kuang-katabasis",
@@ -1096,19 +1065,25 @@
       "id": "lavie-tidhar",
       "name": "Lavie Tidhar",
       "rank": 10,
-      "score": 0.002266,
+      "score": 0.002304,
       "provenance": [
         {
           "via": "award:world-fantasy",
           "label": "award world-fantasy",
           "edge": "pedigree_of",
-          "share": 0.673
+          "share": 0.608
+        },
+        {
+          "via": "book:lavie-tidhar-guns-and-sorcery",
+          "label": "book lavie-tidhar-guns-and-sorcery",
+          "edge": "written_by",
+          "share": 0.196
         },
         {
           "via": "book:lavie-tidhar-the-three-coffin-problem",
           "label": "book lavie-tidhar-the-three-coffin-problem",
           "edge": "written_by",
-          "share": 0.327
+          "share": 0.196
         }
       ]
     },
@@ -1116,7 +1091,7 @@
       "id": "fonda-lee",
       "name": "Fonda Lee",
       "rank": 11,
-      "score": 0.001947,
+      "score": 0.001787,
       "provenance": [
         {
           "via": "award:world-fantasy",
@@ -1136,7 +1111,7 @@
       "id": "alix-e-harrow",
       "name": "Alix E Harrow",
       "rank": 12,
-      "score": 0.001516,
+      "score": 0.001478,
       "provenance": [
         {
           "via": "award:hugo",
@@ -1153,10 +1128,36 @@
       ]
     },
     {
+      "id": "silvia-moreno-garcia",
+      "name": "Silvia Moreno Garcia",
+      "rank": 13,
+      "score": 0.001381,
+      "provenance": [
+        {
+          "via": "award:locus",
+          "label": "award locus",
+          "edge": "pedigree_of",
+          "share": 0.628
+        },
+        {
+          "via": "book:silvia-moreno-garcia-mexican-gothic",
+          "label": "book silvia-moreno-garcia-mexican-gothic",
+          "edge": "written_by",
+          "share": 0.163
+        },
+        {
+          "via": "book:silvia-moreno-garcia-sorceress",
+          "label": "book silvia-moreno-garcia-sorceress",
+          "edge": "written_by",
+          "share": 0.163
+        }
+      ]
+    },
+    {
       "id": "tamsyn-muir",
       "name": "Tamsyn Muir",
-      "rank": 13,
-      "score": 0.001353,
+      "rank": 14,
+      "score": 0.001287,
       "provenance": [
         {
           "via": "award:locus",
@@ -1173,36 +1174,10 @@
       ]
     },
     {
-      "id": "silvia-moreno-garcia",
-      "name": "Silvia Moreno Garcia",
-      "rank": 14,
-      "score": 0.001326,
-      "provenance": [
-        {
-          "via": "award:locus",
-          "label": "award locus",
-          "edge": "pedigree_of",
-          "share": 0.687
-        },
-        {
-          "via": "book:silvia-moreno-garcia-mexican-gothic",
-          "label": "book silvia-moreno-garcia-mexican-gothic",
-          "edge": "written_by",
-          "share": 0.245
-        },
-        {
-          "via": "award:british-fantasy",
-          "label": "award british-fantasy",
-          "edge": "pedigree_of",
-          "share": 0.068
-        }
-      ]
-    },
-    {
       "id": "shannon-chakraborty",
       "name": "Shannon Chakraborty",
       "rank": 15,
-      "score": 0.001303,
+      "score": 0.00127,
       "provenance": [
         {
           "via": "award:hugo",
@@ -1222,7 +1197,7 @@
       "id": "scott-lynch",
       "name": "Scott Lynch",
       "rank": 16,
-      "score": 0.000116,
+      "score": 8e-05,
       "provenance": [
         {
           "via": "award:british-fantasy",
@@ -1240,8 +1215,8 @@
     }
   ],
   "announced_untracked": {
-    "generated": "2026-12-16",
-    "age_days": 6,
+    "generated": "2026-12-23",
+    "age_days": 0,
     "source": "openlibrary",
     "authors_checked": 31,
     "books": [
@@ -1254,16 +1229,6 @@
         "ol_work": "OL45153505W",
         "source_url": "https://openlibrary.org/works/OL45153505W",
         "p_like": 0.5257
-      },
-      {
-        "title": "Guns and Sorcery",
-        "author": "Lavie Tidhar",
-        "author_id": "lavie-tidhar",
-        "release_date": "2026",
-        "isbn13": "9781035928996",
-        "ol_work": "OL45608427W",
-        "source_url": "https://openlibrary.org/works/OL45608427W",
-        "p_like": 0.5241
       },
       {
         "title": "The Intrigue",

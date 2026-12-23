@@ -7,7 +7,7 @@ X-WR-CALNAME:EMBERGLASS — Upcoming Fantasy & Mystery Releases
 X-WR-TIMEZONE:Europe/Berlin
 BEGIN:VEVENT
 UID:scott-lynch-the-lies-of-locke-lamora@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20060627
 DTEND;VALUE=DATE:20060628
 SUMMARY:Book Release: The Lies of Locke Lamora — Scott Lynch
@@ -16,7 +16,7 @@ URL:https://books.apple.com/us/book/the-lies-of-locke-lamora/id419968238?uo=4
 END:VEVENT
 BEGIN:VEVENT
 UID:fonda-lee-jade-city@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20171107
 DTEND;VALUE=DATE:20171108
 SUMMARY:Book Release: Jade City — Fonda Lee
@@ -25,7 +25,7 @@ URL:https://books.apple.com/us/book/jade-city/id1217356239?uo=4
 END:VEVENT
 BEGIN:VEVENT
 UID:silvia-moreno-garcia-mexican-gothic@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20200630
 DTEND;VALUE=DATE:20200701
 SUMMARY:Book Release: Mexican Gothic — Silvia Moreno-Garcia
@@ -34,7 +34,7 @@ URL:https://books.apple.com/us/book/mexican-gothic/id1481770953?uo=4
 END:VEVENT
 BEGIN:VEVENT
 UID:rachel-gillig-one-dark-window@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20220927
 DTEND;VALUE=DATE:20220928
 SUMMARY:Book Release: One Dark Window — Rachel Gillig
@@ -43,7 +43,7 @@ URL:https://www.hachettebookgroup.com/titles/rachel-gillig/one-dark-window/97803
 END:VEVENT
 BEGIN:VEVENT
 UID:robert-jackson-bennett-the-tainted-cup@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20240206
 DTEND;VALUE=DATE:20240207
 SUMMARY:Book Release: The Tainted Cup — Robert Jackson Bennett
@@ -52,7 +52,7 @@ URL:https://tertulia.com/book/the-tainted-cup-robert-jackson-bennett/97819848207
 END:VEVENT
 BEGIN:VEVENT
 UID:deanna-raybourn-a-grave-robbery@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20240312
 DTEND;VALUE=DATE:20240313
 SUMMARY:Book Release: A Grave Robbery — Deanna Raybourn
@@ -61,16 +61,16 @@ URL:https://www.penguinrandomhouse.com/books/705703/a-grave-robbery-by-deanna-ra
 END:VEVENT
 BEGIN:VEVENT
 UID:stuart-turton-the-last-murder-at-the-end-of-the-world@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20240328
 DTEND;VALUE=DATE:20240329
 SUMMARY:Book Release: The Last Murder at the End of the World — Stuart Turton
-DESCRIPTION:Predicted: 4.5★ ± 1.0 (CORE)\nOn an idyllic island shielded from a lethal black fog encircling the earth\, a beloved elder is murdered—shutting down the barrier and giving the villagers ninety hours to solve the crime before the dark rolls in.\nMore info: https://www.toppingbooks.co.uk/books/stuart-turton/the-last-murder-at-the-end-of-the-world/9781526634955
+DESCRIPTION:Predicted: 4.5★ ± 1.1 (CORE)\nOn an idyllic island shielded from a lethal black fog encircling the earth\, a beloved elder is murdered—shutting down the barrier and giving the villagers ninety hours to solve the crime before the dark rolls in.\nMore info: https://www.toppingbooks.co.uk/books/stuart-turton/the-last-murder-at-the-end-of-the-world/9781526634955
 URL:https://www.toppingbooks.co.uk/books/stuart-turton/the-last-murder-at-the-end-of-the-world/9781526634955
 END:VEVENT
 BEGIN:VEVENT
 UID:leigh-bardugo-the-familiar@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20240409
 DTEND;VALUE=DATE:20240410
 SUMMARY:Book Release: The Familiar — Leigh Bardugo
@@ -79,7 +79,7 @@ URL:https://kirkusreviews.com/book-reviews/leigh-bardugo/the-familiar-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:janice-hallett-the-examiner@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20240829
 DTEND;VALUE=DATE:20240830
 SUMMARY:Book Release: The Examiner — Janice Hallett
@@ -88,7 +88,7 @@ URL:https://mrbsemporium.com/shop/books/the-examiner/
 END:VEVENT
 BEGIN:VEVENT
 UID:richard-osman-we-solve-murders@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20240917
 DTEND;VALUE=DATE:20240918
 SUMMARY:Book Release: We Solve Murders — Richard Osman
@@ -97,7 +97,7 @@ URL:https://www.penguinrandomhouse.com/books/719827/we-solve-murders-by-richard-
 END:VEVENT
 BEGIN:VEVENT
 UID:benjamin-stevenson-everyone-this-christmas-has-a-secret@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20241022
 DTEND;VALUE=DATE:20241023
 SUMMARY:Book Release: Everyone This Christmas Has a Secret — Benjamin Stevenson
@@ -106,7 +106,7 @@ URL:https://tertulia.com/book/everyone-this-christmas-has-a-secret-a-festive-mys
 END:VEVENT
 BEGIN:VEVENT
 UID:heather-fawcett-emily-wilde-s-compendium-of-lost-tales@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20250211
 DTEND;VALUE=DATE:20250212
 SUMMARY:Book Release: Emily Wilde's Compendium of Lost Tales — Heather Fawcett
@@ -115,7 +115,7 @@ URL:https://www.tatteredcover.com/products/9780593500224
 END:VEVENT
 BEGIN:VEVENT
 UID:katherine-addison-the-tomb-of-dragons@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20250311
 DTEND;VALUE=DATE:20250312
 SUMMARY:Book Release: The Tomb of Dragons — Katherine Addison
@@ -124,7 +124,7 @@ URL:https://readings.com.au/product/9781250816191/the-tomb-of-dragons--katherine
 END:VEVENT
 BEGIN:VEVENT
 UID:robert-jackson-bennett-a-drop-of-corruption@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20250401
 DTEND;VALUE=DATE:20250402
 SUMMARY:Book Release: A Drop of Corruption — Robert Jackson Bennett
@@ -133,7 +133,7 @@ URL:https://www.penguinrandomhouse.com/books/735559/a-drop-of-corruption-by-robe
 END:VEVENT
 BEGIN:VEVENT
 UID:anthony-horowitz-marble-hall-murders@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20250410
 DTEND;VALUE=DATE:20250411
 SUMMARY:Book Release: Marble Hall Murders — Anthony Horowitz
@@ -142,7 +142,7 @@ URL:https://www.toppingbooks.co.uk/books/anthony-horowitz/marble-hall-murders/97
 END:VEVENT
 BEGIN:VEVENT
 UID:v-e-schwab-bury-our-bones-in-the-midnight-soil@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20250610
 DTEND;VALUE=DATE:20250611
 SUMMARY:Book Release: Bury Our Bones in the Midnight Soil — V. E. Schwab
@@ -151,7 +151,7 @@ URL:https://mitpressbookstore.mit.edu/book/9781250320520
 END:VEVENT
 BEGIN:VEVENT
 UID:t-kingfisher-hemlock-silver@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20250819
 DTEND;VALUE=DATE:20250820
 SUMMARY:Book Release: Hemlock & Silver — T. Kingfisher
@@ -160,7 +160,7 @@ URL:https://mitpressbookstore.mit.edu/book/9781250342034
 END:VEVENT
 BEGIN:VEVENT
 UID:r-f-kuang-katabasis@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20250826
 DTEND;VALUE=DATE:20250827
 SUMMARY:Book Release: Katabasis — R. F. Kuang
@@ -169,7 +169,7 @@ URL:https://books.apple.com/us/book/katabasis/id6479694621?uo=4
 END:VEVENT
 BEGIN:VEVENT
 UID:naomi-novik-the-summer-war@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20250916
 DTEND;VALUE=DATE:20250917
 SUMMARY:Book Release: The Summer War — Naomi Novik
@@ -178,7 +178,7 @@ URL:https://www.penguinrandomhouse.com/books/788200/the-summer-war-by-naomi-novi
 END:VEVENT
 BEGIN:VEVENT
 UID:louise-penny-the-black-wolf@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20251028
 DTEND;VALUE=DATE:20251029
 SUMMARY:Book Release: The Black Wolf — Louise Penny
@@ -187,7 +187,7 @@ URL:https://www.kirkusreviews.com/book-reviews/louise-penny/the-black-wolf/
 END:VEVENT
 BEGIN:VEVENT
 UID:natalie-haynes-no-friend-to-this-house@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20260310
 DTEND;VALUE=DATE:20260311
 SUMMARY:Book Release: No Friend to This House — Natalie Haynes
@@ -196,7 +196,7 @@ URL:https://books.apple.com/us/book/no-friend-to-this-house/id6745016122?uo=4
 END:VEVENT
 BEGIN:VEVENT
 UID:shannon-chakraborty-the-tapestry-of-fate@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20260512
 DTEND;VALUE=DATE:20260513
 SUMMARY:Book Release: The Tapestry of Fate — Shannon Chakraborty
@@ -205,7 +205,7 @@ URL:https://books.apple.com/us/book/the-tapestry-of-fate/id6752489505?uo=4
 END:VEVENT
 BEGIN:VEVENT
 UID:lavie-tidhar-the-three-coffin-problem@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20260616
 DTEND;VALUE=DATE:20260617
 SUMMARY:Book Release: The Three Coffin Problem — Lavie Tidhar
@@ -214,7 +214,7 @@ URL:https://books.apple.com/us/book/the-three-coffin-problem/id6749695731?uo=4
 END:VEVENT
 BEGIN:VEVENT
 UID:c-l-polk-the-feywild-job@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20260630
 DTEND;VALUE=DATE:20260701
 SUMMARY:Book Release: The Feywild Job — C. L. Polk
@@ -223,7 +223,7 @@ URL:https://books.apple.com/us/book/the-feywild-job/id6756904577?uo=4
 END:VEVENT
 BEGIN:VEVENT
 UID:robert-jackson-bennett-a-trade-of-blood@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20260804
 DTEND;VALUE=DATE:20260805
 SUMMARY:Book Release: A Trade of Blood — Robert Jackson Bennett
@@ -232,7 +232,7 @@ URL:https://www.hachette.co.uk/titles/robert-jackson-bennett-3/a-trade-of-blood/
 END:VEVENT
 BEGIN:VEVENT
 UID:madeline-miller-mestra@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20260929
 DTEND;VALUE=DATE:20260930
 SUMMARY:Book Release: Mestra — Madeline Miller
@@ -241,7 +241,7 @@ URL:https://books.apple.com/us/book/mestra/id6758157173?uo=4
 END:VEVENT
 BEGIN:VEVENT
 UID:v-e-schwab-victorious@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261006
 DTEND;VALUE=DATE:20261007
 SUMMARY:Book Release: Victorious — V. E. Schwab
@@ -250,7 +250,7 @@ URL:https://winteriscoming.net/v-e-schwab-villains-trilogy-finale-cover-reveal-b
 END:VEVENT
 BEGIN:VEVENT
 UID:susanna-clarke-the-bishop-of-durham-attempts-to-surrender-the-city@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261020
 DTEND;VALUE=DATE:20261021
 SUMMARY:Book Release: The Bishop of Durham Attempts to Surrender the City — Susanna Clarke
@@ -259,7 +259,7 @@ URL:https://booksofbrilliance.com/2026/10/19/susanna-clarke-new-book-bishop-of-d
 END:VEVENT
 BEGIN:VEVENT
 UID:alix-e-harrow-the-slantwise-histories@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261020
 DTEND;VALUE=DATE:20261021
 SUMMARY:Book Release: The Slantwise Histories — Alix E. Harrow
@@ -268,7 +268,7 @@ URL:https://books.apple.com/us/book/the-slantwise-histories/id6761375589?uo=4
 END:VEVENT
 BEGIN:VEVENT
 UID:travis-baldree-brigands-breadknives@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261112
 SUMMARY:Book Release: Brigands & Breadknives — Travis Baldree
@@ -277,7 +277,7 @@ URL:https://publishing.tor.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:rebecca-ross-divine-rivals@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 SUMMARY:Book Release: Divine Rivals — Rebecca Ross
@@ -286,7 +286,7 @@ URL:https://us.macmillan.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:mary-e-pearson-dance-of-thieves@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Book Release: Dance of Thieves — Mary E. Pearson
@@ -295,7 +295,7 @@ URL:https://us.macmillan.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:heather-fawcett-emily-wilde-s-history-of-dark-faerie@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Book Release: Emily Wilde's History of Dark Faerie — Heather Fawcett
@@ -304,7 +304,7 @@ URL:https://www.penguinrandomhouse.com/books/770051/emily-wildes-history-of-dark
 END:VEVENT
 BEGIN:VEVENT
 UID:sarah-beth-durst-the-magical-cheese-emporium@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Book Release: The Magical Cheese Emporium — Sarah Beth Durst
@@ -313,7 +313,7 @@ URL:https://massivebookshop.com/products/9781250400710
 END:VEVENT
 BEGIN:VEVENT
 UID:lavie-tidhar-guns-and-sorcery@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270205
 SUMMARY:Book Release: Guns and Sorcery — Lavie Tidhar
@@ -322,7 +322,7 @@ URL:https://www.netgalley.com/catalog/book/931841
 END:VEVENT
 BEGIN:VEVENT
 UID:marie-brennan-a-natural-history-of-dragons-folio-edition@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 SUMMARY:Book Release: A Natural History of Dragons: Folio Edition — Marie Brennan
@@ -331,7 +331,7 @@ URL:https://publishing.tor.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:tade-thompson-antara@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270323
 DTEND;VALUE=DATE:20270324
 SUMMARY:Book Release: Antara — Tade Thompson
@@ -340,7 +340,7 @@ URL:https://books.apple.com/us/book/antara/id6820317833?uo=4
 END:VEVENT
 BEGIN:VEVENT
 UID:rebecca-ross-a-bittersweet-spell@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270406
 DTEND;VALUE=DATE:20270407
 SUMMARY:Book Release: A Bittersweet Spell — Rebecca Ross
@@ -349,7 +349,7 @@ URL:https://www.netgalley.com/catalog/book/887298
 END:VEVENT
 BEGIN:VEVENT
 UID:anthony-horowitz-the-vanishing-jury@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270408
 DTEND;VALUE=DATE:20270409
 SUMMARY:Book Release: The Vanishing Jury — Anthony Horowitz
@@ -358,7 +358,7 @@ URL:https://www.penguin.co.uk/books/480117/the-vanishing-jury-by-horowitz-anthon
 END:VEVENT
 BEGIN:VEVENT
 UID:marie-brennan-the-worst-monk-in-omnu@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270504
 DTEND;VALUE=DATE:20270505
 SUMMARY:Book Release: The Worst Monk in Omnu — Marie Brennan
@@ -367,7 +367,7 @@ URL:https://www.penguinrandomhouse.com/books/842310/the-worst-monk-in-omnu-by-ma
 END:VEVENT
 BEGIN:VEVENT
 UID:t-kingfisher-a-devil-of-a-crime@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270525
 DTEND;VALUE=DATE:20270526
 SUMMARY:Book Release: A Devil of a Crime — T. Kingfisher
@@ -376,7 +376,7 @@ URL:https://massivebookshop.com/products/9781250342065
 END:VEVENT
 BEGIN:VEVENT
 UID:silvia-moreno-garcia-sorceress-novellas@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270601
 DTEND;VALUE=DATE:20270602
 SUMMARY:Book Release: Sorceress: Novellas — Silvia Moreno-Garcia
@@ -385,7 +385,7 @@ URL:https://www.penguinrandomhouse.com/books/761101/sorceress-by-silvia-moreno-g
 END:VEVENT
 BEGIN:VEVENT
 UID:tamsyn-muir-floralinda@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270727
 DTEND;VALUE=DATE:20270728
 SUMMARY:Book Release: Floralinda — Tamsyn Muir
@@ -394,7 +394,7 @@ URL:https://books.apple.com/us/book/floralinda/id6808301964?uo=4
 END:VEVENT
 BEGIN:VEVENT
 UID:travis-baldree-four-bastards-and-a-baby@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270812
 DTEND;VALUE=DATE:20270813
 SUMMARY:Book Release: Four Bastards and a Baby — Travis Baldree
@@ -403,7 +403,7 @@ URL:https://www.panmacmillan.com/authors/travis-baldree/four-bastards-and-a-baby
 END:VEVENT
 BEGIN:VEVENT
 UID:freya-marske-bodies-of-magic@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270819
 DTEND;VALUE=DATE:20270820
 SUMMARY:Book Release: Bodies of Magic — Freya Marske
@@ -412,7 +412,7 @@ URL:https://www.panmacmillan.com/authors/freya-marske/bodies-of-magic/9781035039
 END:VEVENT
 BEGIN:VEVENT
 UID:naomi-novik-the-lake-witch@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270824
 DTEND;VALUE=DATE:20270825
 SUMMARY:Book Release: The Lake Witch — Naomi Novik
@@ -421,7 +421,7 @@ URL:https://www.penguinrandomhouse.com/books/830130/the-lake-witch-by-naomi-novi
 END:VEVENT
 BEGIN:VEVENT
 UID:richard-osman-untitled-thursday-murder-club-6@emberglass.local
-DTSTAMP:20261222T000000Z
+DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270909
 DTEND;VALUE=DATE:20270910
 SUMMARY:Book Release: Untitled Thursday Murder Club 6 — Richard Osman
