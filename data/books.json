@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-23T10:53:59+00:00",
+  "updated_at": "2026-12-29T18:12:10+00:00",
   "books": [
     {
       "id": "robert-jackson-bennett-a-drop-of-corruption",
@@ -28,6 +28,15 @@
           "result": "won",
           "announced": "2026-08-18",
           "detected": "2026-12-10"
+        },
+        {
+          "award": "locus",
+          "category": "Fantasy Novel",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "finalist",
+          "source": "https://reactormag.com/winners-2026-locus-awards/",
+          "detected": "2026-12-29"
         }
       ],
       "imprint": "Del Rey",
@@ -154,6 +163,15 @@
           "stage": "finalist",
           "announced": "2026-12-09",
           "detected": "2026-12-11"
+        },
+        {
+          "award": "locus",
+          "category": "Fantasy Novel",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "finalist",
+          "source": "https://reactormag.com/winners-2026-locus-awards/",
+          "detected": "2026-12-29"
         }
       ],
       "imprint": "Tor",
@@ -196,8 +214,8 @@
       "title": "Brigands & Breadknives",
       "series": "Legends & Lattes",
       "series_number": 3,
-      "release_date": "2026-11-11",
-      "status": "Recently Released",
+      "release_date": "2025-11-11",
+      "status": "Published",
       "tags": [
         "cozy-tavern-hearth",
         "dragons-mythic-beasts",
@@ -211,7 +229,7 @@
       "pages": 320,
       "source_name": "Tor Books",
       "synopsis": "Bookseller Fern leaves the quiet comfort of Thune behind on an unruly cross-country quest involving a foul-mouthed bounty hunter, an enchanted prison break, and a very stubborn dragon-hoard rumor.",
-      "url": "https://publishing.tor.com/",
+      "url": "https://tertulia.com/book/brigands--breadknives-travis-baldree/9781250334886",
       "last_reported": "2026-12-13",
       "cover_url": "https://covers.openlibrary.org/b/id/15283866-L.jpg",
       "embedding": [
@@ -231,6 +249,13 @@
         -0.105,
         0.05,
         0.0142
+      ],
+      "isbn": "9781250334886",
+      "release_history": [
+        {
+          "date": "2026-11-11",
+          "changed_on": "2026-12-29"
+        }
       ]
     },
     {
@@ -279,6 +304,17 @@
         {
           "date": "2027-01-19",
           "changed_on": "2026-12-22"
+        }
+      ],
+      "honors": [
+        {
+          "award": "locus",
+          "category": "Fantasy Novel",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "finalist",
+          "source": "https://reactormag.com/winners-2026-locus-awards/",
+          "detected": "2026-12-29"
         }
       ]
     },
@@ -742,6 +778,17 @@
           "date": "2027-04-06",
           "changed_on": "2026-12-22"
         }
+      ],
+      "honors": [
+        {
+          "award": "hugo",
+          "category": "Best Novella",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "finalist",
+          "source": "https://www.thehugoawards.org/hugo-history/2026-hugo-awards/",
+          "detected": "2026-12-29"
+        }
       ]
     },
     {
@@ -1040,8 +1087,8 @@
       "title": "Divine Rivals",
       "series": "Letters of Enchantment",
       "series_number": 1,
-      "release_date": "2026-11-24",
-      "status": "Recently Released",
+      "release_date": "2023-04-04",
+      "status": "Published",
       "tags": [
         "dark-romantasy",
         "bibliomystery",
@@ -1051,11 +1098,11 @@
         "Goodreads",
         "Mythopoeic"
       ],
-      "imprint": "Bramble",
+      "imprint": "Wednesday Books",
       "pages": 368,
-      "source_name": "Tor / Bramble",
+      "source_name": "Linden Tree Books / Wednesday Books",
       "synopsis": "As ancient gods wake to wage war across rain-lashed trenches, two rival columnists forge an anonymous bond through enchanted warded typewriters whose letters slip beneath a wardrobe door.",
-      "url": "https://us.macmillan.com/",
+      "url": "https://www.lindentreebooks.com/divine-rivals.html",
       "last_reported": "2026-12-13",
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/36/75/3d/36753dc3-8b41-d66a-66c2-1ca94c59bece/9781250857446.jpg/600x600bb.jpg",
       "embedding": [
@@ -1075,6 +1122,13 @@
         0.2531,
         0.1493,
         -0.3578
+      ],
+      "isbn": "9781250857439",
+      "release_history": [
+        {
+          "date": "2026-11-24",
+          "changed_on": "2026-12-29"
+        }
       ]
     },
     {
@@ -1287,6 +1341,26 @@
         0.1302,
         0.0068,
         0.3658
+      ],
+      "honors": [
+        {
+          "award": "nebula",
+          "category": "Novel",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "finalist",
+          "source": "https://www.andrewliptak.com/2026-nebula-award-finalists-sfwa-science-fiction-fantasy-awards/",
+          "detected": "2026-12-29"
+        },
+        {
+          "award": "locus",
+          "category": "Fantasy Novel",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "finalist",
+          "source": "https://reactormag.com/winners-2026-locus-awards/",
+          "detected": "2026-12-29"
+        }
       ]
     },
     {
@@ -2078,7 +2152,9 @@
           "date": "2027-04",
           "changed_on": "2026-12-22"
         }
-      ]
+      ],
+      "pages": 400,
+      "imprint": "Cornerstone"
     },
     {
       "id": "freya-marske-bodies-of-magic",
@@ -2216,7 +2292,7 @@
       "awards": [],
       "source_name": "Hachette UK",
       "synopsis": "Book 3 of Shadow of the Leviathan: investigator Ana Dolabra and her assistant Din unravel another deadly mystery in the leviathan-haunted Empire.",
-      "url": "https://www.hachette.co.uk/titles/robert-jackson-bennett-3/a-trade-of-blood/9781399725538",
+      "url": "https://www.penguinrandomhouse.com/books/735560/a-trade-of-blood-by-robert-jackson-bennett/",
       "embedding": [
         -0.0957,
         -0.2373,
@@ -2235,7 +2311,10 @@
         0.1987,
         0.0241
       ],
-      "cover_url": "https://covers.openlibrary.org/b/id/15249591-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/15249591-L.jpg",
+      "pages": 400,
+      "isbn": "9780593723852",
+      "imprint": "Del Rey"
     },
     {
       "id": "alex-aster-starside",
@@ -2377,7 +2456,8 @@
         -0.0906,
         0.2296
       ],
-      "cover_url": "https://covers.openlibrary.org/b/isbn/9781250400710-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9781250400710-L.jpg",
+      "pages": 416
     },
     {
       "id": "marie-brennan-the-worst-monk-in-omnu",
@@ -2425,8 +2505,8 @@
       "author": "Rachel Gillig",
       "author_id": "rachel-gillig",
       "title": "The Sprite and the Gargoyle",
-      "release_date": "2027-03",
-      "status": "New Announcement",
+      "release_date": "2027-03-16",
+      "status": "Date Updated",
       "tags": [
         "whimsical-folklore",
         "dragons-mythic-beasts"
@@ -2439,7 +2519,7 @@
       "imprint": "Orbit",
       "source_name": "Orbit Books",
       "synopsis": "Standalone novella set a hundred years after the Stonewater Kingdom duology: the gargoyle Bartholomew becomes a squire again when young King August rides out after a sprite with ungodly powers.",
-      "url": "https://www.hachettebookgroup.com/orbit-books/cover-launch-the-sprite-and-the-gargoyle-by-rachel-gillig/",
+      "url": "https://mcnallyjackson.com/book/9780316615853",
       "embedding": [
         0.1211,
         0.0537,
@@ -2458,7 +2538,15 @@
         0.0056,
         0.1797
       ],
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/b4/ec/d6/b4ecd650-a44f-0d46-5bfc-52e245ba5679/9780316615860.jpg/600x600bb.jpg"
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/b4/ec/d6/b4ecd650-a44f-0d46-5bfc-52e245ba5679/9780316615860.jpg/600x600bb.jpg",
+      "pages": 144,
+      "isbn": "9780316615853",
+      "release_history": [
+        {
+          "date": "2027-03",
+          "changed_on": "2026-12-29"
+        }
+      ]
     },
     {
       "id": "susanna-clarke-the-bishop-of-durham-attempts-to-surrender-the-city",
@@ -2618,6 +2706,143 @@
         -0.1307,
         0.0451
       ]
+    },
+    {
+      "id": "t-kingfisher-shieldborn",
+      "author": "T. Kingfisher",
+      "author_id": "t-kingfisher",
+      "title": "Shieldborn",
+      "series": "Swordheart",
+      "series_number": 3,
+      "release_date": "2027-08-24",
+      "status": "New Announcement",
+      "pages": 432,
+      "isbn": "9781250400130",
+      "tags": [
+        "dark-romantasy",
+        "whimsical-folklore"
+      ],
+      "awards": [
+        "Hugo",
+        "Nebula"
+      ],
+      "imprint": "Bramble",
+      "source_name": "Bookshop.org / Bramble",
+      "synopsis": "The final Swordheart book: Angharad Shieldborn, a sword cursed to guard its wielders, must protect Cinder, raised in a cult obsessed with immortality that wants Angharad's power.",
+      "url": "https://bookshop.org/p/books/shieldborn-t-kingfisher/b0e0d301699d9ad4"
+    },
+    {
+      "id": "t-kingfisher-a-spoonful-of-trouble",
+      "author": "T. Kingfisher",
+      "author_id": "t-kingfisher",
+      "title": "A Spoonful of Trouble",
+      "release_date": "2027-09-07",
+      "status": "New Announcement",
+      "isbn": "9781250243898",
+      "tags": [
+        "whimsical-folklore"
+      ],
+      "awards": [
+        "Hugo",
+        "Nebula"
+      ],
+      "source_name": "Massive Bookshop / Fifth Color Press",
+      "synopsis": "A middle-grade fairytale: Tatter, one of twin princesses, sets out with a goddess, a goat and an enchanted spoon to fight the monsters that attack the castle every third Yuletide.",
+      "url": "https://massivebookshop.com/products/9781250243898"
+    },
+    {
+      "id": "janice-hallett-the-midnight-greenhouse-murder",
+      "author": "Janice Hallett",
+      "author_id": "janice-hallett",
+      "title": "The Midnight Greenhouse Murder",
+      "series": "A Box Full of Murders",
+      "series_number": 3,
+      "release_date": "2027-06-17",
+      "status": "New Announcement",
+      "isbn": "9780241636305",
+      "tags": [
+        "locked-room-puzzle",
+        "cozy-whodunit"
+      ],
+      "awards": [],
+      "imprint": "Puffin",
+      "source_name": "Penguin UK / Puffin",
+      "synopsis": "The third book in Janice Hallett's children's mystery series A Box Full of Murders. No publisher synopsis yet.",
+      "url": "https://www.penguin.co.uk/books/455742/the-midnight-greenhouse-murder-by-hallett-janice/9780241862827"
+    },
+    {
+      "id": "sarah-beth-durst-the-imagitorium",
+      "author": "Sarah Beth Durst",
+      "author_id": "sarah-beth-durst",
+      "title": "The Imagitorium",
+      "release_date": "2027-03-02",
+      "status": "New Announcement",
+      "pages": 304,
+      "isbn": "9781250427540",
+      "tags": [
+        "whimsical-folklore"
+      ],
+      "awards": [],
+      "imprint": "Feiwel & Friends",
+      "source_name": "Apple Books / Feiwel & Friends",
+      "synopsis": "A children's fantasy: ten-year-old Amelia enters the magical Imagitorium to create an imaginary friend, finds the factory falling apart and sets out to find its missing Caretaker.",
+      "url": "https://books.apple.com/ca/book/the-imagitorium/id6759919118"
+    },
+    {
+      "id": "sarah-beth-durst-the-ninth-life-of-an-erstwhile-witch",
+      "author": "Sarah Beth Durst",
+      "author_id": "sarah-beth-durst",
+      "title": "The Ninth Life of an Erstwhile Witch",
+      "release_date": "2027-07-13",
+      "status": "New Announcement",
+      "isbn": "9781250470782",
+      "tags": [
+        "cozy-tavern-hearth",
+        "elemental-spellcraft"
+      ],
+      "awards": [],
+      "source_name": "Author's blog",
+      "synopsis": "Eva, a retired war sorceress who rescues cats affected by leftover battle magic, is run out of town with her seventeen cats and settles in a remote mountain village where others have dark pasts too.",
+      "url": "https://sarahbethdurst.blogspot.com/2026/09/the-ninth-life-of-erstwhile-witch.html"
+    },
+    {
+      "id": "sarah-beth-durst-a-taste-of-faraway",
+      "author": "Sarah Beth Durst",
+      "author_id": "sarah-beth-durst",
+      "title": "A Taste of Faraway",
+      "release_date": "2027-09-09",
+      "status": "New Announcement",
+      "pages": 368,
+      "isbn": "9781037414411",
+      "tags": [
+        "cozy-tavern-hearth"
+      ],
+      "awards": [],
+      "imprint": "First Ink",
+      "source_name": "Pan Macmillan / First Ink",
+      "synopsis": "A new cozy fantasy by the author of The Faraway Inn. No publisher synopsis yet.",
+      "url": "https://www.panmacmillan.com/authors/sarah-beth-durst/a-taste-of-faraway/9781037414411"
+    },
+    {
+      "id": "antonia-hodgson-the-fox-in-winter",
+      "author": "Antonia Hodgson",
+      "author_id": "antonia-hodgson",
+      "title": "The Fox in Winter",
+      "tier": "discovered",
+      "series": "Eternal Path Trilogy",
+      "series_number": 2,
+      "release_date": "2027-10-05",
+      "status": "New Announcement",
+      "pages": 704,
+      "isbn": "9780316577243",
+      "tags": [
+        "epic-political-fantasy"
+      ],
+      "awards": [],
+      "imprint": "Orbit",
+      "source_name": "Hachette Book Group / Orbit",
+      "synopsis": "The sequel to The Raven Scholar returns to the world of the Eight, where imperial intrigue, ancient magic and ambition collide.",
+      "url": "https://www.hachettebookgroup.com/titles/antonia-hodgson/the-fox-in-winter/9780316577243/"
     }
   ]
 }

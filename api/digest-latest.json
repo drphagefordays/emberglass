@@ -1,14 +1,110 @@
 {
-  "generated_at": "2026-12-23T00:00:00+00:00",
-  "today": "2026-12-23",
+  "generated_at": "2026-12-29T00:00:00+00:00",
+  "today": "2026-12-29",
   "latest_run": {
-    "date": "2026-12-22",
-    "updates_found": 25,
+    "date": "2026-12-29",
+    "updates_found": 19,
     "email_sent": false,
-    "notes": "Cloud weekly run (Tue). Added 8: A Bittersweet Spell (Ross, 2027-04-06, netgalley.com), The Magical Cheese Emporium (Durst, Spellshop 4, 2027-01-19, massivebookshop.com), The Worst Monk in Omnu (Brennan, 2027-05-04, penguinrandomhouse.com), The Sprite and the Gargoyle (Gillig novella, 2027-03, hachettebookgroup.com), Victorious (Schwab, 2026-10-06, winteriscoming.net), The Bishop of Durham Attempts to Surrender the City (Clarke, 2026-10-20, booksofbrilliance.com); discovered: Sorceress: Novellas (Moreno-Garcia, 2027-06-01, penguinrandomhouse.com), Guns and Sorcery (Tidhar, 2027-02-04, netgalley.com). Dates: A Devil of a Crime 2027-03-11 -> 2027-05-25, The Vanishing Jury 2027-04 -> 2027-04-08, Thursday Murder Club 6 2027 -> 2027-09-09. 13 seed records dated by later editions corrected to first editions (status Published; source url on each record). Honor: The Black Wolf won the 2026 Anthony Award, Best Hardcover Novel (fantasticfiction.com). Not corrected (source not reachable this run): Divine Rivals, Brigands & Breadknives. Unconfirmed editions: Dance of Thieves collector edition, A Natural History of Dragons Folio Edition. Existing honors that award records contradict are left for David: see the PR."
+    "notes": "Cloud weekly run (Tue). Added 7: Shieldborn (Kingfisher, Bramble 2027-08-24, bookshop.org), A Spoonful of Trouble (Kingfisher, middle grade, 2027-09-07, massivebookshop.com), The Midnight Greenhouse Murder (Hallett, children's, Puffin 2027-06-17, penguin.co.uk), The Imagitorium (Durst, children's, 2027-03-02, books.apple.com), The Ninth Life of an Erstwhile Witch (Durst, 2027-07-13, sarahbethdurst.blogspot.com), A Taste of Faraway (Durst, First Ink 2027-09-09, panmacmillan.com); discovered: The Fox in Winter (Antonia Hodgson, Orbit 2027-10-05, hachettebookgroup.com). Dates: The Sprite and the Gargoyle 2027-03 -> 2027-03-16 (mcnallyjackson.com). Two seed records corrected to first editions: Divine Rivals 2023-04-04 (lindentreebooks.com), Brigands & Breadknives 2025-11-11 (tertulia.com). Pages/ISBN filled: A Trade of Blood, The Magical Cheese Emporium, The Vanishing Jury. Honors added (6, all 2026 finalists): The Summer War Hugo novella (thehugoawards.org); Katabasis Nebula novel (andrewliptak.com) and Locus fantasy novel; Hemlock & Silver, The Tomb of Dragons, A Drop of Corruption Locus fantasy novel (reactormag.com). The four seed honors that award records contradict are still in place pending David's decision. Unconfirmed: the Dance of Thieves collector edition dated today and the A Natural History of Dragons Folio edition. Agatha, Edgar and Lefty 2027 nominations are not out yet."
   },
   "email_honor_alerts": true,
   "honor_alerts": [
+    {
+      "key": "t-kingfisher-hemlock-and-silver|locus|Fantasy Novel|2026|nominated",
+      "book_id": "t-kingfisher-hemlock-and-silver",
+      "title": "Hemlock & Silver",
+      "author": "T. Kingfisher",
+      "award": "locus",
+      "award_label": "Locus Award",
+      "category": "Fantasy Novel",
+      "year": 2026,
+      "result": "nominated",
+      "stage": "finalist",
+      "headline": "Finalist: Hemlock & Silver — Locus Award · Fantasy Novel · 2026",
+      "source": "https://reactormag.com/winners-2026-locus-awards/",
+      "detected": "2026-12-29",
+      "alerted": "2026-12-29"
+    },
+    {
+      "key": "robert-jackson-bennett-a-drop-of-corruption|locus|Fantasy Novel|2026|nominated",
+      "book_id": "robert-jackson-bennett-a-drop-of-corruption",
+      "title": "A Drop of Corruption",
+      "author": "Robert Jackson Bennett",
+      "award": "locus",
+      "award_label": "Locus Award",
+      "category": "Fantasy Novel",
+      "year": 2026,
+      "result": "nominated",
+      "stage": "finalist",
+      "headline": "Finalist: A Drop of Corruption — Locus Award · Fantasy Novel · 2026",
+      "source": "https://reactormag.com/winners-2026-locus-awards/",
+      "detected": "2026-12-29",
+      "alerted": "2026-12-29"
+    },
+    {
+      "key": "r-f-kuang-katabasis|nebula|Novel|2026|nominated",
+      "book_id": "r-f-kuang-katabasis",
+      "title": "Katabasis",
+      "author": "R. F. Kuang",
+      "award": "nebula",
+      "award_label": "Nebula Award",
+      "category": "Novel",
+      "year": 2026,
+      "result": "nominated",
+      "stage": "finalist",
+      "headline": "Finalist: Katabasis — Nebula Award · Novel · 2026",
+      "source": "https://www.andrewliptak.com/2026-nebula-award-finalists-sfwa-science-fiction-fantasy-awards/",
+      "detected": "2026-12-29",
+      "alerted": "2026-12-29"
+    },
+    {
+      "key": "r-f-kuang-katabasis|locus|Fantasy Novel|2026|nominated",
+      "book_id": "r-f-kuang-katabasis",
+      "title": "Katabasis",
+      "author": "R. F. Kuang",
+      "award": "locus",
+      "award_label": "Locus Award",
+      "category": "Fantasy Novel",
+      "year": 2026,
+      "result": "nominated",
+      "stage": "finalist",
+      "headline": "Finalist: Katabasis — Locus Award · Fantasy Novel · 2026",
+      "source": "https://reactormag.com/winners-2026-locus-awards/",
+      "detected": "2026-12-29",
+      "alerted": "2026-12-29"
+    },
+    {
+      "key": "naomi-novik-the-summer-war|hugo|Best Novella|2026|nominated",
+      "book_id": "naomi-novik-the-summer-war",
+      "title": "The Summer War",
+      "author": "Naomi Novik",
+      "award": "hugo",
+      "award_label": "Hugo Award",
+      "category": "Best Novella",
+      "year": 2026,
+      "result": "nominated",
+      "stage": "finalist",
+      "headline": "Finalist: The Summer War — Hugo Award · Best Novella · 2026",
+      "source": "https://www.thehugoawards.org/hugo-history/2026-hugo-awards/",
+      "detected": "2026-12-29",
+      "alerted": "2026-12-29"
+    },
+    {
+      "key": "katherine-addison-the-tomb-of-dragons|locus|Fantasy Novel|2026|nominated",
+      "book_id": "katherine-addison-the-tomb-of-dragons",
+      "title": "The Tomb of Dragons",
+      "author": "Katherine Addison",
+      "award": "locus",
+      "award_label": "Locus Award",
+      "category": "Fantasy Novel",
+      "year": 2026,
+      "result": "nominated",
+      "stage": "finalist",
+      "headline": "Finalist: The Tomb of Dragons — Locus Award · Fantasy Novel · 2026",
+      "source": "https://reactormag.com/winners-2026-locus-awards/",
+      "detected": "2026-12-29",
+      "alerted": "2026-12-29"
+    },
     {
       "key": "louise-penny-the-black-wolf|anthony|Best Hardcover Novel|2026|won",
       "book_id": "louise-penny-the-black-wolf",
@@ -27,6 +123,39 @@
     }
   ],
   "release_changes": [
+    {
+      "book_id": "travis-baldree-brigands-and-breadknives",
+      "title": "Brigands & Breadknives",
+      "author": "Travis Baldree",
+      "series": "Legends & Lattes",
+      "from": "2026-11-11",
+      "to": "2025-11-11",
+      "slip_days": -365,
+      "changed_on": "2026-12-29",
+      "url": "https://tertulia.com/book/brigands--breadknives-travis-baldree/9781250334886"
+    },
+    {
+      "book_id": "rebecca-ross-divine-rivals",
+      "title": "Divine Rivals",
+      "author": "Rebecca Ross",
+      "series": "Letters of Enchantment",
+      "from": "2026-11-24",
+      "to": "2023-04-04",
+      "slip_days": -1330,
+      "changed_on": "2026-12-29",
+      "url": "https://www.lindentreebooks.com/divine-rivals.html"
+    },
+    {
+      "book_id": "rachel-gillig-the-sprite-and-the-gargoyle",
+      "title": "The Sprite and the Gargoyle",
+      "author": "Rachel Gillig",
+      "series": "The Stonewater Kingdom",
+      "from": "2027-03",
+      "to": "2027-03-16",
+      "slip_days": null,
+      "changed_on": "2026-12-29",
+      "url": "https://mcnallyjackson.com/book/9780316615853"
+    },
     {
       "book_id": "v-e-schwab-bury-our-bones-in-the-midnight-soil",
       "title": "Bury Our Bones in the Midnight Soil",
@@ -263,7 +392,7 @@
     "source": "replay",
     "reason": "no-saved-model",
     "events": 1,
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-29",
     "fingerprint": "30acdade"
   },
   "top_upcoming": [
@@ -293,6 +422,15 @@
           "result": "won",
           "announced": "2026-08-18",
           "detected": "2026-12-10"
+        },
+        {
+          "award": "locus",
+          "category": "Fantasy Novel",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "finalist",
+          "source": "https://reactormag.com/winners-2026-locus-awards/",
+          "detected": "2026-12-29"
         }
       ],
       "imprint": "Del Rey",
@@ -327,9 +465,9 @@
           "changed_on": "2026-12-22"
         }
       ],
-      "match_score": 92,
+      "match_score": 94,
       "tier": "core",
-      "days_until_release": -631,
+      "days_until_release": -637,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -339,9 +477,9 @@
       ],
       "breakdown": {
         "tierBase": 70,
-        "affinityBonus": 4,
+        "affinityBonus": 5,
         "tagScore": 7,
-        "awardScore": 10,
+        "awardScore": 11,
         "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
@@ -349,13 +487,13 @@
       "prediction": {
         "rating": 5.0,
         "sd": 1.096,
-        "pLike": 0.924,
-        "utility": 1.218,
+        "pLike": 0.936,
+        "utility": 1.319,
         "contributions": {
           "bias": -0.295,
           "tag": 0.25,
           "tier": 0.505,
-          "honor": 0.25,
+          "honor": 0.352,
           "pedigree": 0.151,
           "imprint": 0.051,
           "series": 0.3,
@@ -363,7 +501,7 @@
           "emb": 0.0
         }
       },
-      "honor_alert": false,
+      "honor_alert": true,
       "prediction_text": "5.0★ ± 1.1"
     },
     {
@@ -431,7 +569,7 @@
       ],
       "match_score": 88,
       "tier": "core",
-      "days_until_release": -1051,
+      "days_until_release": -1057,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -450,12 +588,12 @@
       },
       "prediction": {
         "rating": 4.963,
-        "sd": 1.016,
-        "pLike": 0.884,
+        "sd": 1.018,
+        "pLike": 0.883,
         "utility": 0.863,
         "contributions": {
           "bias": -0.295,
-          "tag": 0.293,
+          "tag": 0.292,
           "tier": 0.505,
           "honor": 0.152,
           "pedigree": 0.151,
@@ -485,7 +623,7 @@
       "awards": [],
       "source_name": "Hachette UK",
       "synopsis": "Book 3 of Shadow of the Leviathan: investigator Ana Dolabra and her assistant Din unravel another deadly mystery in the leviathan-haunted Empire.",
-      "url": "https://www.hachette.co.uk/titles/robert-jackson-bennett-3/a-trade-of-blood/9781399725538",
+      "url": "https://www.penguinrandomhouse.com/books/735560/a-trade-of-blood-by-robert-jackson-bennett/",
       "embedding": [
         -0.0957,
         -0.2373,
@@ -505,9 +643,12 @@
         0.0241
       ],
       "cover_url": "https://covers.openlibrary.org/b/id/15249591-L.jpg",
-      "match_score": 86,
+      "pages": 400,
+      "isbn": "9780593723852",
+      "imprint": "Del Rey",
+      "match_score": 87,
       "tier": "core",
-      "days_until_release": -141,
+      "days_until_release": -147,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -520,29 +661,29 @@
         "affinityBonus": 7,
         "tagScore": 9,
         "awardScore": 0,
-        "imprintScore": 0,
+        "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.9,
-        "sd": 1.058,
-        "pLike": 0.861,
-        "utility": 0.8,
+        "rating": 4.95,
+        "sd": 1.061,
+        "pLike": 0.871,
+        "utility": 0.85,
         "contributions": {
           "bias": -0.295,
           "tag": 0.284,
           "tier": 0.505,
           "honor": 0.0,
           "pedigree": 0.0,
-          "imprint": 0.0,
+          "imprint": 0.051,
           "series": 0.3,
           "author": 0.005,
           "emb": 0.0
         }
       },
       "honor_alert": false,
-      "prediction_text": "4.9★ ± 1.1"
+      "prediction_text": "5.0★ ± 1.1"
     },
     {
       "id": "katherine-addison-the-tomb-of-dragons",
@@ -571,6 +712,15 @@
           "stage": "finalist",
           "announced": "2026-12-09",
           "detected": "2026-12-11"
+        },
+        {
+          "award": "locus",
+          "category": "Fantasy Novel",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "finalist",
+          "source": "https://reactormag.com/winners-2026-locus-awards/",
+          "detected": "2026-12-29"
         }
       ],
       "imprint": "Tor",
@@ -607,7 +757,7 @@
       ],
       "match_score": 84,
       "tier": "core",
-      "days_until_release": -652,
+      "days_until_release": -658,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -626,8 +776,8 @@
       },
       "prediction": {
         "rating": 4.794,
-        "sd": 1.038,
-        "pLike": 0.843,
+        "sd": 1.039,
+        "pLike": 0.842,
         "utility": 0.694,
         "contributions": {
           "bias": -0.295,
@@ -641,7 +791,7 @@
           "emb": 0.0
         }
       },
-      "honor_alert": false,
+      "honor_alert": true,
       "prediction_text": "4.8★ ± 1.0"
     },
     {
@@ -693,9 +843,20 @@
           "changed_on": "2026-12-22"
         }
       ],
-      "match_score": 79,
+      "honors": [
+        {
+          "award": "hugo",
+          "category": "Best Novella",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "finalist",
+          "source": "https://www.thehugoawards.org/hugo-history/2026-hugo-awards/",
+          "detected": "2026-12-29"
+        }
+      ],
+      "match_score": 82,
       "tier": "core",
-      "days_until_release": -463,
+      "days_until_release": -469,
       "triggers_email": true,
       "matched_tags": [
         "dragons-mythic-beasts",
@@ -705,22 +866,22 @@
       "breakdown": {
         "tierBase": 69,
         "affinityBonus": 0,
-        "tagScore": 6,
-        "awardScore": 3,
+        "tagScore": 5,
+        "awardScore": 7,
         "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.657,
-        "sd": 1.104,
-        "pLike": 0.794,
-        "utility": 0.557,
+        "rating": 4.784,
+        "sd": 1.11,
+        "pLike": 0.824,
+        "utility": 0.684,
         "contributions": {
           "bias": -0.295,
           "tag": 0.17,
           "tier": 0.505,
-          "honor": 0.0,
+          "honor": 0.127,
           "pedigree": 0.126,
           "imprint": 0.051,
           "series": 0.0,
@@ -728,16 +889,16 @@
           "emb": 0.0
         }
       },
-      "honor_alert": false,
-      "prediction_text": "4.7★ ± 1.1"
+      "honor_alert": true,
+      "prediction_text": "4.8★ ± 1.1"
     },
     {
       "id": "rachel-gillig-the-sprite-and-the-gargoyle",
       "author": "Rachel Gillig",
       "author_id": "rachel-gillig",
       "title": "The Sprite and the Gargoyle",
-      "release_date": "2027-03",
-      "status": "New Announcement",
+      "release_date": "2027-03-16",
+      "status": "Date Updated",
       "tags": [
         "whimsical-folklore",
         "dragons-mythic-beasts"
@@ -750,7 +911,7 @@
       "imprint": "Orbit",
       "source_name": "Orbit Books",
       "synopsis": "Standalone novella set a hundred years after the Stonewater Kingdom duology: the gargoyle Bartholomew becomes a squire again when young King August rides out after a sprite with ungodly powers.",
-      "url": "https://www.hachettebookgroup.com/orbit-books/cover-launch-the-sprite-and-the-gargoyle-by-rachel-gillig/",
+      "url": "https://mcnallyjackson.com/book/9780316615853",
       "embedding": [
         0.1211,
         0.0537,
@@ -770,9 +931,17 @@
         0.1797
       ],
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/b4/ec/d6/b4ecd650-a44f-0d46-5bfc-52e245ba5679/9780316615860.jpg/600x600bb.jpg",
+      "pages": 144,
+      "isbn": "9780316615853",
+      "release_history": [
+        {
+          "date": "2027-03",
+          "changed_on": "2026-12-29"
+        }
+      ],
       "match_score": 79,
       "tier": "core",
-      "days_until_release": null,
+      "days_until_release": 77,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -792,7 +961,7 @@
       },
       "prediction": {
         "rating": 4.581,
-        "sd": 1.034,
+        "sd": 1.037,
         "pLike": 0.789,
         "utility": 0.481,
         "contributions": {
@@ -811,14 +980,174 @@
       "prediction_text": "4.6★ ± 1.0"
     },
     {
+      "id": "t-kingfisher-hemlock-and-silver",
+      "author": "T. Kingfisher",
+      "author_id": "t-kingfisher",
+      "title": "Hemlock & Silver",
+      "release_date": "2025-08-19",
+      "status": "Published",
+      "tags": [
+        "whimsical-folklore",
+        "arcane-mystery",
+        "atmospheric-noir"
+      ],
+      "awards": [
+        "Hugo",
+        "World Fantasy"
+      ],
+      "imprint": "Tor",
+      "pages": 336,
+      "source_name": "MIT Press Bookstore (first-edition hardcover)",
+      "synopsis": "A reluctant poison-researcher is summoned to a grim mountain palace to cure a dying princess, only to uncover mirrored magic, lethal courtly lies, and a creature watching from inside the silvered glass.",
+      "url": "https://mitpressbookstore.mit.edu/book/9781250342034",
+      "last_reported": "2026-12-13",
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/cf/a3/7b/cfa37b16-5c69-dd96-fc20-e129413d9725/9781250342041.jpg/600x600bb.jpg",
+      "embedding": [
+        -0.1155,
+        -0.3079,
+        -0.1865,
+        -0.4897,
+        -0.1754,
+        -0.1297,
+        0.2928,
+        0.0306,
+        0.2061,
+        0.2659,
+        -0.2438,
+        -0.0825,
+        -0.1521,
+        0.0789,
+        -0.3523,
+        -0.0255
+      ],
+      "isbn": "9781250342034",
+      "release_history": [
+        {
+          "date": "2027-01-19",
+          "changed_on": "2026-12-22"
+        }
+      ],
+      "honors": [
+        {
+          "award": "locus",
+          "category": "Fantasy Novel",
+          "year": 2026,
+          "result": "nominated",
+          "stage": "finalist",
+          "source": "https://reactormag.com/winners-2026-locus-awards/",
+          "detected": "2026-12-29"
+        }
+      ],
+      "match_score": 78,
+      "tier": "core",
+      "days_until_release": -497,
+      "triggers_email": true,
+      "matched_tags": [
+        "whimsical-folklore",
+        "arcane-mystery",
+        "atmospheric-noir",
+        "cozy-tavern-hearth"
+      ],
+      "breakdown": {
+        "tierBase": 69,
+        "affinityBonus": 0,
+        "tagScore": 0,
+        "awardScore": 8,
+        "imprintScore": 1,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.598,
+        "sd": 1.101,
+        "pLike": 0.779,
+        "utility": 0.498,
+        "contributions": {
+          "bias": -0.295,
+          "tag": -0.016,
+          "tier": 0.505,
+          "honor": 0.102,
+          "pedigree": 0.151,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": true,
+      "prediction_text": "4.6★ ± 1.1"
+    },
+    {
+      "id": "t-kingfisher-shieldborn",
+      "author": "T. Kingfisher",
+      "author_id": "t-kingfisher",
+      "title": "Shieldborn",
+      "series": "Swordheart",
+      "series_number": 3,
+      "release_date": "2027-08-24",
+      "status": "New Announcement",
+      "pages": 432,
+      "isbn": "9781250400130",
+      "tags": [
+        "dark-romantasy",
+        "whimsical-folklore"
+      ],
+      "awards": [
+        "Hugo",
+        "Nebula"
+      ],
+      "imprint": "Bramble",
+      "source_name": "Bookshop.org / Bramble",
+      "synopsis": "The final Swordheart book: Angharad Shieldborn, a sword cursed to guard its wielders, must protect Cinder, raised in a cult obsessed with immortality that wants Angharad's power.",
+      "url": "https://bookshop.org/p/books/shieldborn-t-kingfisher/b0e0d301699d9ad4",
+      "match_score": 77,
+      "tier": "core",
+      "days_until_release": 238,
+      "triggers_email": true,
+      "matched_tags": [
+        "dark-romantasy",
+        "whimsical-folklore",
+        "cozy-tavern-hearth",
+        "atmospheric-noir"
+      ],
+      "breakdown": {
+        "tierBase": 70,
+        "affinityBonus": 0,
+        "tagScore": 2,
+        "awardScore": 3,
+        "imprintScore": 2,
+        "launchBonus": 0,
+        "feedbackBonus": 0
+      },
+      "prediction": {
+        "rating": 4.535,
+        "sd": 1.066,
+        "pLike": 0.769,
+        "utility": 0.435,
+        "contributions": {
+          "bias": -0.295,
+          "tag": 0.048,
+          "tier": 0.505,
+          "honor": 0.0,
+          "pedigree": 0.126,
+          "imprint": 0.051,
+          "series": 0.0,
+          "author": 0.0,
+          "emb": 0.0
+        }
+      },
+      "honor_alert": false,
+      "prediction_text": "4.5★ ± 1.1"
+    },
+    {
       "id": "travis-baldree-brigands-and-breadknives",
       "author": "Travis Baldree",
       "author_id": "travis-baldree",
       "title": "Brigands & Breadknives",
       "series": "Legends & Lattes",
       "series_number": 3,
-      "release_date": "2026-11-11",
-      "status": "Recently Released",
+      "release_date": "2025-11-11",
+      "status": "Published",
       "tags": [
         "cozy-tavern-hearth",
         "dragons-mythic-beasts",
@@ -832,7 +1161,7 @@
       "pages": 320,
       "source_name": "Tor Books",
       "synopsis": "Bookseller Fern leaves the quiet comfort of Thune behind on an unruly cross-country quest involving a foul-mouthed bounty hunter, an enchanted prison break, and a very stubborn dragon-hoard rumor.",
-      "url": "https://publishing.tor.com/",
+      "url": "https://tertulia.com/book/brigands--breadknives-travis-baldree/9781250334886",
       "last_reported": "2026-12-13",
       "cover_url": "https://covers.openlibrary.org/b/id/15283866-L.jpg",
       "embedding": [
@@ -853,9 +1182,16 @@
         0.05,
         0.0142
       ],
-      "match_score": 78,
+      "isbn": "9781250334886",
+      "release_history": [
+        {
+          "date": "2026-11-11",
+          "changed_on": "2026-12-29"
+        }
+      ],
+      "match_score": 77,
       "tier": "core",
-      "days_until_release": -42,
+      "days_until_release": -413,
       "triggers_email": true,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -868,99 +1204,18 @@
         "affinityBonus": 0,
         "tagScore": 3,
         "awardScore": 4,
-        "imprintScore": 2,
+        "imprintScore": 1,
         "launchBonus": 0,
         "feedbackBonus": 0
       },
       "prediction": {
         "rating": 4.586,
-        "sd": 1.105,
+        "sd": 1.107,
         "pLike": 0.775,
         "utility": 0.486,
         "contributions": {
           "bias": -0.295,
           "tag": 0.099,
-          "tier": 0.505,
-          "honor": 0.0,
-          "pedigree": 0.126,
-          "imprint": 0.051,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": false,
-      "prediction_text": "4.6★ ± 1.1"
-    },
-    {
-      "id": "rebecca-ross-divine-rivals",
-      "author": "Rebecca Ross",
-      "author_id": "rebecca-ross",
-      "title": "Divine Rivals",
-      "series": "Letters of Enchantment",
-      "series_number": 1,
-      "release_date": "2026-11-24",
-      "status": "Recently Released",
-      "tags": [
-        "dark-romantasy",
-        "bibliomystery",
-        "elemental-spellcraft"
-      ],
-      "awards": [
-        "Goodreads",
-        "Mythopoeic"
-      ],
-      "imprint": "Bramble",
-      "pages": 368,
-      "source_name": "Tor / Bramble",
-      "synopsis": "As ancient gods wake to wage war across rain-lashed trenches, two rival columnists forge an anonymous bond through enchanted warded typewriters whose letters slip beneath a wardrobe door.",
-      "url": "https://us.macmillan.com/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/36/75/3d/36753dc3-8b41-d66a-66c2-1ca94c59bece/9781250857446.jpg/600x600bb.jpg",
-      "embedding": [
-        0.306,
-        0.0255,
-        0.1663,
-        0.138,
-        0.145,
-        0.0208,
-        -0.5704,
-        0.226,
-        -0.422,
-        -0.3098,
-        -0.1561,
-        0.213,
-        -0.2239,
-        0.2531,
-        0.1493,
-        -0.3578
-      ],
-      "match_score": 77,
-      "tier": "core",
-      "days_until_release": -29,
-      "triggers_email": true,
-      "matched_tags": [
-        "dark-romantasy",
-        "bibliomystery",
-        "elemental-spellcraft"
-      ],
-      "breakdown": {
-        "tierBase": 69,
-        "affinityBonus": 0,
-        "tagScore": 3,
-        "awardScore": 3,
-        "imprintScore": 2,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.588,
-        "sd": 1.141,
-        "pLike": 0.769,
-        "utility": 0.488,
-        "contributions": {
-          "bias": -0.295,
-          "tag": 0.101,
           "tier": 0.505,
           "honor": 0.0,
           "pedigree": 0.126,
@@ -1024,7 +1279,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -792,
+      "days_until_release": -798,
       "triggers_email": true,
       "matched_tags": [
         "locked-room-puzzle",
@@ -1032,9 +1287,9 @@
         "bibliomystery"
       ],
       "breakdown": {
-        "tierBase": 70,
+        "tierBase": 69,
         "affinityBonus": 0,
-        "tagScore": 0,
+        "tagScore": 1,
         "awardScore": 4,
         "imprintScore": 2,
         "launchBonus": 0,
@@ -1042,8 +1297,8 @@
       },
       "prediction": {
         "rating": 4.516,
-        "sd": 1.097,
-        "pLike": 0.758,
+        "sd": 1.102,
+        "pLike": 0.756,
         "utility": 0.416,
         "contributions": {
           "bias": -0.295,
@@ -1059,92 +1314,6 @@
       },
       "honor_alert": false,
       "prediction_text": "4.5★ ± 1.1"
-    },
-    {
-      "id": "leigh-bardugo-the-familiar",
-      "author": "Leigh Bardugo",
-      "author_id": "leigh-bardugo",
-      "title": "The Familiar",
-      "release_date": "2024-04-09",
-      "status": "Published",
-      "tags": [
-        "dark-romantasy",
-        "historical-mystery",
-        "elemental-spellcraft"
-      ],
-      "awards": [
-        "World Fantasy",
-        "Locus"
-      ],
-      "imprint": "Tor",
-      "pages": 400,
-      "source_name": "Kirkus Reviews (first edition)",
-      "synopsis": "In candlelit Golden Age Madrid, a scullion hiding forbidden household miracles is drawn into a lethal tournament of alchemists and immortals under the watchful gaze of a ruined familiar.",
-      "url": "https://kirkusreviews.com/book-reviews/leigh-bardugo/the-familiar-2/",
-      "last_reported": "2026-12-13",
-      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1d/40/da/1d40daaf-9b0b-b90a-7700-987aaace33af/9781250884268.jpg/600x600bb.jpg",
-      "embedding": [
-        -0.0579,
-        0.3831,
-        -0.0266,
-        -0.4332,
-        -0.1629,
-        -0.4724,
-        -0.0532,
-        0.1807,
-        0.2908,
-        0.0279,
-        0.0596,
-        -0.0391,
-        0.1372,
-        0.2054,
-        -0.1779,
-        -0.331
-      ],
-      "isbn": "9781250884251",
-      "release_history": [
-        {
-          "date": "2027-02-02",
-          "changed_on": "2026-12-22"
-        }
-      ],
-      "match_score": 76,
-      "tier": "core",
-      "days_until_release": -988,
-      "triggers_email": true,
-      "matched_tags": [
-        "dark-romantasy",
-        "historical-mystery",
-        "elemental-spellcraft"
-      ],
-      "breakdown": {
-        "tierBase": 69,
-        "affinityBonus": 0,
-        "tagScore": 1,
-        "awardScore": 5,
-        "imprintScore": 1,
-        "launchBonus": 0,
-        "feedbackBonus": 0
-      },
-      "prediction": {
-        "rating": 4.556,
-        "sd": 1.137,
-        "pLike": 0.761,
-        "utility": 0.456,
-        "contributions": {
-          "bias": -0.295,
-          "tag": 0.044,
-          "tier": 0.505,
-          "honor": 0.0,
-          "pedigree": 0.151,
-          "imprint": 0.051,
-          "series": 0.0,
-          "author": 0.0,
-          "emb": 0.0
-        }
-      },
-      "honor_alert": false,
-      "prediction_text": "4.6★ ± 1.1"
     }
   ]
 }
