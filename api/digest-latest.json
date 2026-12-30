@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T00:00:00+00:00",
-  "today": "2026-12-29",
+  "generated_at": "2026-12-30T00:00:00+00:00",
+  "today": "2026-12-30",
   "latest_run": {
     "date": "2026-12-29",
     "updates_found": 19,
@@ -104,22 +104,6 @@
       "source": "https://reactormag.com/winners-2026-locus-awards/",
       "detected": "2026-12-29",
       "alerted": "2026-12-29"
-    },
-    {
-      "key": "louise-penny-the-black-wolf|anthony|Best Hardcover Novel|2026|won",
-      "book_id": "louise-penny-the-black-wolf",
-      "title": "The Black Wolf",
-      "author": "Louise Penny",
-      "award": "anthony",
-      "award_label": "Anthony Award",
-      "category": "Best Hardcover Novel",
-      "year": 2026,
-      "result": "won",
-      "stage": null,
-      "headline": "Won: The Black Wolf — Anthony Award · Best Hardcover Novel · 2026",
-      "source": "https://www.fantasticfiction.com/awards/anthony-awards/anthony-award-for-best-hardcover-novel/2026.htm",
-      "detected": "2026-12-22",
-      "alerted": "2026-12-22"
     }
   ],
   "release_changes": [
@@ -392,7 +376,7 @@
     "source": "replay",
     "reason": "no-saved-model",
     "events": 1,
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-30",
     "fingerprint": "30acdade"
   },
   "top_upcoming": [
@@ -467,7 +451,7 @@
       ],
       "match_score": 94,
       "tier": "core",
-      "days_until_release": -637,
+      "days_until_release": -638,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -569,7 +553,7 @@
       ],
       "match_score": 88,
       "tier": "core",
-      "days_until_release": -1057,
+      "days_until_release": -1058,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -648,7 +632,7 @@
       "imprint": "Del Rey",
       "match_score": 87,
       "tier": "core",
-      "days_until_release": -147,
+      "days_until_release": -148,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -757,7 +741,7 @@
       ],
       "match_score": 84,
       "tier": "core",
-      "days_until_release": -658,
+      "days_until_release": -659,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -776,7 +760,7 @@
       },
       "prediction": {
         "rating": 4.794,
-        "sd": 1.039,
+        "sd": 1.04,
         "pLike": 0.842,
         "utility": 0.694,
         "contributions": {
@@ -856,7 +840,7 @@
       ],
       "match_score": 82,
       "tier": "core",
-      "days_until_release": -469,
+      "days_until_release": -470,
       "triggers_email": true,
       "matched_tags": [
         "dragons-mythic-beasts",
@@ -941,7 +925,7 @@
       ],
       "match_score": 79,
       "tier": "core",
-      "days_until_release": 77,
+      "days_until_release": 76,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -1040,7 +1024,7 @@
       ],
       "match_score": 78,
       "tier": "core",
-      "days_until_release": -497,
+      "days_until_release": -498,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -1059,7 +1043,7 @@
       },
       "prediction": {
         "rating": 4.598,
-        "sd": 1.101,
+        "sd": 1.102,
         "pLike": 0.779,
         "utility": 0.498,
         "contributions": {
@@ -1100,9 +1084,28 @@
       "source_name": "Bookshop.org / Bramble",
       "synopsis": "The final Swordheart book: Angharad Shieldborn, a sword cursed to guard its wielders, must protect Cinder, raised in a cult obsessed with immortality that wants Angharad's power.",
       "url": "https://bookshop.org/p/books/shieldborn-t-kingfisher/b0e0d301699d9ad4",
+      "embedding": [
+        0.215,
+        -0.0065,
+        -0.0834,
+        0.0495,
+        0.0084,
+        0.0079,
+        -0.145,
+        0.1772,
+        0.1367,
+        -0.0503,
+        -0.3003,
+        -0.0292,
+        -0.0633,
+        -0.1077,
+        -0.0943,
+        -0.0871
+      ],
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/5f/02/e2/5f02e233-93ad-02bb-6ba0-45f095a04b24/9781250400147.jpg/600x600bb.jpg",
       "match_score": 77,
       "tier": "core",
-      "days_until_release": 238,
+      "days_until_release": 237,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -1121,7 +1124,7 @@
       },
       "prediction": {
         "rating": 4.535,
-        "sd": 1.066,
+        "sd": 1.069,
         "pLike": 0.769,
         "utility": 0.435,
         "contributions": {
@@ -1191,7 +1194,7 @@
       ],
       "match_score": 77,
       "tier": "core",
-      "days_until_release": -413,
+      "days_until_release": -414,
       "triggers_email": true,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -1279,7 +1282,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -798,
+      "days_until_release": -799,
       "triggers_email": true,
       "matched_tags": [
         "locked-room-puzzle",
@@ -1297,7 +1300,7 @@
       },
       "prediction": {
         "rating": 4.516,
-        "sd": 1.102,
+        "sd": 1.103,
         "pLike": 0.756,
         "utility": 0.416,
         "contributions": {

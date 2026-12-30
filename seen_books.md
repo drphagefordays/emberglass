@@ -30,7 +30,7 @@ Automatically synced from `data/books.json` and `data/runs.json`.
 | 4.3★ ± 1.1 | watchlist | Louise Penny | The Black Wolf | 2025-10-28 | Published | Won Anthony Award 2026 | 2026-12-13 | [Link](https://www.kirkusreviews.com/book-reviews/louise-penny/the-black-wolf/) |
 | 4.6★ ± 1.1 | core | Travis Baldree | Brigands & Breadknives | 2025-11-11 | Published | — | 2026-12-13 | [Link](https://tertulia.com/book/brigands--breadknives-travis-baldree/9781250334886) |
 | 3.7★ ± 0.9 | discovered | Natalie Haynes | No Friend to This House | 2026-03-10 | Horizon Stretch · 2026 | — | 2026-12-13 | [Link](https://books.apple.com/us/book/no-friend-to-this-house/id6745016122?uo=4) |
-| 3.8★ ± 0.9 | discovered | Shannon Chakraborty | The Tapestry of Fate | 2026-05-12 | Horizon Stretch · 2026 | — | 2026-12-13 | [Link](https://books.apple.com/us/book/the-tapestry-of-fate/id6752489505?uo=4) |
+| 3.8★ ± 1.0 | discovered | Shannon Chakraborty | The Tapestry of Fate | 2026-05-12 | Horizon Stretch · 2026 | — | 2026-12-13 | [Link](https://books.apple.com/us/book/the-tapestry-of-fate/id6752489505?uo=4) |
 | 3.9★ ± 1.0 | discovered | Lavie Tidhar | The Three Coffin Problem | 2026-06-16 | Horizon Stretch · 2026 | — | 2026-12-13 | [Link](https://books.apple.com/us/book/the-three-coffin-problem/id6749695731?uo=4) |
 | 4.0★ ± 1.0 | discovered | C. L. Polk | The Feywild Job | 2026-06-30 | Horizon Stretch · 2026 | — | 2026-12-13 | [Link](https://books.apple.com/us/book/the-feywild-job/id6756904577?uo=4) |
 | 5.0★ ± 1.1 | core | Robert Jackson Bennett | A Trade of Blood | 2026-08-04 | Published | — | — | [Link](https://www.penguinrandomhouse.com/books/735560/a-trade-of-blood-by-robert-jackson-bennett/) |
@@ -42,7 +42,7 @@ Automatically synced from `data/books.json` and `data/runs.json`.
 | 4.3★ ± 1.1 | core | Heather Fawcett | Emily Wilde's History of Dark Faerie | 2027-01-19 | New Announcement | — | — | [Link](https://www.penguinrandomhouse.com/books/770051/emily-wildes-history-of-dark-faerie-by-heather-fawcett/9780593973868) |
 | 4.2★ ± 1.1 | watchlist | Sarah Beth Durst | The Magical Cheese Emporium | 2027-01-19 | New Announcement | — | — | [Link](https://massivebookshop.com/products/9781250400710) |
 | 3.8★ ± 1.0 | discovered | Lavie Tidhar | Guns and Sorcery | 2027-02-04 | New Announcement | — | — | [Link](https://www.netgalley.com/catalog/book/931841) |
-| 4.1★ ± 1.0 | watchlist | Sarah Beth Durst | The Imagitorium | 2027-03-02 | New Announcement | — | — | [Link](https://books.apple.com/ca/book/the-imagitorium/id6759919118) |
+| 4.1★ ± 1.1 | watchlist | Sarah Beth Durst | The Imagitorium | 2027-03-02 | New Announcement | — | — | [Link](https://books.apple.com/ca/book/the-imagitorium/id6759919118) |
 | 4.5★ ± 1.1 | core | Marie Brennan | A Natural History of Dragons: Folio Edition | 2027-03-04 | Collector Edition | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
 | 4.6★ ± 1.0 | core | Rachel Gillig | The Sprite and the Gargoyle | 2027-03-16 | Date Updated | — | — | [Link](https://mcnallyjackson.com/book/9780316615853) |
 | 3.8★ ± 0.9 | discovered | Tade Thompson | Antara | 2027-03-23 | Horizon Stretch · Forthcoming | — | 2026-12-13 | [Link](https://books.apple.com/us/book/antara/id6820317833?uo=4) |
@@ -60,7 +60,7 @@ Automatically synced from `data/books.json` and `data/runs.json`.
 | 4.4★ ± 1.1 | core | Naomi Novik | The Lake Witch | 2027-08-24 | New Announcement | — | — | [Link](https://www.penguinrandomhouse.com/books/830130/the-lake-witch-by-naomi-novik/) |
 | 4.4★ ± 1.0 | core | T. Kingfisher | A Spoonful of Trouble | 2027-09-07 | New Announcement | — | — | [Link](https://massivebookshop.com/products/9781250243898) |
 | 4.3★ ± 1.0 | core | Richard Osman | Untitled Thursday Murder Club 6 | 2027-09-09 | Date Updated | — | — | [Link](https://www.penguin.co.uk/books/453611/untitled-thursday-murder-club-6-by-osman-richard/9780241745908) |
-| 4.0★ ± 1.0 | watchlist | Sarah Beth Durst | A Taste of Faraway | 2027-09-09 | New Announcement | — | — | [Link](https://www.panmacmillan.com/authors/sarah-beth-durst/a-taste-of-faraway/9781037414411) |
+| 4.0★ ± 1.1 | watchlist | Sarah Beth Durst | A Taste of Faraway | 2027-09-09 | New Announcement | — | — | [Link](https://www.panmacmillan.com/authors/sarah-beth-durst/a-taste-of-faraway/9781037414411) |
 | 3.8★ ± 0.9 | discovered | Antonia Hodgson | The Fox in Winter | 2027-10-05 | New Announcement | — | — | [Link](https://www.hachettebookgroup.com/titles/antonia-hodgson/the-fox-in-winter/9780316577243/) |
 | 4.3★ ± 1.1 | watchlist | Freya Marske | The Ash-Sealed Ledger |  | Early Rumor · TBA | — | 2026-12-13 | [Link](https://publishing.tor.com/) |
 

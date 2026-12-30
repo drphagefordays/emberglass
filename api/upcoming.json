@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T00:00:00+00:00",
-  "today": "2026-12-29",
+  "generated_at": "2026-12-30T00:00:00+00:00",
+  "today": "2026-12-30",
   "count": 57,
   "backlist_count": 20,
   "email_threshold": 73,
@@ -8,7 +8,7 @@
     "source": "replay",
     "reason": "no-saved-model",
     "events": 1,
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-30",
     "fingerprint": "30acdade"
   },
   "books": [
@@ -55,7 +55,7 @@
         0.0832
       ],
       "match_score": 54,
-      "days_until_release": -7490,
+      "days_until_release": -7491,
       "triggers_email": false,
       "matched_tags": [
         "arcane-heist-noir",
@@ -132,7 +132,7 @@
         0.2771
       ],
       "match_score": 56,
-      "days_until_release": -3339,
+      "days_until_release": -3340,
       "triggers_email": false,
       "matched_tags": [
         "epic-political-fantasy",
@@ -149,7 +149,7 @@
       },
       "prediction": {
         "rating": 3.894,
-        "sd": 0.959,
+        "sd": 0.96,
         "pLike": 0.559,
         "utility": -0.206,
         "contributions": {
@@ -208,7 +208,7 @@
         -0.1469
       ],
       "match_score": 52,
-      "days_until_release": -2373,
+      "days_until_release": -2374,
       "triggers_email": false,
       "matched_tags": [
         "folk-horror-haunting",
@@ -294,7 +294,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -1554,
+      "days_until_release": -1555,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -381,7 +381,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -1365,
+      "days_until_release": -1366,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -481,7 +481,7 @@
       ],
       "match_score": 88,
       "tier": "core",
-      "days_until_release": -1057,
+      "days_until_release": -1058,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -569,7 +569,7 @@
       ],
       "match_score": 60,
       "tier": "watchlist",
-      "days_until_release": -1022,
+      "days_until_release": -1023,
       "triggers_email": false,
       "matched_tags": [
         "historical-mystery",
@@ -657,7 +657,7 @@
       "isbn": "9781526634955",
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -1006,
+      "days_until_release": -1007,
       "triggers_email": true,
       "matched_tags": [
         "locked-room-puzzle",
@@ -676,7 +676,7 @@
       "prediction": {
         "rating": 4.504,
         "sd": 1.051,
-        "pLike": 0.764,
+        "pLike": 0.763,
         "utility": 0.404,
         "contributions": {
           "bias": -0.295,
@@ -742,7 +742,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -994,
+      "days_until_release": -995,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -761,7 +761,7 @@
       "prediction": {
         "rating": 4.556,
         "sd": 1.138,
-        "pLike": 0.761,
+        "pLike": 0.76,
         "utility": 0.456,
         "contributions": {
           "bias": -0.295,
@@ -827,7 +827,7 @@
       ],
       "match_score": 71,
       "tier": "core",
-      "days_until_release": -852,
+      "days_until_release": -853,
       "triggers_email": true,
       "matched_tags": [
         "bibliomystery",
@@ -914,7 +914,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -833,
+      "days_until_release": -834,
       "triggers_email": true,
       "matched_tags": [
         "cozy-whodunit",
@@ -931,7 +931,7 @@
       },
       "prediction": {
         "rating": 4.52,
-        "sd": 1.1,
+        "sd": 1.101,
         "pLike": 0.758,
         "utility": 0.42,
         "contributions": {
@@ -999,7 +999,7 @@
       ],
       "match_score": 76,
       "tier": "core",
-      "days_until_release": -798,
+      "days_until_release": -799,
       "triggers_email": true,
       "matched_tags": [
         "locked-room-puzzle",
@@ -1017,7 +1017,7 @@
       },
       "prediction": {
         "rating": 4.516,
-        "sd": 1.102,
+        "sd": 1.103,
         "pLike": 0.756,
         "utility": 0.416,
         "contributions": {
@@ -1085,7 +1085,7 @@
       ],
       "match_score": 70,
       "tier": "core",
-      "days_until_release": -686,
+      "days_until_release": -687,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -1193,7 +1193,7 @@
       ],
       "match_score": 84,
       "tier": "core",
-      "days_until_release": -658,
+      "days_until_release": -659,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -1212,7 +1212,7 @@
       },
       "prediction": {
         "rating": 4.794,
-        "sd": 1.039,
+        "sd": 1.04,
         "pLike": 0.842,
         "utility": 0.694,
         "contributions": {
@@ -1300,7 +1300,7 @@
       ],
       "match_score": 94,
       "tier": "core",
-      "days_until_release": -637,
+      "days_until_release": -638,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -1399,7 +1399,7 @@
       ],
       "match_score": 67,
       "tier": "watchlist",
-      "days_until_release": -628,
+      "days_until_release": -629,
       "triggers_email": false,
       "matched_tags": [
         "bibliomystery",
@@ -1418,7 +1418,7 @@
       "prediction": {
         "rating": 4.268,
         "sd": 1.16,
-        "pLike": 0.673,
+        "pLike": 0.672,
         "utility": 0.168,
         "contributions": {
           "bias": -0.295,
@@ -1484,7 +1484,7 @@
       ],
       "match_score": 62,
       "tier": "watchlist",
-      "days_until_release": -567,
+      "days_until_release": -568,
       "triggers_email": false,
       "matched_tags": [
         "elemental-spellcraft",
@@ -1588,7 +1588,7 @@
       },
       "prediction": {
         "rating": 4.261,
-        "sd": 1.157,
+        "sd": 1.158,
         "pLike": 0.67,
         "utility": 0.161,
         "contributions": {
@@ -1666,7 +1666,7 @@
       ],
       "match_score": 78,
       "tier": "core",
-      "days_until_release": -497,
+      "days_until_release": -498,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -1685,7 +1685,7 @@
       },
       "prediction": {
         "rating": 4.598,
-        "sd": 1.101,
+        "sd": 1.102,
         "pLike": 0.779,
         "utility": 0.498,
         "contributions": {
@@ -1764,7 +1764,7 @@
         }
       ],
       "match_score": 57,
-      "days_until_release": -490,
+      "days_until_release": -491,
       "triggers_email": true,
       "matched_tags": [
         "weird-surreal",
@@ -1860,7 +1860,7 @@
       ],
       "match_score": 82,
       "tier": "core",
-      "days_until_release": -469,
+      "days_until_release": -470,
       "triggers_email": true,
       "matched_tags": [
         "dragons-mythic-beasts",
@@ -1957,8 +1957,8 @@
       ],
       "match_score": 69,
       "tier": "watchlist",
-      "days_until_release": -427,
-      "triggers_email": true,
+      "days_until_release": -428,
+      "triggers_email": false,
       "matched_tags": [
         "cozy-whodunit",
         "atmospheric-noir"
@@ -1989,7 +1989,7 @@
           "emb": 0.0
         }
       },
-      "honor_alert": true
+      "honor_alert": false
     },
     {
       "id": "travis-baldree-brigands-and-breadknives",
@@ -2043,7 +2043,7 @@
       ],
       "match_score": 77,
       "tier": "core",
-      "days_until_release": -413,
+      "days_until_release": -414,
       "triggers_email": true,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -2118,7 +2118,7 @@
         0.1445
       ],
       "match_score": 48,
-      "days_until_release": -294,
+      "days_until_release": -295,
       "triggers_email": false,
       "matched_tags": [
         "mythic-retelling",
@@ -2195,7 +2195,7 @@
         -0.2651
       ],
       "match_score": 53,
-      "days_until_release": -231,
+      "days_until_release": -232,
       "triggers_email": false,
       "matched_tags": [
         "epic-political-fantasy",
@@ -2212,7 +2212,7 @@
       },
       "prediction": {
         "rating": 3.83,
-        "sd": 0.949,
+        "sd": 0.95,
         "pLike": 0.534,
         "utility": -0.27,
         "contributions": {
@@ -2270,7 +2270,7 @@
         -0.0499
       ],
       "match_score": 57,
-      "days_until_release": -196,
+      "days_until_release": -197,
       "triggers_email": false,
       "matched_tags": [
         "folk-horror-haunting",
@@ -2345,7 +2345,7 @@
         -0.3283
       ],
       "match_score": 58,
-      "days_until_release": -182,
+      "days_until_release": -183,
       "triggers_email": false,
       "matched_tags": [
         "arcane-heist-noir",
@@ -2362,7 +2362,7 @@
       },
       "prediction": {
         "rating": 3.952,
-        "sd": 0.957,
+        "sd": 0.958,
         "pLike": 0.584,
         "utility": -0.148,
         "contributions": {
@@ -2421,7 +2421,7 @@
       "imprint": "Del Rey",
       "match_score": 87,
       "tier": "core",
-      "days_until_release": -147,
+      "days_until_release": -148,
       "triggers_email": true,
       "matched_tags": [
         "arcane-mystery",
@@ -2498,7 +2498,7 @@
         0.3236
       ],
       "match_score": 54,
-      "days_until_release": -91,
+      "days_until_release": -92,
       "triggers_email": false,
       "matched_tags": [
         "mythic-retelling",
@@ -2515,7 +2515,7 @@
       },
       "prediction": {
         "rating": 3.836,
-        "sd": 0.944,
+        "sd": 0.945,
         "pLike": 0.536,
         "utility": -0.264,
         "contributions": {
@@ -2573,7 +2573,7 @@
       "cover_url": "https://covers.openlibrary.org/b/id/15267622-L.jpg",
       "match_score": 65,
       "tier": "watchlist",
-      "days_until_release": -84,
+      "days_until_release": -85,
       "triggers_email": false,
       "matched_tags": [
         "arcane-heist-noir",
@@ -2647,7 +2647,7 @@
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/89/c3/04/89c30486-6cd0-e248-cffa-258abfa30627/1065310243.jpg/600x600bb.jpg",
       "match_score": 58,
       "tier": "watchlist",
-      "days_until_release": -70,
+      "days_until_release": -71,
       "triggers_email": false,
       "matched_tags": [
         "historical-speculative",
@@ -2724,7 +2724,7 @@
         0.1579
       ],
       "match_score": 55,
-      "days_until_release": -70,
+      "days_until_release": -71,
       "triggers_email": false,
       "matched_tags": [
         "weird-surreal",
@@ -2802,7 +2802,7 @@
       ],
       "match_score": 69,
       "tier": "core",
-      "days_until_release": 0,
+      "days_until_release": -1,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -2877,7 +2877,7 @@
       ],
       "match_score": 69,
       "tier": "core",
-      "days_until_release": 21,
+      "days_until_release": 20,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -2956,7 +2956,7 @@
       "pages": 416,
       "match_score": 67,
       "tier": "watchlist",
-      "days_until_release": 21,
+      "days_until_release": 20,
       "triggers_email": false,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -3031,7 +3031,7 @@
         0.0451
       ],
       "match_score": 54,
-      "days_until_release": 37,
+      "days_until_release": 36,
       "triggers_email": false,
       "matched_tags": [
         "arcane-heist-noir",
@@ -3082,9 +3082,28 @@
       "source_name": "Apple Books / Feiwel & Friends",
       "synopsis": "A children's fantasy: ten-year-old Amelia enters the magical Imagitorium to create an imaginary friend, finds the factory falling apart and sets out to find its missing Caretaker.",
       "url": "https://books.apple.com/ca/book/the-imagitorium/id6759919118",
+      "embedding": [
+        -0.0563,
+        -0.2625,
+        -0.0124,
+        -0.0066,
+        0.0495,
+        -0.0154,
+        -0.0287,
+        -0.2122,
+        0.1278,
+        0.1139,
+        0.021,
+        0.0328,
+        0.2492,
+        0.0778,
+        -0.0645,
+        0.1169
+      ],
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/cc/aa/0f/ccaa0f5d-d8f5-f65c-a752-ca86f1614cc4/9781250427557.jpg/600x600bb.jpg",
       "match_score": 62,
       "tier": "watchlist",
-      "days_until_release": 63,
+      "days_until_release": 62,
       "triggers_email": false,
       "matched_tags": [
         "whimsical-folklore",
@@ -3102,8 +3121,8 @@
       },
       "prediction": {
         "rating": 4.074,
-        "sd": 1.048,
-        "pLike": 0.622,
+        "sd": 1.051,
+        "pLike": 0.621,
         "utility": -0.026,
         "contributions": {
           "bias": -0.295,
@@ -3163,7 +3182,7 @@
       ],
       "match_score": 74,
       "tier": "core",
-      "days_until_release": 65,
+      "days_until_release": 64,
       "triggers_email": true,
       "matched_tags": [
         "dragons-mythic-beasts",
@@ -3247,7 +3266,7 @@
       ],
       "match_score": 79,
       "tier": "core",
-      "days_until_release": 77,
+      "days_until_release": 76,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -3323,7 +3342,7 @@
         -0.0874
       ],
       "match_score": 50,
-      "days_until_release": 84,
+      "days_until_release": 83,
       "triggers_email": false,
       "matched_tags": [
         "epic-political-fantasy",
@@ -3400,7 +3419,7 @@
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/67/6d/95/676d95a7-9d6f-8f1b-fc48-0b6cd106ee24/9780063392755.jpg/600x600bb.jpg",
       "match_score": 76,
       "tier": "core",
-      "days_until_release": 98,
+      "days_until_release": 97,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -3482,7 +3501,7 @@
       "imprint": "Cornerstone",
       "match_score": 60,
       "tier": "watchlist",
-      "days_until_release": 100,
+      "days_until_release": 99,
       "triggers_email": false,
       "matched_tags": [
         "locked-room-puzzle",
@@ -3500,7 +3519,7 @@
       },
       "prediction": {
         "rating": 4.026,
-        "sd": 1.098,
+        "sd": 1.099,
         "pLike": 0.599,
         "utility": -0.074,
         "contributions": {
@@ -3559,7 +3578,7 @@
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/ba/e4/5b/bae45ba2-c0c5-af3f-26d8-9387a56fd5ab/9781836730507.d.jpg/600x600bb.jpg",
       "match_score": 75,
       "tier": "core",
-      "days_until_release": 126,
+      "days_until_release": 125,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -3578,7 +3597,7 @@
       },
       "prediction": {
         "rating": 4.447,
-        "sd": 1.015,
+        "sd": 1.016,
         "pLike": 0.754,
         "utility": 0.347,
         "contributions": {
@@ -3640,7 +3659,7 @@
       ],
       "match_score": 68,
       "tier": "core",
-      "days_until_release": 147,
+      "days_until_release": 146,
       "triggers_email": true,
       "matched_tags": [
         "cozy-whodunit",
@@ -3659,7 +3678,7 @@
       },
       "prediction": {
         "rating": 4.259,
-        "sd": 1.058,
+        "sd": 1.059,
         "pLike": 0.685,
         "utility": 0.159,
         "contributions": {
@@ -3718,7 +3737,7 @@
       ],
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/2b/ba/12/2bba12b3-7ec7-1189-8c0f-30be356f3b95/9780593874417.d.jpg/600x600bb.jpg",
       "match_score": 58,
-      "days_until_release": 154,
+      "days_until_release": 153,
       "triggers_email": false,
       "matched_tags": [
         "elemental-spellcraft",
@@ -3771,9 +3790,27 @@
       "source_name": "Penguin UK / Puffin",
       "synopsis": "The third book in Janice Hallett's children's mystery series A Box Full of Murders. No publisher synopsis yet.",
       "url": "https://www.penguin.co.uk/books/455742/the-midnight-greenhouse-murder-by-hallett-janice/9780241862827",
+      "embedding": [
+        -0.3298,
+        0.0811,
+        0.2121,
+        0.1153,
+        0.0846,
+        0.3794,
+        0.1142,
+        -0.0349,
+        0.0886,
+        -0.0258,
+        0.1606,
+        0.0361,
+        -0.0001,
+        0.0842,
+        -0.0553,
+        0.1038
+      ],
       "match_score": 70,
       "tier": "core",
-      "days_until_release": 170,
+      "days_until_release": 169,
       "triggers_email": true,
       "matched_tags": [
         "locked-room-puzzle",
@@ -3791,8 +3828,8 @@
       },
       "prediction": {
         "rating": 4.327,
-        "sd": 1.083,
-        "pLike": 0.703,
+        "sd": 1.087,
+        "pLike": 0.702,
         "utility": 0.227,
         "contributions": {
           "bias": -0.295,
@@ -3824,9 +3861,28 @@
       "source_name": "Author's blog",
       "synopsis": "Eva, a retired war sorceress who rescues cats affected by leftover battle magic, is run out of town with her seventeen cats and settles in a remote mountain village where others have dark pasts too.",
       "url": "https://sarahbethdurst.blogspot.com/2026/09/the-ninth-life-of-erstwhile-witch.html",
+      "embedding": [
+        0.0962,
+        -0.0431,
+        -0.0917,
+        0.1381,
+        -0.0376,
+        -0.002,
+        0.008,
+        -0.1417,
+        0.1055,
+        0.1493,
+        -0.0868,
+        -0.2391,
+        -0.0613,
+        0.0191,
+        0.0557,
+        -0.04
+      ],
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/36/9c/bc/369cbc15-d33b-fbde-fbe6-42f9c4f2c38e/9781250470799.jpg/600x600bb.jpg",
       "match_score": 62,
       "tier": "watchlist",
-      "days_until_release": 196,
+      "days_until_release": 195,
       "triggers_email": false,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -3844,8 +3900,8 @@
       },
       "prediction": {
         "rating": 4.078,
-        "sd": 1.096,
-        "pLike": 0.618,
+        "sd": 1.099,
+        "pLike": 0.617,
         "utility": -0.022,
         "contributions": {
           "bias": -0.295,
@@ -3902,7 +3958,7 @@
         0.0155
       ],
       "match_score": 51,
-      "days_until_release": 210,
+      "days_until_release": 209,
       "triggers_email": false,
       "matched_tags": [
         "weird-surreal",
@@ -3975,7 +4031,7 @@
       "pages": 320,
       "match_score": 71,
       "tier": "core",
-      "days_until_release": 226,
+      "days_until_release": 225,
       "triggers_email": true,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -4049,7 +4105,7 @@
       ],
       "match_score": 63,
       "tier": "watchlist",
-      "days_until_release": 233,
+      "days_until_release": 232,
       "triggers_email": false,
       "matched_tags": [
         "gaslamp-manners",
@@ -4067,7 +4123,7 @@
       },
       "prediction": {
         "rating": 4.098,
-        "sd": 1.091,
+        "sd": 1.092,
         "pLike": 0.625,
         "utility": -0.002,
         "contributions": {
@@ -4107,9 +4163,28 @@
       "source_name": "Bookshop.org / Bramble",
       "synopsis": "The final Swordheart book: Angharad Shieldborn, a sword cursed to guard its wielders, must protect Cinder, raised in a cult obsessed with immortality that wants Angharad's power.",
       "url": "https://bookshop.org/p/books/shieldborn-t-kingfisher/b0e0d301699d9ad4",
+      "embedding": [
+        0.215,
+        -0.0065,
+        -0.0834,
+        0.0495,
+        0.0084,
+        0.0079,
+        -0.145,
+        0.1772,
+        0.1367,
+        -0.0503,
+        -0.3003,
+        -0.0292,
+        -0.0633,
+        -0.1077,
+        -0.0943,
+        -0.0871
+      ],
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/5f/02/e2/5f02e233-93ad-02bb-6ba0-45f095a04b24/9781250400147.jpg/600x600bb.jpg",
       "match_score": 77,
       "tier": "core",
-      "days_until_release": 238,
+      "days_until_release": 237,
       "triggers_email": true,
       "matched_tags": [
         "dark-romantasy",
@@ -4128,7 +4203,7 @@
       },
       "prediction": {
         "rating": 4.535,
-        "sd": 1.066,
+        "sd": 1.069,
         "pLike": 0.769,
         "utility": 0.435,
         "contributions": {
@@ -4184,7 +4259,7 @@
       "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/35/e8/61/35e8618d-ccb7-1b5b-136f-88e1746cfd19/coverArt.da2fd4.png/600x600bb.jpg",
       "match_score": 73,
       "tier": "core",
-      "days_until_release": 238,
+      "days_until_release": 237,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -4238,9 +4313,28 @@
       "source_name": "Massive Bookshop / Fifth Color Press",
       "synopsis": "A middle-grade fairytale: Tatter, one of twin princesses, sets out with a goddess, a goat and an enchanted spoon to fight the monsters that attack the castle every third Yuletide.",
       "url": "https://massivebookshop.com/products/9781250243898",
+      "embedding": [
+        0.2661,
+        -0.1326,
+        -0.0361,
+        0.0982,
+        -0.0635,
+        0.0191,
+        -0.0932,
+        0.0431,
+        0.0283,
+        -0.0105,
+        -0.1609,
+        -0.1215,
+        0.1059,
+        0.0373,
+        -0.0791,
+        0.0913
+      ],
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/66/0a/a1/660aa160-ce3e-805e-3414-cee0233bea26/coverArt.28d275.png/600x600bb.jpg",
       "match_score": 73,
       "tier": "core",
-      "days_until_release": 252,
+      "days_until_release": 251,
       "triggers_email": true,
       "matched_tags": [
         "whimsical-folklore",
@@ -4257,10 +4351,10 @@
         "feedbackBonus": 0
       },
       "prediction": {
-        "rating": 4.403,
-        "sd": 1.042,
-        "pLike": 0.735,
-        "utility": 0.303,
+        "rating": 4.402,
+        "sd": 1.045,
+        "pLike": 0.734,
+        "utility": 0.302,
         "contributions": {
           "bias": -0.295,
           "tag": -0.034,
@@ -4320,7 +4414,7 @@
       ],
       "match_score": 70,
       "tier": "core",
-      "days_until_release": 254,
+      "days_until_release": 253,
       "triggers_email": true,
       "matched_tags": [
         "cozy-whodunit",
@@ -4337,7 +4431,7 @@
       },
       "prediction": {
         "rating": 4.301,
-        "sd": 1.031,
+        "sd": 1.032,
         "pLike": 0.704,
         "utility": 0.201,
         "contributions": {
@@ -4371,9 +4465,27 @@
       "source_name": "Pan Macmillan / First Ink",
       "synopsis": "A new cozy fantasy by the author of The Faraway Inn. No publisher synopsis yet.",
       "url": "https://www.panmacmillan.com/authors/sarah-beth-durst/a-taste-of-faraway/9781037414411",
+      "embedding": [
+        0.1111,
+        -0.1762,
+        0.0987,
+        0.0453,
+        0.1009,
+        0.3191,
+        -0.1873,
+        -0.0574,
+        0.0371,
+        0.0495,
+        0.1237,
+        -0.1049,
+        -0.0423,
+        0.1405,
+        -0.0449,
+        -0.0102
+      ],
       "match_score": 61,
       "tier": "watchlist",
-      "days_until_release": 254,
+      "days_until_release": 253,
       "triggers_email": false,
       "matched_tags": [
         "cozy-tavern-hearth",
@@ -4391,7 +4503,7 @@
       },
       "prediction": {
         "rating": 4.049,
-        "sd": 1.049,
+        "sd": 1.052,
         "pLike": 0.612,
         "utility": -0.051,
         "contributions": {
@@ -4428,8 +4540,27 @@
       "source_name": "Hachette Book Group / Orbit",
       "synopsis": "The sequel to The Raven Scholar returns to the world of the Eight, where imperial intrigue, ancient magic and ambition collide.",
       "url": "https://www.hachettebookgroup.com/titles/antonia-hodgson/the-fox-in-winter/9780316577243/",
+      "embedding": [
+        0.2435,
+        -0.0381,
+        0.1181,
+        0.0928,
+        0.0538,
+        -0.0192,
+        0.0093,
+        0.0458,
+        0.0327,
+        0.1407,
+        0.0598,
+        0.0392,
+        0.071,
+        0.0875,
+        -0.0628,
+        0.0194
+      ],
+      "cover_url": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/66/4b/b9/664bb905-15a6-fe8a-582f-e98083f18975/9780316577250.jpg/600x600bb.jpg",
       "match_score": 52,
-      "days_until_release": 280,
+      "days_until_release": 279,
       "triggers_email": false,
       "matched_tags": [
         "epic-political-fantasy"
@@ -4445,7 +4576,7 @@
       },
       "prediction": {
         "rating": 3.791,
-        "sd": 0.9,
+        "sd": 0.902,
         "pLike": 0.518,
         "utility": -0.309,
         "contributions": {
