@@ -32,8 +32,8 @@ import {
 } from "./cloud-sync"
 import { assertSecureSyncApiBase } from "./security"
 
-export const CANONICAL_PASSKEY_RP_ID = "perihelion.davidparker.se"
-export const EMBERGLASS_FALLBACK_RP_ID = "emberglass.davidparker.se"
+export const CANONICAL_PASSKEY_RP_ID = "emberglass.davidparker.se"
+export const PERIHELION_FALLBACK_RP_ID = "perihelion.davidparker.se"
 export const PRF_SALT_DOMAIN = "reading-sync:webauthn-prf-salt:v1"
 export const PASSKEY_KEK_INFO_PREFIX = "reading-sync:passkey-kek:v1:"
 export const PASSKEY_WRAP_AAD_PREFIX = "reading-sync:passkey-wrap:v1:"
@@ -353,8 +353,8 @@ export function candidateRpIdsForHost(hostname?: string): string[] {
     hostname ?? (typeof window !== "undefined" ? window.location.hostname : "")
   ).toLowerCase()
   if (host === "localhost" || host === "127.0.0.1") return ["localhost"]
-  if (host === EMBERGLASS_FALLBACK_RP_ID) {
-    return [CANONICAL_PASSKEY_RP_ID, EMBERGLASS_FALLBACK_RP_ID]
+  if (host === PERIHELION_FALLBACK_RP_ID) {
+    return [CANONICAL_PASSKEY_RP_ID, PERIHELION_FALLBACK_RP_ID]
   }
   return [CANONICAL_PASSKEY_RP_ID]
 }

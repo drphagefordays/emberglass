@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "se.davidparker.readingportal",
+      "sha256_cert_fingerprints": [
+        "9C:5F:BB:14:E1:82:5E:C3:DF:B7:55:CA:E7:5A:CF:AA:54:69:73:03:17:F9:1E:84:3E:3A:85:AF:E0:5A:3F:7D",
+        "84:C5:D3:98:0C:B7:09:83:D9:DE:DB:7B:2E:1E:35:19:B2:9E:0D:FF:74:5E:77:E9:2D:D6:75:C0:A2:2F:51:CF"
+      ]
+    }
+  }
+]
