@@ -46,6 +46,7 @@ export interface CorrespondenceTableProps {
   onThemeDecision?: (args: ThemeDecisionArgs) => void
   onAddCustomTheme?: (name: string) => void
   onScoutTheme?: (themeKey: string, label: string) => void
+  steeringEnabled?: boolean
 }
 
 const ROMAN = ["I", "II", "III", "IV"]
@@ -103,6 +104,7 @@ export function CorrespondenceTable({
   onThemeDecision,
   onAddCustomTheme,
   onScoutTheme,
+  steeringEnabled = true,
 }: CorrespondenceTableProps) {
   const [quizMode, setQuizMode] = React.useState<QuizMode>("directions")
   const [customThemeInput, setCustomThemeInput] = React.useState("")
@@ -197,6 +199,11 @@ export function CorrespondenceTable({
           <p className="mt-1 max-w-2xl text-sm text-[#a69b89]">
             Choose between story archetypes or pit books from your own library head-to-head. Every pick updates
             your live genre scores below in real time.
+          </p>
+          <p className="mt-1.5 font-mono text-[10.5px] text-[#8dc79b]">
+            {steeringEnabled
+              ? "Private weekly scan steering active · Ratings, reading log & marginalia stay encrypted"
+              : "On-device mode · Enable weekly scan steering in Cloud Sync anytime"}
           </p>
         </div>
 

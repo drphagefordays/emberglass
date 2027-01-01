@@ -132,6 +132,16 @@ import {
   deriveWeatherForBook,
 } from "@/lib/tonal-profile"
 import { getPrimarySubgenre } from "@/lib/subgenres"
+import {
+  type ScanSteeringPref,
+  buildAnonymizedSteeringSignal,
+  deleteScanSteering,
+  loadScanSteeringPref,
+  pullPrivateScanDrop,
+  pushScanSteering,
+  saveScanSteeringPref,
+  steeringSignalFingerprint,
+} from "@/lib/scan-steering"
 import { SanctumCanvas } from "./sanctum-canvas"
 import { FloatingTopbar } from "./floating-topbar"
 import { CinematicStage } from "./cinematic-stage"
@@ -248,6 +258,8 @@ export function EmberglassSanctum({
   const [cloudSyncVersion, setCloudSyncVersion] = React.useState<number>(0)
   const [cloudSyncLastAt, setCloudSyncLastAt] = React.useState<string | null>(null)
   const [cloudSyncError, setCloudSyncError] = React.useState<string | null>(null)
+  const [steeringEnabled, setSteeringEnabled] = React.useState<boolean>(true)
+  const [lastScanAt, setLastScanAt] = React.useState<string | null>(null)
   const [standingDrawerOpen, setStandingDrawerOpen] = React.useState(false)
   const [activeCelebration, setActiveCelebration] = React.useState<SanctumCelebrationPayload | null>(null)
   const [floatingEr, setFloatingEr] = React.useState<{ delta: number; seq: number } | null>(null)
@@ -262,6 +274,12 @@ export function EmberglassSanctum({
   const cloudTimerRef = React.useRef<number | null>(null)
   const cloudInFlightRef = React.useRef<boolean>(false)
   const cloudPendingRef = React.useRef<boolean>(false)
+  const steeringPrefRef = React.useRef<ScanSteeringPref>({
+    enabled: true,
+    lastPushedFp: null,
+    lastDropSeenAt: null,
+    lastLiveScanAt: null,
+  })
   const flushCloudSyncRef = React.useRef<((silent?: boolean) => Promise<void>) | null>(null)
   const applyEnvelopeRef = React.useRef<((env: MemoryFileEnvelope, opts?: { skipCloudPush?: boolean }) => void) | null>(null)
   const followsRef = React.useRef<FollowState>(EMPTY_FOLLOWS)
@@ -380,6 +398,40 @@ export function EmberglassSanctum({
         if (res.mergedEnvelope) {
           applyEnvelopeRef.current?.(res.mergedEnvelope, { skipCloudPush: true })
         }
+        // Silently refresh anonymized weekly scan steering if enabled & initiated
+        let initiated = false
+        try {
+          initiated = Boolean(localStorage.getItem(INITIATED_KEY))
+        } catch {
+          // Ignore storage errors
+        }
+        if (initiated && steeringPrefRef.current.enabled) {
+          const latestNow = latestStateRef.current
+          const signal = buildAnonymizedSteeringSignal(
+            latestNow.authorsData.authors,
+            latestNow.tasteData,
+            preferredLanguageRef.current
+          )
+          const fp = steeringSignalFingerprint(signal)
+          if (fp !== steeringPrefRef.current.lastPushedFp) {
+            void pushScanSteering({
+              app: "emberglass",
+              syncKey: meta.syncKey,
+              signal,
+            }).then((stRes) => {
+              if (stRes.ok) {
+                const updatedPref: ScanSteeringPref = {
+                  ...steeringPrefRef.current,
+                  lastPushedFp: fp,
+                  lastLiveScanAt: stRes.lastScannedAt ?? steeringPrefRef.current.lastLiveScanAt,
+                }
+                steeringPrefRef.current = updatedPref
+                saveScanSteeringPref("emberglass", updatedPref)
+                if (stRes.lastScannedAt) setLastScanAt(stRes.lastScannedAt)
+              }
+            })
+          }
+        }
         if (!silent) {
           showNotice(`Encrypted cloud profile synced (v${res.version})`)
         }
@@ -419,6 +471,97 @@ export function EmberglassSanctum({
     [flushCloudSyncNow]
   )
 
+  const checkPrivateScanDrop = React.useCallback(
+    async (syncKey: string) => {
+      if (!syncKey || !steeringPrefRef.current.enabled) return
+      const res = await pullPrivateScanDrop({
+        app: "emberglass",
+        syncKey,
+        sinceIso: steeringPrefRef.current.lastDropSeenAt,
+      })
+      if (res.status !== "ok") return
+      if (res.scannedAt) {
+        setLastScanAt((prev) => (!prev || res.scannedAt! > prev ? res.scannedAt! : prev))
+      }
+      if (!res.hasDrop || res.books.length === 0) return
+
+      const cur = latestStateRef.current
+      const { books: merged, addedCount } = mergeFetchedBooks(cur.booksData.books, res.books)
+      const nextPref: ScanSteeringPref = {
+        ...steeringPrefRef.current,
+        lastDropSeenAt: res.scannedAt ?? new Date().toISOString(),
+        lastLiveScanAt: res.scannedAt ?? steeringPrefRef.current.lastLiveScanAt,
+      }
+      steeringPrefRef.current = nextPref
+      saveScanSteeringPref("emberglass", nextPref)
+
+      if (addedCount > 0) {
+        const nextBooksData: BooksData = {
+          ...cur.booksData,
+          updated_at: new Date().toISOString(),
+          books: merged,
+        }
+        const snap = snapshotFor(merged, followsRef.current, cur.authorsData.authors)
+        const syncedFollows = { ...followsRef.current, ...snap }
+        followsRef.current = syncedFollows
+        setFollows(syncedFollows)
+        saveFollows(PROFILE_ID, syncedFollows)
+        const nextState: SignalState = { ...cur, booksData: nextBooksData }
+        latestStateRef.current = nextState
+        setBooksData(nextBooksData)
+        try {
+          localStorage.setItem(STATE_KEY, JSON.stringify(nextState))
+        } catch {
+          // Ignore storage quota errors
+        }
+        scheduleCloudPush(2000)
+        showNotice(`Weekly private scan added ${addedCount} new ${addedCount === 1 ? "volume" : "volumes"}`)
+      }
+    },
+    [scheduleCloudPush, showNotice]
+  )
+
+  const handleToggleSteering = React.useCallback(
+    (enabled: boolean) => {
+      const meta = cloudMetaRef.current
+      const nextPref: ScanSteeringPref = {
+        ...steeringPrefRef.current,
+        enabled,
+        lastPushedFp: enabled ? steeringPrefRef.current.lastPushedFp : null,
+      }
+      steeringPrefRef.current = nextPref
+      saveScanSteeringPref("emberglass", nextPref)
+      setSteeringEnabled(enabled)
+
+      if (!meta?.syncKey) return
+      if (enabled) {
+        const cur = latestStateRef.current
+        const signal = buildAnonymizedSteeringSignal(
+          cur.authorsData.authors,
+          cur.tasteData,
+          preferredLanguageRef.current
+        )
+        const fp = steeringSignalFingerprint(signal)
+        void pushScanSteering({
+          app: "emberglass",
+          syncKey: meta.syncKey,
+          signal,
+        }).then((stRes) => {
+          if (stRes.ok) {
+            const updated: ScanSteeringPref = { ...steeringPrefRef.current, lastPushedFp: fp }
+            steeringPrefRef.current = updated
+            saveScanSteeringPref("emberglass", updated)
+          }
+        })
+        showNotice("Weekly private scan steering enabled")
+      } else {
+        void deleteScanSteering({ app: "emberglass", syncKey: meta.syncKey })
+        showNotice("Weekly scan steering turned off & cleared from server")
+      }
+    },
+    [showNotice]
+  )
+
   const handleLinkCloudKey = React.useCallback(
     async (rawKey: string): Promise<boolean> => {
       const normalized = normalizeSyncKey(rawKey)
@@ -442,6 +585,7 @@ export function EmberglassSanctum({
         setCloudSyncStatus("synced")
         setCloudSyncError(null)
         applyEnvelopeRef.current?.(res.envelope, { skipCloudPush: true })
+        void checkPrivateScanDrop(normalized)
         showNotice(`Restored encrypted archive from Cloud Sync (v${res.version})`)
         return true
       }
@@ -453,7 +597,7 @@ export function EmberglassSanctum({
       }
       return false
     },
-    [showNotice]
+    [checkPrivateScanDrop, showNotice]
   )
 
   const mirrorToLinkedFile = React.useCallback(
@@ -492,6 +636,10 @@ export function EmberglassSanctum({
       const savedLang = normalizeEditionLanguage(localStorage.getItem(PREFERRED_LANGUAGE_KEY))
       preferredLanguageRef.current = savedLang
       setPreferredLanguage(savedLang)
+      const initSteering = loadScanSteeringPref("emberglass")
+      steeringPrefRef.current = initSteering
+      setSteeringEnabled(initSteering.enabled)
+      setLastScanAt(initSteering.lastLiveScanAt ?? initSteering.lastDropSeenAt)
       try {
         const rawDismissed = JSON.parse(localStorage.getItem(DISMISSED_EXPANSION_KEY) || "[]")
         if (Array.isArray(rawDismissed)) {
@@ -681,6 +829,30 @@ export function EmberglassSanctum({
               setCloudSyncStatus("synced")
               applyEnvelopeRef.current?.(merged, { skipCloudPush: true })
             }
+            if (initiatedMode && steeringPrefRef.current.enabled) {
+              void checkPrivateScanDrop(meta.syncKey)
+              const latestAfter = latestStateRef.current
+              const sig = buildAnonymizedSteeringSignal(
+                latestAfter.authorsData.authors,
+                latestAfter.tasteData,
+                preferredLanguageRef.current
+              )
+              const fp = steeringSignalFingerprint(sig)
+              if (fp !== steeringPrefRef.current.lastPushedFp) {
+                void pushScanSteering({ app: "emberglass", syncKey: meta.syncKey, signal: sig }).then((st) => {
+                  if (st.ok) {
+                    const updatedPref: ScanSteeringPref = {
+                      ...steeringPrefRef.current,
+                      lastPushedFp: fp,
+                      lastLiveScanAt: st.lastScannedAt ?? steeringPrefRef.current.lastLiveScanAt,
+                    }
+                    steeringPrefRef.current = updatedPref
+                    saveScanSteeringPref("emberglass", updatedPref)
+                    if (st.lastScannedAt) setLastScanAt(st.lastScannedAt)
+                  }
+                })
+              }
+            }
           })
         } else if (initiatedMode) {
           scheduleCloudPush(1600)
@@ -689,7 +861,7 @@ export function EmberglassSanctum({
     } catch {
       setHandleChecked(true)
     }
-  }, [buildEnvelope, handleLinkCloudKey, initialBooks.books, scheduleCloudPush, upstreamCatalogFp, upstreamSnapshot])
+  }, [buildEnvelope, checkPrivateScanDrop, handleLinkCloudKey, initialBooks.books, scheduleCloudPush, upstreamCatalogFp, upstreamSnapshot])
 
   // Flush pending encrypted cloud sync on tab hide or network reconnect
   React.useEffect(() => {
@@ -1690,6 +1862,11 @@ export function EmberglassSanctum({
       },
     }).then(() => {
       setFetchingStatus(null)
+      const scannedIso = new Date().toISOString()
+      const nextPref: ScanSteeringPref = { ...steeringPrefRef.current, lastLiveScanAt: scannedIso }
+      steeringPrefRef.current = nextPref
+      saveScanSteeringPref("emberglass", nextPref)
+      setLastScanAt(scannedIso)
       if (totalAdded > 0) {
         showNotice(`Discovered ${totalAdded} new ${totalAdded === 1 ? "volume" : "volumes"}`)
       } else {
@@ -2296,6 +2473,8 @@ export function EmberglassSanctum({
         onUnlinkMemoryFile={handleUnlinkMemoryFile}
         onExportArchive={handleExportArchive}
         onImportArchive={handleImportArchive}
+        steeringEnabled={steeringEnabled}
+        onToggleSteering={handleToggleSteering}
         onOpenWelcomeWizard={() => {
           setIsFirstLaunch(true)
           setCanCloseOnboarding(true)
@@ -2477,6 +2656,7 @@ export function EmberglassSanctum({
             onThemeDecision={handleThemeDecision}
             onAddCustomTheme={handleAddCustomTheme}
             onScoutTheme={(k, lbl) => void handleScoutThemeLive(k, lbl)}
+            steeringEnabled={steeringEnabled}
           />
         )}
 
@@ -2500,6 +2680,9 @@ export function EmberglassSanctum({
               void flushCloudSyncNow(false)
             }}
             onLinkCloudKey={handleLinkCloudKey}
+            steeringEnabled={steeringEnabled}
+            onToggleSteering={handleToggleSteering}
+            lastScanAt={lastScanAt}
             linkedFileName={linkedFileName}
             linkedFileNeedsReconnect={linkedFileNeedsReconnect}
             supportsDiskMemory={diskSupported}

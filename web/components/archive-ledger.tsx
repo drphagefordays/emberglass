@@ -83,6 +83,9 @@ export interface ArchiveLedgerProps {
   cloudSyncError?: string | null
   onSyncCloudNow?: () => void
   onLinkCloudKey?: (rawKey: string) => Promise<boolean>
+  steeringEnabled?: boolean
+  onToggleSteering?: (enabled: boolean) => void
+  lastScanAt?: string | null
   linkedFileName: string | null
   linkedFileNeedsReconnect: boolean
   supportsDiskMemory: boolean
@@ -131,6 +134,9 @@ export function ArchiveLedger({
   cloudSyncError = null,
   onSyncCloudNow,
   onLinkCloudKey,
+  steeringEnabled = true,
+  onToggleSteering,
+  lastScanAt = null,
   linkedFileName,
   linkedFileNeedsReconnect,
   supportsDiskMemory,
@@ -607,6 +613,9 @@ export function ArchiveLedger({
               </h2>
               <p className="text-xs text-[#9b907f]">
                 Add any author in the world, refine tiers anytime, check for new releases, or opt into gentle suggestions.
+                {lastScanAt
+                  ? ` Last scan: ${new Date(lastScanAt).toLocaleDateString([], { month: "short", day: "numeric" })}.`
+                  : ""}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -1268,6 +1277,38 @@ export function ArchiveLedger({
                   </button>
                 )}
               </div>
+
+              {onToggleSteering && (
+                <div className="flex items-start justify-between gap-4 rounded border border-[#5d8c68]/35 bg-[#0c120e] p-3.5">
+                  <div>
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#b4e7bf] uppercase">
+                      <SparklesIcon className="size-3.5 text-[#cfa15a]" />
+                      <span>Guide Weekly Scans with Calibrated Taste</span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#a69b89]">
+                      Shares only anonymized genre weights &amp; followed author names with your private scan worker so
+                      weekly drops match your calibration. Ratings, reading log, and marginalia stay zero-knowledge encrypted.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={steeringEnabled}
+                    onClick={() => onToggleSteering(!steeringEnabled)}
+                    className={`mt-1 inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border p-0.5 transition-colors ${
+                      steeringEnabled
+                        ? "justify-end border-[#5d8c68] bg-[#2a5c37]"
+                        : "justify-start border-[#6f665a] bg-[#221d1e]"
+                    }`}
+                  >
+                    <span
+                      className={`size-3.5 rounded-full transition-colors ${
+                        steeringEnabled ? "bg-[#8dc79b]" : "bg-[#9b907f]"
+                      }`}
+                    />
+                  </button>
+                </div>
+              )}
 
               {onLinkCloudKey && (
                 <form onSubmit={handleLinkCloudSubmit} className="space-y-2 border-t border-[#5d8c68]/25 pt-4">

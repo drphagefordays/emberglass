@@ -60,6 +60,7 @@ from perihelion.enrich import candidates as cand
 from perihelion.enrich import claude as cl
 from perihelion.enrich import embeddings as emb
 from perihelion.enrich import forthcoming as fc
+from perihelion.enrich import steering as st_bridge
 from perihelion.enrich import themes as th
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -120,13 +121,21 @@ def run(argv: list[str] | None = None, *, data_dir: Path = DATA, client: Any = N
     books_path = data_dir / "books.json"
     books_data = _read(books_path)
     books: list[dict[str, Any]] = books_data["books"]
-    authors = _read(data_dir / "authors.json")["authors"]
+    base_authors = _read(data_dir / "authors.json")["authors"]
+    base_taste = _read(data_dir / "taste.json")
+    steering_payload = None
+    if not args.no_network and not args.dry_run:
+        steering_payload = st_bridge.fetch_aggregate_steering(log=log)
+    authors, taste, steering_stats = st_bridge.apply_steering_in_memory(
+        base_authors, base_taste, steering_payload
+    )
+    if steering_stats.get("applied"):
+        log(f"Steering (in-memory only, never written to repo): {steering_stats}")
     fc_path = data_dir / "forthcoming.json"
     if args.forthcoming_only:
         cand_path = data_dir / "candidates.json"
         cand_authors = (_read(cand_path).get("authors") or []) if cand_path.exists() else []
         return {"forthcoming": _forthcoming(args, books, authors, cand_authors, today, fc_path, fc_kw, log)}
-    taste = _read(data_dir / "taste.json")
     themes_path = data_dir / "themes.json"
     if args.backlist:
         added = _backlist(args, books_data, authors, taste, today, themes_path, fc_kw, log)

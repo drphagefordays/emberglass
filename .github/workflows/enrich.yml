@@ -49,6 +49,8 @@ jobs:
     timeout-minutes: 120
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      SCAN_STEERING_URL: https://reading-sync.davidparker.workers.dev/v1/steering-aggregate/emberglass
+      SCAN_STEERING_SECRET: ${{ secrets.SCAN_STEERING_SECRET }}
       HF_HOME: ${{ github.workspace }}/../hf-cache
       PYTHONUNBUFFERED: "1"
     steps:

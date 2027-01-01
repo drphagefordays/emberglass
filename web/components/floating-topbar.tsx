@@ -99,6 +99,8 @@ export interface FloatingTopbarProps {
   onExportArchive: () => void
   onImportArchive: (file: File) => void
   onOpenWelcomeWizard: () => void
+  steeringEnabled?: boolean
+  onToggleSteering?: (enabled: boolean) => void
 }
 
 const NAV_ITEMS: {
@@ -164,6 +166,8 @@ export function FloatingTopbar({
   onExportArchive,
   onImportArchive,
   onOpenWelcomeWizard,
+  steeringEnabled = true,
+  onToggleSteering,
 }: FloatingTopbarProps) {
   const [profileMenuOpen, setProfileMenuOpen] = React.useState(false)
   const [copiedWhat, setCopiedWhat] = React.useState<"key" | "link" | null>(null)
@@ -889,6 +893,38 @@ export function FloatingTopbar({
                           <span>Open Perihelion with Unified Key ↗</span>
                         </a>
                       )}
+                    </div>
+                  )}
+
+                  {/* Private Weekly Scan Steering Toggle */}
+                  {onToggleSteering && (
+                    <div className="mt-2.5 flex items-start justify-between gap-2.5 rounded border border-[#b69872]/28 bg-[#0c0a0b]/90 p-2">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1 font-mono text-[9.5px] font-semibold tracking-wider text-[#f0c784] uppercase">
+                          <SparklesIcon className="size-3 shrink-0 text-[#d8863c]" />
+                          <span>Guide Weekly Scans</span>
+                        </div>
+                        <p className="mt-0.5 text-[10px] leading-snug text-[#a69b89]">
+                          Shares only anonymized genre weights &amp; followed authors with your private scan worker. Ratings, log &amp; marginalia stay encrypted.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={steeringEnabled}
+                        onClick={() => onToggleSteering(!steeringEnabled)}
+                        className={`mt-0.5 inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border p-0.5 transition-colors ${
+                          steeringEnabled
+                            ? "justify-end border-[#5d8c68] bg-[#2a5c37]"
+                            : "justify-start border-[#6f665a] bg-[#221d1e]"
+                        }`}
+                      >
+                        <span
+                          className={`size-3.5 rounded-full transition-colors ${
+                            steeringEnabled ? "bg-[#8dc79b]" : "bg-[#9b907f]"
+                          }`}
+                        />
+                      </button>
                     </div>
                   )}
 
