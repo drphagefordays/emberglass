@@ -1723,12 +1723,17 @@ export function EmberglassSanctum({
     (nextName: string) => {
       profileNameRef.current = nextName
       setProfileName(nextName)
+      let initiated = false
       try {
         localStorage.setItem(PROFILE_NAME_KEY, nextName)
+        initiated = Boolean(localStorage.getItem(INITIATED_KEY))
       } catch {
         // Ignore storage errors
       }
-      mirrorToLinkedFile(latestStateRef.current, followsRef.current, marginaliaRef.current, nextName)
+      // Never push an un-quizzed default vault to Cloud Sync while Step 1 onboarding is still open.
+      if (initiated) {
+        mirrorToLinkedFile(latestStateRef.current, followsRef.current, marginaliaRef.current, nextName)
+      }
     },
     [mirrorToLinkedFile]
   )
