@@ -1,7 +1,8 @@
-import type { Author, ScoredBook, TasteData } from "./types"
+import type { Author, AuthorsData, BooksData, ScoredBook, TasteData } from "./types"
 import { getSubgenreStyle, type SubgenreStyle } from "./subgenres"
 import { subgenreEmblemPath } from "./assets"
 import { sameAuthor } from "./follows"
+import { sameBook } from "./merge"
 import { hash01 } from "./similarity"
 import { BASE_TAGS, NEUTRAL_TAG_WEIGHT, TAG_SCALE, type Model, type ResolvedTheme } from "./model"
 import { FRONTIER_MAX_RATED as FRONTIER_MAX_RATED_TAGS, isConfidentDislikeStored, stretchList } from "./discovery"
@@ -565,4 +566,69 @@ export function themeDistribution(
     p.children = kids.sort(order).slice(0, k)
   }
   return parents.sort(order).slice(0, Math.max(0, n))
+}
+
+export interface HorizonSeedSnapshot {
+  authorsData: AuthorsData
+  tasteData: TasteData
+  booksData: BooksData
+}
+
+/**
+ * Pure, idempotent, non-destructive migration that ensures existing persisted
+ * profiles and custom-onboarded rosters inherit newly shipped frontier
+ * subgenre tag priors and curated `tier: "discovered"` <75% stretch titles
+ * without modifying any user ratings, notes, slider tunes, or muted authors.
+ */
+export function ensureHorizonSeed<S extends HorizonSeedSnapshot>(
+  state: S,
+  upstreamTaste: TasteData,
+  upstreamBooks: BooksData,
+  opts?: { skipIfBlank?: boolean }
+): { state: S; addedThemes: number; addedBooks: number } {
+  const localAuthors = state.authorsData.authors ?? []
+  const localBooks = state.booksData.books ?? []
+
+  if (opts?.skipIfBlank && localAuthors.length === 0 && localBooks.length === 0) {
+    return { state, addedThemes: 0, addedBooks: 0 }
+  }
+
+  let addedThemes = 0
+  const curWeights = state.tasteData.tag_weights ?? {}
+  const nextWeights: TasteData["tag_weights"] = { ...curWeights }
+  for (const [key, meta] of Object.entries(upstreamTaste.tag_weights ?? {})) {
+    if (!(key in nextWeights)) {
+      nextWeights[key] = { ...meta }
+      addedThemes++
+    }
+  }
+
+  let addedBooks = 0
+  const nextBooksList = [...localBooks]
+  for (const up of upstreamBooks.books ?? []) {
+    if (up.tier !== "discovered") continue
+    if (nextBooksList.some((existing) => sameBook(existing, up))) continue
+    const matchingAuthor = localAuthors.find(
+      (a) =>
+        (up.author_id && a.id === up.author_id) ||
+        sameAuthor({ id: up.author_id, name: up.author }, a, localAuthors)
+    )
+    if (matchingAuthor) continue
+    nextBooksList.push({ ...up, tier: "discovered" })
+    addedBooks++
+  }
+
+  if (addedThemes === 0 && addedBooks === 0) {
+    return { state, addedThemes: 0, addedBooks: 0 }
+  }
+
+  return {
+    state: {
+      ...state,
+      tasteData: addedThemes > 0 ? { ...state.tasteData, tag_weights: nextWeights } : state.tasteData,
+      booksData: addedBooks > 0 ? { ...state.booksData, books: nextBooksList } : state.booksData,
+    },
+    addedThemes,
+    addedBooks,
+  }
 }

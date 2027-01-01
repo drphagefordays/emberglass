@@ -19,6 +19,7 @@ import { type ProfileSnapshot, mergeProfileData, sameBook } from "./merge"
 import { fnv1a } from "./model"
 import { type ProgressionRecord, normalizeProgressionRecord } from "./progression"
 import { slugify } from "./scoring"
+import { safeJsonParse, sanitizeBookRecordUrls } from "./security"
 
 export type MemoryAppId = "emberglass" | "perihelion"
 
@@ -196,11 +197,16 @@ export function mergeCatalogUpdateSafely(
   // 3. When on a custom shelf (includeNewStarterBooks=false), still bring in
   //    brand-new upstream books written by authors on the user's own roster
   if (!opts.includeNewStarterBooks) {
+    const mutedIds = new Set(
+      (local.authorsData.authors ?? []).filter((a) => a.tier === "muted").map((a) => a.id)
+    )
     for (const up of upstream.booksData.books ?? []) {
       const aid = up.author_id || slugify(up.author)
-      if (!userAuthorIds.has(aid)) continue
+      const isHorizonStretch = up.tier === "discovered" && !mutedIds.has(aid) && !userAuthorIds.has(aid)
+      if (!userAuthorIds.has(aid) && !isHorizonStretch) continue
       if (!mergedBooks.some((b) => sameBook(b, up))) {
-        mergedBooks.unshift(up)
+        if (isHorizonStretch) mergedBooks.push(up)
+        else mergedBooks.unshift(up)
       }
     }
   }
@@ -382,7 +388,7 @@ export function parseMemoryEnvelope(
   fallbackApp: MemoryAppId
 ): MemoryFileEnvelope | null {
   try {
-    const raw = JSON.parse(text) as Record<string, unknown>
+    const raw = safeJsonParse<Record<string, unknown>>(text)
     if (!raw || typeof raw !== "object") return null
 
     const stateCandidate = (raw.state && typeof raw.state === "object"
@@ -390,9 +396,13 @@ export function parseMemoryEnvelope(
       : raw) as Partial<ProfileSnapshot>
 
     const authorsData = stateCandidate.authorsData as AuthorsData | undefined
-    const booksData = stateCandidate.booksData as BooksData | undefined
+    const rawBooksData = stateCandidate.booksData as BooksData | undefined
     const tasteData = stateCandidate.tasteData as TasteData | undefined
-    if (!authorsData?.authors || !booksData?.books || !tasteData?.tag_weights) return null
+    if (!authorsData?.authors || !rawBooksData?.books || !tasteData?.tag_weights) return null
+    const booksData: BooksData = {
+      ...rawBooksData,
+      books: rawBooksData.books.map((b) => sanitizeBookRecordUrls(b)),
+    }
 
     return {
       app: raw.app === "emberglass" || raw.app === "perihelion" ? raw.app : fallbackApp,

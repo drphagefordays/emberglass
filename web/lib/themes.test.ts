@@ -6,6 +6,7 @@ import { scoreBooks } from "./scoring"
 import {
   buildDynamicThemes,
   CHILDREN_PER_PARENT,
+  ensureHorizonSeed,
   FRONTIER_MATCH_CUTOFF,
   HORIZON_MAX_CUTOFF,
   horizonCutoff,
@@ -210,5 +211,51 @@ describe("horizonCutoff: the stretch lane never empties", () => {
     expect(unread.filter((x) => x.match_score < cut).length).toBeGreaterThan(0)
     const model = buildModel({ books, authors, taste, awardBoostOf: boostOf, today: "2026-12-13" })
     expect(pickHorizonNudges(scored, authors, taste, 6, cut, { model, week: "2026-W50" }).length).toBeGreaterThan(0)
+  })
+
+  it("ensureHorizonSeed non-destructively merges frontier tags and discovered books while respecting muted authors", () => {
+    const upstreamTaste: TasteData = {
+      ...taste,
+      tag_weights: {
+        ...taste.tag_weights,
+        "mythic-retelling": tw("Mythic Retellings", 1.06),
+      },
+    }
+    const upstreamBooks = {
+      schema_version: 1,
+      updated_at: "2026-12-13",
+      books: [
+        { id: "disc-1", title: "Fresh Horizon", author: "New Voice", author_id: "new-voice", release_date: "2026-05-01", tier: "discovered" as const, tags: ["mythic-retelling"] },
+        { id: "disc-muted", title: "Muted Book", author: "Muted Writer", author_id: "muted-writer", release_date: "2026-05-01", tier: "discovered" as const, tags: ["mythic-retelling"] },
+      ],
+    }
+    const savedState = {
+      authorsData: {
+        schema_version: 1,
+        updated_at: "2026-12-01",
+        authors: [
+          { id: "core-1", name: "Core Writer", tier: "core" as const, affinity: 5, tags: ["whimsical-folklore"] },
+          { id: "muted-writer", name: "Muted Writer", tier: "muted" as const, affinity: 0, tags: ["whimsical-folklore"] },
+        ],
+      },
+      tasteData: { ...taste },
+      booksData: {
+        schema_version: 1,
+        updated_at: "2026-12-01",
+        books: [{ id: "c1", title: "Core Book", author: "Core Writer", author_id: "core-1", release_date: "2026-09-01", rating: 5, tags: ["whimsical-folklore"] }],
+      },
+    }
+
+    const res1 = ensureHorizonSeed(savedState, upstreamTaste, upstreamBooks, { skipIfBlank: true })
+    expect(res1.addedThemes).toBe(1)
+    expect(res1.addedBooks).toBe(1)
+    expect(res1.state.tasteData.tag_weights["whimsical-folklore"].weight).toBe(1.6)
+    expect(res1.state.tasteData.tag_weights["mythic-retelling"].weight).toBe(1.06)
+    expect(res1.state.booksData.books.map((x) => x.id)).toEqual(["c1", "disc-1"])
+
+    const res2 = ensureHorizonSeed(res1.state, upstreamTaste, upstreamBooks, { skipIfBlank: true })
+    expect(res2.addedThemes).toBe(0)
+    expect(res2.addedBooks).toBe(0)
+    expect(res2.state).toBe(res1.state)
   })
 })

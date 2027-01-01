@@ -18,6 +18,7 @@ import {
   FolderOpenIcon,
   HardDriveIcon,
   KeyRoundIcon,
+  LayersIcon,
   Link2Icon,
   Link2OffIcon,
   Loader2Icon,
@@ -26,6 +27,7 @@ import {
   RefreshCwIcon,
   ScaleIcon,
   SearchIcon,
+  Share2Icon,
   SparklesIcon,
   UploadIcon,
   UserIcon,
@@ -33,7 +35,19 @@ import {
   WindIcon,
 } from "lucide-react"
 import type { AtmosphereMode, SanctumChapter, WeatherPreset } from "@/lib/tonal-profile"
-import { type CloudSyncState, buildMagicSyncLink, isValidSyncKey } from "@/lib/cloud-sync"
+import {
+  type CloudSyncState,
+  buildCompanionRealmSyncLink,
+  buildMagicSyncLink,
+  isValidSyncKey,
+} from "@/lib/cloud-sync"
+import {
+  copyViaAndroidBridge,
+  isAndroidPortal,
+  openAndroidPortal,
+  shareViaAndroidBridge,
+  switchAndroidSkin,
+} from "@/lib/android-bridge"
 import type { ProgressionSummary } from "@/lib/progression"
 import { spritePath } from "@/lib/assets"
 import { SpriteAnimation } from "./sprite-animation"
@@ -146,15 +160,21 @@ export function FloatingTopbar({
   const [restoring, setRestoring] = React.useState(false)
   const [restoreErr, setRestoreErr] = React.useState<string | null>(null)
   const [showFileBackup, setShowFileBackup] = React.useState(false)
+  const androidPortal = isAndroidPortal()
   const popoverWrapRef = React.useRef<HTMLDivElement>(null)
   const importInputRef = React.useRef<HTMLInputElement>(null)
 
   const copyText = (text: string, which: "key" | "link") => {
     if (!text) return
-    void navigator.clipboard?.writeText(text).then(() => {
+    const markCopied = () => {
       setCopiedWhat(which)
       window.setTimeout(() => setCopiedWhat((cur) => (cur === which ? null : cur)), 1800)
-    })
+    }
+    if (copyViaAndroidBridge(text)) {
+      markCopied()
+      return
+    }
+    void navigator.clipboard?.writeText(text).then(markCopied)
   }
 
   const handleRestoreSubmit = async (e: React.FormEvent) => {
@@ -368,6 +388,18 @@ export function FloatingTopbar({
             )}
           </button>
 
+          {androidPortal && (
+            <button
+              type="button"
+              onClick={() => openAndroidPortal()}
+              title="Return to Skin Portal (Switch between Emberglass & Perihelion)"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#cfa15a]/60 bg-[#241811]/92 px-2.5 py-1.5 font-mono text-[10px] font-semibold tracking-wider text-[#f8e6c1] uppercase transition-colors hover:border-[#f0c784] hover:bg-[#332116]"
+            >
+              <LayersIcon className="size-3.5 text-[#f0c784]" />
+              <span className="hidden sm:inline">Portal</span>
+            </button>
+          )}
+
           {/* Persistent Profile & Save Backup Nudge + Quick Popover */}
           <div ref={popoverWrapRef} className="relative">
             <input
@@ -524,8 +556,8 @@ export function FloatingTopbar({
                     </button>
                   </div>
                   <p className="mt-1 text-[10.5px] leading-snug text-[#c6baa7]">
-                    Encrypted in your browser before upload. No login or save files needed—copy your Sync Key to open
-                    this archive on another device.
+                    End-to-end AES-256-GCM encrypted. One Unified Sync Key unlocks both Emberglass &amp; Perihelion
+                    across Web and Android.
                   </p>
                   {cloudSyncError && (
                     <p className="mt-1.5 rounded bg-[#2c1910] px-2 py-1 text-[10px] text-[#f5cfa0]">{cloudSyncError}</p>
@@ -568,6 +600,46 @@ export function FloatingTopbar({
                           <span>Use Sync Key</span>
                         </button>
                       </div>
+
+                      {androidPortal ? (
+                        <div className="grid grid-cols-2 gap-1.5 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setProfileMenuOpen(false)
+                              switchAndroidSkin("perihelion")
+                            }}
+                            className="flex cursor-pointer items-center justify-center gap-1.5 rounded border border-[#cfa15a]/50 bg-[#261a12] px-2 py-1.5 font-mono text-[9.5px] font-semibold text-[#f8e6c1] uppercase hover:border-[#f0c784]"
+                          >
+                            <SparklesIcon className="size-3 text-[#f0c784]" />
+                            <span>Perihelion</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              shareViaAndroidBridge(
+                                "Unified Reading Sync Link",
+                                buildMagicSyncLink(cloudSyncKey)
+                              )
+                            }}
+                            className="flex cursor-pointer items-center justify-center gap-1.5 rounded border border-[#b69872]/28 bg-[#171314] px-2 py-1.5 font-mono text-[9.5px] text-[#dfd4c2] uppercase hover:border-[#cfa15a]"
+                          >
+                            <Share2Icon className="size-3 text-[#cfa15a]" />
+                            <span>Share Link</span>
+                          </button>
+                        </div>
+                      ) : (
+                        <a
+                          href={buildCompanionRealmSyncLink(cloudSyncKey, "emberglass")}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setProfileMenuOpen(false)}
+                          className="mt-1 flex items-center justify-center gap-1.5 rounded border border-[#cfa15a]/45 bg-[#231912] px-2.5 py-1.5 font-mono text-[9.5px] font-semibold text-[#f6e3bf] uppercase transition-colors hover:border-[#f0c784] hover:bg-[#312116]"
+                        >
+                          <LayersIcon className="size-3 text-[#f0c784]" />
+                          <span>Open Perihelion with Unified Key ↗</span>
+                        </a>
+                      )}
                     </div>
                   )}
 

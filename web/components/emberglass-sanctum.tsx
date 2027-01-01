@@ -57,11 +57,20 @@ import {
 import { normalize, stripSeriesSuffix } from "@/lib/covers"
 import {
   buildDynamicThemes,
+  ensureHorizonSeed,
   horizonCutoff,
   pickHorizonNudges,
   slugifyTheme,
   themeSearchQuery,
 } from "@/lib/themes"
+import {
+  exportViaAndroidBridge,
+  getSharedAndroidSyncKey,
+  isAndroidPortal,
+  publishSkinSummaryToPortal,
+  registerAndroidBackHandler,
+  syncSharedAndroidVaultKey,
+} from "@/lib/android-bridge"
 import { isoWeek } from "@/lib/similarity"
 import {
   type BookAuthorEngagementReason,
@@ -242,6 +251,7 @@ export function EmberglassSanctum({
   const [standingDrawerOpen, setStandingDrawerOpen] = React.useState(false)
   const [activeCelebration, setActiveCelebration] = React.useState<SanctumCelebrationPayload | null>(null)
   const [floatingEr, setFloatingEr] = React.useState<{ delta: number; seq: number } | null>(null)
+  const [androidPortal, setAndroidPortal] = React.useState(false)
 
   const fileHandleRef = React.useRef<LocalFileHandle | null>(null)
   const progressionRecordRef = React.useRef<ProgressionRecord | null>(null)
@@ -425,6 +435,7 @@ export function EmberglassSanctum({
         }
         cloudMetaRef.current = nextMeta
         saveCloudSyncMeta(cloudSyncStorageKey("emberglass"), nextMeta)
+        syncSharedAndroidVaultKey(normalized)
         setCloudSyncKey(normalized)
         setCloudSyncVersion(res.version)
         setCloudSyncLastAt(res.updatedAt)
@@ -476,6 +487,7 @@ export function EmberglassSanctum({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setTodayIso(localIsoDate())
     setDiskSupported(supportsFileSystemAccess())
+    setAndroidPortal(isAndroidPortal())
     try {
       const savedLang = normalizeEditionLanguage(localStorage.getItem(PREFERRED_LANGUAGE_KEY))
       preferredLanguageRef.current = savedLang
@@ -497,16 +509,22 @@ export function EmberglassSanctum({
           const { books: cleanedBooks, removedCount } = dedupeLiveBooks(parsed.booksData.books, savedLang)
           const cleanBooksData =
             removedCount > 0 ? { ...parsed.booksData, books: cleanedBooks } : parsed.booksData
-          hydratedState = {
-            authorsData: parsed.authorsData,
-            booksData: cleanBooksData,
-            tasteData: parsed.tasteData,
-          }
+          const seeded = ensureHorizonSeed(
+            {
+              authorsData: parsed.authorsData,
+              booksData: cleanBooksData,
+              tasteData: parsed.tasteData,
+            },
+            initialTaste,
+            initialBooks,
+            { skipIfBlank: true }
+          )
+          hydratedState = seeded.state
           latestStateRef.current = hydratedState
-          setAuthorsData(parsed.authorsData)
-          setBooksData(cleanBooksData)
-          setTasteData(parsed.tasteData)
-          if (removedCount > 0) {
+          setAuthorsData(hydratedState.authorsData)
+          setBooksData(hydratedState.booksData)
+          setTasteData(hydratedState.tasteData)
+          if (removedCount > 0 || seeded.addedThemes > 0 || seeded.addedBooks > 0) {
             try {
               localStorage.setItem(STATE_KEY, JSON.stringify(hydratedState))
             } catch {
@@ -624,6 +642,7 @@ export function EmberglassSanctum({
             }
             cloudMetaRef.current = nextMeta
             saveCloudSyncMeta(cloudSyncStorageKey("emberglass"), nextMeta)
+            syncSharedAndroidVaultKey(hashSyncKey)
             setCloudSyncKey(hashSyncKey)
             setCloudSyncVersion(0)
             setCloudSyncLastAt(null)
@@ -631,14 +650,21 @@ export function EmberglassSanctum({
           }
         })
       } else {
-        const meta = ensureCloudSyncMeta(cloudSyncStorageKey("emberglass"))
+        const storageKey = cloudSyncStorageKey("emberglass")
+        const sharedAndroidKey = getSharedAndroidSyncKey()
+        let meta = ensureCloudSyncMeta(storageKey)
+        if (sharedAndroidKey && meta.version === 0 && meta.syncKey !== sharedAndroidKey) {
+          meta = { ...meta, syncKey: sharedAndroidKey }
+          saveCloudSyncMeta(storageKey, meta)
+        }
+        syncSharedAndroidVaultKey(meta.syncKey)
         cloudMetaRef.current = meta
         setCloudSyncKey(meta.syncKey)
         setCloudSyncVersion(meta.version)
         setCloudSyncLastAt(meta.lastSyncedAt)
         setCloudSyncStatus(meta.version > 0 ? "synced" : "idle")
 
-        if (meta.version > 0) {
+        if (meta.version > 0 || Boolean(sharedAndroidKey)) {
           void pullCloudProfile({ app: "emberglass", syncKey: meta.syncKey }).then((res) => {
             if (res.status === "ok" && res.version > meta.version) {
               const localEnv = buildEnvelope(latestStateRef.current)
@@ -1285,14 +1311,22 @@ export function EmberglassSanctum({
       }
 
       const { books: dedupedBase } = dedupeLiveBooks(baseBooks, preferredLanguageRef.current)
-      const nextBooks: BooksData = {
+      const rawBooks: BooksData = {
         ...cur.booksData,
         updated_at: nowIso,
         books: dedupedBase,
       }
 
-      // Gently propagate chosen roster subgenres into the Bayesian prior
-      const nextTaste = seedTasteFromRoster(cur.tasteData, picked)
+      // Gently propagate chosen roster subgenres into the Bayesian prior and
+      // seed curated <75% horizon stretch volumes by untracked voices
+      const seededTaste = seedTasteFromRoster(cur.tasteData, picked)
+      const horizonSeeded = ensureHorizonSeed(
+        { authorsData: nextAuthors, tasteData: seededTaste, booksData: rawBooks },
+        initialTaste,
+        initialBooks
+      ).state
+      const nextBooks = horizonSeeded.booksData
+      const nextTaste = horizonSeeded.tasteData
 
       // Sync follows BEFORE persisting so the linked disk memory file captures everything atomically
       const baseFollows: FollowState = {
@@ -1701,16 +1735,20 @@ export function EmberglassSanctum({
 
   const handleExportArchive = React.useCallback(() => {
     const payload = buildEnvelope(latestStateRef.current)
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement("a")
+    const jsonText = JSON.stringify(payload, null, 2)
     const nameSlug = payload.profile_name ? slugify(payload.profile_name) : ""
-    a.href = url
-    a.download = nameSlug
+    const filename = nameSlug
       ? `emberglass-${nameSlug}-profile-${effectiveToday}.json`
       : `emberglass-profile-${effectiveToday}.json`
-    a.click()
-    URL.revokeObjectURL(url)
+    if (!exportViaAndroidBridge(filename, "application/json", jsonText)) {
+      const blob = new Blob([jsonText], { type: "application/json" })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement("a")
+      a.href = url
+      a.download = filename
+      a.click()
+      URL.revokeObjectURL(url)
+    }
     try {
       localStorage.setItem(SAVE_NUDGE_DISMISSED_KEY, "1")
     } catch {
@@ -1780,7 +1818,8 @@ export function EmberglassSanctum({
       }
       progressionHydratedRef.current = false
       prevPointsRef.current = null
-      persistState(env.state, opts)
+      const seededState = ensureHorizonSeed(env.state, initialTaste, initialBooks, { skipIfBlank: true }).state
+      persistState(seededState, opts)
       try {
         localStorage.setItem(INITIATED_KEY, "custom")
         localStorage.setItem(PROFILE_WIZARD_KEY, "done")
@@ -1793,7 +1832,7 @@ export function EmberglassSanctum({
       setIsFirstLaunch(false)
       setOnboardingOpen(false)
     },
-    [persistState]
+    [persistState, initialTaste, initialBooks]
   )
   React.useEffect(() => {
     applyEnvelopeRef.current = applyMemoryEnvelope
@@ -2113,6 +2152,88 @@ export function EmberglassSanctum({
           : "#8c1d28"
     return { primary, secondary }
   }, [activeChapter, crucibleColors, spotlightBook, scoredBooks, effectiveWeather])
+
+  // Publish live rank & archive summary to the Android Compose Portal card
+  React.useEffect(() => {
+    if (!androidPortal) return
+    const nextUpcoming = scoredBooks
+      .filter((b) => b.user_signal !== "dismissed" && b.days_until_release !== null && b.days_until_release >= 0)
+      .sort((a, b) => (a.days_until_release ?? 0) - (b.days_until_release ?? 0))[0]
+    publishSkinSummaryToPortal({
+      skin: "emberglass",
+      profileName: profileName.trim() || "Sanctum Keeper",
+      rankTitle: progression.rank.title,
+      points: progression.points,
+      pointsUnit: "ER",
+      accentHex: progression.rank.accentHex,
+      authorsCount: authorsData.authors.filter((a) => a.tier !== "muted").length,
+      booksCount: booksData.books.filter((b) => b.user_signal !== "dismissed").length,
+      nextReleaseTitle: nextUpcoming?.title,
+    })
+  }, [
+    androidPortal,
+    profileName,
+    progression.rank.title,
+    progression.points,
+    progression.rank.accentHex,
+    authorsData.authors,
+    booksData.books,
+    scoredBooks,
+  ])
+
+  // Layered Android hardware/gesture Back navigation before returning to Skin Portal
+  React.useEffect(() => {
+    return registerAndroidBackHandler(() => {
+      if (activeCelebration) {
+        setActiveCelebration(null)
+        return true
+      }
+      if (onboardingOpen && canCloseOnboarding) {
+        setOnboardingOpen(false)
+        return true
+      }
+      if (paletteOpen) {
+        setPaletteOpen(false)
+        return true
+      }
+      if (ratePromptBookId) {
+        setRatePromptBookId(null)
+        return true
+      }
+      if (standingDrawerOpen) {
+        setStandingDrawerOpen(false)
+        return true
+      }
+      if (awardsDrawerOpen) {
+        setAwardsDrawerOpen(false)
+        return true
+      }
+      if (spreadBookId) {
+        setSpreadBookId(null)
+        return true
+      }
+      if (loupePinned) {
+        setLoupePinned(false)
+        return true
+      }
+      if (activeChapter !== "library") {
+        setActiveChapter("library")
+        return true
+      }
+      return false
+    })
+  }, [
+    activeCelebration,
+    onboardingOpen,
+    canCloseOnboarding,
+    paletteOpen,
+    ratePromptBookId,
+    standingDrawerOpen,
+    awardsDrawerOpen,
+    spreadBookId,
+    loupePinned,
+    activeChapter,
+  ])
 
   return (
     <div className="eg-shell">

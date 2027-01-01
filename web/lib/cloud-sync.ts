@@ -24,6 +24,14 @@ import {
 } from "./local-memory"
 import { mergeProfileData } from "./merge"
 import { mergeProgressionRecords } from "./progression"
+import { assertSecureSyncApiBase, safeJsonParse } from "./security"
+
+const MAX_DECOMPRESSED_VAULT_BYTES = 8 * 1024 * 1024 // 8 MB zip-bomb ceiling
+
+export const PUBLIC_WEB_ORIGINS: Record<MemoryAppId, string> = {
+  perihelion: "https://perihelion.davidparker.se/",
+  emberglass: "https://emberglass.davidparker.se/",
+}
 
 export const DEFAULT_SYNC_API_BASE =
   (typeof process !== "undefined" && process.env?.NEXT_PUBLIC_SYNC_API_URL) ||
@@ -136,12 +144,20 @@ export function extractSyncKeyFromHash(hash: string): string | null {
 
 export function buildMagicSyncLink(syncKey: string, baseUrl?: string): string {
   const normalized = normalizeSyncKey(syncKey) ?? syncKey.trim()
+  const isAndroidAssetOrigin =
+    typeof window !== "undefined" &&
+    window.location.hostname.endsWith(".appassets.androidplatform.net")
   const base =
     baseUrl ??
-    (typeof window !== "undefined"
+    (typeof window !== "undefined" && !isAndroidAssetOrigin
       ? `${window.location.origin}${window.location.pathname}`
-      : "https://emberglass.davidparker.se/")
+      : PUBLIC_WEB_ORIGINS.emberglass)
   return `${base.replace(/#.*$/, "")}#sync=${encodeURIComponent(normalized)}`
+}
+
+export function buildCompanionRealmSyncLink(syncKey: string, currentApp: MemoryAppId): string {
+  const target: MemoryAppId = currentApp === "perihelion" ? "emberglass" : "perihelion"
+  return buildMagicSyncLink(syncKey, PUBLIC_WEB_ORIGINS[target])
 }
 
 // ---------------------------------------------------------------- crypto
@@ -226,8 +242,31 @@ async function gzipDecompress(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Arra
   }
   const ds = new DecompressionStream("gzip")
   const stream = new Blob([bytes]).stream().pipeThrough(ds)
-  const buf = await new Response(stream).arrayBuffer()
-  return new Uint8Array(buf)
+  const reader = stream.getReader()
+  const chunks: Uint8Array[] = []
+  let total = 0
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      if (!value) continue
+      total += value.byteLength
+      if (total > MAX_DECOMPRESSED_VAULT_BYTES) {
+        await reader.cancel()
+        throw new Error("Decompressed vault exceeded safety limit")
+      }
+      chunks.push(value)
+    }
+  } finally {
+    reader.releaseLock()
+  }
+  const out = new Uint8Array(total)
+  let offset = 0
+  for (const chunk of chunks) {
+    out.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  return out
 }
 
 function compactEnvelopeForCloud(envelope: MemoryFileEnvelope): MemoryFileEnvelope {
@@ -280,6 +319,9 @@ export async function decryptEnvelope(
   const { encKey } = await deriveSyncCredentials(syncKey)
   const iv = new Uint8Array(base64ToBytes(payload.iv))
   const cipherBytes = new Uint8Array(base64ToBytes(payload.ciphertext))
+  if (iv.byteLength !== 12 || cipherBytes.byteLength < 17) {
+    throw new Error("Malformed encrypted vault payload")
+  }
 
   let plainBuf: ArrayBuffer
   try {
@@ -377,7 +419,7 @@ export function loadCloudSyncMeta(storageKey: string): CloudSyncMeta | null {
   try {
     const raw = localStorage.getItem(storageKey)
     if (!raw) return null
-    const parsed = JSON.parse(raw) as Partial<CloudSyncMeta>
+    const parsed = safeJsonParse<Partial<CloudSyncMeta>>(raw)
     const key = typeof parsed.syncKey === "string" ? normalizeSyncKey(parsed.syncKey) : null
     if (!key) return null
     return {
@@ -436,9 +478,9 @@ export async function pullCloudProfile(opts: {
   apiBase?: string
   fetchImpl?: typeof fetch
 }): Promise<PullCloudResult> {
-  const apiBase = (opts.apiBase ?? DEFAULT_SYNC_API_BASE).replace(/\/+$/, "")
   const fetchFn = opts.fetchImpl ?? fetch
   try {
+    const apiBase = assertSecureSyncApiBase(opts.apiBase ?? DEFAULT_SYNC_API_BASE)
     const creds = await deriveSyncCredentials(opts.syncKey)
     const res = await fetchFn(`${apiBase}/v1/vault/${opts.app}/${creds.vaultId}`, {
       method: "GET",
@@ -478,11 +520,11 @@ export async function pushCloudProfile(opts: {
   fetchImpl?: typeof fetch
   maxRetries?: number
 }): Promise<PushCloudResult> {
-  const apiBase = (opts.apiBase ?? DEFAULT_SYNC_API_BASE).replace(/\/+$/, "")
   const fetchFn = opts.fetchImpl ?? fetch
   const maxRetries = opts.maxRetries ?? 3
 
   try {
+    const apiBase = assertSecureSyncApiBase(opts.apiBase ?? DEFAULT_SYNC_API_BASE)
     const creds = await deriveSyncCredentials(opts.syncKey)
     let workingEnvelope = opts.envelope
     let expectedVersion = opts.expectedVersion
@@ -554,9 +596,9 @@ export async function deleteCloudProfile(opts: {
   apiBase?: string
   fetchImpl?: typeof fetch
 }): Promise<{ ok: boolean; message?: string }> {
-  const apiBase = (opts.apiBase ?? DEFAULT_SYNC_API_BASE).replace(/\/+$/, "")
   const fetchFn = opts.fetchImpl ?? fetch
   try {
+    const apiBase = assertSecureSyncApiBase(opts.apiBase ?? DEFAULT_SYNC_API_BASE)
     const creds = await deriveSyncCredentials(opts.syncKey)
     const res = await fetchFn(`${apiBase}/v1/vault/${opts.app}/${creds.vaultId}`, {
       method: "DELETE",
