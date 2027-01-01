@@ -9,8 +9,10 @@
  *      1. vaultId    = SHA-256("reading-sync:v1:id:" + key)    -> URL path lookup
  *      2. writeToken = SHA-256("reading-sync:v1:auth:" + key)  -> Bearer auth token
  *      3. encKey     = SHA-256("reading-sync:v1:enc:" + key)   -> AES-256-GCM key
- *  - Before upload, profiles are optionally gzip-compressed and encrypted with a
- *    fresh 96-bit random IV. Cloudflare D1 only ever sees opaque ciphertext.
+ *  - Before upload, profiles are optionally gzip-compressed and encrypted using a
+ *    per-write 128-bit random salt -> RFC 5869 HKDF-SHA256 subkey + fresh 96-bit
+ *    random IV + domain-separated AES-256-GCM AAD (`aes-gcm-hkdf-gzip-v2`).
+ *    Legacy `v1` vaults remain transparently readable and auto-upgrade on write.
  *  - Writes use optimistic concurrency (`expected_version`). If another device
  *    saved a newer version, a 409 Conflict returns the remote ciphertext; this
  *    client decrypts it, merges both profiles via `mergeProfileData`, and retries.
@@ -46,7 +48,11 @@ export interface CloudSyncMeta {
   enabled: boolean
 }
 
-export type VaultEncoding = "aes-gcm-v1" | "aes-gcm-gzip-v1"
+export type VaultEncoding =
+  | "aes-gcm-v1"
+  | "aes-gcm-gzip-v1"
+  | "aes-gcm-hkdf-v2"
+  | "aes-gcm-hkdf-gzip-v2"
 
 export interface EncryptedVaultPayload {
   ciphertext: string
@@ -290,22 +296,60 @@ function compactEnvelopeForCloud(envelope: MemoryFileEnvelope): MemoryFileEnvelo
   }
 }
 
+async function deriveVaultSubkeyV2(
+  normalizedKey: string,
+  salt16: Uint8Array<ArrayBuffer>,
+  app: MemoryAppId
+): Promise<CryptoKey> {
+  const ikmBytes = new Uint8Array(new TextEncoder().encode(`reading-sync:v2:ikm:${normalizedKey}`))
+  const baseKey = await crypto.subtle.importKey("raw", ikmBytes, "HKDF", false, ["deriveKey"])
+  const infoBytes = new Uint8Array(new TextEncoder().encode(`reading-sync:v2:enc:${app}`))
+  return crypto.subtle.deriveKey(
+    { name: "HKDF", hash: "SHA-256", salt: salt16, info: infoBytes },
+    baseKey,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["encrypt", "decrypt"]
+  )
+}
+
+function buildVaultAadV2(app: MemoryAppId, encoding: VaultEncoding): Uint8Array<ArrayBuffer> {
+  return new Uint8Array(new TextEncoder().encode(`reading-sync:v2:aad:${app}:${encoding}`))
+}
+
 export async function encryptEnvelope(
   syncKey: string,
   envelope: MemoryFileEnvelope
 ): Promise<EncryptedVaultPayload> {
-  const { encKey } = await deriveSyncCredentials(syncKey)
+  const normalizedKey = normalizeSyncKey(syncKey)
+  if (!normalizedKey) {
+    throw new Error("Invalid Sync Key format")
+  }
   const compact = compactEnvelopeForCloud(envelope)
   const rawBytes = new Uint8Array(new TextEncoder().encode(JSON.stringify(compact)))
   const compressed = await gzipCompress(rawBytes)
   const plaintext = compressed ?? rawBytes
-  const encoding: VaultEncoding = compressed ? "aes-gcm-gzip-v1" : "aes-gcm-v1"
+  const encoding: VaultEncoding = compressed ? "aes-gcm-hkdf-gzip-v2" : "aes-gcm-hkdf-v2"
 
+  const salt = new Uint8Array(16)
   const iv = new Uint8Array(12)
+  crypto.getRandomValues(salt)
   crypto.getRandomValues(iv)
-  const encryptedBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, encKey, plaintext)
+
+  const subkey = await deriveVaultSubkeyV2(normalizedKey, salt, envelope.app)
+  const additionalData = buildVaultAadV2(envelope.app, encoding)
+  const encryptedBuf = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv, additionalData, tagLength: 128 },
+    subkey,
+    plaintext
+  )
+  const ctBytes = new Uint8Array(encryptedBuf)
+  const packed = new Uint8Array(salt.byteLength + ctBytes.byteLength)
+  packed.set(salt, 0)
+  packed.set(ctBytes, salt.byteLength)
+
   return {
-    ciphertext: bytesToBase64(new Uint8Array(encryptedBuf)),
+    ciphertext: bytesToBase64(packed),
     iv: bytesToBase64(iv),
     encoding,
   }
@@ -316,22 +360,51 @@ export async function decryptEnvelope(
   payload: EncryptedVaultPayload,
   expectedApp: MemoryAppId
 ): Promise<MemoryFileEnvelope> {
-  const { encKey } = await deriveSyncCredentials(syncKey)
   const iv = new Uint8Array(base64ToBytes(payload.iv))
   const cipherBytes = new Uint8Array(base64ToBytes(payload.ciphertext))
-  if (iv.byteLength !== 12 || cipherBytes.byteLength < 17) {
+  const isV2 =
+    payload.encoding === "aes-gcm-hkdf-v2" || payload.encoding === "aes-gcm-hkdf-gzip-v2"
+  const isV1 = payload.encoding === "aes-gcm-v1" || payload.encoding === "aes-gcm-gzip-v1"
+  if (!isV1 && !isV2) {
+    throw new Error("Unsupported encrypted vault encoding")
+  }
+  if (iv.byteLength !== 12 || cipherBytes.byteLength < (isV2 ? 33 : 17)) {
     throw new Error("Malformed encrypted vault payload")
   }
 
   let plainBuf: ArrayBuffer
-  try {
-    plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, encKey, cipherBytes)
-  } catch {
-    throw new Error("Could not decrypt profile — verify your Sync Key")
+  if (isV2) {
+    const normalizedKey = normalizeSyncKey(syncKey)
+    if (!normalizedKey) {
+      throw new Error("Invalid Sync Key format")
+    }
+    const salt = new Uint8Array(cipherBytes.subarray(0, 16))
+    const ctOnly = new Uint8Array(cipherBytes.subarray(16))
+    const subkey = await deriveVaultSubkeyV2(normalizedKey, salt, expectedApp)
+    const additionalData = buildVaultAadV2(expectedApp, payload.encoding)
+    try {
+      plainBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv, additionalData, tagLength: 128 },
+        subkey,
+        ctOnly
+      )
+    } catch {
+      throw new Error("Could not decrypt profile — verify your Sync Key")
+    }
+  } else {
+    const { encKey } = await deriveSyncCredentials(syncKey)
+    try {
+      plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, encKey, cipherBytes)
+    } catch {
+      throw new Error("Could not decrypt profile — verify your Sync Key")
+    }
   }
 
   let rawBytes: Uint8Array = new Uint8Array(plainBuf)
-  if (payload.encoding === "aes-gcm-gzip-v1") {
+  if (
+    payload.encoding === "aes-gcm-gzip-v1" ||
+    payload.encoding === "aes-gcm-hkdf-gzip-v2"
+  ) {
     rawBytes = await gzipDecompress(new Uint8Array(plainBuf))
   }
   const text = new TextDecoder().decode(rawBytes)

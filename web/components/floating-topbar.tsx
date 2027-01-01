@@ -13,6 +13,7 @@ import {
   CrownIcon,
   DownloadIcon,
   EyeIcon,
+  FingerprintIcon,
   FlameIcon,
   FlaskConicalIcon,
   FolderOpenIcon,
@@ -28,7 +29,9 @@ import {
   ScaleIcon,
   SearchIcon,
   Share2Icon,
+  ShieldCheckIcon,
   SparklesIcon,
+  Trash2Icon,
   UploadIcon,
   UserIcon,
   UsersIcon,
@@ -41,6 +44,15 @@ import {
   buildMagicSyncLink,
   isValidSyncKey,
 } from "@/lib/cloud-sync"
+import {
+  type RegisteredPasskeySummary,
+  MIN_PASSPHRASE_LENGTH,
+  deleteRegisteredPasskey,
+  isWebAuthnPasskeySupported,
+  listRegisteredPasskeys,
+  registerPasskey,
+  signInWithPasskey,
+} from "@/lib/passkey-auth"
 import {
   copyViaAndroidBridge,
   isAndroidPortal,
@@ -160,9 +172,101 @@ export function FloatingTopbar({
   const [restoring, setRestoring] = React.useState(false)
   const [restoreErr, setRestoreErr] = React.useState<string | null>(null)
   const [showFileBackup, setShowFileBackup] = React.useState(false)
+  const passkeySupported = React.useSyncExternalStore(
+    () => () => {},
+    isWebAuthnPasskeySupported,
+    () => false
+  )
+  const [passkeys, setPasskeys] = React.useState<RegisteredPasskeySummary[]>([])
+  const [passkeyBusy, setPasskeyBusy] = React.useState<"register" | "signin" | null>(null)
+  const [passkeyMsg, setPasskeyMsg] = React.useState<{ text: string; isError?: boolean } | null>(null)
+  const [showPasskeysList, setShowPasskeysList] = React.useState(false)
+  const [passphrasePrompt, setPassphrasePrompt] = React.useState<{
+    mode: "create" | "unlock"
+    resolve: (value: string | null) => void
+  } | null>(null)
+  const [passphraseDraft, setPassphraseDraft] = React.useState("")
   const androidPortal = isAndroidPortal()
   const popoverWrapRef = React.useRef<HTMLDivElement>(null)
   const importInputRef = React.useRef<HTMLInputElement>(null)
+
+  React.useEffect(() => {
+    if (!profileMenuOpen || !cloudSyncKey || androidPortal) return
+    let cancelled = false
+    void listRegisteredPasskeys({ syncKey: cloudSyncKey }).then((list) => {
+      if (!cancelled) setPasskeys(list)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [profileMenuOpen, cloudSyncKey, androidPortal])
+
+  const askPassphrase = React.useCallback((mode: "create" | "unlock") => {
+    setPassphraseDraft("")
+    return new Promise<string | null>((resolve) => {
+      setPassphrasePrompt({ mode, resolve })
+    })
+  }, [])
+
+  const handleRegisterPasskey = async () => {
+    if (!cloudSyncKey) return
+    setPasskeyBusy("register")
+    setPasskeyMsg(null)
+    try {
+      const saved = await registerPasskey({
+        syncKey: cloudSyncKey,
+        profileName,
+        requestPassphrase: () => askPassphrase("create"),
+      })
+      setPasskeys((prev) => [saved, ...prev.filter((p) => p.credential_id !== saved.credential_id)])
+      setPasskeyMsg({
+        text:
+          saved.kdf === "webauthn-prf-hkdf-v1"
+            ? `Passkey "${saved.label}" linked with hardware PRF + AES-256-GCM.`
+            : `Passkey "${saved.label}" linked with 600k PBKDF2 + AES-256-GCM.`,
+      })
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Could not add passkey."
+      if (!/abort|cancel|NotAllowedError/i.test(msg)) {
+        setPasskeyMsg({ text: msg, isError: true })
+      }
+    } finally {
+      setPasskeyBusy(null)
+    }
+  }
+
+  const handleSignInPasskey = async () => {
+    setPasskeyBusy("signin")
+    setPasskeyMsg(null)
+    try {
+      const res = await signInWithPasskey({
+        requestPassphrase: () => askPassphrase("unlock"),
+      })
+      const ok = await onLinkCloudKey(res.syncKey)
+      if (ok) {
+        setPasskeyMsg({ text: `Unlocked vault via "${res.label}".` })
+        setProfileMenuOpen(false)
+      } else {
+        setPasskeyMsg({ text: "Verified passkey, but could not load vault.", isError: true })
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Passkey sign-in failed."
+      if (!/abort|cancel|NotAllowedError/i.test(msg)) {
+        setPasskeyMsg({ text: msg, isError: true })
+      }
+    } finally {
+      setPasskeyBusy(null)
+    }
+  }
+
+  const handleRevokePasskey = async (credentialId: string) => {
+    if (!cloudSyncKey) return
+    const ok = await deleteRegisteredPasskey({ syncKey: cloudSyncKey, credentialId })
+    if (ok) {
+      setPasskeys((prev) => prev.filter((p) => p.credential_id !== credentialId))
+      setPasskeyMsg({ text: "Passkey removed from cloud vault." })
+    }
+  }
 
   const copyText = (text: string, which: "key" | "link") => {
     if (!text) return
@@ -556,11 +660,156 @@ export function FloatingTopbar({
                     </button>
                   </div>
                   <p className="mt-1 text-[10.5px] leading-snug text-[#c6baa7]">
-                    End-to-end AES-256-GCM encrypted. One Unified Sync Key unlocks both Emberglass &amp; Perihelion
-                    across Web and Android.
+                    End-to-end HKDF + AES-256-GCM encrypted. One Unified Sync Key or Passkey unlocks both Emberglass
+                    &amp; Perihelion across Web and Android.
                   </p>
                   {cloudSyncError && (
                     <p className="mt-1.5 rounded bg-[#2c1910] px-2 py-1 text-[10px] text-[#f5cfa0]">{cloudSyncError}</p>
+                  )}
+
+                  {/* Zero-Knowledge Passkey Controls */}
+                  {androidPortal ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProfileMenuOpen(false)
+                        openAndroidPortal()
+                      }}
+                      className="mt-2.5 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded border border-[#5d8c68]/55 bg-[#132418] px-2.5 py-1.5 font-mono text-[9.5px] font-semibold text-[#c1f0cb] uppercase hover:border-[#8dc79b]"
+                    >
+                      <FingerprintIcon className="size-3.5 text-[#78d28e]" />
+                      <span>Passkey Login on Android Portal →</span>
+                    </button>
+                  ) : (
+                    passkeySupported && (
+                      <div className="mt-2.5 space-y-1.5 rounded border border-[#cfa15a]/35 bg-[#0d0a0b]/92 p-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-1 font-mono text-[9px] font-semibold tracking-wider text-[#f0c784] uppercase">
+                            <ShieldCheckIcon className="size-3 text-[#78d28e]" />
+                            <span>Zero-Knowledge Passkey</span>
+                          </span>
+                          {passkeys.length > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => setShowPasskeysList((v) => !v)}
+                              className="cursor-pointer font-mono text-[9px] text-[#8dc79b] hover:underline"
+                            >
+                              {passkeys.length} linked {showPasskeysList ? "▴" : "▾"}
+                            </button>
+                          )}
+                        </div>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          <button
+                            type="button"
+                            disabled={passkeyBusy !== null}
+                            onClick={() => void handleSignInPasskey()}
+                            className="flex cursor-pointer items-center justify-center gap-1 rounded border border-[#5d8c68]/60 bg-[#142619] px-2 py-1.5 font-mono text-[9px] font-semibold text-[#c1f0cb] uppercase hover:border-[#8dc79b] disabled:opacity-50"
+                          >
+                            {passkeyBusy === "signin" ? (
+                              <Loader2Icon className="size-3 animate-spin" />
+                            ) : (
+                              <FingerprintIcon className="size-3 text-[#78d28e]" />
+                            )}
+                            <span>Sign in</span>
+                          </button>
+                          <button
+                            type="button"
+                            disabled={passkeyBusy !== null || !cloudSyncKey}
+                            onClick={() => void handleRegisterPasskey()}
+                            className="flex cursor-pointer items-center justify-center gap-1 rounded border border-[#cfa15a]/55 bg-[#251a11] px-2 py-1.5 font-mono text-[9px] font-semibold text-[#f8ead2] uppercase hover:border-[#f0c784] disabled:opacity-50"
+                          >
+                            {passkeyBusy === "register" ? (
+                              <Loader2Icon className="size-3 animate-spin" />
+                            ) : (
+                              <FingerprintIcon className="size-3 text-[#f0c784]" />
+                            )}
+                            <span>Add Passkey</span>
+                          </button>
+                        </div>
+
+                        {passphrasePrompt && (
+                          <form
+                            onSubmit={(e) => {
+                              e.preventDefault()
+                              if (passphraseDraft.length < MIN_PASSPHRASE_LENGTH) return
+                              const resolver = passphrasePrompt.resolve
+                              setPassphrasePrompt(null)
+                              resolver(passphraseDraft)
+                              setPassphraseDraft("")
+                            }}
+                            className="mt-1.5 space-y-1.5 rounded border border-[#cfa15a]/50 bg-[#231810] p-2"
+                          >
+                            <p className="text-[10px] leading-snug text-[#f5dfb4]">
+                              {passphrasePrompt.mode === "create"
+                                ? "This authenticator lacks hardware PRF. Choose a Vault Passphrase (8+ chars, 600k PBKDF2) to encrypt your Sync Key:"
+                                : "Enter your Vault Passphrase to unwrap this passkey's Sync Key:"}
+                            </p>
+                            <div className="flex gap-1.5">
+                              <input
+                                type="password"
+                                autoComplete={passphrasePrompt.mode === "create" ? "new-password" : "current-password"}
+                                minLength={MIN_PASSPHRASE_LENGTH}
+                                value={passphraseDraft}
+                                onChange={(e) => setPassphraseDraft(e.target.value)}
+                                placeholder="8+ character passphrase"
+                                className="h-7 min-w-0 flex-1 rounded border border-[#cfa15a]/50 bg-[#090809] px-2 font-mono text-[10px] text-[#f5ebd8] outline-none focus:border-[#f0c784]"
+                              />
+                              <button
+                                type="submit"
+                                disabled={passphraseDraft.length < MIN_PASSPHRASE_LENGTH}
+                                className="shrink-0 cursor-pointer rounded border border-[#cfa15a]/70 bg-[#321e13] px-2 font-mono text-[9px] font-semibold text-[#f9ebd4] uppercase disabled:opacity-50"
+                              >
+                                OK
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const resolver = passphrasePrompt.resolve
+                                  setPassphrasePrompt(null)
+                                  setPassphraseDraft("")
+                                  resolver(null)
+                                }}
+                                className="shrink-0 cursor-pointer rounded border border-[#b69872]/30 px-1.5 font-mono text-[9px] text-[#cfc3b0] uppercase"
+                              >
+                                ✕
+                              </button>
+                            </div>
+                          </form>
+                        )}
+
+                        {showPasskeysList && passkeys.length > 0 && (
+                          <div className="mt-1 space-y-1 border-t border-[#b69872]/18 pt-1.5">
+                            {passkeys.map((pk) => (
+                              <div
+                                key={pk.credential_id}
+                                className="flex items-center justify-between gap-2 rounded bg-[#161112] px-2 py-1 text-[9.5px]"
+                              >
+                                <div className="min-w-0">
+                                  <div className="truncate font-mono text-[#ece3d2]">{pk.label}</div>
+                                  <div className="font-mono text-[8.5px] text-[#9b907f]">
+                                    {pk.kdf === "webauthn-prf-hkdf-v1" ? "Hardware PRF · HKDF" : "PBKDF2-600k"}
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => void handleRevokePasskey(pk.credential_id)}
+                                  title="Remove this passkey"
+                                  className="cursor-pointer rounded p-1 text-[#9b907f] hover:text-[#e5929a]"
+                                >
+                                  <Trash2Icon className="size-3" />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {passkeyMsg && (
+                          <p className={`text-[10px] leading-snug ${passkeyMsg.isError ? "text-[#e5929a]" : "text-[#9be2aa]"}`}>
+                            {passkeyMsg.text}
+                          </p>
+                        )}
+                      </div>
+                    )
                   )}
 
                   {cloudSyncKey && (

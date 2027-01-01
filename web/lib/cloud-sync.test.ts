@@ -99,7 +99,7 @@ describe("cloud-sync E2E encryption & conflict resolution (Emberglass)", () => {
     expect(normalizeSyncKey(link)).toBe(key)
   })
 
-  it("encrypts and decrypts Emberglass profiles including marginalia and custom brews", async () => {
+  it("encrypts and decrypts Emberglass profiles with v2 HKDF AES-256-GCM + AAD, rejects cross-app tampering, and reads legacy v1 vaults", async () => {
     const key = generateSyncKey()
     const otherKey = generateSyncKey()
     const env = makeEnvelope()
@@ -109,6 +109,7 @@ describe("cloud-sync E2E encryption & conflict resolution (Emberglass)", () => {
     expect(creds.writeToken).toMatch(/^[0-9a-f]{64}$/)
 
     const encrypted = await encryptEnvelope(key, env)
+    expect(encrypted.encoding).toMatch(/^aes-gcm-hkdf-(gzip-)?v2$/)
     expect(encrypted.ciphertext).not.toContain("Unforgettable prose")
 
     const decrypted = await decryptEnvelope(key, encrypted, "emberglass")
@@ -120,6 +121,21 @@ describe("cloud-sync E2E encryption & conflict resolution (Emberglass)", () => {
     expect(decrypted.state.booksData.books[0].embedding).toBeUndefined()
 
     await expect(decryptEnvelope(otherKey, encrypted, "emberglass")).rejects.toThrow(/decrypt/i)
+    await expect(decryptEnvelope(key, encrypted, "perihelion")).rejects.toThrow(/decrypt/i)
+
+    // Legacy v1 vault backwards compatibility
+    const ivV1 = crypto.getRandomValues(new Uint8Array(12))
+    const rawPlain = new TextEncoder().encode(JSON.stringify(env))
+    const ctV1 = new Uint8Array(
+      await crypto.subtle.encrypt({ name: "AES-GCM", iv: ivV1 }, creds.encKey, rawPlain)
+    )
+    const toB64 = (b: Uint8Array) => btoa(String.fromCharCode(...b))
+    const legacyDecrypted = await decryptEnvelope(
+      key,
+      { ciphertext: toB64(ctV1), iv: toB64(ivV1), encoding: "aes-gcm-v1" },
+      "emberglass"
+    )
+    expect(legacyDecrypted.profile_name).toBe("Elena")
   })
 
   it("merges remote marginalia, brews, and authors cleanly on 409 conflict", async () => {
@@ -169,7 +185,7 @@ describe("cloud-sync E2E encryption & conflict resolution (Emberglass)", () => {
         expected_version: number
         ciphertext: string
         iv: string
-        encoding: "aes-gcm-v1" | "aes-gcm-gzip-v1"
+        encoding: "aes-gcm-v1" | "aes-gcm-gzip-v1" | "aes-gcm-hkdf-v2" | "aes-gcm-hkdf-gzip-v2"
       }
       if (body.expected_version !== remoteVersion) {
         return new Response(
