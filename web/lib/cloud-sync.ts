@@ -481,8 +481,8 @@ export function mergeMemoryEnvelopes(
 // ---------------------------------------------------------------- storage
 
 export function cloudSyncStorageKey(app: MemoryAppId, profileId = "default"): string {
-  if (app === "perihelion" && profileId !== "default") {
-    return `perihelion_cloud_sync_${profileId}_v1`
+  if (profileId && profileId !== "default") {
+    return `${app}_cloud_sync_${profileId}_v1`
   }
   return `${app}_cloud_sync_v1`
 }

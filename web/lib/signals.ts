@@ -86,12 +86,37 @@ function findBook(state: SignalState, bookId: string): BookRecord | undefined {
   return state.booksData.books.find((b) => b.id === bookId)
 }
 
+/** Monotonic ISO-8601 UTC timestamp for per-book multi-device LWW merge (`user_updated_at`). */
+export function nextUserTimestamp(prev?: string | null, nowIso?: string): string {
+  const candidate = nowIso ?? new Date().toISOString()
+  if (!prev) return candidate
+  if (candidate > prev) return candidate
+  const prevMs = Date.parse(prev)
+  if (Number.isFinite(prevMs)) {
+    return new Date(prevMs + 1).toISOString()
+  }
+  return candidate
+}
+
 function patchBook(
   booksData: BooksData,
   bookId: string,
   patch: (b: BookRecord) => BookRecord
 ): BooksData {
-  return { ...booksData, books: booksData.books.map((b) => (b.id === bookId ? patch(b) : b)) }
+  return {
+    ...booksData,
+    books: booksData.books.map((b) => {
+      if (b.id !== bookId) return b
+      const next = patch(b)
+      return {
+        ...next,
+        user_updated_at:
+          next.user_updated_at && next.user_updated_at !== b.user_updated_at
+            ? next.user_updated_at
+            : nextUserTimestamp(b.user_updated_at),
+      }
+    }),
+  }
 }
 
 function logged(taste: TasteData, entry: FeedbackEntry): TasteData {
@@ -393,6 +418,7 @@ export function recordLog(state: SignalState, input: LogInput, todayIso: string)
             reading_status: input.reading_status,
             ...(rating !== undefined ? { rating } : {}),
             ...(read ? { read_date: todayIso } : {}),
+            user_updated_at: nextUserTimestamp(),
             is_cataloged: true,
             source_name: "Personal Library",
           },

@@ -65,8 +65,8 @@ export type PullScanDropResult =
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,47}$/
 
 export function scanSteeringPrefKey(app: MemoryAppId, profileId = "default"): string {
-  if (app === "perihelion" && profileId !== "default") {
-    return `perihelion_scan_steering_${profileId}_v1`
+  if (profileId && profileId !== "default") {
+    return `${app}_scan_steering_${profileId}_v1`
   }
   return `${app}_scan_steering_v1`
 }

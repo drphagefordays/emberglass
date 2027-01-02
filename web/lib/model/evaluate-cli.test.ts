@@ -113,8 +113,8 @@ describe("evaluate-model CLI", () => {
     const file = writeExport()
     const web = path.join(__dirname, "../..")
     const out = execFileSync(
-      path.join(web, "node_modules/.bin/vite-node"),
-      ["scripts/evaluate-model.ts", "--", file, "--json", "--resamples", "50"],
+      process.execPath,
+      [path.join(web, "node_modules/vite-node/vite-node.mjs"), "scripts/evaluate-model.ts", "--", file, "--json", "--resamples", "50"],
       { cwd: web, encoding: "utf-8", env: { ...process.env, VITEST: "" } }
     )
     const json = JSON.parse(out)

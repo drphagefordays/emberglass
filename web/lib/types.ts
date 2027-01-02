@@ -230,6 +230,8 @@ export interface BookRecord {
   /** Earlier announced release dates, oldest first, when the date moved. */
   release_history?: ReleaseDateChange[]
   user_note?: string
+  /** ISO-8601 UTC timestamp of the last reader mutation on this book (multi-device LWW merge). */
+  user_updated_at?: string | null
   is_cataloged?: boolean
   /** ISBN-13 of the edition tracked, when known (covers, dedupe). */
   isbn13?: string

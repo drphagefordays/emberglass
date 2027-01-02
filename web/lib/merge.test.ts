@@ -275,3 +275,54 @@ describe("rebaseAfterSync (A6)", () => {
     expect(sameContent(rebaseAfterSync(snap, merged), merged)).toBe(true)
   })
 })
+
+describe("per-book timestamp conflict resolution (C13)", () => {
+  it("newer remote user_updated_at wins over older local user state", () => {
+    const olderTab = book({
+      rating: 3,
+      reading_status: "reading",
+      user_note: "Halfway note",
+      user_updated_at: "2027-01-01T10:00:00.000Z",
+    })
+    const newerPhone = book({
+      rating: 5,
+      reading_status: "read",
+      read_date: "2027-01-02",
+      user_updated_at: "2027-01-02T08:30:00.000Z",
+    })
+    const m = mergeBook(olderTab, newerPhone)
+    expect(m.rating).toBe(5)
+    expect(m.reading_status).toBe("read")
+    expect(m.read_date).toBe("2027-01-02")
+    expect(m.user_note).toBe("Halfway note") // preserved when remote did not set/clear it
+    expect(m.user_updated_at).toBe("2027-01-02T08:30:00.000Z")
+    expect(mergeBook(m, newerPhone)).toEqual(m)
+  })
+
+  it("newer remote null clear beats an older local rating", () => {
+    const olderTab = book({ rating: 5, user_updated_at: "2027-01-01T10:00:00.000Z" })
+    const newerPhone = book({ rating: CLEARED, user_updated_at: "2027-01-02T08:30:00.000Z" })
+    expect(mergeBook(olderTab, newerPhone).rating).toBeNull()
+  })
+
+  it("newer local user_updated_at beats older remote user_updated_at", () => {
+    const newerLocal = book({ rating: 4.5, user_updated_at: "2027-01-02T12:00:00.000Z" })
+    const olderRemote = book({ rating: 2, user_updated_at: "2027-01-01T09:00:00.000Z" })
+    const m = mergeBook(newerLocal, olderRemote)
+    expect(m.rating).toBe(4.5)
+    expect(m.user_updated_at).toBe("2027-01-02T12:00:00.000Z")
+  })
+
+  it("timestamped remote beats legacy untimestamped local user state", () => {
+    const legacyLocal = book({ rating: 3, reading_status: "want" })
+    const timestampedRemote = book({
+      rating: 5,
+      reading_status: "read",
+      user_updated_at: "2027-01-02T08:00:00.000Z",
+    })
+    const m = mergeBook(legacyLocal, timestampedRemote)
+    expect(m.rating).toBe(5)
+    expect(m.reading_status).toBe("read")
+    expect(m.user_updated_at).toBe("2027-01-02T08:00:00.000Z")
+  })
+})

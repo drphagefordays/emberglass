@@ -968,10 +968,16 @@ export function normalizeProgressionRecord(raw: unknown): ProgressionRecord | un
 
 export const EMBERGLASS_PROGRESSION_KEY = "emberglass_progression_v1"
 
-export function loadProgressionRecord(): ProgressionRecord | null {
+export function progressionStorageKey(profileId = "default"): string {
+  return profileId && profileId !== "default"
+    ? `emberglass_progression_${profileId}_v1`
+    : EMBERGLASS_PROGRESSION_KEY
+}
+
+export function loadProgressionRecord(profileId = "default"): ProgressionRecord | null {
   if (typeof window === "undefined") return null
   try {
-    const raw = localStorage.getItem(EMBERGLASS_PROGRESSION_KEY)
+    const raw = localStorage.getItem(progressionStorageKey(profileId))
     if (!raw) return null
     return normalizeProgressionRecord(JSON.parse(raw)) ?? null
   } catch {
@@ -979,10 +985,10 @@ export function loadProgressionRecord(): ProgressionRecord | null {
   }
 }
 
-export function saveProgressionRecord(record: ProgressionRecord): void {
+export function saveProgressionRecord(record: ProgressionRecord, profileId = "default"): void {
   if (typeof window === "undefined") return
   try {
-    localStorage.setItem(EMBERGLASS_PROGRESSION_KEY, JSON.stringify(record))
+    localStorage.setItem(progressionStorageKey(profileId), JSON.stringify(record))
   } catch {
     // Ignore storage quota errors
   }

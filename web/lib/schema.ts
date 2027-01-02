@@ -174,6 +174,7 @@ export const NULLABLE_USER_BOOK_FIELDS = [
   "user_signal",
   "queue_rank",
   "user_note",
+  "user_updated_at",
   "reading_status",
 ] as const
 
@@ -184,7 +185,7 @@ const checkBook: ItemCheck = (c, v, p) => {
   c.req(v, "title", p, isStr, "string")
   c.req(v, "release_date", p, isStr, "string")
   for (const k of ["tags", "awards"]) c.opt(v, k, p, isStrArr, "string[]")
-  for (const k of ["status", "imprint", "synopsis", "cover_url", "series", "isbn13", "isbn", "ol_work", "wikidata", "read_date", "started_date", "dnf_date", "user_note"])
+  for (const k of ["status", "imprint", "synopsis", "cover_url", "series", "isbn13", "isbn", "ol_work", "wikidata", "read_date", "started_date", "dnf_date", "user_note", "user_updated_at"])
     c.opt(v, k, p, isStr, "string")
   c.opt(v, "tier", p, oneOf(...BOOK_TIERS), BOOK_TIERS.join("|"))
   c.opt(v, "origin", p, oneOf(...ORIGINS), ORIGINS.join("|"))

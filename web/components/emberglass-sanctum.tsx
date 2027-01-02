@@ -29,6 +29,7 @@ import { buildModel, type ThemeDecisionArgs } from "@/lib/model"
 import { computeDiscoveryFocus, localIsoDate, scoreBooks, slugify } from "@/lib/scoring"
 import {
   type SignalState,
+  nextUserTimestamp,
   recordAddAuthor,
   recordBoost,
   recordDnf,
@@ -38,6 +39,13 @@ import {
   recordRemoveAuthor,
   recordThemeDecision,
 } from "@/lib/signals"
+import {
+  checkLiveUpstreamCatalog,
+  loadUpstreamOtaMeta,
+  saveUpstreamOtaMeta,
+} from "@/lib/upstream-ota"
+import { buildPersonalReleaseIcs } from "@/lib/personal-ics"
+import { fetchCompanionCrossoverAuthors } from "@/lib/crossover-bridge"
 import {
   DEFAULT_EDITION_LANGUAGE,
   type EditionLanguage,
@@ -115,6 +123,7 @@ import {
   collectFollowAlerts,
   followAuthor,
   followAuthors,
+  followsStorageKey,
   loadFollows,
   makeAuthorResolver,
   markAlertsSeen,
@@ -140,6 +149,7 @@ import {
   pullPrivateScanDrop,
   pushScanSteering,
   saveScanSteeringPref,
+  scanSteeringPrefKey,
   steeringSignalFingerprint,
 } from "@/lib/scan-steering"
 import { SanctumCanvas } from "./sanctum-canvas"
@@ -161,6 +171,7 @@ import {
   createBaselineProgressionRecord,
   detectProgressionEvents,
   loadProgressionRecord,
+  progressionStorageKey,
   saveProgressionRecord,
   syncProgressionRecord,
   type ArchivistRank,
@@ -174,6 +185,8 @@ import {
 } from "./progression-celebration"
 
 const STATE_KEY = "emberglass_state_v1"
+const PROFILES_INDEX_KEY = "emberglass_profiles_index_v1"
+const ACTIVE_PROFILE_KEY = "emberglass_active_profile_v1"
 const INITIATED_KEY = "emberglass_initiated_v1"
 const PROFILE_WIZARD_KEY = "emberglass_profile_wizard_v1"
 const SAVE_NUDGE_DISMISSED_KEY = "emberglass_save_nudge_dismissed_v1"
@@ -185,7 +198,31 @@ const DISMISSED_EXPANSION_KEY = "emberglass_dismissed_expansion_v1"
 const HONOR_SEEN_KEY = "emberglass_honor_seen_v1"
 const ATMO_KEY = "emberglass_atmosphere_v1"
 const CATALOG_FP_KEY = "emberglass_catalog_fp_v1"
-const PROFILE_ID = "default"
+
+export interface SanctumProfileMeta {
+  id: string
+  name: string
+  createdAt: string
+}
+
+const DEFAULT_SANCTUM_PROFILE: SanctumProfileMeta = {
+  id: "default",
+  name: "",
+  createdAt: "2026-12-13",
+}
+
+function stateStorageKey(profileId: string): string {
+  return profileId === "default" ? STATE_KEY : `emberglass_state_${profileId}_v1`
+}
+function marginaliaStorageKey(profileId: string): string {
+  return profileId === "default" ? MARGINALIA_KEY : `emberglass_marginalia_${profileId}_v1`
+}
+function customBrewsStorageKey(profileId: string): string {
+  return profileId === "default" ? CUSTOM_BREWS_KEY : `emberglass_custom_brews_${profileId}_v1`
+}
+function catalogFpStorageKey(profileId: string): string {
+  return profileId === "default" ? CATALOG_FP_KEY : `emberglass_catalog_fp_${profileId}_v1`
+}
 
 const ATMO_ORDER: AtmosphereMode[] = ["auto", "rain", "embers", "moonlight", "still"]
 
@@ -238,6 +275,8 @@ export function EmberglassSanctum({
   const [onboardingSessionKey, setOnboardingSessionKey] = React.useState(0)
   const [isFirstLaunch, setIsFirstLaunch] = React.useState(false)
   const [canCloseOnboarding, setCanCloseOnboarding] = React.useState(true)
+  const [profiles, setProfiles] = React.useState<SanctumProfileMeta[]>([DEFAULT_SANCTUM_PROFILE])
+  const [activeProfileId, setActiveProfileId] = React.useState<string>("default")
   const [profileName, setProfileName] = React.useState("")
   const [preferredLanguage, setPreferredLanguage] = React.useState<EditionLanguage>(DEFAULT_EDITION_LANGUAGE)
   const [dismissedSuggestions, setDismissedSuggestions] = React.useState<Set<string>>(() => new Set())
@@ -264,6 +303,10 @@ export function EmberglassSanctum({
   const [activeCelebration, setActiveCelebration] = React.useState<SanctumCelebrationPayload | null>(null)
   const [floatingEr, setFloatingEr] = React.useState<{ delta: number; seq: number } | null>(null)
   const [androidPortal, setAndroidPortal] = React.useState(false)
+  const [liveUpstreamOverride, setLiveUpstreamOverride] = React.useState<SignalState | null>(null)
+  const [liveThemesOverride, setLiveThemesOverride] = React.useState<ThemesData | undefined>(undefined)
+  const [liveHintsOverride, setLiveHintsOverride] = React.useState<DiscoveryHints | null>(null)
+  const [importingCrossover, setImportingCrossover] = React.useState(false)
 
   const fileHandleRef = React.useRef<LocalFileHandle | null>(null)
   const progressionRecordRef = React.useRef<ProgressionRecord | null>(null)
@@ -286,6 +329,8 @@ export function EmberglassSanctum({
   const seenHonorsRef = React.useRef<Set<string>>(new Set())
   const marginaliaRef = React.useRef<Record<string, string>>({})
   const customBrewsRef = React.useRef<SavedCrucibleBrew[]>([])
+  const profilesRef = React.useRef<SanctumProfileMeta[]>([DEFAULT_SANCTUM_PROFILE])
+  const activeProfileIdRef = React.useRef<string>("default")
   const profileNameRef = React.useRef<string>("")
   const preferredLanguageRef = React.useRef<EditionLanguage>(DEFAULT_EDITION_LANGUAGE)
   const latestStateRef = React.useRef<SignalState>({ authorsData, booksData, tasteData })
@@ -302,16 +347,32 @@ export function EmberglassSanctum({
     customBrewsRef.current = customBrews
   }, [customBrews])
   React.useEffect(() => {
+    profilesRef.current = profiles
+  }, [profiles])
+  React.useEffect(() => {
+    activeProfileIdRef.current = activeProfileId
+  }, [activeProfileId])
+  React.useEffect(() => {
     profileNameRef.current = profileName
   }, [profileName])
   React.useEffect(() => {
     preferredLanguageRef.current = preferredLanguage
   }, [preferredLanguage])
 
-  const upstreamSnapshot = React.useMemo<SignalState>(
+  const buildUpstreamSnapshot = React.useMemo<SignalState>(
     () => ({ authorsData: initialAuthors, booksData: initialBooks, tasteData: initialTaste }),
     [initialAuthors, initialBooks, initialTaste]
   )
+  const buildCatalogFp = React.useMemo(
+    () => computeCatalogFingerprint(buildUpstreamSnapshot),
+    [buildUpstreamSnapshot]
+  )
+  const upstreamSnapshot = React.useMemo<SignalState>(
+    () => liveUpstreamOverride ?? buildUpstreamSnapshot,
+    [liveUpstreamOverride, buildUpstreamSnapshot]
+  )
+  const effectiveThemesData = liveThemesOverride ?? themesData
+  const effectiveDiscoveryHints = liveHintsOverride ?? discoveryHints
   const upstreamCatalogFp = React.useMemo(
     () => computeCatalogFingerprint(upstreamSnapshot),
     [upstreamSnapshot]
@@ -373,6 +434,7 @@ export function EmberglassSanctum({
       cloudInFlightRef.current = true
       setCloudSyncStatus("syncing")
       setCloudSyncError(null)
+      const pid = activeProfileIdRef.current
       const envelope = buildEnvelope(latestStateRef.current)
 
       const res = await pushCloudProfile({
@@ -390,7 +452,7 @@ export function EmberglassSanctum({
           lastSyncedAt: res.updatedAt,
         }
         cloudMetaRef.current = nextMeta
-        saveCloudSyncMeta(cloudSyncStorageKey("emberglass"), nextMeta)
+        saveCloudSyncMeta(cloudSyncStorageKey("emberglass", pid), nextMeta)
         setCloudSyncVersion(res.version)
         setCloudSyncLastAt(res.updatedAt)
         setCloudSyncStatus("synced")
@@ -426,7 +488,7 @@ export function EmberglassSanctum({
                   lastLiveScanAt: stRes.lastScannedAt ?? steeringPrefRef.current.lastLiveScanAt,
                 }
                 steeringPrefRef.current = updatedPref
-                saveScanSteeringPref("emberglass", updatedPref)
+                saveScanSteeringPref("emberglass", updatedPref, pid)
                 if (stRes.lastScannedAt) setLastScanAt(stRes.lastScannedAt)
               }
             })
@@ -472,7 +534,7 @@ export function EmberglassSanctum({
   )
 
   const checkPrivateScanDrop = React.useCallback(
-    async (syncKey: string) => {
+    async (syncKey: string, pid = activeProfileIdRef.current) => {
       if (!syncKey || !steeringPrefRef.current.enabled) return
       const res = await pullPrivateScanDrop({
         app: "emberglass",
@@ -493,7 +555,7 @@ export function EmberglassSanctum({
         lastLiveScanAt: res.scannedAt ?? steeringPrefRef.current.lastLiveScanAt,
       }
       steeringPrefRef.current = nextPref
-      saveScanSteeringPref("emberglass", nextPref)
+      saveScanSteeringPref("emberglass", nextPref, pid)
 
       if (addedCount > 0) {
         const nextBooksData: BooksData = {
@@ -505,12 +567,12 @@ export function EmberglassSanctum({
         const syncedFollows = { ...followsRef.current, ...snap }
         followsRef.current = syncedFollows
         setFollows(syncedFollows)
-        saveFollows(PROFILE_ID, syncedFollows)
+        saveFollows(pid, syncedFollows)
         const nextState: SignalState = { ...cur, booksData: nextBooksData }
         latestStateRef.current = nextState
         setBooksData(nextBooksData)
         try {
-          localStorage.setItem(STATE_KEY, JSON.stringify(nextState))
+          localStorage.setItem(stateStorageKey(pid), JSON.stringify(nextState))
         } catch {
           // Ignore storage quota errors
         }
@@ -523,6 +585,7 @@ export function EmberglassSanctum({
 
   const handleToggleSteering = React.useCallback(
     (enabled: boolean) => {
+      const pid = activeProfileIdRef.current
       const meta = cloudMetaRef.current
       const nextPref: ScanSteeringPref = {
         ...steeringPrefRef.current,
@@ -530,7 +593,7 @@ export function EmberglassSanctum({
         lastPushedFp: enabled ? steeringPrefRef.current.lastPushedFp : null,
       }
       steeringPrefRef.current = nextPref
-      saveScanSteeringPref("emberglass", nextPref)
+      saveScanSteeringPref("emberglass", nextPref, pid)
       setSteeringEnabled(enabled)
 
       if (!meta?.syncKey) return
@@ -550,7 +613,7 @@ export function EmberglassSanctum({
           if (stRes.ok) {
             const updated: ScanSteeringPref = { ...steeringPrefRef.current, lastPushedFp: fp }
             steeringPrefRef.current = updated
-            saveScanSteeringPref("emberglass", updated)
+            saveScanSteeringPref("emberglass", updated, pid)
           }
         })
         showNotice("Weekly private scan steering enabled")
@@ -566,6 +629,7 @@ export function EmberglassSanctum({
     async (rawKey: string): Promise<boolean> => {
       const normalized = normalizeSyncKey(rawKey)
       if (!normalized) return false
+      const pid = activeProfileIdRef.current
       setCloudSyncStatus("syncing")
       setCloudSyncError(null)
       const res = await pullCloudProfile({ app: "emberglass", syncKey: normalized })
@@ -577,15 +641,15 @@ export function EmberglassSanctum({
           enabled: true,
         }
         cloudMetaRef.current = nextMeta
-        saveCloudSyncMeta(cloudSyncStorageKey("emberglass"), nextMeta)
-        syncSharedAndroidVaultKey(normalized)
+        saveCloudSyncMeta(cloudSyncStorageKey("emberglass", pid), nextMeta)
+        if (pid === "default") syncSharedAndroidVaultKey(normalized)
         setCloudSyncKey(normalized)
         setCloudSyncVersion(res.version)
         setCloudSyncLastAt(res.updatedAt)
         setCloudSyncStatus("synced")
         setCloudSyncError(null)
         applyEnvelopeRef.current?.(res.envelope, { skipCloudPush: true })
-        void checkPrivateScanDrop(normalized)
+        void checkPrivateScanDrop(normalized, pid)
         showNotice(`Restored encrypted archive from Cloud Sync (v${res.version})`)
         return true
       }
@@ -626,31 +690,10 @@ export function EmberglassSanctum({
     [buildEnvelope, scheduleCloudPush]
   )
 
-  // Hydrate persisted browser state, check linked disk memory file, and detect opt-in catalog updates
-  React.useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setTodayIso(localIsoDate())
-    setDiskSupported(supportsFileSystemAccess())
-    setAndroidPortal(isAndroidPortal())
-    try {
-      const savedLang = normalizeEditionLanguage(localStorage.getItem(PREFERRED_LANGUAGE_KEY))
-      preferredLanguageRef.current = savedLang
-      setPreferredLanguage(savedLang)
-      const initSteering = loadScanSteeringPref("emberglass")
-      steeringPrefRef.current = initSteering
-      setSteeringEnabled(initSteering.enabled)
-      setLastScanAt(initSteering.lastLiveScanAt ?? initSteering.lastDropSeenAt)
-      try {
-        const rawDismissed = JSON.parse(localStorage.getItem(DISMISSED_EXPANSION_KEY) || "[]")
-        if (Array.isArray(rawDismissed)) {
-          setDismissedSuggestions(new Set(rawDismissed.filter((x): x is string => typeof x === "string")))
-        }
-      } catch {
-        // Ignore storage errors
-      }
-
+  const loadProfileSlot = React.useCallback(
+    (profileId: string, savedLang: EditionLanguage): SignalState | null => {
       let hydratedState: SignalState | null = null
-      const rawState = localStorage.getItem(STATE_KEY)
+      const rawState = localStorage.getItem(stateStorageKey(profileId))
       if (rawState) {
         const parsed = JSON.parse(rawState) as Partial<SignalState>
         if (parsed.authorsData?.authors && parsed.booksData?.books && parsed.tasteData?.tag_weights) {
@@ -674,16 +717,109 @@ export function EmberglassSanctum({
           setTasteData(hydratedState.tasteData)
           if (removedCount > 0 || seeded.addedThemes > 0 || seeded.addedBooks > 0) {
             try {
-              localStorage.setItem(STATE_KEY, JSON.stringify(hydratedState))
+              localStorage.setItem(stateStorageKey(profileId), JSON.stringify(hydratedState))
             } catch {
               // Ignore storage errors
             }
           }
         }
       }
-      const loadedFollows = loadFollows(PROFILE_ID)
+      if (!hydratedState) {
+        latestStateRef.current = buildUpstreamSnapshot
+        setAuthorsData(initialAuthors)
+        setBooksData(initialBooks)
+        setTasteData(initialTaste)
+      }
+
+      const loadedFollows = loadFollows(profileId)
       followsRef.current = loadedFollows
       setFollows(loadedFollows)
+      progressionRecordRef.current = loadProgressionRecord(profileId)
+      progressionHydratedRef.current = false
+      prevPointsRef.current = null
+
+      const rawMarg = localStorage.getItem(marginaliaStorageKey(profileId))
+      let nextMarg: Record<string, string> = {}
+      if (rawMarg) {
+        try {
+          const parsedMarg = JSON.parse(rawMarg)
+          if (parsedMarg && typeof parsedMarg === "object" && !Array.isArray(parsedMarg)) {
+            nextMarg = parsedMarg as Record<string, string>
+          }
+        } catch {
+          nextMarg = {}
+        }
+      }
+      marginaliaRef.current = nextMarg
+      setMarginalia(nextMarg)
+
+      const rawBrews = localStorage.getItem(customBrewsStorageKey(profileId))
+      let nextBrews: SavedCrucibleBrew[] = []
+      if (rawBrews) {
+        try {
+          const parsedBrews = JSON.parse(rawBrews)
+          if (Array.isArray(parsedBrews)) nextBrews = parsedBrews as SavedCrucibleBrew[]
+        } catch {
+          nextBrews = []
+        }
+      }
+      customBrewsRef.current = nextBrews
+      setCustomBrews(nextBrews)
+
+      const initSteering = loadScanSteeringPref("emberglass", profileId)
+      steeringPrefRef.current = initSteering
+      setSteeringEnabled(initSteering.enabled)
+      setLastScanAt(initSteering.lastLiveScanAt ?? initSteering.lastDropSeenAt)
+      return hydratedState
+    },
+    [buildUpstreamSnapshot, initialAuthors, initialBooks, initialTaste]
+  )
+
+  // Hydrate persisted browser state, check linked disk memory file, and detect opt-in catalog updates
+  React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTodayIso(localIsoDate())
+    setDiskSupported(supportsFileSystemAccess())
+    setAndroidPortal(isAndroidPortal())
+    try {
+      const savedLang = normalizeEditionLanguage(localStorage.getItem(PREFERRED_LANGUAGE_KEY))
+      preferredLanguageRef.current = savedLang
+      setPreferredLanguage(savedLang)
+      try {
+        const rawDismissed = JSON.parse(localStorage.getItem(DISMISSED_EXPANSION_KEY) || "[]")
+        if (Array.isArray(rawDismissed)) {
+          setDismissedSuggestions(new Set(rawDismissed.filter((x): x is string => typeof x === "string")))
+        }
+      } catch {
+        // Ignore storage errors
+      }
+
+      const savedName = localStorage.getItem(PROFILE_NAME_KEY) ?? ""
+      let profileList: SanctumProfileMeta[] = [{ ...DEFAULT_SANCTUM_PROFILE, name: savedName }]
+      try {
+        const rawProfiles = JSON.parse(localStorage.getItem(PROFILES_INDEX_KEY) || "null")
+        if (Array.isArray(rawProfiles) && rawProfiles.length > 0) {
+          profileList = rawProfiles.filter(
+            (p): p is SanctumProfileMeta =>
+              Boolean(p && typeof p === "object" && typeof p.id === "string" && typeof p.name === "string")
+          )
+        }
+      } catch {
+        // Keep default list
+      }
+      if (!profileList.some((p) => p.id === "default")) {
+        profileList = [{ ...DEFAULT_SANCTUM_PROFILE, name: savedName }, ...profileList]
+      }
+      profilesRef.current = profileList
+      setProfiles(profileList)
+
+      const savedActive = localStorage.getItem(ACTIVE_PROFILE_KEY) || "default"
+      const validActive = profileList.some((p) => p.id === savedActive) ? savedActive : "default"
+      activeProfileIdRef.current = validActive
+      setActiveProfileId(validActive)
+
+      const hydratedState = loadProfileSlot(validActive, savedLang)
+
       try {
         const rawSeen = localStorage.getItem(HONOR_SEEN_KEY)
         if (rawSeen === null) {
@@ -711,52 +847,39 @@ export function EmberglassSanctum({
         seenHonorsRef.current = baselineSet
         setSeenHonors(baselineSet)
       }
-      const rawMarg = localStorage.getItem(MARGINALIA_KEY)
-      if (rawMarg) {
-        const parsedMarg = JSON.parse(rawMarg)
-        if (parsedMarg && typeof parsedMarg === "object" && !Array.isArray(parsedMarg)) {
-          marginaliaRef.current = parsedMarg as Record<string, string>
-          setMarginalia(parsedMarg as Record<string, string>)
-        }
-      }
-      const rawBrews = localStorage.getItem(CUSTOM_BREWS_KEY)
-      if (rawBrews) {
-        const parsedBrews = JSON.parse(rawBrews)
-        if (Array.isArray(parsedBrews)) {
-          customBrewsRef.current = parsedBrews as SavedCrucibleBrew[]
-          setCustomBrews(parsedBrews as SavedCrucibleBrew[])
-        }
-      }
+
       const rawAtmo = localStorage.getItem(ATMO_KEY) as AtmosphereMode | null
       if (rawAtmo && ATMO_ORDER.includes(rawAtmo)) setAtmosphere(rawAtmo)
-      const savedName = localStorage.getItem(PROFILE_NAME_KEY) ?? ""
-      if (savedName) {
-        profileNameRef.current = savedName
-        setProfileName(savedName)
+      const activeMeta = profileList.find((p) => p.id === validActive)
+      const effectiveName = validActive === "default" ? activeMeta?.name || savedName : activeMeta?.name ?? ""
+      if (effectiveName) {
+        profileNameRef.current = effectiveName
+        setProfileName(effectiveName)
       }
       const nudgeDismissed = localStorage.getItem(SAVE_NUDGE_DISMISSED_KEY) === "1"
       setSaveNudgeDismissed(nudgeDismissed)
 
       const initiatedMode = localStorage.getItem(INITIATED_KEY)
       const hashSyncKey = extractSyncKeyFromHash(window.location.hash)
+      const fpKey = catalogFpStorageKey(validActive)
 
-      if (!initiatedMode && !hashSyncKey) {
+      if (!initiatedMode && !hashSyncKey && validActive === "default") {
         setIsFirstLaunch(true)
         setCanCloseOnboarding(false)
         setOnboardingSessionKey((k) => k + 1)
         setOnboardingOpen(true)
-        localStorage.setItem(CATALOG_FP_KEY, upstreamCatalogFp)
+        localStorage.setItem(fpKey, buildCatalogFp)
       } else if (hydratedState) {
-        const seenFp = localStorage.getItem(CATALOG_FP_KEY)
+        const seenFp = localStorage.getItem(fpKey)
         if (!seenFp) {
-          localStorage.setItem(CATALOG_FP_KEY, upstreamCatalogFp)
-        } else if (seenFp !== upstreamCatalogFp) {
-          const includeStarter = initiatedMode !== "custom"
-          const diff = inspectCatalogUpdate(hydratedState, upstreamSnapshot, includeStarter)
+          localStorage.setItem(fpKey, buildCatalogFp)
+        } else if (seenFp !== buildCatalogFp) {
+          const includeStarter = validActive === "default" && initiatedMode !== "custom"
+          const diff = inspectCatalogUpdate(hydratedState, buildUpstreamSnapshot, includeStarter)
           if (diff.newBooksForUser + diff.newStarterBooks + diff.updatedMetadata > 0) {
             setPendingUpdate(diff)
           } else {
-            localStorage.setItem(CATALOG_FP_KEY, upstreamCatalogFp)
+            localStorage.setItem(fpKey, buildCatalogFp)
           }
         }
       }
@@ -789,8 +912,8 @@ export function EmberglassSanctum({
               enabled: true,
             }
             cloudMetaRef.current = nextMeta
-            saveCloudSyncMeta(cloudSyncStorageKey("emberglass"), nextMeta)
-            syncSharedAndroidVaultKey(hashSyncKey)
+            saveCloudSyncMeta(cloudSyncStorageKey("emberglass", validActive), nextMeta)
+            if (validActive === "default") syncSharedAndroidVaultKey(hashSyncKey)
             setCloudSyncKey(hashSyncKey)
             setCloudSyncVersion(0)
             setCloudSyncLastAt(null)
@@ -798,14 +921,14 @@ export function EmberglassSanctum({
           }
         })
       } else {
-        const storageKey = cloudSyncStorageKey("emberglass")
-        const sharedAndroidKey = getSharedAndroidSyncKey()
+        const storageKey = cloudSyncStorageKey("emberglass", validActive)
+        const sharedAndroidKey = validActive === "default" ? getSharedAndroidSyncKey() : null
         let meta = ensureCloudSyncMeta(storageKey)
         if (sharedAndroidKey && meta.version === 0 && meta.syncKey !== sharedAndroidKey) {
           meta = { ...meta, syncKey: sharedAndroidKey }
           saveCloudSyncMeta(storageKey, meta)
         }
-        syncSharedAndroidVaultKey(meta.syncKey)
+        if (validActive === "default") syncSharedAndroidVaultKey(meta.syncKey)
         cloudMetaRef.current = meta
         setCloudSyncKey(meta.syncKey)
         setCloudSyncVersion(meta.version)
@@ -823,14 +946,14 @@ export function EmberglassSanctum({
                 lastSyncedAt: res.updatedAt,
               }
               cloudMetaRef.current = nextMeta
-              saveCloudSyncMeta(cloudSyncStorageKey("emberglass"), nextMeta)
+              saveCloudSyncMeta(cloudSyncStorageKey("emberglass", validActive), nextMeta)
               setCloudSyncVersion(res.version)
               setCloudSyncLastAt(res.updatedAt)
               setCloudSyncStatus("synced")
               applyEnvelopeRef.current?.(merged, { skipCloudPush: true })
             }
             if (initiatedMode && steeringPrefRef.current.enabled) {
-              void checkPrivateScanDrop(meta.syncKey)
+              void checkPrivateScanDrop(meta.syncKey, validActive)
               const latestAfter = latestStateRef.current
               const sig = buildAnonymizedSteeringSignal(
                 latestAfter.authorsData.authors,
@@ -847,7 +970,7 @@ export function EmberglassSanctum({
                       lastLiveScanAt: st.lastScannedAt ?? steeringPrefRef.current.lastLiveScanAt,
                     }
                     steeringPrefRef.current = updatedPref
-                    saveScanSteeringPref("emberglass", updatedPref)
+                    saveScanSteeringPref("emberglass", updatedPref, validActive)
                     if (st.lastScannedAt) setLastScanAt(st.lastScannedAt)
                   }
                 })
@@ -861,7 +984,58 @@ export function EmberglassSanctum({
     } catch {
       setHandleChecked(true)
     }
-  }, [buildEnvelope, checkPrivateScanDrop, handleLinkCloudKey, initialBooks.books, scheduleCloudPush, upstreamCatalogFp, upstreamSnapshot])
+  }, [buildCatalogFp, buildEnvelope, buildUpstreamSnapshot, checkPrivateScanDrop, handleLinkCloudKey, initialBooks.books, loadProfileSlot, scheduleCloudPush])
+
+  // Live OTA shared-catalogue poller (24h ETag-cached; refreshes frozen Android APK assets)
+  React.useEffect(() => {
+    if (onboardingOpen) return
+    const timer = window.setTimeout(() => {
+      let initiated = false
+      try {
+        initiated = Boolean(localStorage.getItem(INITIATED_KEY))
+      } catch {
+        initiated = false
+      }
+      if (!initiated) return
+      const otaMeta = loadUpstreamOtaMeta("emberglass")
+      const pid = activeProfileIdRef.current
+      const currentFp = localStorage.getItem(catalogFpStorageKey(pid)) || upstreamCatalogFp
+      void checkLiveUpstreamCatalog({
+        app: "emberglass",
+        currentFingerprint: currentFp,
+        lastCheckedAt: otaMeta.lastCheckedAt,
+        etag: otaMeta.etag,
+        commitSha: otaMeta.commitSha,
+      }).then((res) => {
+        if (res.status === "unchanged") {
+          saveUpstreamOtaMeta("emberglass", {
+            lastCheckedAt: res.checkedAt,
+            etag: res.etag,
+            commitSha: res.commitSha,
+            lastFingerprint: res.fingerprint,
+          })
+          return
+        }
+        if (res.status === "updated") {
+          saveUpstreamOtaMeta("emberglass", {
+            lastCheckedAt: res.checkedAt,
+            etag: res.etag,
+            commitSha: res.commitSha,
+            lastFingerprint: res.fingerprint,
+          })
+          setLiveUpstreamOverride(res.snapshot)
+          if (res.themesData) setLiveThemesOverride(res.themesData)
+          setLiveHintsOverride(res.discoveryHints)
+          const includeStarter = pid === "default" && localStorage.getItem(INITIATED_KEY) !== "custom"
+          const diff = inspectCatalogUpdate(latestStateRef.current, res.snapshot, includeStarter)
+          if (diff.newBooksForUser + diff.newStarterBooks + diff.updatedMetadata > 0) {
+            setPendingUpdate(diff)
+          }
+        }
+      })
+    }, 3000)
+    return () => window.clearTimeout(timer)
+  }, [onboardingOpen, upstreamCatalogFp])
 
   // Flush pending encrypted cloud sync on tab hide or network reconnect
   React.useEffect(() => {
@@ -916,13 +1090,14 @@ export function EmberglassSanctum({
   }, [])
 
   const persistState = React.useCallback(
-    (next: SignalState, opts?: { skipCloudPush?: boolean }) => {
+    (next: SignalState, opts?: { skipCloudPush?: boolean; profileId?: string }) => {
+      const pid = opts?.profileId ?? activeProfileIdRef.current
       latestStateRef.current = next
       setAuthorsData(next.authorsData)
       setBooksData(next.booksData)
       setTasteData(next.tasteData)
       try {
-        localStorage.setItem(STATE_KEY, JSON.stringify(next))
+        localStorage.setItem(stateStorageKey(pid), JSON.stringify(next))
       } catch {
         // Ignore storage quota errors
       }
@@ -947,9 +1122,9 @@ export function EmberglassSanctum({
         taste: tasteData,
         awardBoostOf: (k) => awardInfo(k).boost,
         today: effectiveToday,
-        themes: themesData,
+        themes: effectiveThemesData,
       }),
-    [booksData.books, authorsData.authors, tasteData, effectiveToday, themesData]
+    [booksData.books, authorsData.authors, tasteData, effectiveToday, effectiveThemesData]
   )
 
   const scoredBooks = React.useMemo<ScoredBook[]>(
@@ -972,9 +1147,9 @@ export function EmberglassSanctum({
         model,
         week: isoWeek(effectiveToday),
         themes: model.themes,
-        hints: discoveryHints,
+        hints: effectiveDiscoveryHints,
       }),
-    [scoredBooks, authorsData.authors, tasteData, model, effectiveToday, discoveryHints]
+    [scoredBooks, authorsData.authors, tasteData, model, effectiveToday, effectiveDiscoveryHints]
   )
   const themeCandidates = React.useMemo(
     () => (model.themes ?? []).filter((t) => t.status === "candidate"),
@@ -1019,11 +1194,12 @@ export function EmberglassSanctum({
 
   React.useEffect(() => {
     if (seenHonors === null) return
+    const pid = activeProfileIdRef.current
     if (!progressionHydratedRef.current) {
-      const existing = progressionRecordRef.current ?? loadProgressionRecord()
+      const existing = progressionRecordRef.current ?? loadProgressionRecord(pid)
       const synced = syncProgressionRecord(existing, progression)
       progressionRecordRef.current = synced
-      saveProgressionRecord(synced)
+      saveProgressionRecord(synced, pid)
       prevPointsRef.current = progression.points
       progressionHydratedRef.current = true
       return
@@ -1036,7 +1212,7 @@ export function EmberglassSanctum({
     const nextRec = syncProgressionRecord(curRec, progression)
     progressionRecordRef.current = nextRec
     prevPointsRef.current = progression.points
-    saveProgressionRecord(nextRec)
+    saveProgressionRecord(nextRec, pid)
 
     if (!ev) return
     const seq = ++celebrationSeqRef.current
@@ -1227,7 +1403,7 @@ export function EmberglassSanctum({
         )
         followsRef.current = nextFollows
         setFollows(nextFollows)
-        saveFollows(PROFILE_ID, nextFollows)
+        saveFollows(activeProfileIdRef.current, nextFollows)
       }
       persistState(res.state)
 
@@ -1250,7 +1426,7 @@ export function EmberglassSanctum({
             const syncedFollows = { ...followsRef.current, ...snap }
             followsRef.current = syncedFollows
             setFollows(syncedFollows)
-            saveFollows(PROFILE_ID, syncedFollows)
+            saveFollows(activeProfileIdRef.current, syncedFollows)
             persistState({
               ...latest,
               booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
@@ -1315,6 +1491,7 @@ export function EmberglassSanctum({
                 dnf_date: nextStatus === "dnf" ? effectiveToday : null,
                 started_date: nextStatus === "reading" ? b.started_date ?? effectiveToday : b.started_date,
                 read_date: nextStatus === "read" ? b.read_date ?? effectiveToday : b.read_date,
+                user_updated_at: nextUserTimestamp(b.user_updated_at),
               }
             : b
         ),
@@ -1388,7 +1565,7 @@ export function EmberglassSanctum({
         const next = { ...prev, [bookId]: text }
         marginaliaRef.current = next
         try {
-          localStorage.setItem(MARGINALIA_KEY, JSON.stringify(next))
+          localStorage.setItem(marginaliaStorageKey(activeProfileIdRef.current), JSON.stringify(next))
         } catch {
           // Ignore quota errors
         }
@@ -1404,7 +1581,7 @@ export function EmberglassSanctum({
       setFollows((prev) => {
         const next = toggleAuthor(prev, authorId, booksData.books, effectiveToday, authorsData.authors)
         followsRef.current = next
-        saveFollows(PROFILE_ID, next)
+        saveFollows(activeProfileIdRef.current, next)
         mirrorToLinkedFile(latestStateRef.current, next)
         return next
       })
@@ -1417,7 +1594,7 @@ export function EmberglassSanctum({
       setFollows((prev) => {
         const next = toggleSeries(prev, seriesName, booksData.books, effectiveToday, authorsData.authors)
         followsRef.current = next
-        saveFollows(PROFILE_ID, next)
+        saveFollows(activeProfileIdRef.current, next)
         mirrorToLinkedFile(latestStateRef.current, next)
         return next
       })
@@ -1516,7 +1693,7 @@ export function EmberglassSanctum({
       )
       followsRef.current = nextFollows
       setFollows(nextFollows)
-      saveFollows(PROFILE_ID, nextFollows)
+      saveFollows(activeProfileIdRef.current, nextFollows)
 
       if (isFirstLaunch && picked.length > 0) {
         const zeroSummary = computeEmberglassProgression({
@@ -1564,7 +1741,7 @@ export function EmberglassSanctum({
             const syncedFollows = { ...followsRef.current, ...snap }
             followsRef.current = syncedFollows
             setFollows(syncedFollows)
-            saveFollows(PROFILE_ID, syncedFollows)
+            saveFollows(activeProfileIdRef.current, syncedFollows)
             persistState({
               ...latest,
               booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
@@ -1581,7 +1758,7 @@ export function EmberglassSanctum({
         }
       })
     },
-    [initialBooks.books, initialTaste, isFirstLaunch, effectiveToday, persistState, showNotice]
+    [initialBooks, initialTaste, isFirstLaunch, effectiveToday, persistState, showNotice]
   )
 
   const handleAddAuthorLive = React.useCallback(
@@ -1646,7 +1823,7 @@ export function EmberglassSanctum({
       )
       followsRef.current = nextFollows
       setFollows(nextFollows)
-      saveFollows(PROFILE_ID, nextFollows)
+      saveFollows(activeProfileIdRef.current, nextFollows)
       persistState(nextState)
 
       setLiveExpansionHits((prev) =>
@@ -1680,7 +1857,7 @@ export function EmberglassSanctum({
           const syncedFollows = { ...followsRef.current, ...snap }
           followsRef.current = syncedFollows
           setFollows(syncedFollows)
-          saveFollows(PROFILE_ID, syncedFollows)
+          saveFollows(activeProfileIdRef.current, syncedFollows)
           persistState({
             ...latest,
             booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
@@ -1703,7 +1880,7 @@ export function EmberglassSanctum({
         const nextFollows = unfollowAuthor(followsRef.current, authorId)
         followsRef.current = nextFollows
         setFollows(nextFollows)
-        saveFollows(PROFILE_ID, nextFollows)
+        saveFollows(activeProfileIdRef.current, nextFollows)
       }
       const res = recordMoveAuthor(cur, { authorId, tier }, effectiveToday)
       if (!res.entry) return
@@ -1721,7 +1898,7 @@ export function EmberglassSanctum({
       const nextFollows = unfollowAuthor(followsRef.current, authorId)
       followsRef.current = nextFollows
       setFollows(nextFollows)
-      saveFollows(PROFILE_ID, nextFollows)
+      saveFollows(activeProfileIdRef.current, nextFollows)
       const res = recordRemoveAuthor(cur, { authorId }, effectiveToday)
       if (!res.entry) return
       persistState(res.state)
@@ -1815,7 +1992,7 @@ export function EmberglassSanctum({
             const syncedFollows = { ...followsRef.current, ...snap }
             followsRef.current = syncedFollows
             setFollows(syncedFollows)
-            saveFollows(PROFILE_ID, syncedFollows)
+            saveFollows(activeProfileIdRef.current, syncedFollows)
             persistState({
               ...latest,
               booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
@@ -1835,6 +2012,7 @@ export function EmberglassSanctum({
     const active = latestStateRef.current.authorsData.authors.filter((a) => a.tier !== "muted")
     if (active.length === 0) return
     const knownTags = Object.keys(latestStateRef.current.tasteData.tag_weights ?? {})
+    const pid = activeProfileIdRef.current
     let totalAdded = 0
     setFetchingStatus(`Refreshing ${active.length} authors…`)
     void fetchBooksForRoster(active, knownTags, {
@@ -1853,7 +2031,7 @@ export function EmberglassSanctum({
           const syncedFollows = { ...followsRef.current, ...snap }
           followsRef.current = syncedFollows
           setFollows(syncedFollows)
-          saveFollows(PROFILE_ID, syncedFollows)
+          saveFollows(pid, syncedFollows)
           persistState({
             ...latest,
             booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
@@ -1865,7 +2043,7 @@ export function EmberglassSanctum({
       const scannedIso = new Date().toISOString()
       const nextPref: ScanSteeringPref = { ...steeringPrefRef.current, lastLiveScanAt: scannedIso }
       steeringPrefRef.current = nextPref
-      saveScanSteeringPref("emberglass", nextPref)
+      saveScanSteeringPref("emberglass", nextPref, pid)
       setLastScanAt(scannedIso)
       if (totalAdded > 0) {
         showNotice(`Discovered ${totalAdded} new ${totalAdded === 1 ? "volume" : "volumes"}`)
@@ -1874,6 +2052,285 @@ export function EmberglassSanctum({
       }
     })
   }, [effectiveToday, persistState, showNotice])
+
+  const handleSwitchProfile = React.useCallback(
+    (profileId: string) => {
+      if (cloudTimerRef.current) {
+        window.clearTimeout(cloudTimerRef.current)
+        cloudTimerRef.current = null
+      }
+      activeProfileIdRef.current = profileId
+      setActiveProfileId(profileId)
+      try {
+        localStorage.setItem(ACTIVE_PROFILE_KEY, profileId)
+      } catch {
+        // Ignore storage errors
+      }
+      setActiveCelebration(null)
+      setFloatingEr(null)
+      setSpreadBookId(null)
+      loadProfileSlot(profileId, preferredLanguageRef.current)
+      const found = profilesRef.current.find((p) => p.id === profileId)
+      const nextName =
+        profileId === "default"
+          ? found?.name || localStorage.getItem(PROFILE_NAME_KEY) || ""
+          : found?.name ?? ""
+      profileNameRef.current = nextName
+      setProfileName(nextName)
+      const nextCloud = ensureCloudSyncMeta(cloudSyncStorageKey("emberglass", profileId))
+      cloudMetaRef.current = nextCloud
+      setCloudSyncKey(nextCloud.syncKey)
+      setCloudSyncVersion(nextCloud.version)
+      setCloudSyncLastAt(nextCloud.lastSyncedAt)
+      setCloudSyncStatus(nextCloud.version > 0 ? "synced" : "idle")
+      setCloudSyncError(null)
+      showNotice(`Switched profile to ${nextName || "Primary Sanctum"}`)
+    },
+    [loadProfileSlot, showNotice]
+  )
+
+  const handleCreateProfile = React.useCallback(
+    (rawName: string, mode: "starter" | "blank") => {
+      const cleanName = rawName.trim()
+      if (!cleanName) return
+      if (cloudTimerRef.current) {
+        window.clearTimeout(cloudTimerRef.current)
+        cloudTimerRef.current = null
+      }
+      const baseSlug = slugify(cleanName) || "reader"
+      const baseId = baseSlug === "default" ? `reader-${Date.now().toString(36).slice(-3)}` : baseSlug
+      const id = profilesRef.current.some((p) => p.id === baseId)
+        ? `${baseId}-${Date.now().toString(36).slice(-3)}`
+        : baseId
+      const meta: SanctumProfileMeta = {
+        id,
+        name: cleanName,
+        createdAt: effectiveToday,
+      }
+      const nextProfiles = [...profilesRef.current, meta]
+      profilesRef.current = nextProfiles
+      setProfiles(nextProfiles)
+      activeProfileIdRef.current = id
+      setActiveProfileId(id)
+      profileNameRef.current = cleanName
+      setProfileName(cleanName)
+      try {
+        localStorage.setItem(PROFILES_INDEX_KEY, JSON.stringify(nextProfiles))
+        localStorage.setItem(ACTIVE_PROFILE_KEY, id)
+        localStorage.setItem(INITIATED_KEY, mode === "starter" ? "showcase" : "custom")
+        localStorage.setItem(catalogFpStorageKey(id), upstreamCatalogFp)
+      } catch {
+        // Ignore storage errors
+      }
+
+      const nextAuthors: AuthorsData =
+        mode === "starter"
+          ? structuredClone(initialAuthors)
+          : { schema_version: 2, updated_at: new Date().toISOString(), authors: [] }
+      const nextBooks: BooksData =
+        mode === "starter"
+          ? structuredClone(initialBooks)
+          : { schema_version: 2, updated_at: new Date().toISOString(), books: [] }
+      const nextTaste: TasteData = structuredClone(initialTaste)
+      nextTaste.feedback_history = [
+        {
+          date: meta.createdAt,
+          action: "init",
+          target: cleanName,
+          note: `Created ${mode} Emberglass profile for ${cleanName}`,
+        },
+      ]
+
+      const freshFollows = EMPTY_FOLLOWS
+      followsRef.current = freshFollows
+      setFollows(freshFollows)
+      saveFollows(id, freshFollows)
+      marginaliaRef.current = {}
+      setMarginalia({})
+      customBrewsRef.current = []
+      setCustomBrews([])
+
+      const freshSummary = computeEmberglassProgression({
+        authors: nextAuthors.authors,
+        books: nextBooks.books,
+        taste: nextTaste,
+        follows: freshFollows,
+        marginalia: {},
+        customBrews: [],
+      })
+      const freshProg = createBaselineProgressionRecord(freshSummary)
+      progressionRecordRef.current = freshProg
+      prevPointsRef.current = freshSummary.points
+      progressionHydratedRef.current = true
+      saveProgressionRecord(freshProg, id)
+      setActiveCelebration(null)
+      setFloatingEr(null)
+
+      const nextCloud = ensureCloudSyncMeta(cloudSyncStorageKey("emberglass", id))
+      cloudMetaRef.current = nextCloud
+      setCloudSyncKey(nextCloud.syncKey)
+      setCloudSyncVersion(nextCloud.version)
+      setCloudSyncLastAt(nextCloud.lastSyncedAt)
+      setCloudSyncStatus("idle")
+      setCloudSyncError(null)
+      const nextSteering = loadScanSteeringPref("emberglass", id)
+      steeringPrefRef.current = nextSteering
+      setSteeringEnabled(nextSteering.enabled)
+      setLastScanAt(nextSteering.lastLiveScanAt ?? nextSteering.lastDropSeenAt)
+
+      persistState({ authorsData: nextAuthors, booksData: nextBooks, tasteData: nextTaste }, { profileId: id })
+      showNotice(
+        mode === "starter"
+          ? `Created "${cleanName}" with starter Fantasy & Mystery shelves`
+          : `Created blank archive "${cleanName}"`
+      )
+    },
+    [effectiveToday, initialAuthors, initialBooks, initialTaste, persistState, showNotice, upstreamCatalogFp]
+  )
+
+  const handleDeleteProfile = React.useCallback(
+    (profileId: string) => {
+      if (profileId === "default") return
+      const next = profilesRef.current.filter((p) => p.id !== profileId)
+      profilesRef.current = next
+      setProfiles(next)
+      try {
+        localStorage.setItem(PROFILES_INDEX_KEY, JSON.stringify(next))
+        localStorage.removeItem(stateStorageKey(profileId))
+        localStorage.removeItem(marginaliaStorageKey(profileId))
+        localStorage.removeItem(customBrewsStorageKey(profileId))
+        localStorage.removeItem(catalogFpStorageKey(profileId))
+        localStorage.removeItem(followsStorageKey(profileId))
+        localStorage.removeItem(progressionStorageKey(profileId))
+        localStorage.removeItem(cloudSyncStorageKey("emberglass", profileId))
+        localStorage.removeItem(scanSteeringPrefKey("emberglass", profileId))
+      } catch {
+        // Ignore storage errors
+      }
+      if (activeProfileIdRef.current === profileId) {
+        handleSwitchProfile("default")
+      } else {
+        showNotice("Deleted local profile")
+      }
+    },
+    [handleSwitchProfile, showNotice]
+  )
+
+  const handleExportPersonalIcs = React.useCallback(() => {
+    const { ics, eventCount, filename } = buildPersonalReleaseIcs({
+      app: "emberglass",
+      profileName: profileNameRef.current || undefined,
+      books: scoredBooks,
+      authors: authorsData.authors,
+      follows: followsRef.current,
+      todayIso: effectiveToday,
+    })
+    if (!exportViaAndroidBridge(filename, "text/calendar", ics)) {
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement("a")
+      a.href = url
+      a.download = filename
+      a.click()
+      URL.revokeObjectURL(url)
+    }
+    showNotice(
+      eventCount > 0
+        ? `Exported ${eventCount} upcoming ${eventCount === 1 ? "release" : "releases"} (.ics)`
+        : "Exported calendar (.ics) — follow authors or wax-seal upcoming books to populate events"
+    )
+  }, [authorsData.authors, effectiveToday, scoredBooks, showNotice])
+
+  const handleImportCompanionAuthors = React.useCallback(async () => {
+    if (importingCrossover) return
+    const syncKey = cloudMetaRef.current?.syncKey || cloudSyncKey
+    if (!syncKey) {
+      showNotice("Connect Cloud Sync first so Emberglass can decrypt your Perihelion vault")
+      return
+    }
+    setImportingCrossover(true)
+    try {
+      const cur = latestStateRef.current
+      const allowedKeys = Object.keys(cur.tasteData.tag_weights ?? {})
+      const res = await fetchCompanionCrossoverAuthors({
+        currentApp: "emberglass",
+        syncKey,
+        existingAuthors: cur.authorsData.authors,
+        allowedTagKeys: allowedKeys,
+      })
+      if (res.status !== "ok") {
+        showNotice(res.message)
+        return
+      }
+      if (res.candidates.length === 0) {
+        showNotice("All active authors from your Perihelion vault are already inscribed here")
+        return
+      }
+      let working: SignalState = cur
+      const importedAuthors: Author[] = []
+      for (const cand of res.candidates) {
+        const added = recordAddAuthor(
+          working,
+          {
+            id: cand.id,
+            name: cand.name,
+            tier: cand.tier,
+            tags: cand.mappedTags,
+            notable_works: cand.notable_works,
+            aliases: cand.aliases,
+          },
+          effectiveToday
+        )
+        if (added.entry) {
+          working = added.state
+          const inserted = working.authorsData.authors.at(-1)
+          if (inserted) importedAuthors.push(inserted)
+        }
+      }
+      if (importedAuthors.length === 0) {
+        showNotice("Crossover roster is already up to date")
+        return
+      }
+      const pid = activeProfileIdRef.current
+      const nextFollows = followAuthors(
+        followsRef.current,
+        importedAuthors.map((a) => a.id),
+        working.booksData.books,
+        effectiveToday,
+        working.authorsData.authors
+      )
+      followsRef.current = nextFollows
+      setFollows(nextFollows)
+      saveFollows(pid, nextFollows)
+      persistState(working)
+      showNotice(
+        `Imported ${importedAuthors.length} crossover ${importedAuthors.length === 1 ? "author" : "authors"} from Perihelion — fetching live volumes…`
+      )
+      setFetchingStatus(`Fetching volumes for ${importedAuthors.length} crossover authors…`)
+      void fetchBooksForRoster(importedAuthors, allowedKeys, {
+        maxPerAuthor: 3,
+        todayIso: effectiveToday,
+        language: preferredLanguageRef.current,
+        onBatch: (batch) => {
+          const latest = latestStateRef.current
+          const { books: merged, addedCount } = mergeFetchedBooks(latest.booksData.books, batch)
+          if (addedCount > 0) {
+            const snap = snapshotFor(merged, followsRef.current, latest.authorsData.authors)
+            const syncedFollows = { ...followsRef.current, ...snap }
+            followsRef.current = syncedFollows
+            setFollows(syncedFollows)
+            saveFollows(pid, syncedFollows)
+            persistState({
+              ...latest,
+              booksData: { ...latest.booksData, updated_at: new Date().toISOString(), books: merged },
+            })
+          }
+        },
+      }).finally(() => setFetchingStatus(null))
+    } finally {
+      setImportingCrossover(false)
+    }
+  }, [cloudSyncKey, effectiveToday, importingCrossover, persistState, showNotice])
 
   const handleLoadShowcase = React.useCallback(() => {
     progressionHydratedRef.current = false
@@ -1898,11 +2355,16 @@ export function EmberglassSanctum({
 
   const handleChangeProfileName = React.useCallback(
     (nextName: string) => {
+      const pid = activeProfileIdRef.current
       profileNameRef.current = nextName
       setProfileName(nextName)
+      const nextProfiles = profilesRef.current.map((p) => (p.id === pid ? { ...p, name: nextName } : p))
+      profilesRef.current = nextProfiles
+      setProfiles(nextProfiles)
       let initiated = false
       try {
-        localStorage.setItem(PROFILE_NAME_KEY, nextName)
+        localStorage.setItem(PROFILES_INDEX_KEY, JSON.stringify(nextProfiles))
+        if (pid === "default") localStorage.setItem(PROFILE_NAME_KEY, nextName)
         initiated = Boolean(localStorage.getItem(INITIATED_KEY))
       } catch {
         // Ignore storage errors
@@ -1942,11 +2404,18 @@ export function EmberglassSanctum({
 
   const applyMemoryEnvelope = React.useCallback(
     (env: MemoryFileEnvelope, opts?: { skipCloudPush?: boolean }) => {
+      const pid = activeProfileIdRef.current
       if (env.profile_name !== undefined) {
         profileNameRef.current = env.profile_name
         setProfileName(env.profile_name)
+        const nextProfiles = profilesRef.current.map((p) =>
+          p.id === pid ? { ...p, name: env.profile_name ?? p.name } : p
+        )
+        profilesRef.current = nextProfiles
+        setProfiles(nextProfiles)
         try {
-          localStorage.setItem(PROFILE_NAME_KEY, env.profile_name)
+          localStorage.setItem(PROFILES_INDEX_KEY, JSON.stringify(nextProfiles))
+          if (pid === "default") localStorage.setItem(PROFILE_NAME_KEY, env.profile_name)
         } catch {
           // Ignore errors
         }
@@ -1964,7 +2433,7 @@ export function EmberglassSanctum({
       if (env.follows) {
         followsRef.current = env.follows
         setFollows(env.follows)
-        saveFollows(PROFILE_ID, env.follows)
+        saveFollows(pid, env.follows)
       }
       if (env.seen_honors) {
         const nextSeen = new Set(env.seen_honors)
@@ -1980,7 +2449,7 @@ export function EmberglassSanctum({
         marginaliaRef.current = env.marginalia
         setMarginalia(env.marginalia)
         try {
-          localStorage.setItem(MARGINALIA_KEY, JSON.stringify(env.marginalia))
+          localStorage.setItem(marginaliaStorageKey(pid), JSON.stringify(env.marginalia))
         } catch {
           // Ignore errors
         }
@@ -1989,14 +2458,14 @@ export function EmberglassSanctum({
         customBrewsRef.current = env.custom_brews
         setCustomBrews(env.custom_brews)
         try {
-          localStorage.setItem(CUSTOM_BREWS_KEY, JSON.stringify(env.custom_brews))
+          localStorage.setItem(customBrewsStorageKey(pid), JSON.stringify(env.custom_brews))
         } catch {
           // Ignore errors
         }
       }
       if (env.progression) {
         progressionRecordRef.current = env.progression
-        saveProgressionRecord(env.progression)
+        saveProgressionRecord(env.progression, pid)
       }
       progressionHydratedRef.current = false
       prevPointsRef.current = null
@@ -2006,7 +2475,7 @@ export function EmberglassSanctum({
         localStorage.setItem(INITIATED_KEY, "custom")
         localStorage.setItem(PROFILE_WIZARD_KEY, "done")
         localStorage.setItem(SAVE_NUDGE_DISMISSED_KEY, "1")
-        if (env.catalog_fingerprint) localStorage.setItem(CATALOG_FP_KEY, env.catalog_fingerprint)
+        if (env.catalog_fingerprint) localStorage.setItem(catalogFpStorageKey(pid), env.catalog_fingerprint)
       } catch {
         // Ignore errors
       }
@@ -2084,14 +2553,15 @@ export function EmberglassSanctum({
   }, [showNotice])
 
   const handleMergeUpstreamCatalog = React.useCallback(() => {
+    const pid = activeProfileIdRef.current
     const initiatedMode = typeof window !== "undefined" ? localStorage.getItem(INITIATED_KEY) : null
-    const includeNewStarterBooks = initiatedMode !== "custom"
+    const includeNewStarterBooks = pid === "default" && initiatedMode !== "custom"
     const merged = mergeCatalogUpdateSafely(latestStateRef.current, upstreamSnapshot, {
       includeNewStarterBooks,
     })
     persistState(merged)
     try {
-      localStorage.setItem(CATALOG_FP_KEY, upstreamCatalogFp)
+      localStorage.setItem(catalogFpStorageKey(pid), upstreamCatalogFp)
     } catch {
       // Ignore storage errors
     }
@@ -2101,7 +2571,7 @@ export function EmberglassSanctum({
 
   const handleDismissUpstreamUpdate = React.useCallback(() => {
     try {
-      localStorage.setItem(CATALOG_FP_KEY, upstreamCatalogFp)
+      localStorage.setItem(catalogFpStorageKey(activeProfileIdRef.current), upstreamCatalogFp)
     } catch {
       // Ignore storage errors
     }
@@ -2156,7 +2626,7 @@ export function EmberglassSanctum({
 
   const handleThemeDecision = React.useCallback(
     (args: ThemeDecisionArgs) => {
-      const r = recordThemeDecision(latestStateRef.current, args, effectiveToday, themesData)
+      const r = recordThemeDecision(latestStateRef.current, args, effectiveToday, effectiveThemesData)
       if (!r.entry) return
       persistState(r.state)
       const label = themeCandidates.find((t) => t.key === args.theme)?.label ?? args.theme
@@ -2168,7 +2638,7 @@ export function EmberglassSanctum({
             : `Updated theme "${label}"`
       )
     },
-    [effectiveToday, themesData, persistState, themeCandidates, showNotice]
+    [effectiveToday, effectiveThemesData, persistState, themeCandidates, showNotice]
   )
 
   const handleAddCustomTheme = React.useCallback(
@@ -2264,7 +2734,7 @@ export function EmberglassSanctum({
         const next = [brew, ...prev].slice(0, 6)
         customBrewsRef.current = next
         try {
-          localStorage.setItem(CUSTOM_BREWS_KEY, JSON.stringify(next))
+          localStorage.setItem(customBrewsStorageKey(activeProfileIdRef.current), JSON.stringify(next))
         } catch {
           // Ignore storage errors
         }
@@ -2282,7 +2752,7 @@ export function EmberglassSanctum({
         const next = prev.filter((b) => b.id !== brewId)
         customBrewsRef.current = next
         try {
-          localStorage.setItem(CUSTOM_BREWS_KEY, JSON.stringify(next))
+          localStorage.setItem(customBrewsStorageKey(activeProfileIdRef.current), JSON.stringify(next))
         } catch {
           // Ignore storage errors
         }
@@ -2455,6 +2925,12 @@ export function EmberglassSanctum({
         onOpenStanding={() => setStandingDrawerOpen(true)}
         profileName={profileName}
         onChangeProfileName={handleChangeProfileName}
+        profiles={profiles}
+        activeProfileId={activeProfileId}
+        onSwitchProfile={handleSwitchProfile}
+        onCreateProfile={handleCreateProfile}
+        onDeleteProfile={handleDeleteProfile}
+        onExportPersonalIcs={handleExportPersonalIcs}
         cloudSyncKey={cloudSyncKey}
         cloudSyncStatus={cloudSyncStatus}
         cloudSyncVersion={cloudSyncVersion}
@@ -2709,6 +3185,14 @@ export function EmberglassSanctum({
             onMergeUpstreamCatalog={handleMergeUpstreamCatalog}
             onImportArchive={handleImportArchive}
             onExportArchive={handleExportArchive}
+            onExportPersonalIcs={handleExportPersonalIcs}
+            importingCrossover={importingCrossover}
+            onImportCompanionAuthors={() => void handleImportCompanionAuthors()}
+            profiles={profiles}
+            activeProfileId={activeProfileId}
+            onSwitchProfile={handleSwitchProfile}
+            onCreateProfile={handleCreateProfile}
+            onDeleteProfile={handleDeleteProfile}
           />
         )}
       </main>
@@ -2798,7 +3282,7 @@ export function EmberglassSanctum({
               const next = markAlertsSeen(followsRef.current, [alert])
               followsRef.current = next
               setFollows(next)
-              saveFollows(PROFILE_ID, next)
+              saveFollows(activeProfileIdRef.current, next)
               mirrorToLinkedFile(latestStateRef.current, next)
             }
           }
@@ -2809,7 +3293,7 @@ export function EmberglassSanctum({
           const next = markAlertsSeen(followsRef.current, unreadFollows)
           followsRef.current = next
           setFollows(next)
-          saveFollows(PROFILE_ID, next)
+          saveFollows(activeProfileIdRef.current, next)
           mirrorToLinkedFile(latestStateRef.current, next)
         }}
         onToggleFollowAuthor={handleToggleFollowAuthor}

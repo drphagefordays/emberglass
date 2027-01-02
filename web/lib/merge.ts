@@ -69,6 +69,7 @@ export const BOOK_FIELD_OWNER: Record<keyof BookRecord, FieldOwner> = {
   current_page: "user",
   queue_rank: "user",
   user_note: "user",
+  user_updated_at: "user",
   is_cataloged: "user",
 }
 
@@ -180,28 +181,36 @@ export function dedupeBooks(books: BookRecord[]): BookRecord[] {
 // ---------------------------------------------------------------- books
 
 const hasUserState = (b: BookRecord): boolean =>
-  USER_BOOK_FIELDS.some((k) => k !== "pages" && k !== "is_cataloged" && b[k] !== undefined && b[k] !== null)
+  USER_BOOK_FIELDS.some(
+    (k) => k !== "pages" && k !== "is_cataloged" && k !== "user_updated_at" && b[k] !== undefined && b[k] !== null
+  )
 
 /**
  * One book present on both sides.
  * - Catalog fields: the remote record's, field for field, including absence
  *   (the scan may delete a bad cover). For a book the reader logged by hand
  *   (`is_cataloged`), local catalog values fill the gaps the remote leaves.
- * - User fields: the local value when defined, else the remote one (so a
- *   rating synced from another device is not dropped).
+ * - User fields: resolved by per-book `user_updated_at` last-writer-wins (C13)
+ *   when present, falling back to local-over-remote for legacy records.
  * - id: the local id, because feedback_history and follows refer to it.
  */
 export function mergeBook(local: BookRecord, remote: BookRecord): BookRecord {
   const out: Record<string, unknown> = {}
   const loc = local as unknown as Record<string, unknown>
   const rem = remote as unknown as Record<string, unknown>
+  const remoteUserWins =
+    Boolean(rem.user_updated_at) &&
+    (!loc.user_updated_at || String(rem.user_updated_at) > String(loc.user_updated_at))
   const keys = new Set([...Object.keys(loc), ...Object.keys(rem)])
   for (const k of keys) {
     const owner = BOOK_FIELD_OWNER[k as keyof BookRecord] ?? "catalog"
     let v: unknown
     if (k === "id") v = loc.id ?? rem.id
-    else if (owner === "user") v = loc[k] !== undefined ? loc[k] : rem[k]
-    else v = rem[k] !== undefined ? rem[k] : local.is_cataloged ? loc[k] : undefined
+    else if (owner === "user") {
+      const primary = remoteUserWins ? rem : loc
+      const secondary = remoteUserWins ? loc : rem
+      v = primary[k] !== undefined ? primary[k] : secondary[k]
+    } else v = rem[k] !== undefined ? rem[k] : local.is_cataloged ? loc[k] : undefined
     if (v !== undefined) out[k] = v
   }
   return out as unknown as BookRecord

@@ -112,6 +112,14 @@ export interface ArchiveLedgerProps {
   onMergeUpstreamCatalog: () => void
   onImportArchive: (file: File) => void
   onExportArchive: () => void
+  onExportPersonalIcs?: () => void
+  importingCrossover?: boolean
+  onImportCompanionAuthors?: () => void
+  profiles?: { id: string; name: string; createdAt: string }[]
+  activeProfileId?: string
+  onSwitchProfile?: (profileId: string) => void
+  onCreateProfile?: (name: string, mode: "starter" | "blank") => void
+  onDeleteProfile?: (profileId: string) => void
 }
 
 type LedgerTab = "queue" | "honors" | "authors" | "exlibris"
@@ -163,6 +171,14 @@ export function ArchiveLedger({
   onMergeUpstreamCatalog,
   onImportArchive,
   onExportArchive,
+  onExportPersonalIcs,
+  importingCrossover = false,
+  onImportCompanionAuthors,
+  profiles = [],
+  activeProfileId = "default",
+  onSwitchProfile,
+  onCreateProfile,
+  onDeleteProfile,
 }: ArchiveLedgerProps) {
   const [tab, setTab] = React.useState<LedgerTab>("authors")
   const [tierFilter, setTierFilter] = React.useState<"all" | "engaged" | AuthorTier>("all")
@@ -179,6 +195,8 @@ export function ArchiveLedger({
   const [cloudKeyInput, setCloudKeyInput] = React.useState("")
   const [linkingCloud, setLinkingCloud] = React.useState(false)
   const [cloudInputErr, setCloudInputErr] = React.useState<string | null>(null)
+  const [newProfileName, setNewProfileName] = React.useState("")
+  const [newProfileMode, setNewProfileMode] = React.useState<"starter" | "blank">("starter")
   const fileInputRef = React.useRef<HTMLInputElement>(null)
 
   const copyCloudValue = (text: string, which: "key" | "link") => {
@@ -998,15 +1016,32 @@ export function ArchiveLedger({
                   </p>
                 </div>
                 {onScoutLiveExpansion && (
-                  <button
-                    type="button"
-                    disabled={scoutingExpansion}
-                    onClick={onScoutLiveExpansion}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#cfa15a]/45 bg-[#1d1511] px-3 py-1.5 font-mono text-[10px] tracking-wider text-[#ebd09c] uppercase hover:border-[#d8863c] disabled:opacity-55"
-                  >
-                    <GlobeIcon className={`size-3 ${scoutingExpansion ? "animate-spin" : ""}`} />
-                    {scoutingExpansion ? "Scouting Open Library…" : "Scout Open Library"}
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {onImportCompanionAuthors && (
+                      <button
+                        type="button"
+                        disabled={importingCrossover}
+                        onClick={onImportCompanionAuthors}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#5d8c68]/55 bg-[#122016] px-3 py-1.5 font-mono text-[10px] tracking-wider text-[#b4e7bf] uppercase hover:border-[#8dc79b] disabled:opacity-55"
+                      >
+                        {importingCrossover ? (
+                          <Loader2Icon className="size-3 animate-spin" />
+                        ) : (
+                          <DownloadIcon className="size-3" />
+                        )}
+                        {importingCrossover ? "Importing…" : "Import from Perihelion"}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      disabled={scoutingExpansion}
+                      onClick={onScoutLiveExpansion}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#cfa15a]/45 bg-[#1d1511] px-3 py-1.5 font-mono text-[10px] tracking-wider text-[#ebd09c] uppercase hover:border-[#d8863c] disabled:opacity-55"
+                    >
+                      <GlobeIcon className={`size-3 ${scoutingExpansion ? "animate-spin" : ""}`} />
+                      {scoutingExpansion ? "Scouting Open Library…" : "Scout Open Library"}
+                    </button>
+                  </div>
                 )}
               </div>
 
@@ -1468,6 +1503,31 @@ export function ArchiveLedger({
             )}
 
             <div className="flex flex-wrap gap-2.5 pt-1">
+              {onExportPersonalIcs && (
+                <button
+                  type="button"
+                  onClick={onExportPersonalIcs}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded border border-[#d8863c]/65 bg-[#261810] px-3.5 py-2 font-mono text-[10px] font-semibold tracking-wider text-[#f8ead2] uppercase hover:border-[#f0c784]"
+                >
+                  <DownloadIcon className="size-3.5" />
+                  Export My Release Calendar (.ics)
+                </button>
+              )}
+              {onImportCompanionAuthors && (
+                <button
+                  type="button"
+                  disabled={importingCrossover}
+                  onClick={onImportCompanionAuthors}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded border border-[#5d8c68]/55 bg-[#122016] px-3.5 py-2 font-mono text-[10px] tracking-wider text-[#b4e7bf] uppercase hover:border-[#8dc79b] disabled:opacity-55"
+                >
+                  {importingCrossover ? (
+                    <Loader2Icon className="size-3.5 animate-spin" />
+                  ) : (
+                    <UsersIcon className="size-3.5" />
+                  )}
+                  {importingCrossover ? "Importing…" : "Import Crossover Authors (Perihelion)"}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onMergeUpstreamCatalog}
@@ -1505,6 +1565,90 @@ export function ArchiveLedger({
               />
             </div>
           </div>
+
+          {onSwitchProfile && onCreateProfile && (
+            <div className="space-y-4 rounded-lg border border-[#b69872]/25 bg-[#100e0f] p-6">
+              <div>
+                <h2 className="font-display text-2xl font-semibold text-[#f3e8d6]">
+                  Local Reader Profiles ({Math.max(1, profiles.length)})
+                </h2>
+                <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#9b907f]">
+                  Maintain separate shelves, Archivist Standing, Cloud Sync keys, and weekly scan steering on the same device.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {profiles.map((p) => {
+                  const active = p.id === activeProfileId
+                  const label = p.name.trim() || (p.id === "default" ? "Primary Sanctum" : p.id)
+                  return (
+                    <div
+                      key={p.id}
+                      className={`inline-flex items-center gap-1.5 rounded border px-3 py-1.5 font-mono text-[10.5px] ${
+                        active
+                          ? "border-[#cfa15a]/75 bg-[#271a11] text-[#f8ead2]"
+                          : "border-[#b69872]/25 bg-[#151112] text-[#cfc3b0]"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!active) onSwitchProfile(p.id)
+                        }}
+                        className="cursor-pointer font-medium hover:text-white"
+                      >
+                        {label}
+                        {active ? " (Active)" : ""}
+                      </button>
+                      {p.id !== "default" && onDeleteProfile && (
+                        <button
+                          type="button"
+                          onClick={() => onDeleteProfile(p.id)}
+                          aria-label={`Delete profile ${label}`}
+                          className="cursor-pointer text-[#8f8575] hover:text-[#e5929a]"
+                        >
+                          <Trash2Icon className="size-3" />
+                        </button>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  if (!newProfileName.trim()) return
+                  onCreateProfile(newProfileName.trim(), newProfileMode)
+                  setNewProfileName("")
+                }}
+                className="flex flex-col gap-2 sm:flex-row"
+              >
+                <input
+                  type="text"
+                  value={newProfileName}
+                  onChange={(e) => setNewProfileName(e.target.value)}
+                  placeholder="Create another local profile (e.g. Guest Reader)..."
+                  className="h-9 min-w-0 flex-1 rounded border border-[#b69872]/28 bg-[#090809] px-3 text-xs text-[#f5ebd8] outline-none placeholder:text-[#6f665a] focus:border-[#d8863c]"
+                />
+                <select
+                  value={newProfileMode}
+                  onChange={(e) => setNewProfileMode(e.target.value as "starter" | "blank")}
+                  aria-label="New profile mode"
+                  className="h-9 rounded border border-[#b69872]/28 bg-[#141112] px-2.5 font-mono text-[10px] text-[#e5dac6] uppercase outline-none"
+                >
+                  <option value="starter">Starter Shelves</option>
+                  <option value="blank">Blank Archive</option>
+                </select>
+                <button
+                  type="submit"
+                  disabled={!newProfileName.trim()}
+                  className="inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded border border-[#cfa15a]/65 bg-[#251a11] px-4 font-mono text-[10px] font-semibold tracking-wider text-[#f8ead2] uppercase hover:border-[#f0c784] disabled:opacity-45"
+                >
+                  <PlusIcon className="size-3.5" />
+                  Create Profile
+                </button>
+              </form>
+            </div>
+          )}
         </section>
       )}
     </div>

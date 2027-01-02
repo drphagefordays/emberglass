@@ -70,6 +70,7 @@ NULLABLE_USER_BOOK_FIELDS = (
     "user_signal",
     "queue_rank",
     "user_note",
+    "user_updated_at",
     "reading_status",
 )
 
@@ -226,7 +227,7 @@ def _check_theme(c: _Checker, v: Any, p: str) -> None:
 
 _BOOK_STR_FIELDS = (
     "status", "imprint", "synopsis", "cover_url", "series", "isbn13", "isbn", "ol_work",
-    "wikidata", "read_date", "started_date", "dnf_date", "user_note",
+    "wikidata", "read_date", "started_date", "dnf_date", "user_note", "user_updated_at",
 )
 
 

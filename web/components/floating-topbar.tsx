@@ -82,6 +82,12 @@ export interface FloatingTopbarProps {
   onOpenStanding?: () => void
   profileName: string
   onChangeProfileName: (name: string) => void
+  profiles?: { id: string; name: string; createdAt: string }[]
+  activeProfileId?: string
+  onSwitchProfile?: (profileId: string) => void
+  onCreateProfile?: (name: string, mode: "starter" | "blank") => void
+  onDeleteProfile?: (profileId: string) => void
+  onExportPersonalIcs?: () => void
   cloudSyncKey: string
   cloudSyncStatus: CloudSyncState
   cloudSyncVersion: number
@@ -149,6 +155,12 @@ export function FloatingTopbar({
   onOpenStanding,
   profileName,
   onChangeProfileName,
+  profiles = [],
+  activeProfileId = "default",
+  onSwitchProfile,
+  onCreateProfile,
+  onDeleteProfile,
+  onExportPersonalIcs,
   cloudSyncKey,
   cloudSyncStatus,
   cloudSyncVersion,
@@ -176,6 +188,9 @@ export function FloatingTopbar({
   const [restoring, setRestoring] = React.useState(false)
   const [restoreErr, setRestoreErr] = React.useState<string | null>(null)
   const [showFileBackup, setShowFileBackup] = React.useState(false)
+  const [showNewProfileForm, setShowNewProfileForm] = React.useState(false)
+  const [newProfileName, setNewProfileName] = React.useState("")
+  const [newProfileMode, setNewProfileMode] = React.useState<"starter" | "blank">("starter")
   const passkeySupported = React.useSyncExternalStore(
     () => () => {},
     isWebAuthnPasskeySupported,
@@ -605,6 +620,97 @@ export function FloatingTopbar({
                   />
                 </div>
 
+                {/* Local Multi-Profile Switcher */}
+                {onSwitchProfile && onCreateProfile && (
+                  <div className="mt-2.5 space-y-1.5 rounded border border-[#b69872]/22 bg-[#0b090a] p-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex items-center gap-1 font-mono text-[9px] tracking-wider text-[#9b907f] uppercase">
+                        <UsersIcon className="size-3 text-[#cfa15a]" />
+                        <span>Local Profiles ({Math.max(1, profiles.length)})</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setShowNewProfileForm((v) => !v)}
+                        className="cursor-pointer font-mono text-[9px] text-[#f0c784] uppercase hover:underline"
+                      >
+                        {showNewProfileForm ? "Cancel" : "+ New"}
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-1">
+                      {profiles.map((p) => {
+                        const isActive = p.id === activeProfileId
+                        const label = p.name.trim() || (p.id === "default" ? "Primary" : p.id)
+                        return (
+                          <div key={p.id} className="inline-flex items-center">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (!isActive) onSwitchProfile(p.id)
+                              }}
+                              className={`cursor-pointer rounded border px-2 py-0.5 font-mono text-[9.5px] transition-colors ${
+                                isActive
+                                  ? "border-[#cfa15a]/75 bg-[#2a1c12] font-semibold text-[#f8ead2]"
+                                  : "border-[#b69872]/25 bg-[#141011] text-[#b8ae9c] hover:border-[#cfa15a]/50 hover:text-white"
+                              }`}
+                            >
+                              {label}
+                            </button>
+                            {p.id !== "default" && onDeleteProfile && (
+                              <button
+                                type="button"
+                                onClick={() => onDeleteProfile(p.id)}
+                                aria-label={`Delete profile ${label}`}
+                                title={`Delete ${label}`}
+                                className="ml-0.5 cursor-pointer rounded p-0.5 text-[#8a7f70] hover:text-[#e5929a]"
+                              >
+                                <Trash2Icon className="size-2.5" />
+                              </button>
+                            )}
+                          </div>
+                        )
+                      })}
+                    </div>
+                    {showNewProfileForm && (
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault()
+                          if (!newProfileName.trim()) return
+                          onCreateProfile(newProfileName.trim(), newProfileMode)
+                          setNewProfileName("")
+                          setShowNewProfileForm(false)
+                        }}
+                        className="mt-1.5 space-y-1.5 border-t border-[#b69872]/18 pt-1.5"
+                      >
+                        <div className="flex gap-1.5">
+                          <input
+                            type="text"
+                            value={newProfileName}
+                            onChange={(e) => setNewProfileName(e.target.value)}
+                            placeholder="New reader name..."
+                            className="h-7 min-w-0 flex-1 rounded border border-[#b69872]/30 bg-[#090809] px-2 text-[11px] text-[#f5ebd8] outline-none focus:border-[#d8863c]"
+                          />
+                          <select
+                            value={newProfileMode}
+                            onChange={(e) => setNewProfileMode(e.target.value as "starter" | "blank")}
+                            aria-label="New profile starter mode"
+                            className="h-7 rounded border border-[#b69872]/30 bg-[#141011] px-1.5 font-mono text-[9.5px] text-[#e5dac6] outline-none"
+                          >
+                            <option value="starter">Starter</option>
+                            <option value="blank">Blank</option>
+                          </select>
+                          <button
+                            type="submit"
+                            disabled={!newProfileName.trim()}
+                            className="shrink-0 cursor-pointer rounded border border-[#cfa15a]/70 bg-[#2d1c12] px-2 font-mono text-[9px] font-semibold text-[#f9ebd4] uppercase disabled:opacity-45"
+                          >
+                            Add
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  </div>
+                )}
+
                 {progression && onOpenStanding && (
                   <button
                     type="button"
@@ -1031,6 +1137,20 @@ export function FloatingTopbar({
                           <span>Import</span>
                         </button>
                       </div>
+
+                      {onExportPersonalIcs && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onExportPersonalIcs()
+                            setProfileMenuOpen(false)
+                          }}
+                          className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded border border-[#cfa15a]/40 bg-[#1a130f] px-2.5 py-1.5 font-mono text-[9.5px] text-[#f0d8ab] uppercase hover:border-[#f0c784]"
+                        >
+                          <DownloadIcon className="size-3 text-[#f0c784]" />
+                          <span>Export My Release Calendar (.ics)</span>
+                        </button>
+                      )}
 
                       {supportsDiskMemory && (
                         <button
